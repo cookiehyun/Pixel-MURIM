@@ -243,8 +243,8 @@ danwoo.walk_2 sd/danwoo_f/walk_2.png 12 40 fight
 danwoo.walk_3 sd/danwoo_f/walk_3.png 11 41 fight
 danwoo.dash sd/danwoo_f/dash.png 14 35 fight
 danwoo.bdash sd/danwoo_f/bdash.png 15 37 fight
-danwoo.lp_0 sd/danwoo_f/lp_0.png 12 37 fight
-danwoo.lp_1 sd/danwoo_f/lp_1.png 11 35 fight
+danwoo.lp_0 sd/danwoo_f/lp_0.png 10 40 fight
+danwoo.lp_1 sd/danwoo_f/lp_1.png 10 40 fight
 danwoo.hp_p sd/danwoo_f/hp_p.png 12 33 fight
 danwoo.hp_0 sd/danwoo_f/hp_0.png 13 33 fight
 danwoo.hp_1 sd/danwoo_f/hp_1.png 14 32 fight
@@ -410,8 +410,8 @@ seolhwa.walk_2 sd/seolhwa_f/walk_2.png 11 38 fight
 seolhwa.walk_3 sd/seolhwa_f/walk_3.png 11 39 fight
 seolhwa.dash sd/seolhwa_f/dash.png 18 34 fight
 seolhwa.bdash sd/seolhwa_f/bdash.png 14 37 fight
-seolhwa.lp_0 sd/seolhwa_f/lp_0.png 10 34 fight
-seolhwa.lp_1 sd/seolhwa_f/lp_1.png 10 34 fight
+seolhwa.lp_0 sd/seolhwa_f/lp_0.png 10 39 fight
+seolhwa.lp_1 sd/seolhwa_f/lp_1.png 10 39 fight
 seolhwa.hp_p sd/seolhwa_f/hp_p.png 10 34 fight
 seolhwa.hp_0 sd/seolhwa_f/hp_0.png 10 34 fight
 seolhwa.hp_1 sd/seolhwa_f/hp_1.png 13 33 fight

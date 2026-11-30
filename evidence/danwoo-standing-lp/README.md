@@ -1,10 +1,12 @@
 # 단우 서서 약손 · 첫 도트 교정
 
+이 문서는 63e42af의 기록이다. 철산을 기준으로 앞발과 골반을 고정한 후속 교정은 [단우·설화 제자리 약손](../planted-standing-jabs/README.md)에 있다.
+
 대기 `idle_0`을 기준으로 `lp_0`의 골반을 올리고, `lp_1`에서 앞 무릎과 장화를 앞으로 옮겼다. 허리를 낮춰 주먹을 내는 움직임은 남겼다. 대기의 앞 장화와 같은 색·외곽·밑창을 두 자세에 사용했다. 웹판 비교 기준은 `6896b2f`다.
 
 ![단우 서서 약손 실제 게임 화면. 위는 수정 전, 아래는 수정 후](poses.png)
 
-[게임 속도 무한 반복](jab-loop.webp) · [60fps MP4](jab-60fps.mp4) · [교정된 원본 크기 투명 PNG](../../docs/art/sd/danwoo-lp.png) · [교정 전 시트](../fighter-proportions/original/danwoo.png)
+[게임 속도 무한 반복](jab-loop.webp) · [60fps MP4](jab-60fps.mp4) · [교정된 원본 크기 투명 PNG](https://github.com/cookiehyun/Pixel-MURIM/blob/63e42af7c4da8804de08203d5c4b47fec464d888/docs/art/sd/danwoo-lp.png) · [교정 전 시트](../fighter-proportions/original/danwoo.png)
 
 두 영상은 Chromium 전투 캔버스를 같은 위치에서 잘랐다. 64px 헛침에서 입력 전 대기부터 준비 1F, 첫 활성 7F, 회복 13F, 대기 복귀 22F까지 실제 틱을 재생했다. 48개 대전 프레임이 한 주기(800ms)이고, MP4는 세 주기를 담았다. 접촉 때의 히트스톱은 아래 15px 경기 로그에서 별도로 볼 수 있다.
 

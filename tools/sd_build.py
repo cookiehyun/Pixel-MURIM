@@ -310,10 +310,10 @@ for ln in open(os.path.join(ROOT, "tools", "sd_sheets.txt")):
             ImageDraw.floodfill(mask, (int(xs[torso]), int(ys[torso])), 128)
             pixels[np.asarray(mask) != 128] = 0
             Image.fromarray(pixels).save(path)
-# Danwoo's hand-edited punch strip is already at game resolution. The first cell
+# Hand-edited punch strips are already at game resolution. The first cell
 # is the idle reference. Each 88 × 72 cell places the world foot at (42, 61).
-if char == "danwoo":
-    with Image.open(os.path.join(ROOT, "docs/art/sd/danwoo-lp.png")) as strip:
+if char in ("danwoo", "seolhwa"):
+    with Image.open(os.path.join(ROOT, "docs", "art", "sd", f"{char}-lp.png")) as strip:
         assert strip.size == (264, 72)
         for k, (name, ax, ay) in enumerate(anchors):
             if name not in ("lp_0", "lp_1"): continue
