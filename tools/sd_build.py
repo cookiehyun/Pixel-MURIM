@@ -310,6 +310,19 @@ for ln in open(os.path.join(ROOT, "tools", "sd_sheets.txt")):
             ImageDraw.floodfill(mask, (int(xs[torso]), int(ys[torso])), 128)
             pixels[np.asarray(mask) != 128] = 0
             Image.fromarray(pixels).save(path)
+# Danwoo's hand-edited punch strip is already at game resolution. The first cell
+# is the idle reference. Each 88 × 72 cell places the world foot at (42, 61).
+if char == "danwoo":
+    with Image.open(os.path.join(ROOT, "docs/art/sd/danwoo-lp.png")) as strip:
+        assert strip.size == (264, 72)
+        for k, (name, ax, ay) in enumerate(anchors):
+            if name not in ("lp_0", "lp_1"): continue
+            x = 88 if name == "lp_0" else 176
+            cell = strip.crop((x, 0, x + 88, 72))
+            left, top, right, bottom = cell.getchannel("A").getbbox()
+            top -= 1
+            cell.crop((left, top, right + 1, bottom)).save(os.path.join(out, name + ".png"))
+            anchors[k] = (name, 42 - left, 61 - top)
 with open(os.path.join(out, "anchors.txt"), "w") as fh:
     for n, x, y in anchors: fh.write(f"{n} {x} {y}\n")
 print(len(anchors), "frames")

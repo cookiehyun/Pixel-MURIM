@@ -1,0 +1,913 @@
+[
+  {
+    "face": 1,
+    "distance": 15,
+    "input": [
+      1
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "damage": 30
+      }
+    ],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 90,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 91,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 96,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 111,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 106,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 107,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 113,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 105,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 102,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 104,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": [
+        {
+          "dx": 8,
+          "dy": -19,
+          "punch": false,
+          "target": true
+        },
+        {
+          "dx": 8,
+          "dy": -18,
+          "punch": true,
+          "target": false
+        }
+      ]
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 31,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  },
+  {
+    "face": 1,
+    "distance": 16,
+    "input": [
+      1
+    ],
+    "hits": [],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 90,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 91,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 96,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 112,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 107,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 108,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 114,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 106,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 103,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 105,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": []
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 13,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  },
+  {
+    "face": 1,
+    "distance": 22,
+    "input": [
+      1
+    ],
+    "hits": [],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 90,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 91,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 96,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 118,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 113,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 114,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 120,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 112,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 109,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 111,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": []
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 13,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  },
+  {
+    "face": 1,
+    "distance": 64,
+    "input": [
+      1
+    ],
+    "hits": [],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 90,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 91,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 96,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 100,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 160,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 155,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 156,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 162,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 154,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 151,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 153,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": []
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 13,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  },
+  {
+    "face": -1,
+    "distance": 15,
+    "input": [
+      1
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "damage": 30
+      }
+    ],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 93,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 94,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 99,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 92,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 88,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 81,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 77,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 76,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 74,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 82,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 86,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 84,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": [
+        {
+          "dx": 8,
+          "dy": -19,
+          "punch": false,
+          "target": true
+        },
+        {
+          "dx": 8,
+          "dy": -18,
+          "punch": true,
+          "target": false
+        }
+      ]
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 31,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  },
+  {
+    "face": -1,
+    "distance": 16,
+    "input": [
+      1
+    ],
+    "hits": [],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 93,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 94,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 99,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 92,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 88,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 80,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 76,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 75,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 73,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 81,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 85,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 83,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": []
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 13,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  },
+  {
+    "face": -1,
+    "distance": 22,
+    "input": [
+      1
+    ],
+    "hits": [],
+    "firstActive": {
+      "frame": 7,
+      "attacker": {
+        "x": 96,
+        "y": 88,
+        "face": -1,
+        "pose": "danwoo.lp_1",
+        "hurt": [
+          {
+            "x": 93,
+            "y": 60,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 94,
+            "y": 70,
+            "w": 8,
+            "h": 9
+          },
+          {
+            "x": 99,
+            "y": 79,
+            "w": 6,
+            "h": 9
+          },
+          {
+            "x": 92,
+            "y": 79,
+            "w": 5,
+            "h": 9
+          },
+          {
+            "x": 88,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ],
+        "attack": [
+          {
+            "x": 88,
+            "y": 69,
+            "w": 5,
+            "h": 5
+          }
+        ]
+      },
+      "defender": {
+        "x": 74,
+        "y": 88,
+        "face": 1,
+        "pose": "danwoo.idle_1",
+        "hurt": [
+          {
+            "x": 70,
+            "y": 52,
+            "w": 10,
+            "h": 11
+          },
+          {
+            "x": 69,
+            "y": 63,
+            "w": 10,
+            "h": 12
+          },
+          {
+            "x": 67,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 75,
+            "y": 75,
+            "w": 6,
+            "h": 13
+          },
+          {
+            "x": 79,
+            "y": 64,
+            "w": 5,
+            "h": 4
+          },
+          {
+            "x": 77,
+            "y": 67,
+            "w": 5,
+            "h": 4
+          }
+        ],
+        "attack": []
+      },
+      "contactPixels": []
+    },
+    "transitions": [
+      {
+        "frame": -12,
+        "pose": "danwoo.idle_0"
+      },
+      {
+        "frame": 1,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 7,
+        "pose": "danwoo.lp_1"
+      },
+      {
+        "frame": 13,
+        "pose": "danwoo.lp_0"
+      },
+      {
+        "frame": 22,
+        "pose": "danwoo.idle_0"
+      }
+    ]
+  }
+]

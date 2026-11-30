@@ -243,8 +243,8 @@ danwoo.walk_2 sd/danwoo_f/walk_2.png 12 40 fight
 danwoo.walk_3 sd/danwoo_f/walk_3.png 11 41 fight
 danwoo.dash sd/danwoo_f/dash.png 14 35 fight
 danwoo.bdash sd/danwoo_f/bdash.png 15 37 fight
-danwoo.lp_0 sd/danwoo_f/lp_0.png 12 33 fight
-danwoo.lp_1 sd/danwoo_f/lp_1.png 12 33 fight
+danwoo.lp_0 sd/danwoo_f/lp_0.png 12 37 fight
+danwoo.lp_1 sd/danwoo_f/lp_1.png 11 35 fight
 danwoo.hp_p sd/danwoo_f/hp_p.png 12 33 fight
 danwoo.hp_0 sd/danwoo_f/hp_0.png 13 33 fight
 danwoo.hp_1 sd/danwoo_f/hp_1.png 14 32 fight
