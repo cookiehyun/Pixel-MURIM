@@ -10,8 +10,10 @@ export interface StrikeWindow {
 // Counts of occupied 60 Hz frames. Input is frame 1, active starts at startup+1.
 export interface MoveFrames { startup: number; active: number; recovery: number }
 export interface CombatProfile {
+  fight60Only?: boolean;
   frames?: Record<string, MoveFrames>;
   cancelOn?: Record<string, ("guard" | "hit")[]>;
+  spriteHurt?: Record<string, LocalBox[]>; // SD silhouette with weapon pixels removed, relative to the foot
   shapes: Record<string, Record<string,LocalBox>>; poses: Record<string, string>;
   moves: Record<string, StrikeWindow[]>; evades: Record<string, Grade[]>;
 }

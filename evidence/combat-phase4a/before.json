@@ -1,0 +1,1070 @@
+[
+  {
+    "mode": "training",
+    "swordSide": 0,
+    "tag": false,
+    "face": 1,
+    "inspect": false,
+    "ranges": [
+      {
+        "move": "lp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              0,
+              "lp"
+            ]
+          ],
+          "distance": 37,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 1,
+              "damage": 25,
+              "result": "hit",
+              "attackerSprite": "muyeong.lp_1",
+              "distance": 37,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 31,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 55,
+              "sprite": "muyeong.idle_1"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 0
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              0,
+              "lp"
+            ],
+            [
+              16,
+              0,
+              "up",
+              60
+            ]
+          ],
+          "distance": 38,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              29,
+              0
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 22,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 29,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 0
+        }
+      },
+      {
+        "move": "hp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              0,
+              "hp"
+            ]
+          ],
+          "distance": 39,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 1,
+              "damage": 85,
+              "result": "hit",
+              "attackerSprite": "muyeong.hp_1",
+              "distance": 36.6,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 46,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 49,
+              "sprite": "muyeong.idle_0"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 2.4
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              0,
+              "hp"
+            ],
+            [
+              16,
+              0,
+              "up",
+              60
+            ]
+          ],
+          "distance": 40,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              38,
+              0
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 16,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 34,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 38,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 2.4
+        }
+      }
+    ]
+  },
+  {
+    "mode": "training",
+    "swordSide": 0,
+    "tag": false,
+    "face": -1,
+    "inspect": false,
+    "ranges": [
+      {
+        "move": "lp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              0,
+              "lp"
+            ]
+          ],
+          "distance": 37,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 1,
+              "damage": 25,
+              "result": "hit",
+              "attackerSprite": "muyeong.lp_1",
+              "distance": 37,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 31,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 55,
+              "sprite": "muyeong.idle_1"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 0
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              0,
+              "lp"
+            ],
+            [
+              16,
+              0,
+              "up",
+              60
+            ]
+          ],
+          "distance": 38,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              29,
+              0
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 22,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 29,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 0
+        }
+      },
+      {
+        "move": "hp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              0,
+              "hp"
+            ]
+          ],
+          "distance": 39,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 1,
+              "damage": 85,
+              "result": "hit",
+              "attackerSprite": "muyeong.hp_1",
+              "distance": 36.6,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 46,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 49,
+              "sprite": "muyeong.idle_0"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 2.4
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              0,
+              "hp"
+            ],
+            [
+              16,
+              0,
+              "up",
+              60
+            ]
+          ],
+          "distance": 40,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              38,
+              0
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 16,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 34,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 38,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            10,
+            null
+          ],
+          "advance": 2.4
+        }
+      }
+    ]
+  },
+  {
+    "mode": "training",
+    "swordSide": 1,
+    "tag": false,
+    "face": 1,
+    "inspect": false,
+    "ranges": [
+      {
+        "move": "lp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              1,
+              "lp"
+            ]
+          ],
+          "distance": 37,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 0,
+              "damage": 25,
+              "result": "hit",
+              "attackerSprite": "muyeong.lp_1",
+              "distance": 37,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 31,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 55,
+              "sprite": "muyeong.idle_1"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 0
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              1,
+              "lp"
+            ],
+            [
+              16,
+              1,
+              "up",
+              60
+            ]
+          ],
+          "distance": 38,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              29,
+              1
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 22,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 29,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 0
+        }
+      },
+      {
+        "move": "hp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              1,
+              "hp"
+            ]
+          ],
+          "distance": 39,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 0,
+              "damage": 85,
+              "result": "hit",
+              "attackerSprite": "muyeong.hp_1",
+              "distance": 36.6,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 46,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 49,
+              "sprite": "muyeong.idle_0"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 2.4
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              1,
+              "hp"
+            ],
+            [
+              16,
+              1,
+              "up",
+              60
+            ]
+          ],
+          "distance": 40,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              38,
+              1
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 16,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 34,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 38,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 2.4
+        }
+      }
+    ]
+  },
+  {
+    "mode": "training",
+    "swordSide": 1,
+    "tag": false,
+    "face": -1,
+    "inspect": false,
+    "ranges": [
+      {
+        "move": "lp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              1,
+              "lp"
+            ]
+          ],
+          "distance": 37,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 0,
+              "damage": 25,
+              "result": "hit",
+              "attackerSprite": "muyeong.lp_1",
+              "distance": 37,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 31,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 55,
+              "sprite": "muyeong.idle_1"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 0
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              1,
+              "lp"
+            ],
+            [
+              16,
+              1,
+              "up",
+              60
+            ]
+          ],
+          "distance": 38,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              29,
+              1
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.lp_1"
+            },
+            {
+              "f": 22,
+              "sprite": "muyeong.lp_0"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 29,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 0
+        }
+      },
+      {
+        "move": "hp",
+        "hit": {
+          "actions": [
+            [
+              1,
+              1,
+              "hp"
+            ]
+          ],
+          "distance": 39,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "contacts": [
+            {
+              "f": 10,
+              "defender": 0,
+              "damage": 85,
+              "result": "hit",
+              "attackerSprite": "muyeong.hp_1",
+              "distance": 36.6,
+              "recovery": false,
+              "sprite": "danwoo.idle_0"
+            }
+          ],
+          "jumps": [],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 28,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 46,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 49,
+              "sprite": "muyeong.idle_0"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 2.4
+        },
+        "miss": {
+          "actions": [
+            [
+              1,
+              1,
+              "hp"
+            ],
+            [
+              16,
+              1,
+              "up",
+              60
+            ]
+          ],
+          "distance": 40,
+          "tagCount": 0,
+          "inputs": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "contacts": [],
+          "jumps": [
+            [
+              38,
+              1
+            ]
+          ],
+          "poses": [
+            {
+              "f": 1,
+              "sprite": "muyeong.hp_0"
+            },
+            {
+              "f": 7,
+              "sprite": "muyeong.hp_a"
+            },
+            {
+              "f": 10,
+              "sprite": "muyeong.hp_1"
+            },
+            {
+              "f": 16,
+              "sprite": "muyeong.hp_2"
+            },
+            {
+              "f": 34,
+              "sprite": "muyeong.hp_3"
+            },
+            {
+              "f": 37,
+              "sprite": "muyeong.idle_0"
+            },
+            {
+              "f": 38,
+              "sprite": "muyeong.jump"
+            }
+          ],
+          "overlaps": [],
+          "firstGuard": null,
+          "firstActive": [
+            null,
+            10
+          ],
+          "advance": 2.4
+        }
+      }
+    ]
+  }
+]

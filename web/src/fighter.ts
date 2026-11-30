@@ -944,7 +944,11 @@ function legacyHurtRect(i: number): Box | null {
   return { x: vint(f.x + 0.5) - Math.trunc(w / 2), y: vint(f.footY + 0.5) - h, w, h };
 }
 
-const profile = (i: number) => profiledFight() ? profiles[F[i].kit] : undefined;
+function profile(i: number) {
+  const kit = profiles[F[i].kit];
+  if (!kit || !(kit.fight60Only ? fastFight() : profiledFight())) return undefined;
+  return kit;
+}
 const moveKey = (i: number) => mvKeyOf(F[i].mv).split(".").pop()!;
 // A profiled move can give an active window its own sprite and hurt pose.
 function activeWindows(i: number) {
@@ -1011,7 +1015,12 @@ export function hurtRects(i: number): Box[] {
   }
   const fallback = legacyHurtRect(i);
   if (!fallback) return [];
-  const kit = profile(i), shape = kit?.poses[poseKey(i)];
+  const kit = profile(i);
+  if (kit?.spriteHurt) {
+    const boxes = kit.spriteHurt[D.SprName[currentSprite(i)]];
+    if (boxes) return boxes.map(box => worldBox(i, box));
+  }
+  const shape = kit?.poses[poseKey(i)];
   return kit && shape !== undefined ? Object.values(kit.shapes[shape]).map(b => worldBox(i,b)) : [fallback];
 }
 export function intersection(a: Box, b: Box): Box | null {
