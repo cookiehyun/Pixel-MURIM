@@ -1690,6 +1690,7 @@ function crashHit(i: number, x: number, y: number, w: number, h: number, dmg: nu
   return 2;
 }
 
+// The cinematic pose lasts through recovery. setState clears it when the attack exits.
 function crashStep(i: number, t: number): void {
   const f = F[i], o = 1 - i, fo = F[o], form = D.MvP1[f.mv] || 1, total = D.MvDamage[f.mv];
   mCrashKit = f.kit === "baekmujin" ? "baekmujin" : "cheonma";
@@ -1770,7 +1771,6 @@ function crashStep(i: number, t: number): void {
       FX.spawn(f.cineCX, vint(fo.footY) - 18, FX.FX_HEAVY);
     }
   }
-  if (t === D.MvActive[f.mv] - 1) f.cineSpr = -1;
 }
 
 function waveAt(i: number, k: number, t: number, ox: number): [number, number] {
