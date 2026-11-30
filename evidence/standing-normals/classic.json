@@ -1,0 +1,109 @@
+[
+ {
+  "move": "hp",
+  "input": [
+   1
+  ],
+  "active": 10,
+  "idle": 49,
+  "hits": [
+   [
+    10,
+    80
+   ]
+  ],
+  "sequence": [
+   {
+    "f": -8,
+    "sprite": "hongryeon.idle_0",
+    "phase": "idle"
+   },
+   {
+    "f": 1,
+    "sprite": "hongryeon.hp_0",
+    "phase": "ready"
+   },
+   {
+    "f": 7,
+    "sprite": "hongryeon.hp_a",
+    "phase": "ready"
+   },
+   {
+    "f": 10,
+    "sprite": "hongryeon.hp_1",
+    "phase": "active"
+   },
+   {
+    "f": 28,
+    "sprite": "hongryeon.hp_k",
+    "phase": "active"
+   },
+   {
+    "f": 31,
+    "sprite": "hongryeon.hp_k",
+    "phase": "recovery"
+   },
+   {
+    "f": 40,
+    "sprite": "hongryeon.hp_r",
+    "phase": "recovery"
+   },
+   {
+    "f": 49,
+    "sprite": "hongryeon.idle_0",
+    "phase": "idle"
+   }
+  ]
+ },
+ {
+  "move": "hk",
+  "input": [
+   1
+  ],
+  "active": 13,
+  "idle": 52,
+  "hits": [
+   [
+    13,
+    90
+   ]
+  ],
+  "sequence": [
+   {
+    "f": -8,
+    "sprite": "hongryeon.idle_0",
+    "phase": "idle"
+   },
+   {
+    "f": 1,
+    "sprite": "hongryeon.hk_0",
+    "phase": "ready"
+   },
+   {
+    "f": 7,
+    "sprite": "hongryeon.hk_t",
+    "phase": "ready"
+   },
+   {
+    "f": 13,
+    "sprite": "hongryeon.hk_1",
+    "phase": "active"
+   },
+   {
+    "f": 34,
+    "sprite": "hongryeon.hk_r",
+    "phase": "recovery"
+   },
+   {
+    "f": 43,
+    "sprite": "hongryeon.idle_1",
+    "phase": "recovery"
+   },
+   {
+    "f": 52,
+    "sprite": "hongryeon.idle_0",
+    "phase": "idle"
+   }
+  ]
+ }
+]

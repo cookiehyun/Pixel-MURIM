@@ -110,6 +110,9 @@ const FX_COLORS: Record<string, number[]> = {
   cheolsan: [RGB(0xee, 0xf2, 0xf8), RGB(0xb8, 0xc4, 0xd4), RGB(0xb8, 0xa4, 0x86), RGB(0xd8, 0xcc, 0xb4)],
 };
 function liftEffects(id: number, ch: string): number {
+  // These SD poses already describe the complete movement. The classic crescents
+  // add a raised leg to the folded fan and a second silhouette to the high kick.
+  if (D.SprName[id] === "hongryeon.hp_k" || D.SprName[id] === "hongryeon.hk_1") return -1;
   const own = (D.SprName[id] ?? "") && sprOwnArt.has(id);   // SD art drawn for this set: lift only its trail, not the old blade
   const cols = (own && FX_COLORS[ch + ":own"]) || FX_COLORS[ch];
   if (!cols || D.SprW[id] === undefined) return -1;

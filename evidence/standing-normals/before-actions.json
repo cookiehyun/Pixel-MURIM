@@ -1,0 +1,1278 @@
+[
+ {
+  "c": "cheolsan",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    40
+   ]
+  ],
+  "jumps": [
+   38,
+   38
+  ],
+  "adv": 0
+ },
+ {
+  "c": "cheolsan",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   35,
+   29
+  ],
+  "adv": -6
+ },
+ {
+  "c": "cheolsan",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    120
+   ]
+  ],
+  "jumps": [
+   56,
+   62
+  ],
+  "adv": 6
+ },
+ {
+  "c": "cheolsan",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   44,
+   41
+  ],
+  "adv": -3
+ },
+ {
+  "c": "cheolsan",
+  "m": "lk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    50
+   ]
+  ],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "cheolsan",
+  "m": "lk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   44,
+   35
+  ],
+  "adv": -9
+ },
+ {
+  "c": "cheolsan",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    120
+   ]
+  ],
+  "jumps": [
+   65,
+   68
+  ],
+  "adv": 3
+ },
+ {
+  "c": "cheolsan",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   53,
+   47
+  ],
+  "adv": -6
+ },
+ {
+  "c": "danwoo",
+  "m": "lp",
+  "guard": false,
+  "contact": 7,
+  "damage": [
+   [
+    7,
+    30
+   ]
+  ],
+  "jumps": [
+   32,
+   35
+  ],
+  "adv": 3
+ },
+ {
+  "c": "danwoo",
+  "m": "lp",
+  "guard": true,
+  "contact": 7,
+  "damage": [],
+  "jumps": [
+   29,
+   26
+  ],
+  "adv": -3
+ },
+ {
+  "c": "danwoo",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    90
+   ]
+  ],
+  "jumps": [
+   41,
+   53
+  ],
+  "adv": 12
+ },
+ {
+  "c": "danwoo",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   35,
+   38
+  ],
+  "adv": 3
+ },
+ {
+  "c": "danwoo",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    40
+   ]
+  ],
+  "jumps": [
+   41,
+   41
+  ],
+  "adv": 0
+ },
+ {
+  "c": "danwoo",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   32
+  ],
+  "adv": -6
+ },
+ {
+  "c": "danwoo",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    100
+   ]
+  ],
+  "jumps": [
+   53,
+   59
+  ],
+  "adv": 6
+ },
+ {
+  "c": "danwoo",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "seolhwa",
+  "m": "lp",
+  "guard": false,
+  "contact": 7,
+  "damage": [
+   [
+    7,
+    18
+   ]
+  ],
+  "jumps": [
+   32,
+   35
+  ],
+  "adv": 3
+ },
+ {
+  "c": "seolhwa",
+  "m": "lp",
+  "guard": true,
+  "contact": 7,
+  "damage": [],
+  "jumps": [
+   29,
+   26
+  ],
+  "adv": -3
+ },
+ {
+  "c": "seolhwa",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    55
+   ]
+  ],
+  "jumps": [
+   41,
+   50
+  ],
+  "adv": 9
+ },
+ {
+  "c": "seolhwa",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   38
+  ],
+  "adv": 0
+ },
+ {
+  "c": "seolhwa",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    28
+   ]
+  ],
+  "jumps": [
+   41,
+   41
+  ],
+  "adv": 0
+ },
+ {
+  "c": "seolhwa",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   32
+  ],
+  "adv": -6
+ },
+ {
+  "c": "seolhwa",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    60
+   ]
+  ],
+  "jumps": [
+   50,
+   56
+  ],
+  "adv": 6
+ },
+ {
+  "c": "seolhwa",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "baekmujin",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    28
+   ]
+  ],
+  "jumps": [
+   38,
+   38
+  ],
+  "adv": 0
+ },
+ {
+  "c": "baekmujin",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   35,
+   29
+  ],
+  "adv": -6
+ },
+ {
+  "c": "baekmujin",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    94
+   ]
+  ],
+  "jumps": [
+   50,
+   53
+  ],
+  "adv": 3
+ },
+ {
+  "c": "baekmujin",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   44,
+   38
+  ],
+  "adv": -6
+ },
+ {
+  "c": "baekmujin",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    38
+   ]
+  ],
+  "jumps": [
+   41,
+   41
+  ],
+  "adv": 0
+ },
+ {
+  "c": "baekmujin",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   32
+  ],
+  "adv": -6
+ },
+ {
+  "c": "baekmujin",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    99
+   ]
+  ],
+  "jumps": [
+   53,
+   59
+  ],
+  "adv": 6
+ },
+ {
+  "c": "baekmujin",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "muyeong",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    25
+   ]
+  ],
+  "jumps": [
+   38,
+   38
+  ],
+  "adv": 0
+ },
+ {
+  "c": "muyeong",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   35,
+   29
+  ],
+  "adv": -6
+ },
+ {
+  "c": "muyeong",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    85
+   ]
+  ],
+  "jumps": [
+   50,
+   53
+  ],
+  "adv": 3
+ },
+ {
+  "c": "muyeong",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   44,
+   38
+  ],
+  "adv": -6
+ },
+ {
+  "c": "muyeong",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    35
+   ]
+  ],
+  "jumps": [
+   41,
+   41
+  ],
+  "adv": 0
+ },
+ {
+  "c": "muyeong",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   32
+  ],
+  "adv": -6
+ },
+ {
+  "c": "muyeong",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    90
+   ]
+  ],
+  "jumps": [
+   53,
+   59
+  ],
+  "adv": 6
+ },
+ {
+  "c": "muyeong",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "hongryeon",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    28
+   ]
+  ],
+  "jumps": [
+   41,
+   38
+  ],
+  "adv": -3
+ },
+ {
+  "c": "hongryeon",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   29
+  ],
+  "adv": -9
+ },
+ {
+  "c": "hongryeon",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    80
+   ]
+  ],
+  "jumps": [
+   50,
+   53
+  ],
+  "adv": 3
+ },
+ {
+  "c": "hongryeon",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   44,
+   38
+  ],
+  "adv": -6
+ },
+ {
+  "c": "hongryeon",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    35
+   ]
+  ],
+  "jumps": [
+   41,
+   41
+  ],
+  "adv": 0
+ },
+ {
+  "c": "hongryeon",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   32
+  ],
+  "adv": -6
+ },
+ {
+  "c": "hongryeon",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    90
+   ]
+  ],
+  "jumps": [
+   53,
+   59
+  ],
+  "adv": 6
+ },
+ {
+  "c": "hongryeon",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "heukrim",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    30
+   ]
+  ],
+  "jumps": [
+   41,
+   38
+  ],
+  "adv": -3
+ },
+ {
+  "c": "heukrim",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   29
+  ],
+  "adv": -9
+ },
+ {
+  "c": "heukrim",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    80
+   ]
+  ],
+  "jumps": [
+   53,
+   56
+  ],
+  "adv": 3
+ },
+ {
+  "c": "heukrim",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   47,
+   41
+  ],
+  "adv": -6
+ },
+ {
+  "c": "heukrim",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    40
+   ]
+  ],
+  "jumps": [
+   44,
+   41
+  ],
+  "adv": -3
+ },
+ {
+  "c": "heukrim",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   41,
+   32
+  ],
+  "adv": -9
+ },
+ {
+  "c": "heukrim",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    100
+   ]
+  ],
+  "jumps": [
+   56,
+   62
+  ],
+  "adv": 6
+ },
+ {
+  "c": "heukrim",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   50,
+   47
+  ],
+  "adv": -3
+ },
+ {
+  "c": "heukrimsw",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    25
+   ]
+  ],
+  "jumps": [
+   41,
+   38
+  ],
+  "adv": -3
+ },
+ {
+  "c": "heukrimsw",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   29
+  ],
+  "adv": -9
+ },
+ {
+  "c": "heukrimsw",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    70
+   ]
+  ],
+  "jumps": [
+   50,
+   53
+  ],
+  "adv": 3
+ },
+ {
+  "c": "heukrimsw",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   47,
+   41
+  ],
+  "adv": -6
+ },
+ {
+  "c": "heukrimsw",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    40
+   ]
+  ],
+  "jumps": [
+   44,
+   41
+  ],
+  "adv": -3
+ },
+ {
+  "c": "heukrimsw",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   41,
+   32
+  ],
+  "adv": -9
+ },
+ {
+  "c": "heukrimsw",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    100
+   ]
+  ],
+  "jumps": [
+   56,
+   62
+  ],
+  "adv": 6
+ },
+ {
+  "c": "heukrimsw",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   50,
+   47
+  ],
+  "adv": -3
+ },
+ {
+  "c": "cheonma",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    35
+   ]
+  ],
+  "jumps": [
+   41,
+   38
+  ],
+  "adv": -3
+ },
+ {
+  "c": "cheonma",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   29
+  ],
+  "adv": -9
+ },
+ {
+  "c": "cheonma",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    105
+   ]
+  ],
+  "jumps": [
+   53,
+   56
+  ],
+  "adv": 3
+ },
+ {
+  "c": "cheonma",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   47,
+   41
+  ],
+  "adv": -6
+ },
+ {
+  "c": "cheonma",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    45
+   ]
+  ],
+  "jumps": [
+   44,
+   41
+  ],
+  "adv": -3
+ },
+ {
+  "c": "cheonma",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   41,
+   32
+  ],
+  "adv": -9
+ },
+ {
+  "c": "cheonma",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    115
+   ]
+  ],
+  "jumps": [
+   56,
+   62
+  ],
+  "adv": 6
+ },
+ {
+  "c": "cheonma",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   50,
+   47
+  ],
+  "adv": -3
+ },
+ {
+  "c": "cheonmasw",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    29
+   ]
+  ],
+  "jumps": [
+   38,
+   38
+  ],
+  "adv": 0
+ },
+ {
+  "c": "cheonmasw",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   35,
+   29
+  ],
+  "adv": -6
+ },
+ {
+  "c": "cheonmasw",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    98
+   ]
+  ],
+  "jumps": [
+   50,
+   53
+  ],
+  "adv": 3
+ },
+ {
+  "c": "cheonmasw",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   44,
+   38
+  ],
+  "adv": -6
+ },
+ {
+  "c": "cheonmasw",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    40
+   ]
+  ],
+  "jumps": [
+   41,
+   41
+  ],
+  "adv": 0
+ },
+ {
+  "c": "cheonmasw",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   32
+  ],
+  "adv": -6
+ },
+ {
+  "c": "cheonmasw",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    103
+   ]
+  ],
+  "jumps": [
+   53,
+   59
+  ],
+  "adv": 6
+ },
+ {
+  "c": "cheonmasw",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   47,
+   44
+  ],
+  "adv": -3
+ },
+ {
+  "c": "hyeolma",
+  "m": "lp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    35
+   ]
+  ],
+  "jumps": [
+   41,
+   38
+  ],
+  "adv": -3
+ },
+ {
+  "c": "hyeolma",
+  "m": "lp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   38,
+   29
+  ],
+  "adv": -9
+ },
+ {
+  "c": "hyeolma",
+  "m": "hp",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    105
+   ]
+  ],
+  "jumps": [
+   53,
+   56
+  ],
+  "adv": 3
+ },
+ {
+  "c": "hyeolma",
+  "m": "hp",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   47,
+   41
+  ],
+  "adv": -6
+ },
+ {
+  "c": "hyeolma",
+  "m": "lk",
+  "guard": false,
+  "contact": 10,
+  "damage": [
+   [
+    10,
+    45
+   ]
+  ],
+  "jumps": [
+   44,
+   41
+  ],
+  "adv": -3
+ },
+ {
+  "c": "hyeolma",
+  "m": "lk",
+  "guard": true,
+  "contact": 10,
+  "damage": [],
+  "jumps": [
+   41,
+   32
+  ],
+  "adv": -9
+ },
+ {
+  "c": "hyeolma",
+  "m": "hk",
+  "guard": false,
+  "contact": 13,
+  "damage": [
+   [
+    13,
+    115
+   ]
+  ],
+  "jumps": [
+   56,
+   62
+  ],
+  "adv": 6
+ },
+ {
+  "c": "hyeolma",
+  "m": "hk",
+  "guard": true,
+  "contact": 13,
+  "damage": [],
+  "jumps": [
+   50,
+   47
+  ],
+  "adv": -3
+ }
+]

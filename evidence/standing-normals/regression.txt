@@ -1,0 +1,34 @@
+Baseline e9d82e20e14e706c42d89ab527cb5f06e70ff4dc | local Chromium, 60 Hz
+Browser replay compared 44 moves and weapon forms, 88 trials with both players jumping after contact, and 42 left/right maximum-distance hits.
+Fresh PNGs matched the installed atlas and runtime for 631 body IDs. Reinstalling unarmed Heukrim in a separate build preserved all 57 armed mappings.
+
+combat-phase2b  28 follow-up action trials, 6 chains, 6 punish trials, 6 whiffs, +1F data override passed
+combat-phase2b/trades  after 12 training trades verified
+combat-phase3a  after 16 mode / setup / direction combinations passed
+combat-phase3b  after 8 mode / direction combinations passed
+combat-phase4a  after 10 match configurations
+  jump: 180 damage, follow-up input 43..59F
+  seed: 180 damage, follow-up input 41..61F
+  ground: 200 damage, follow-up input 41..62F
+
+combat_boundaries  training, arcade, solo tag before/after, both directions
+{"lockstepFrames": 130, "finalHash": 610093141}
+
+2A delayed DOM / touch inputs
+key [ 'A', 'S' ] [ { frame: 1, mask: 1 }, { frame: 2, mask: 2 } ] [ { frame: 7, damage: 30 }, { frame: 26, damage: 90 } ]
+key [ 'A', 'A' ] [ { frame: 1, mask: 1 }, { frame: 2, mask: 1 } ] [ { frame: 7, damage: 30 } ]
+touch [ 'A', 'A' ] [ { frame: 1, mask: 1 }, { frame: 2, mask: 1 } ] [ { frame: 7, damage: 30 } ]
+key [ 'A' ] [ { frame: 3, mask: 1 } ] [ { frame: 9, damage: 30 } ]
+
+Built story preview
+done {"done":{"prologue":1},"clues":{},"diff":{}}
+6 personal routes opened, 0 browser errors
+
+TypeScript and Vite
+> tsc --noEmit && vite build
+vite v5.4.11 building for production...
+✓ built in 1.79s
+cheolsan-reference.mp4 384,388,60/1,207
+fists.mp4 576,388,60/1,207
+hongryeon.mp4 384,388,60/1,207
+swords.mp4 384,776,60/1,207

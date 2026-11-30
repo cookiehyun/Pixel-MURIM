@@ -8,6 +8,8 @@ import os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from sd_matte import clean
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 char, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
@@ -310,19 +312,26 @@ for ln in open(os.path.join(ROOT, "tools", "sd_sheets.txt")):
             ImageDraw.floodfill(mask, (int(xs[torso]), int(ys[torso])), 128)
             pixels[np.asarray(mask) != 128] = 0
             Image.fromarray(pixels).save(path)
-# Hand-edited punch strips are already at game resolution. The first cell
-# is the idle reference. Each 88 × 72 cell places the world foot at (42, 61).
-if char in ("danwoo", "seolhwa"):
-    with Image.open(os.path.join(ROOT, "docs", "art", "sd", f"{char}-lp.png")) as strip:
-        assert strip.size == (264, 72)
-        for k, (name, ax, ay) in enumerate(anchors):
-            if name not in ("lp_0", "lp_1"): continue
-            x = 88 if name == "lp_0" else 176
+# Native-resolution registered corrections. Every cell has the same world foot (42, 61).
+for line in open(os.path.join(ROOT, "tools", "sd_sheets.txt")):
+    spec = line.split()
+    if len(spec) != 4 or spec[:2] != ["@strip", char]:
+        continue
+    poses = spec[3].split(",")
+    with Image.open(os.path.join(ROOT, "docs", "art", "sd", spec[2])) as strip:
+        assert strip.size == (88 * len(poses), 72)
+        for k, (name, _, _) in enumerate(anchors):
+            if name not in poses:
+                continue
+            x = 88 * poses.index(name)
             cell = strip.crop((x, 0, x + 88, 72))
             left, top, right, bottom = cell.getchannel("A").getbbox()
             top -= 1
             cell.crop((left, top, right + 1, bottom)).save(os.path.join(out, name + ".png"))
             anchors[k] = (name, 42 - left, 61 - top)
+
+for name, _, _ in anchors:
+    clean(char, os.path.join(out, name + ".png"))
 with open(os.path.join(out, "anchors.txt"), "w") as fh:
     for n, x, y in anchors: fh.write(f"{n} {x} {y}\n")
 print(len(anchors), "frames")
@@ -346,9 +355,17 @@ if len(sys.argv) > 3 and sys.argv[3] == "--install":
         q = ln.split()
         if len(q) == 3 and q[0] == "@alias" and q[1] == char:
             h2 = f"# {q[2]}: {char}'s SD fighter art (tools/sd_build.py @alias)"
-            lines = [l for l in lines if l != h2 and not (l.startswith(q[2] + ".") and l.endswith(" fight"))]
-            lines.append(h2)
-            lines += [f"{q[2]}.{n} sd/{char}_f/{n}.png {x} {y} fight" for n, x, y in anchors]
+            # A separately built drawn-weapon set takes precedence over its fallback.
+            # Reinstalling the unarmed set must preserve the dedicated sprite entries.
+            prefix = q[2] + "."
+            dedicated = {l.split()[0] for l in lines if l.startswith(prefix) and l.endswith(" fight")
+                         and not l.split()[1].startswith(f"sd/{char}_f/")}
+            lines = [l for l in lines if l != h2 and not
+                     (l.startswith(prefix) and l.endswith(" fight") and l.split()[0] not in dedicated)]
+            aliases = [f"{prefix}{n} sd/{char}_f/{n}.png {x} {y} fight" for n, x, y in anchors
+                       if prefix + n not in dedicated]
+            if aliases:
+                lines += [h2, *aliases]
     open(man, "w").write("\n".join(lines) + "\n")
     print("installed", len(anchors), "frames to", dst)
     subprocess.run([sys.executable, os.path.join(ROOT, "tools", "hi_atlas.py")], check=True)   # repack the atlas sheets
