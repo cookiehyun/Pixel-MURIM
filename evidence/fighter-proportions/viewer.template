@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대전 도트 비교 · Pixel MURIM</title>
+<style>*{box-sizing:border-box}body{background:#181b21;color:#e7e9ec;font:16px system-ui;max-width:960px;margin:30px auto;padding:0 16px}h1{font-size:1.55rem}label{display:inline-block;margin:0 .6rem .6rem 0}select,button{padding:.5rem;margin:3px;color:inherit;background:#30353e;border:1px solid #68727e;border-radius:4px}main{display:flex;flex-wrap:wrap;gap:10px}.pose{background:#494b53;padding:5px}canvas{display:block;width:264px;height:216px;image-rendering:pixelated}input{width:min(100%,540px);vertical-align:middle}a{color:#9ecaf3}</style>
+<h1>대전 도트 비교</h1>
+<label>캐릭터 <select id="ch"></select></label><label>자세 세트 <select id="form"></select></label><label>동작 <select id="move"></select></label>
+<main><section class="pose">대기 기준<canvas id="ref"></canvas></section><section class="pose">선택 프레임<canvas id="now"></canvas></section></main>
+<p id="state"></p><p><button id="prev">−1F</button><button id="play">재생</button><button id="next">+1F</button><input type="range" min="0" value="0" id="bar" aria-label="대전 프레임"></p>
+<div id="strip" aria-label="자세 전환"></div>
+<p>60Hz · 한 도트 = 3px · 십자선은 발 원점입니다. 좌우 화살표로 한 프레임씩 넘길 수 있습니다. 이동과 이펙트를 포함한 화면은 실제 영상에서 확인하세요.</p><p id="links"></p>
+<script>
+const data=/*TRACE*/;
+const ko={danwoo:'단우',cheolsan:'철산',muyeong:'무영',seolhwa:'설화',heukrim:'흑림',hongryeon:'홍련',cheonma:'천마',base:'기본',armed:'발검',rage:'폭주',awakened:'천마심공'};
+const el=id=>document.getElementById(id),sel=id=>el(id).value;
+function options(id,names){el(id).replaceChildren(...[...new Set(names)].map(n=>new Option(ko[n]||n,n)))}
+let frames=[],frame=0,start=0,playing=false,raf=0,atlas=new Image();
+function draw(id,s,flip){const cv=el(id);cv.width=data.W;cv.height=data.H;const ctx=cv.getContext('2d');ctx.fillStyle='#787d87';ctx.fillRect(0,data.AY+1,data.W,1);ctx.fillRect(data.AX,data.AY-4,1,9);
+ const rect=data.cell[s];if(!rect||!atlas.complete||!atlas.naturalWidth)return;
+ if(flip){ctx.translate(2*data.AX+1,0);ctx.scale(-1,1)}ctx.drawImage(atlas,rect[1],rect[2],data.W,data.H,0,0,data.W,data.H)}
+function show(){const q=frames[frame];draw('ref',sel('ch')+(sel('form')==='armed'?'sw':'')+'.idle_0',false);draw('now',q.sprite,q.flip);el('bar').value=frame;el('state').textContent=(frame+1)+' / '+frames.length+'F · '+q.phase+' · '+q.sprite;}
+function stop(){cancelAnimationFrame(raf);playing=false;el('play').textContent='재생'}
+function load(){stop();const rows=data.log.filter(r=>r.c===sel('ch')&&r.form===sel('form'));const row=rows.find(r=>r.move===sel('move'));frames=row.seq.flatMap(q=>Array(q.n).fill(q));frame=0;el('bar').max=frames.length-1;show();
+ const strip=el('strip');strip.replaceChildren();let begin=0;
+ for(const q of row.seq){const button=document.createElement('button'),f=begin;begin+=q.n;
+ button.type='button';button.textContent=(f+1)+'F '+q.sprite.split('.').at(-1)+' · '+q.phase;button.onclick=()=>step(f);strip.append(button)}
+ const c=sel('ch'),m=sel('move'),f=sel('form');
+ const film=(f==='base'&&(['lp','hp'].includes(m)||(c==='danwoo'&&m==='chp')||(['cheonma','seolhwa'].includes(c)&&m==='super')))||(f==='armed'&&m==='hp')||(['rage','awakened'].includes(f)&&m==='lp');
+ const link=(url,name)=>{const a=document.createElement('a');a.href=url;a.textContent=name;return a};
+ el('links').replaceChildren(link('compare/'+c+'.png','전체 자세 비교표'),' · ',link('edit/'+c+'.png','교정용 PNG'));if(film)el('links').append(' · ',link('video/'+c+(f==='base'?'':'-'+f)+'-'+m+'.mp4','실제 전투 영상'))}
+function moves(){options('move',data.log.filter(r=>r.c===sel('ch')&&r.form===sel('form')).map(r=>r.move));el('move').value='lp';load()}
+function character(){options('form',data.log.filter(r=>r.c===sel('ch')).map(r=>r.form));atlas=new Image();atlas.onload=show;atlas.src='atlas/'+sel('ch')+'.png';moves()}
+options('ch',data.log.map(r=>r.c));character();el('ch').onchange=character;el('form').onchange=moves;el('move').onchange=load;
+function step(n){stop();frame=Math.max(0,Math.min(frames.length-1,n));show()}
+el('bar').oninput=()=>step(+el('bar').value);el('prev').onclick=()=>step(frame-1);el('next').onclick=()=>step(frame+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(frame+(e.key==='ArrowRight'?1:-1))}});
+function animate(t){if(!playing)return;frame=Math.max(0,Math.floor((t-start)*60/1000))%frames.length;show();raf=requestAnimationFrame(animate)}
+el('play').onclick=()=>{if(playing)return stop();playing=true;el('play').textContent='정지';start=performance.now()-frame*1000/60;raf=requestAnimationFrame(animate)};
+</script></html>

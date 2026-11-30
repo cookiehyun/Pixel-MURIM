@@ -1,0 +1,590 @@
+sprite,web/data source,anchorX,anchorY,screen pixels / dot,opaque W,opaque H,lowest y from anchor,overlay,sheet,cell x,cell y,status,runtime uses,declared uses
+danwoo.idle_0,hi/sd/danwoo_f/idle_0.png,11,40,3,21,41,1,,danwoo,176,0,실측,danwoo/base/bdash/idle | danwoo/base/cguard/idle | danwoo/base/chit/idle | danwoo/base/chk/idle | danwoo/base/chp/idle | danwoo/base/clk/idle | danwoo/base/clp/idle | danwoo/base/crouch/idle | danwoo/base/dash/idle | danwoo/base/down/idle | danwoo/base/guard/idle | danwoo/base/hit/idle | danwoo/base/hk/idle | danwoo/base/hp/idle | danwoo/base/idle/idle | danwoo/base/intro/idle | danwoo/base/jk/idle | danwoo/base/jp/idle | danwoo/base/jump/idle | danwoo/base/lk/idle | danwoo/base/lp/idle | danwoo/base/ovh/idle | danwoo/base/roll/idle | danwoo/base/sp1/idle | danwoo/base/sp2/idle | danwoo/base/sp2/회복 | danwoo/base/super/idle | danwoo/base/throw/idle | danwoo/base/thrown/idle | danwoo/base/walk/idle | danwoo/base/win/idle,danwoo.sp2/rec
+danwoo.idle_1,hi/sd/danwoo_f/idle_1.png,11,40,3,19,41,1,,danwoo,88,0,실측,danwoo/base/bdash/idle | danwoo/base/chk/idle | danwoo/base/chp/idle | danwoo/base/clk/idle | danwoo/base/clp/idle | danwoo/base/dash/idle | danwoo/base/down/idle | danwoo/base/hit/idle | danwoo/base/hk/idle | danwoo/base/hp/idle | danwoo/base/idle/idle | danwoo/base/intro/idle | danwoo/base/jk/idle | danwoo/base/jp/idle | danwoo/base/jump/idle | danwoo/base/lk/idle | danwoo/base/lp/idle | danwoo/base/ovh/idle | danwoo/base/sp1/idle | danwoo/base/super/idle | danwoo/base/throw/idle | danwoo/base/win/idle,
+danwoo.walk_0,hi/sd/danwoo_f/walk_0.png,13,40,3,22,40,0,,danwoo,88,72,실측,danwoo/base/dash/walk | danwoo/base/guard/walk | danwoo/base/roll/walk | danwoo/base/sp2/walk | danwoo/base/super/walk | danwoo/base/walk/walk,
+danwoo.walk_1,hi/sd/danwoo_f/walk_1.png,13,41,3,20,41,0,,danwoo,176,72,실측,danwoo/base/guard/walk | danwoo/base/roll/walk | danwoo/base/walk/walk,
+danwoo.walk_2,hi/sd/danwoo_f/walk_2.png,12,40,3,19,41,1,,danwoo,264,72,실측,danwoo/base/guard/walk | danwoo/base/roll/walk | danwoo/base/walk/walk,
+danwoo.walk_3,hi/sd/danwoo_f/walk_3.png,11,41,3,19,42,1,,danwoo,352,72,실측,danwoo/base/bdash/walk | danwoo/base/guard/walk | danwoo/base/roll/walk | danwoo/base/walk/walk,
+danwoo.crouch,hi/sd/danwoo_f/crouch.png,12,32,3,19,32,0,,danwoo,0,144,실측,danwoo/base/cguard/crouch | danwoo/base/chit/crouch | danwoo/base/chk/준비 | danwoo/base/chk/회복 | danwoo/base/clk/준비 | danwoo/base/clk/회복 | danwoo/base/clp/준비 | danwoo/base/clp/회복 | danwoo/base/crouch/crouch | danwoo/base/down/down | danwoo/base/roll/down | danwoo/base/sp1/crouch | danwoo/base/sp2/crouch | danwoo/base/super/crouch,danwoo.chk/pre | danwoo.chk/rec | danwoo.clk/pre | danwoo.clk/rec | danwoo.clp/pre | danwoo.clp/rec | danwoo.super/rec
+danwoo.jump,hi/sd/danwoo_f/jump.png,10,37,3,19,29,-8,,danwoo,176,144,실측,danwoo/base/jk/jump | danwoo/base/jk/준비 | danwoo/base/jk/회복 | danwoo/base/jp/jump | danwoo/base/jp/준비 | danwoo/base/jp/회복 | danwoo/base/jump/jump,danwoo.jk/pre | danwoo.jk/rec | danwoo.jp/pre | danwoo.jp/rec
+danwoo.lp_0,hi/sd/danwoo_f/lp_0.png,12,33,3,18,34,1,,danwoo,88,216,실측,danwoo/base/lp/준비 | danwoo/base/lp/회복,danwoo.lp/pre | danwoo.lp/rec
+danwoo.lp_1,hi/sd/danwoo_f/lp_1.png,12,33,3,21,33,0,danwoo.lp_1__fx,danwoo,176,216,실측,danwoo/base/lp/활성,danwoo.lp/act
+danwoo.hp_0,hi/sd/danwoo_f/hp_0.png,13,33,3,18,33,0,,danwoo,352,216,실측,danwoo/base/hp/준비,danwoo.hp/pre
+danwoo.hp_1,hi/sd/danwoo_f/hp_1.png,14,32,3,25,32,0,danwoo.hp_1__fx,danwoo,440,216,실측,danwoo/base/hp/활성,danwoo.hp/act
+danwoo.lk_0,hi/sd/danwoo_f/lk_0.png,13,42,3,24,42,0,,danwoo,0,288,실측,danwoo/base/lk/준비 | danwoo/base/lk/회복,danwoo.lk/pre | danwoo.lk/rec
+danwoo.lk_1,hi/sd/danwoo_f/lk_1.png,13,41,3,28,42,0,,danwoo,88,288,실측,danwoo/base/lk/활성,danwoo.lk/act
+danwoo.hk_0,hi/sd/danwoo_f/hk_0.png,13,42,3,27,42,0,,danwoo,264,288,실측,danwoo/base/hk/준비,danwoo.hk/pre
+danwoo.hk_1,hi/sd/danwoo_f/hk_1.png,14,42,3,29,42,0,danwoo.hk_1__fx,danwoo,352,288,실측,danwoo/base/hk/활성,danwoo.hk/act
+danwoo.clp,hi/sd/danwoo_f/clp.png,11,32,3,21,32,0,,danwoo,616,288,실측,danwoo/base/clp/활성,danwoo.clp/act
+danwoo.chp_0,hi/sd/danwoo_f/chp_0.png,12,32,3,19,32,0,,danwoo,0,360,실측,danwoo/base/chp/준비 | danwoo/base/chp/회복,danwoo.chp/pre | danwoo.chp/rec
+danwoo.chp_1,hi/sd/danwoo_f/chp_1.png,12,34,3,19,34,0,,danwoo,176,504,원본만,,danwoo.chp/act
+danwoo.clk,hi/sd/danwoo_f/clk.png,12,32,3,23,33,1,,danwoo,352,360,실측,danwoo/base/clk/활성,danwoo.clk/act
+danwoo.chk,hi/sd/danwoo_f/chk.png,10,32,3,21,32,0,,danwoo,440,360,실측,danwoo/base/chk/활성,danwoo.chk/act
+danwoo.jp,hi/sd/danwoo_f/jp.png,9,37,3,23,30,-7,,danwoo,528,360,실측,danwoo/base/jp/활성,danwoo.jp/act
+danwoo.jk,hi/sd/danwoo_f/jk.png,12,37,3,26,29,-8,,danwoo,616,360,실측,danwoo/base/jk/활성,danwoo.jk/act
+danwoo.guard,hi/sd/danwoo_f/guard.png,12,37,3,21,37,0,,danwoo,616,72,실측,danwoo/base/guard/guard,
+danwoo.cguard,hi/sd/danwoo_f/cguard.png,10,32,3,19,32,0,,danwoo,88,144,실측,danwoo/base/cguard/guard,
+danwoo.hit_0,hi/sd/danwoo_f/hit_0.png,15,38,3,23,38,0,,danwoo,528,0,실측,danwoo/base/hit/hit | danwoo/base/thrown/thrown,
+danwoo.hit_1,hi/sd/danwoo_f/hit_1.png,17,39,3,26,40,1,,danwoo,264,144,실측,danwoo/base/hit/hit,
+danwoo.chit,hi/sd/danwoo_f/chit.png,12,32,3,26,32,0,,danwoo,352,144,실측,danwoo/base/chit/hit,
+danwoo.down_0,hi/sd/danwoo_f/down_0.png,27,28,3,33,29,0,,danwoo,616,0,실측,danwoo/base/down/down | danwoo/base/roll/down | danwoo/base/thrown/down,
+danwoo.down_1,hi/sd/danwoo_f/down_1.png,21,13,3,40,14,1,,danwoo,0,72,실측,danwoo/base/down/down | danwoo/base/roll/down | danwoo/base/thrown/down,
+danwoo.roll_0,hi/sd/danwoo_f/roll_0.png,6,20,3,21,20,0,,danwoo,440,144,실측,danwoo/base/roll/down,
+danwoo.roll_1,hi/sd/danwoo_f/roll_1.png,16,21,3,22,21,0,,danwoo,528,144,실측,danwoo/base/roll/down,
+danwoo.roll_2,hi/sd/danwoo_f/roll_2.png,7,18,3,22,18,0,,danwoo,616,144,실측,danwoo/base/roll/down,
+danwoo.roll_3,hi/sd/danwoo_f/roll_3.png,15,21,3,21,21,0,,danwoo,0,216,실측,danwoo/base/roll/down,
+danwoo.throw_0,hi/sd/danwoo_f/throw_0.png,12,33,3,23,34,1,,danwoo,264,0,실측,danwoo/base/throw/throw | danwoo/base/win/throw,danwoo.throw/pre | danwoo.throw/rec
+danwoo.throw_1,hi/sd/danwoo_f/throw_1.png,15,32,3,20,32,0,,danwoo,352,0,실측,danwoo/base/throw/throw | danwoo/base/win/throw,danwoo.throw/act
+danwoo.dash,hi/sd/danwoo_f/dash.png,14,35,3,26,36,1,,danwoo,440,72,실측,danwoo/base/dash/dash,
+danwoo.bdash,hi/sd/danwoo_f/bdash.png,15,37,3,22,38,1,,danwoo,528,72,실측,danwoo/base/bdash/dash,
+danwoo.dp_0,danwoo.txt#dp_0,7,31,3,18,32,0,,danwoo,264,504,원본만,,
+danwoo.dp_1,danwoo.txt#dp_1,10,36,3,21,38,1,,danwoo,352,504,원본만,,
+danwoo.rush_0,danwoo.txt#rush_0,12,36,3,20,37,0,,danwoo,0,576,원본만,,
+danwoo.rush_1,danwoo.txt#rush_1,16,30,3,33,31,0,,danwoo,88,576,원본만,,
+danwoo.sp_0,hi/sd/danwoo_f/sp_0.png,13,36,3,18,37,1,,danwoo,352,432,실측,danwoo/base/sp1/회복,danwoo.sp1/rec
+danwoo.sp_1,danwoo.txt#sp_1,14,35,3,30,36,0,,danwoo,176,576,원본만,,
+danwoo.ovh_0,hi/sd/danwoo_f/ovh_0.png,15,33,3,20,33,0,,danwoo,0,432,실측,danwoo/base/ovh/준비 | danwoo/base/ovh/회복,danwoo.ovh/pre | danwoo.ovh/rec
+danwoo.ovh_1,hi/sd/danwoo_f/ovh_1.png,16,29,3,25,29,0,danwoo.ovh_1__fx,danwoo,88,432,실측,danwoo/base/ovh/활성,danwoo.ovh/act
+danwoo.intro,hi/sd/danwoo_f/intro.png,13,38,3,22,39,1,,danwoo,0,0,실측,danwoo/base/intro/idle,
+danwoo.win,hi/sd/danwoo_f/win.png,12,37,3,29,37,0,,danwoo,440,0,실측,danwoo/base/win/idle,
+danwoo.dp_2,danwoo.txt#dp_2,15,35,3,26,37,1,,danwoo,440,504,원본만,,
+danwoo.dp_3,danwoo.txt#dp_3,10,36,3,20,33,-4,,danwoo,528,504,원본만,,
+danwoo.dp_4,danwoo.txt#dp_4,5,35,3,20,32,-4,,danwoo,616,504,원본만,,
+danwoo.sp_a,danwoo.txt#sp_a,11,36,3,19,37,0,,danwoo,264,576,원본만,,
+danwoo.palm_0,hi/sd/danwoo_f/palm_0.png,12,36,3,19,36,0,,danwoo,176,432,실측,danwoo/base/sp1/준비,danwoo.sp1/pre
+danwoo.palm_1,hi/sd/danwoo_f/palm_1.png,16,34,3,28,34,0,danwoo.palm_1__fx,danwoo,264,432,실측,danwoo/base/sp1/활성 | danwoo/base/sp1/회복,danwoo.sp1/act | danwoo.sp1/rec
+danwoo.spin_0,hi/sd/danwoo_f/spin_0.png,13,35,3,19,36,0,,danwoo,440,432,실측,danwoo/base/sp2/준비,danwoo.sp2/pre
+danwoo.spin_t,hi/sd/danwoo_f/spin_t.png,9,35,3,18,36,0,,danwoo,528,432,실측,danwoo/base/sp2/준비,danwoo.sp2/pre
+danwoo.spin_1,hi/sd/danwoo_f/spin_1.png,14,33,3,27,33,0,,danwoo,616,432,실측,danwoo/base/sp2/활성 | danwoo/base/sp2/회복,danwoo.sp2/act | danwoo.sp2/rec
+danwoo.slam_0,hi/sd/danwoo_f/slam_0.png,15,36,3,19,36,0,,danwoo,0,504,실측,danwoo/base/super/준비,danwoo.super/pre
+danwoo.slam_1,hi/sd/danwoo_f/slam_1.png,13,28,3,21,28,0,danwoo.slam_1__fx,danwoo,88,504,실측,danwoo/base/super/활성 | danwoo/base/super/회복,danwoo.super/act | danwoo.super/rec
+danwoo.hp_p,hi/sd/danwoo_f/hp_p.png,12,33,3,18,33,0,,danwoo,264,216,실측,danwoo/base/hp/준비,danwoo.hp/pre
+danwoo.hp_2,hi/sd/danwoo_f/hp_2.png,14,33,3,21,33,0,,danwoo,528,216,실측,danwoo/base/hp/회복,danwoo.hp/rec
+danwoo.hp_3,hi/sd/danwoo_f/hp_3.png,11,33,3,18,33,0,,danwoo,616,216,실측,danwoo/base/hp/회복,danwoo.hp/rec
+danwoo.hk_p,hi/sd/danwoo_f/hk_p.png,13,41,3,28,41,0,,danwoo,176,288,실측,danwoo/base/hk/준비,danwoo.hk/pre
+danwoo.hk_2,hi/sd/danwoo_f/hk_2.png,14,41,3,28,42,0,,danwoo,440,288,실측,danwoo/base/hk/회복,danwoo.hk/rec
+danwoo.hk_3,hi/sd/danwoo_f/hk_3.png,13,42,3,26,43,1,,danwoo,528,288,실측,danwoo/base/hk/회복,danwoo.hk/rec
+cheolsan.idle_0,hi/sd/cheolsan_f/idle_0.png,13,42,3,25,42,0,,cheolsan,176,0,실측,cheolsan/base/bdash/idle | cheolsan/base/cguard/idle | cheolsan/base/chit/idle | cheolsan/base/chk/idle | cheolsan/base/chp/idle | cheolsan/base/clk/idle | cheolsan/base/clp/idle | cheolsan/base/crouch/idle | cheolsan/base/dash/idle | cheolsan/base/down/idle | cheolsan/base/guard/idle | cheolsan/base/hit/idle | cheolsan/base/hk/idle | cheolsan/base/hp/idle | cheolsan/base/idle/idle | cheolsan/base/intro/idle | cheolsan/base/jk/idle | cheolsan/base/jp/idle | cheolsan/base/jump/idle | cheolsan/base/lk/idle | cheolsan/base/lp/idle | cheolsan/base/ovh/idle | cheolsan/base/roll/idle | cheolsan/base/sp1/idle | cheolsan/base/sp2/idle | cheolsan/base/super/idle | cheolsan/base/throw/idle | cheolsan/base/thrown/idle | cheolsan/base/walk/idle | cheolsan/base/win/idle | cheolsan/rage/bdash/idle | cheolsan/rage/cguard/idle | cheolsan/rage/chit/idle | cheolsan/rage/chk/idle | cheolsan/rage/chp/idle | cheolsan/rage/clk/idle | cheolsan/rage/clp/idle | cheolsan/rage/crouch/idle | cheolsan/rage/dash/idle | cheolsan/rage/down/idle | cheolsan/rage/guard/idle | cheolsan/rage/hit/idle | cheolsan/rage/hk/idle | cheolsan/rage/hp/idle | cheolsan/rage/idle/idle | cheolsan/rage/jk/idle | cheolsan/rage/jp/idle | cheolsan/rage/jump/idle | cheolsan/rage/lk/idle | cheolsan/rage/lp/idle | cheolsan/rage/ovh/idle | cheolsan/rage/roll/idle | cheolsan/rage/sp1/idle | cheolsan/rage/sp2/idle | cheolsan/rage/super/idle | cheolsan/rage/throw/idle | cheolsan/rage/thrown/idle | cheolsan/rage/walk/idle,
+cheolsan.idle_1,hi/sd/cheolsan_f/idle_1.png,11,41,3,23,41,0,,cheolsan,88,0,실측,cheolsan/base/bdash/idle | cheolsan/base/chk/idle | cheolsan/base/chp/idle | cheolsan/base/clk/idle | cheolsan/base/clp/idle | cheolsan/base/dash/idle | cheolsan/base/down/idle | cheolsan/base/hit/idle | cheolsan/base/hk/idle | cheolsan/base/hp/idle | cheolsan/base/idle/idle | cheolsan/base/intro/idle | cheolsan/base/jk/idle | cheolsan/base/jp/idle | cheolsan/base/jump/idle | cheolsan/base/lk/idle | cheolsan/base/lp/idle | cheolsan/base/ovh/idle | cheolsan/base/sp2/idle | cheolsan/base/super/idle | cheolsan/base/throw/idle | cheolsan/base/win/idle | cheolsan/rage/bdash/idle | cheolsan/rage/chk/idle | cheolsan/rage/chp/idle | cheolsan/rage/clk/idle | cheolsan/rage/clp/idle | cheolsan/rage/dash/idle | cheolsan/rage/down/idle | cheolsan/rage/hit/idle | cheolsan/rage/hk/idle | cheolsan/rage/hp/idle | cheolsan/rage/idle/idle | cheolsan/rage/jk/idle | cheolsan/rage/jp/idle | cheolsan/rage/jump/idle | cheolsan/rage/lk/idle | cheolsan/rage/lp/idle | cheolsan/rage/ovh/idle | cheolsan/rage/roll/idle | cheolsan/rage/sp2/idle | cheolsan/rage/super/idle | cheolsan/rage/throw/idle,
+cheolsan.walk_0,hi/sd/cheolsan_f/walk_0.png,13,40,3,23,40,0,,cheolsan,88,72,실측,cheolsan/base/dash/walk | cheolsan/base/guard/walk | cheolsan/base/roll/walk | cheolsan/base/sp1/walk | cheolsan/base/super/walk | cheolsan/base/walk/walk | cheolsan/rage/dash/walk | cheolsan/rage/guard/walk | cheolsan/rage/roll/walk | cheolsan/rage/sp1/walk | cheolsan/rage/super/walk | cheolsan/rage/walk/walk,
+cheolsan.walk_1,hi/sd/cheolsan_f/walk_1.png,16,39,3,28,40,0,,cheolsan,176,72,실측,cheolsan/base/guard/walk | cheolsan/base/roll/walk | cheolsan/base/walk/walk | cheolsan/rage/guard/walk | cheolsan/rage/roll/walk | cheolsan/rage/walk/walk,
+cheolsan.walk_2,hi/sd/cheolsan_f/walk_2.png,14,40,3,26,40,0,,cheolsan,264,72,실측,cheolsan/base/guard/walk | cheolsan/base/roll/walk | cheolsan/base/walk/walk | cheolsan/rage/guard/walk | cheolsan/rage/roll/walk | cheolsan/rage/walk/walk,
+cheolsan.walk_3,hi/sd/cheolsan_f/walk_3.png,10,39,3,21,39,0,,cheolsan,352,72,실측,cheolsan/base/bdash/walk | cheolsan/base/guard/walk | cheolsan/base/roll/walk | cheolsan/base/walk/walk | cheolsan/rage/bdash/walk | cheolsan/rage/guard/walk | cheolsan/rage/roll/walk | cheolsan/rage/walk/walk,
+cheolsan.crouch,hi/sd/cheolsan_f/crouch.png,11,32,3,25,32,0,,cheolsan,0,144,실측,cheolsan/base/cguard/crouch | cheolsan/base/chit/crouch | cheolsan/base/chk/준비 | cheolsan/base/chk/회복 | cheolsan/base/clk/준비 | cheolsan/base/clk/회복 | cheolsan/base/clp/준비 | cheolsan/base/clp/회복 | cheolsan/base/crouch/crouch | cheolsan/base/down/down | cheolsan/base/roll/down | cheolsan/base/sp1/crouch | cheolsan/base/sp2/crouch | cheolsan/base/super/crouch | cheolsan/rage/cguard/crouch | cheolsan/rage/chit/crouch | cheolsan/rage/chk/준비 | cheolsan/rage/chk/회복 | cheolsan/rage/clk/준비 | cheolsan/rage/clk/회복 | cheolsan/rage/clp/준비 | cheolsan/rage/clp/회복 | cheolsan/rage/crouch/crouch | cheolsan/rage/down/down | cheolsan/rage/roll/down | cheolsan/rage/sp1/crouch | cheolsan/rage/sp2/crouch | cheolsan/rage/super/crouch,cheolsan.chk/pre | cheolsan.chk/rec | cheolsan.clk/pre | cheolsan.clk/rec | cheolsan.clp/pre | cheolsan.clp/rec
+cheolsan.jump,hi/sd/cheolsan_f/jump.png,10,39,3,22,39,0,,cheolsan,176,144,실측,cheolsan/base/jk/jump | cheolsan/base/jk/준비 | cheolsan/base/jk/회복 | cheolsan/base/jp/jump | cheolsan/base/jp/준비 | cheolsan/base/jp/회복 | cheolsan/base/jump/jump | cheolsan/rage/jk/jump | cheolsan/rage/jk/준비 | cheolsan/rage/jk/회복 | cheolsan/rage/jp/jump | cheolsan/rage/jp/준비 | cheolsan/rage/jp/회복 | cheolsan/rage/jump/jump,cheolsan.jk/pre | cheolsan.jk/rec | cheolsan.jp/pre | cheolsan.jp/rec
+cheolsan.lp_0,hi/sd/cheolsan_f/lp_0.png,13,42,3,26,42,0,,cheolsan,88,216,실측,cheolsan/base/lp/준비 | cheolsan/base/lp/회복 | cheolsan/rage/lp/준비 | cheolsan/rage/lp/회복,cheolsan.lp/pre | cheolsan.lp/rec
+cheolsan.lp_1,hi/sd/cheolsan_f/lp_1.png,14,41,3,30,41,0,,cheolsan,176,216,실측,cheolsan/base/lp/활성 | cheolsan/base/sp1/throw | cheolsan/rage/lp/활성 | cheolsan/rage/sp1/throw,cheolsan.lp/act
+cheolsan.hp_0,hi/sd/cheolsan_f/hp_0.png,14,48,3,23,48,0,,cheolsan,352,216,실측,cheolsan/base/hp/준비 | cheolsan/rage/hp/준비,cheolsan.hp/pre
+cheolsan.hp_1,hi/sd/cheolsan_f/hp_1.png,17,38,3,37,38,0,cheolsan.hp_1__fx,cheolsan,440,216,실측,cheolsan/base/hp/활성 | cheolsan/base/sp1/throw | cheolsan/rage/hp/활성 | cheolsan/rage/sp1/throw,cheolsan.hp/act
+cheolsan.lk_0,hi/sd/cheolsan_f/lk_0.png,11,43,3,27,43,0,,cheolsan,0,288,실측,cheolsan/base/lk/준비 | cheolsan/base/lk/회복 | cheolsan/rage/lk/준비 | cheolsan/rage/lk/회복,cheolsan.lk/pre | cheolsan.lk/rec
+cheolsan.lk_1,hi/sd/cheolsan_f/lk_1.png,10,42,3,30,42,0,cheolsan.lk_1__fx,cheolsan,88,288,실측,cheolsan/base/lk/활성 | cheolsan/rage/lk/활성,cheolsan.lk/act
+cheolsan.hk_0,hi/sd/cheolsan_f/hk_0.png,11,44,3,26,44,0,,cheolsan,264,288,실측,cheolsan/base/hk/준비 | cheolsan/rage/hk/준비,cheolsan.hk/pre
+cheolsan.hk_1,hi/sd/cheolsan_f/hk_1.png,12,43,3,33,43,0,cheolsan.hk_1__fx,cheolsan,352,288,실측,cheolsan/base/hk/활성 | cheolsan/rage/hk/활성,cheolsan.hk/act
+cheolsan.clp,hi/sd/cheolsan_f/clp.png,12,32,3,30,32,0,,cheolsan,616,288,실측,cheolsan/base/clp/활성 | cheolsan/rage/clp/활성,cheolsan.clp/act
+cheolsan.chp_0,hi/sd/cheolsan_f/chp_0.png,13,32,3,24,32,0,,cheolsan,0,360,실측,cheolsan/base/chp/준비 | cheolsan/base/chp/회복 | cheolsan/rage/chp/준비 | cheolsan/rage/chp/회복,cheolsan.chp/pre | cheolsan.chp/rec
+cheolsan.chp_1,hi/sd/cheolsan_f/chp_1.png,15,48,3,24,49,0,,cheolsan,88,360,실측,cheolsan/base/chp/활성 | cheolsan/rage/chp/활성,cheolsan.chp/act
+cheolsan.clk,hi/sd/cheolsan_f/clk.png,11,32,3,30,32,0,,cheolsan,176,360,실측,cheolsan/base/clk/활성 | cheolsan/rage/clk/활성,cheolsan.clk/act
+cheolsan.chk,hi/sd/cheolsan_f/chk.png,10,32,3,29,32,0,,cheolsan,264,360,실측,cheolsan/base/chk/활성 | cheolsan/rage/chk/활성,cheolsan.chk/act
+cheolsan.jp,hi/sd/cheolsan_f/jp.png,10,38,3,24,38,0,,cheolsan,352,360,실측,cheolsan/base/jp/활성 | cheolsan/rage/jp/활성,cheolsan.jp/act
+cheolsan.jk,hi/sd/cheolsan_f/jk.png,9,38,3,32,35,-3,,cheolsan,440,360,실측,cheolsan/base/jk/활성 | cheolsan/rage/jk/활성,cheolsan.jk/act
+cheolsan.guard,hi/sd/cheolsan_f/guard.png,13,43,3,25,43,0,,cheolsan,616,72,실측,cheolsan/base/guard/guard | cheolsan/rage/guard/guard,
+cheolsan.cguard,hi/sd/cheolsan_f/cguard.png,10,32,3,24,33,1,,cheolsan,88,144,실측,cheolsan/base/cguard/guard | cheolsan/rage/cguard/guard,
+cheolsan.hit_0,hi/sd/cheolsan_f/hit_0.png,11,41,3,25,42,0,,cheolsan,528,0,실측,cheolsan/base/hit/hit | cheolsan/base/thrown/thrown | cheolsan/rage/hit/hit | cheolsan/rage/thrown/thrown,
+cheolsan.hit_1,hi/sd/cheolsan_f/hit_1.png,12,43,3,22,43,0,,cheolsan,264,144,실측,cheolsan/base/hit/hit | cheolsan/rage/hit/hit,
+cheolsan.chit,hi/sd/cheolsan_f/chit.png,10,32,3,24,33,1,,cheolsan,352,144,실측,cheolsan/base/chit/hit | cheolsan/rage/chit/hit,
+cheolsan.down_0,hi/sd/cheolsan_f/down_0.png,27,39,3,38,39,0,,cheolsan,616,0,실측,cheolsan/base/down/down | cheolsan/base/roll/down | cheolsan/base/thrown/down | cheolsan/rage/down/down | cheolsan/rage/roll/down | cheolsan/rage/thrown/down,
+cheolsan.down_1,hi/sd/cheolsan_f/down_1.png,27,15,3,48,16,1,,cheolsan,0,72,실측,cheolsan/base/down/down | cheolsan/base/roll/down | cheolsan/base/thrown/down | cheolsan/rage/down/down | cheolsan/rage/roll/down | cheolsan/rage/thrown/down,
+cheolsan.roll_0,hi/sd/cheolsan_f/roll_0.png,13,32,3,31,32,0,,cheolsan,440,144,실측,cheolsan/base/roll/down | cheolsan/rage/roll/down,
+cheolsan.roll_1,hi/sd/cheolsan_f/roll_1.png,15,36,3,26,36,0,,cheolsan,528,144,실측,cheolsan/base/roll/down | cheolsan/rage/roll/down,
+cheolsan.roll_2,hi/sd/cheolsan_f/roll_2.png,10,31,3,31,31,0,,cheolsan,616,144,실측,cheolsan/base/roll/down | cheolsan/rage/roll/down,
+cheolsan.roll_3,hi/sd/cheolsan_f/roll_3.png,18,33,3,26,32,0,,cheolsan,0,216,실측,cheolsan/base/roll/down | cheolsan/rage/roll/down,
+cheolsan.throw_0,hi/sd/cheolsan_f/throw_0.png,14,42,3,32,42,0,,cheolsan,264,0,실측,cheolsan/base/sp1/throw | cheolsan/base/sp1/준비 | cheolsan/base/throw/throw | cheolsan/base/win/throw | cheolsan/rage/sp1/throw | cheolsan/rage/sp1/준비 | cheolsan/rage/throw/throw,cheolsan.sp1/pre | cheolsan.sp1/rec | cheolsan.throw/pre | cheolsan.throw/rec
+cheolsan.throw_1,hi/sd/cheolsan_f/throw_1.png,14,46,3,29,46,0,,cheolsan,352,0,실측,cheolsan/base/sp1/throw | cheolsan/base/throw/throw | cheolsan/base/win/throw | cheolsan/rage/sp1/throw | cheolsan/rage/throw/throw,cheolsan.sp1/act | cheolsan.throw/act
+cheolsan.dash,hi/sd/cheolsan_f/dash.png,18,37,3,35,37,0,,cheolsan,440,72,실측,cheolsan/base/dash/dash | cheolsan/rage/dash/dash,
+cheolsan.bdash,hi/sd/cheolsan_f/bdash.png,13,39,3,22,39,0,,cheolsan,528,72,실측,cheolsan/base/bdash/dash | cheolsan/rage/bdash/dash,
+cheolsan.dp_0,cheolsan.txt#dp_0,7,33,3,21,34,0,,cheolsan,440,432,원본만,,
+cheolsan.dp_1,cheolsan.txt#dp_1,11,44,3,24,47,2,,cheolsan,528,432,원본만,,
+cheolsan.rush_0,hi/sd/cheolsan_f/rush_0.png,12,39,3,22,41,1,,cheolsan,88,432,실측,cheolsan/base/sp2/준비 | cheolsan/base/sp2/회복 | cheolsan/rage/sp2/준비 | cheolsan/rage/sp2/회복,cheolsan.sp2/pre | cheolsan.sp2/rec
+cheolsan.rush_1,hi/sd/cheolsan_f/rush_1.png,18,34,3,40,34,0,,cheolsan,176,432,실측,cheolsan/base/sp2/활성 | cheolsan/rage/sp2/활성,cheolsan.sp2/act
+cheolsan.sp_0,hi/sd/cheolsan_f/sp_0.png,13,40,3,29,41,1,,cheolsan,616,432,원본만,,
+cheolsan.sp_1,hi/sd/cheolsan_f/sp_1.png,18,36,3,39,36,0,,cheolsan,0,432,실측,cheolsan/base/sp1/throw | cheolsan/rage/sp1/throw,
+cheolsan.ovh_0,hi/sd/cheolsan_f/ovh_0.png,15,51,3,26,51,0,,cheolsan,528,360,실측,cheolsan/base/ovh/준비 | cheolsan/base/ovh/회복 | cheolsan/rage/ovh/준비 | cheolsan/rage/ovh/회복,cheolsan.ovh/pre | cheolsan.ovh/rec
+cheolsan.ovh_1,hi/sd/cheolsan_f/ovh_1.png,20,37,3,40,37,0,cheolsan.ovh_1__fx,cheolsan,616,360,실측,cheolsan/base/ovh/활성 | cheolsan/rage/ovh/활성,cheolsan.ovh/act
+cheolsan.intro,hi/sd/cheolsan_f/intro.png,12,43,3,24,43,0,,cheolsan,0,0,실측,cheolsan/base/intro/idle,
+cheolsan.win,hi/sd/cheolsan_f/win.png,14,43,3,27,43,0,,cheolsan,440,0,실측,cheolsan/base/super/준비 | cheolsan/base/super/활성 | cheolsan/base/super/회복 | cheolsan/base/win/idle | cheolsan/rage/super/준비 | cheolsan/rage/super/활성 | cheolsan/rage/super/회복,cheolsan.super/act | cheolsan.super/pre | cheolsan.super/rec
+cheolsan.rush_2,hi/sd/cheolsan_f/rush_2.png,14,35,3,35,36,0,,cheolsan,264,432,실측,cheolsan/base/sp2/활성 | cheolsan/rage/sp2/활성,cheolsan.sp2/act
+cheolsan.rush_3,hi/sd/cheolsan_f/rush_3.png,13,37,3,33,37,0,,cheolsan,352,432,실측,cheolsan/base/sp2/활성 | cheolsan/rage/sp2/활성,cheolsan.sp2/act
+cheolsan.hp_p,hi/sd/cheolsan_f/hp_p.png,14,42,3,27,42,0,,cheolsan,264,216,실측,cheolsan/base/hp/준비 | cheolsan/rage/hp/준비,cheolsan.hp/pre
+cheolsan.hp_2,hi/sd/cheolsan_f/hp_2.png,17,39,3,35,39,0,cheolsan.hp_2__fx,cheolsan,528,216,실측,cheolsan/base/hp/회복 | cheolsan/rage/hp/회복,cheolsan.hp/rec
+cheolsan.hp_3,hi/sd/cheolsan_f/hp_3.png,15,41,3,29,41,0,cheolsan.hp_3__fx,cheolsan,616,216,실측,cheolsan/base/hp/회복 | cheolsan/rage/hp/회복,cheolsan.hp/rec
+cheolsan.hk_p,hi/sd/cheolsan_f/hk_p.png,11,43,3,30,43,0,,cheolsan,176,288,실측,cheolsan/base/hk/준비 | cheolsan/rage/hk/준비,cheolsan.hk/pre
+cheolsan.hk_2,hi/sd/cheolsan_f/hk_2.png,11,43,3,31,43,0,cheolsan.hk_2__fx,cheolsan,440,288,실측,cheolsan/base/hk/회복 | cheolsan/rage/hk/회복,cheolsan.hk/rec
+cheolsan.hk_3,hi/sd/cheolsan_f/hk_3.png,14,43,3,28,43,-1,cheolsan.hk_3__fx,cheolsan,528,288,실측,cheolsan/base/hk/회복 | cheolsan/rage/hk/회복,cheolsan.hk/rec
+muyeong.idle_0,hi/sd/muyeong_f/idle_0.png,12,40,3,35,40,0,,muyeong,176,0,실측,muyeong/base/bdash/idle | muyeong/base/cguard/idle | muyeong/base/chit/idle | muyeong/base/chk/idle | muyeong/base/chp/idle | muyeong/base/clk/idle | muyeong/base/clp/idle | muyeong/base/crouch/idle | muyeong/base/dash/idle | muyeong/base/down/idle | muyeong/base/guard/idle | muyeong/base/hit/idle | muyeong/base/hk/idle | muyeong/base/hp/idle | muyeong/base/idle/idle | muyeong/base/intro/idle | muyeong/base/jk/idle | muyeong/base/jp/idle | muyeong/base/jump/idle | muyeong/base/lk/idle | muyeong/base/lp/idle | muyeong/base/ovh/idle | muyeong/base/roll/idle | muyeong/base/sp1/idle | muyeong/base/sp2/idle | muyeong/base/super/idle | muyeong/base/throw/idle | muyeong/base/thrown/idle | muyeong/base/walk/idle | muyeong/base/win/idle,
+muyeong.idle_1,hi/sd/muyeong_f/idle_1.png,12,40,3,36,41,0,,muyeong,88,0,실측,muyeong/base/bdash/idle | muyeong/base/chk/idle | muyeong/base/chp/idle | muyeong/base/clk/idle | muyeong/base/clp/idle | muyeong/base/dash/idle | muyeong/base/down/idle | muyeong/base/hit/idle | muyeong/base/hk/idle | muyeong/base/hp/idle | muyeong/base/idle/idle | muyeong/base/intro/idle | muyeong/base/jk/idle | muyeong/base/jp/idle | muyeong/base/jump/idle | muyeong/base/lk/idle | muyeong/base/lp/idle | muyeong/base/ovh/idle | muyeong/base/sp2/idle | muyeong/base/super/idle | muyeong/base/throw/idle | muyeong/base/win/idle,
+muyeong.walk_0,hi/sd/muyeong_f/walk_0.png,12,40,3,36,40,0,,muyeong,88,72,실측,muyeong/base/dash/walk | muyeong/base/guard/walk | muyeong/base/roll/walk | muyeong/base/super/walk | muyeong/base/walk/walk,
+muyeong.walk_1,hi/sd/muyeong_f/walk_1.png,12,40,3,36,40,0,,muyeong,176,72,실측,muyeong/base/guard/walk | muyeong/base/roll/walk | muyeong/base/walk/walk,
+muyeong.walk_2,hi/sd/muyeong_f/walk_2.png,12,41,3,36,41,0,,muyeong,264,72,실측,muyeong/base/guard/walk | muyeong/base/roll/walk | muyeong/base/walk/walk,
+muyeong.walk_3,hi/sd/muyeong_f/walk_3.png,12,40,3,36,40,0,,muyeong,352,72,실측,muyeong/base/bdash/walk | muyeong/base/guard/walk | muyeong/base/roll/walk | muyeong/base/walk/walk,
+muyeong.crouch,hi/sd/muyeong_f/crouch.png,7,32,3,25,32,0,,muyeong,0,144,실측,muyeong/base/cguard/crouch | muyeong/base/chit/crouch | muyeong/base/chk/준비 | muyeong/base/chk/회복 | muyeong/base/clk/준비 | muyeong/base/clk/회복 | muyeong/base/clp/준비 | muyeong/base/clp/회복 | muyeong/base/crouch/crouch | muyeong/base/down/down | muyeong/base/roll/down | muyeong/base/sp1/crouch | muyeong/base/sp2/crouch | muyeong/base/super/crouch,muyeong.chk/pre | muyeong.chk/rec | muyeong.clk/pre | muyeong.clk/rec | muyeong.clp/pre | muyeong.clp/rec
+muyeong.jump,hi/sd/muyeong_f/jump.png,12,38,3,26,29,-9,,muyeong,176,144,실측,muyeong/base/jk/jump | muyeong/base/jk/준비 | muyeong/base/jk/회복 | muyeong/base/jp/jump | muyeong/base/jp/준비 | muyeong/base/jp/회복 | muyeong/base/jump/jump,muyeong.jk/pre | muyeong.jk/rec | muyeong.jp/pre | muyeong.jp/rec
+muyeong.lp_0,hi/sd/muyeong_f/lp_0.png,12,37,3,33,37,0,,muyeong,88,216,실측,muyeong/base/lp/준비 | muyeong/base/lp/회복,muyeong.lp/pre | muyeong.lp/rec
+muyeong.lp_1,hi/sd/muyeong_f/lp_1.png,14,34,3,42,34,0,,muyeong,176,216,실측,muyeong/base/lp/활성 | muyeong/base/lp/회복 | muyeong/base/sp1/throw,muyeong.lp/act | muyeong.lp/rec
+muyeong.hp_0,hi/sd/muyeong_f/hp_0.png,8,47,3,23,48,0,,muyeong,264,216,실측,muyeong/base/hp/준비,muyeong.hp/pre
+muyeong.hp_1,hi/sd/muyeong_f/hp_1.png,14,35,3,38,35,0,muyeong.hp_1__fx,muyeong,440,216,실측,muyeong/base/hp/활성 | muyeong/base/sp1/throw,muyeong.hp/act
+muyeong.lk_0,hi/sd/muyeong_f/lk_0.png,12,39,3,29,39,0,,muyeong,0,288,실측,muyeong/base/lk/준비 | muyeong/base/lk/회복,muyeong.lk/pre | muyeong.lk/rec
+muyeong.lk_1,hi/sd/muyeong_f/lk_1.png,12,38,3,30,38,0,,muyeong,88,288,실측,muyeong/base/lk/활성,muyeong.lk/act
+muyeong.hk_0,hi/sd/muyeong_f/hk_0.png,13,43,3,28,43,0,,muyeong,264,288,실측,muyeong/base/hk/준비,muyeong.hk/pre
+muyeong.hk_1,hi/sd/muyeong_f/hk_1.png,13,40,3,32,40,0,muyeong.hk_1__fx,muyeong,352,288,실측,muyeong/base/hk/활성,muyeong.hk/act
+muyeong.clp,hi/sd/muyeong_f/clp.png,6,32,3,33,32,0,,muyeong,616,288,실측,muyeong/base/clp/활성,muyeong.clp/act
+muyeong.chp_0,hi/sd/muyeong_f/chp_0.png,6,32,3,18,32,0,,muyeong,0,360,실측,muyeong/base/chp/준비 | muyeong/base/chp/회복,muyeong.chp/pre | muyeong.chp/rec
+muyeong.chp_1,hi/sd/muyeong_f/chp_1.png,6,43,3,20,43,0,muyeong.chp_1__fx,muyeong,88,360,실측,muyeong/base/chp/활성 | muyeong/base/sp1/throw,muyeong.chp/act
+muyeong.clk,hi/sd/muyeong_f/clk.png,8,32,3,24,32,0,,muyeong,176,360,실측,muyeong/base/clk/활성,muyeong.clk/act
+muyeong.chk,hi/sd/muyeong_f/chk.png,9,24,3,36,24,0,muyeong.chk__fx,muyeong,264,360,실측,muyeong/base/chk/활성,muyeong.chk/act
+muyeong.jp,hi/sd/muyeong_f/jp.png,9,38,3,30,30,-8,muyeong.jp__fx,muyeong,352,360,실측,muyeong/base/jp/활성,muyeong.jp/act
+muyeong.jk,hi/sd/muyeong_f/jk.png,11,38,3,30,30,-8,,muyeong,440,360,실측,muyeong/base/jk/활성,muyeong.jk/act
+muyeong.guard,hi/sd/muyeong_f/guard.png,11,47,3,25,47,0,,muyeong,616,72,실측,muyeong/base/guard/guard,
+muyeong.cguard,hi/sd/muyeong_f/cguard.png,5,32,3,25,32,0,,muyeong,88,144,실측,muyeong/base/cguard/guard,
+muyeong.hit_0,hi/sd/muyeong_f/hit_0.png,17,39,3,35,38,0,,muyeong,528,0,실측,muyeong/base/hit/hit | muyeong/base/thrown/thrown,
+muyeong.hit_1,hi/sd/muyeong_f/hit_1.png,8,39,3,32,39,0,,muyeong,264,144,실측,muyeong/base/hit/hit,
+muyeong.chit,hi/sd/muyeong_f/chit.png,8,32,3,30,33,1,,muyeong,352,144,실측,muyeong/base/chit/hit,
+muyeong.down_0,hi/sd/muyeong_f/down_0.png,35,44,3,42,44,0,,muyeong,616,0,실측,muyeong/base/down/down | muyeong/base/roll/down | muyeong/base/thrown/down,
+muyeong.down_1,hi/sd/muyeong_f/down_1.png,37,17,3,59,17,0,,muyeong,0,72,실측,muyeong/base/down/down | muyeong/base/roll/down | muyeong/base/thrown/down,
+muyeong.roll_0,hi/sd/muyeong_f/roll_0.png,9,33,3,35,33,0,,muyeong,440,144,실측,muyeong/base/roll/down,
+muyeong.roll_1,hi/sd/muyeong_f/roll_1.png,19,27,3,31,26,0,,muyeong,528,144,실측,muyeong/base/roll/down,
+muyeong.roll_2,hi/sd/muyeong_f/roll_2.png,11,27,3,33,27,0,,muyeong,616,144,실측,muyeong/base/roll/down,
+muyeong.roll_3,hi/sd/muyeong_f/roll_3.png,15,24,3,30,24,0,,muyeong,0,216,실측,muyeong/base/roll/down,
+muyeong.throw_0,hi/sd/muyeong_f/throw_0.png,8,35,3,31,35,0,,muyeong,264,0,실측,muyeong/base/throw/throw | muyeong/base/win/throw,muyeong.throw/pre | muyeong.throw/rec
+muyeong.throw_1,hi/sd/muyeong_f/throw_1.png,17,34,3,32,34,0,,muyeong,352,0,실측,muyeong/base/throw/throw | muyeong/base/win/throw,muyeong.throw/act
+muyeong.dash,hi/sd/muyeong_f/dash.png,18,36,3,47,36,0,,muyeong,440,72,실측,muyeong/base/dash/dash,
+muyeong.bdash,hi/sd/muyeong_f/bdash.png,14,43,3,28,42,0,,muyeong,528,72,실측,muyeong/base/bdash/dash,
+muyeong.dp_0,muyeong.txt#dp_0,6,29,3,27,30,0,,muyeong,440,432,원본만,,
+muyeong.dp_1,muyeong.txt#dp_1,10,50,3,21,52,1,,muyeong,528,432,원본만,,
+muyeong.rush_0,hi/sd/muyeong_f/rush_0.png,10,38,3,24,38,0,,muyeong,0,432,실측,muyeong/base/sp1/throw | muyeong/base/sp1/준비 | muyeong/base/sp2/준비 | muyeong/base/sp2/회복,muyeong.sp1/pre | muyeong.sp1/rec | muyeong.sp2/pre | muyeong.sp2/rec
+muyeong.rush_1,hi/sd/muyeong_f/rush_1.png,16,30,3,48,30,0,,muyeong,88,432,실측,muyeong/base/sp1/throw | muyeong/base/sp2/활성,muyeong.sp1/act | muyeong.sp2/act | muyeong.super/act
+muyeong.sp_0,hi/sd/muyeong_f/sp_0.png,12,38,3,31,38,0,,muyeong,352,432,실측,muyeong/base/super/throw | muyeong/base/super/준비,muyeong.super/pre | muyeong.super/rec
+muyeong.sp_1,hi/sd/muyeong_f/sp_1.png,18,32,3,49,32,0,,muyeong,616,432,원본만,,
+muyeong.ovh_0,hi/sd/muyeong_f/ovh_0.png,6,55,3,22,55,0,,muyeong,528,360,실측,muyeong/base/ovh/준비 | muyeong/base/ovh/회복,muyeong.ovh/pre | muyeong.ovh/rec
+muyeong.ovh_1,hi/sd/muyeong_f/ovh_1.png,15,33,3,43,33,0,muyeong.ovh_1__fx,muyeong,616,360,실측,muyeong/base/ovh/활성,muyeong.ovh/act
+muyeong.intro,hi/sd/muyeong_f/intro.png,12,48,3,26,48,0,,muyeong,0,0,실측,muyeong/base/intro/idle,
+muyeong.win,hi/sd/muyeong_f/win.png,6,40,3,27,40,0,,muyeong,440,0,실측,muyeong/base/win/idle,
+muyeong.hp_a,hi/sd/muyeong_f/hp_a.png,8,48,3,21,48,0,,muyeong,352,216,실측,muyeong/base/hp/준비,muyeong.hp/pre
+muyeong.hp_2,hi/sd/muyeong_f/hp_2.png,11,33,3,32,34,1,muyeong.hp_2__fx,muyeong,528,216,실측,muyeong/base/hp/회복,muyeong.hp/rec
+muyeong.hp_3,hi/sd/muyeong_f/hp_3.png,12,36,3,33,36,0,,muyeong,616,216,실측,muyeong/base/hp/회복,muyeong.hp/rec
+muyeong.rush_2,hi/sd/muyeong_f/rush_2.png,13,45,3,34,45,0,,muyeong,176,432,실측,muyeong/base/sp2/활성,muyeong.sp2/act
+muyeong.rush_3,hi/sd/muyeong_f/rush_3.png,16,32,3,34,32,0,,muyeong,264,432,실측,muyeong/base/sp2/회복 | muyeong/base/super/throw,muyeong.sp2/rec
+muyeong.hk_p,hi/sd/muyeong_f/hk_p.png,12,39,3,28,39,0,,muyeong,176,288,실측,muyeong/base/hk/준비,muyeong.hk/pre
+muyeong.hk_2,hi/sd/muyeong_f/hk_2.png,12,38,3,29,38,0,,muyeong,440,288,실측,muyeong/base/hk/회복,muyeong.hk/rec
+muyeong.hk_3,hi/sd/muyeong_f/hk_3.png,12,38,3,31,38,0,,muyeong,528,288,실측,muyeong/base/hk/회복,muyeong.hk/rec
+seolhwa.idle_0,hi/sd/seolhwa_f/idle_0.png,11,39,3,21,39,0,,seolhwa,176,0,실측,seolhwa/base/bdash/idle | seolhwa/base/cguard/idle | seolhwa/base/chit/idle | seolhwa/base/chk/idle | seolhwa/base/chp/idle | seolhwa/base/clk/idle | seolhwa/base/clp/idle | seolhwa/base/crouch/idle | seolhwa/base/dash/idle | seolhwa/base/down/idle | seolhwa/base/guard/idle | seolhwa/base/hit/idle | seolhwa/base/hk/idle | seolhwa/base/hp/idle | seolhwa/base/idle/idle | seolhwa/base/intro/idle | seolhwa/base/jk/idle | seolhwa/base/jp/idle | seolhwa/base/jump/idle | seolhwa/base/lk/idle | seolhwa/base/lp/idle | seolhwa/base/ovh/idle | seolhwa/base/roll/idle | seolhwa/base/sp1/idle | seolhwa/base/sp2/idle | seolhwa/base/super/idle | seolhwa/base/throw/idle | seolhwa/base/thrown/idle | seolhwa/base/walk/idle | seolhwa/base/win/idle,
+seolhwa.idle_1,hi/sd/seolhwa_f/idle_1.png,11,39,3,20,39,0,,seolhwa,88,0,실측,seolhwa/base/bdash/idle | seolhwa/base/chk/idle | seolhwa/base/chp/idle | seolhwa/base/clk/idle | seolhwa/base/clp/idle | seolhwa/base/dash/idle | seolhwa/base/down/idle | seolhwa/base/hit/idle | seolhwa/base/hk/idle | seolhwa/base/hp/idle | seolhwa/base/idle/idle | seolhwa/base/intro/idle | seolhwa/base/jk/idle | seolhwa/base/jp/idle | seolhwa/base/jump/idle | seolhwa/base/lk/idle | seolhwa/base/lp/idle | seolhwa/base/ovh/idle | seolhwa/base/sp1/idle | seolhwa/base/super/idle | seolhwa/base/throw/idle | seolhwa/base/win/idle,seolhwa.hk/rec
+seolhwa.walk_0,hi/sd/seolhwa_f/walk_0.png,11,39,3,21,39,0,,seolhwa,88,72,실측,seolhwa/base/dash/walk | seolhwa/base/guard/walk | seolhwa/base/roll/walk | seolhwa/base/sp2/walk | seolhwa/base/super/walk | seolhwa/base/walk/walk,
+seolhwa.walk_1,hi/sd/seolhwa_f/walk_1.png,11,39,3,20,39,0,,seolhwa,176,72,실측,seolhwa/base/guard/walk | seolhwa/base/roll/walk | seolhwa/base/walk/walk,
+seolhwa.walk_2,hi/sd/seolhwa_f/walk_2.png,11,38,3,21,39,0,,seolhwa,264,72,실측,seolhwa/base/guard/walk | seolhwa/base/roll/walk | seolhwa/base/walk/walk,
+seolhwa.walk_3,hi/sd/seolhwa_f/walk_3.png,11,39,3,20,39,0,,seolhwa,352,72,실측,seolhwa/base/bdash/walk | seolhwa/base/guard/walk | seolhwa/base/roll/walk | seolhwa/base/walk/walk,
+seolhwa.crouch,hi/sd/seolhwa_f/crouch.png,9,31,3,16,31,0,,seolhwa,0,144,실측,seolhwa/base/cguard/crouch | seolhwa/base/chit/crouch | seolhwa/base/chk/준비 | seolhwa/base/chk/회복 | seolhwa/base/clk/준비 | seolhwa/base/clk/회복 | seolhwa/base/clp/준비 | seolhwa/base/clp/회복 | seolhwa/base/crouch/crouch | seolhwa/base/down/down | seolhwa/base/roll/down | seolhwa/base/sp1/crouch | seolhwa/base/sp2/crouch | seolhwa/base/sp2/land | seolhwa/base/super/crouch,seolhwa.chk/pre | seolhwa.chk/rec | seolhwa.clk/pre | seolhwa.clk/rec | seolhwa.clp/pre | seolhwa.clp/rec
+seolhwa.jump,hi/sd/seolhwa_f/jump.png,10,36,3,16,29,-7,,seolhwa,176,144,실측,seolhwa/base/jk/jump | seolhwa/base/jk/준비 | seolhwa/base/jk/회복 | seolhwa/base/jp/jump | seolhwa/base/jp/준비 | seolhwa/base/jp/회복 | seolhwa/base/jump/jump,seolhwa.jk/pre | seolhwa.jk/rec | seolhwa.jp/pre | seolhwa.jp/rec
+seolhwa.lp_0,hi/sd/seolhwa_f/lp_0.png,10,34,3,18,34,0,,seolhwa,88,216,실측,seolhwa/base/lp/준비 | seolhwa/base/lp/회복,seolhwa.lp/pre | seolhwa.lp/rec
+seolhwa.lp_1,hi/sd/seolhwa_f/lp_1.png,10,34,3,24,34,0,,seolhwa,176,216,실측,seolhwa/base/lp/활성,seolhwa.lp/act
+seolhwa.hp_0,hi/sd/seolhwa_f/hp_0.png,10,34,3,18,34,0,,seolhwa,352,216,실측,seolhwa/base/hp/준비,seolhwa.hp/pre
+seolhwa.hp_1,hi/sd/seolhwa_f/hp_1.png,13,33,3,29,33,0,,seolhwa,440,216,실측,seolhwa/base/hp/활성,seolhwa.hp/act
+seolhwa.lk_0,hi/sd/seolhwa_f/lk_0.png,12,38,3,22,38,0,,seolhwa,0,288,실측,seolhwa/base/lk/준비 | seolhwa/base/lk/회복,seolhwa.lk/pre | seolhwa.lk/rec
+seolhwa.lk_1,hi/sd/seolhwa_f/lk_1.png,12,36,3,27,37,1,seolhwa.lk_1__fx,seolhwa,88,288,실측,seolhwa/base/lk/활성 | seolhwa/base/super/throw,seolhwa.lk/act
+seolhwa.hk_0,hi/sd/seolhwa_f/hk_0.png,12,37,3,20,38,0,,seolhwa,176,288,실측,seolhwa/base/hk/준비,seolhwa.hk/pre
+seolhwa.hk_1,hi/sd/seolhwa_f/hk_1.png,9,36,3,30,37,0,seolhwa.hk_1__fx,seolhwa,352,288,실측,seolhwa/base/hk/활성 | seolhwa/base/super/throw,seolhwa.hk/act
+seolhwa.clp,hi/sd/seolhwa_f/clp.png,9,31,3,22,31,0,,seolhwa,528,288,실측,seolhwa/base/clp/활성,seolhwa.clp/act
+seolhwa.chp_0,hi/sd/seolhwa_f/chp_0.png,9,31,3,16,31,0,,seolhwa,616,288,실측,seolhwa/base/chp/준비 | seolhwa/base/chp/회복,seolhwa.chp/pre | seolhwa.chp/rec
+seolhwa.chp_1,hi/sd/seolhwa_f/chp_1.png,11,27,3,18,27,0,,seolhwa,0,360,실측,seolhwa/base/chp/활성,seolhwa.chp/act
+seolhwa.clk,hi/sd/seolhwa_f/clk.png,9,31,3,24,31,0,,seolhwa,88,360,실측,seolhwa/base/clk/활성,seolhwa.clk/act
+seolhwa.chk,hi/sd/seolhwa_f/chk.png,10,24,3,23,24,0,,seolhwa,176,360,실측,seolhwa/base/chk/활성,seolhwa.chk/act
+seolhwa.jp,hi/sd/seolhwa_f/jp.png,10,36,3,21,28,-8,,seolhwa,264,360,실측,seolhwa/base/jp/활성,seolhwa.jp/act
+seolhwa.jk,hi/sd/seolhwa_f/jk.png,9,36,3,25,29,-7,seolhwa.jk__fx,seolhwa,352,360,실측,seolhwa/base/jk/활성,seolhwa.jk/act
+seolhwa.guard,hi/sd/seolhwa_f/guard.png,11,34,3,20,35,1,,seolhwa,616,72,실측,seolhwa/base/guard/guard,
+seolhwa.cguard,hi/sd/seolhwa_f/cguard.png,11,31,3,19,31,0,,seolhwa,88,144,실측,seolhwa/base/cguard/guard,
+seolhwa.hit_0,hi/sd/seolhwa_f/hit_0.png,16,36,3,23,36,0,,seolhwa,528,0,실측,seolhwa/base/hit/hit | seolhwa/base/thrown/thrown,
+seolhwa.hit_1,hi/sd/seolhwa_f/hit_1.png,6,30,3,17,30,0,,seolhwa,264,144,실측,seolhwa/base/hit/hit,
+seolhwa.chit,hi/sd/seolhwa_f/chit.png,9,31,3,20,31,0,,seolhwa,352,144,실측,seolhwa/base/chit/hit,
+seolhwa.down_0,hi/sd/seolhwa_f/down_0.png,25,19,3,30,20,0,,seolhwa,616,0,실측,seolhwa/base/down/down | seolhwa/base/roll/down | seolhwa/base/thrown/down,
+seolhwa.down_1,hi/sd/seolhwa_f/down_1.png,20,14,3,34,14,0,,seolhwa,0,72,실측,seolhwa/base/down/down | seolhwa/base/roll/down | seolhwa/base/thrown/down,
+seolhwa.roll_0,hi/sd/seolhwa_f/roll_0.png,5,28,3,21,28,0,,seolhwa,440,144,실측,seolhwa/base/roll/down,
+seolhwa.roll_1,hi/sd/seolhwa_f/roll_1.png,20,25,3,27,25,0,,seolhwa,528,144,실측,seolhwa/base/roll/down,
+seolhwa.roll_2,hi/sd/seolhwa_f/roll_2.png,7,26,3,24,26,0,,seolhwa,616,144,실측,seolhwa/base/roll/down,
+seolhwa.roll_3,hi/sd/seolhwa_f/roll_3.png,19,28,3,24,28,0,,seolhwa,0,216,실측,seolhwa/base/roll/down,
+seolhwa.throw_0,hi/sd/seolhwa_f/throw_0.png,12,37,3,28,37,0,,seolhwa,264,0,실측,seolhwa/base/throw/throw | seolhwa/base/win/throw,seolhwa.throw/pre | seolhwa.throw/rec
+seolhwa.throw_1,hi/sd/seolhwa_f/throw_1.png,14,36,3,20,36,0,,seolhwa,352,0,실측,seolhwa/base/throw/throw | seolhwa/base/win/throw,seolhwa.throw/act
+seolhwa.dash,hi/sd/seolhwa_f/dash.png,18,34,3,32,34,0,,seolhwa,440,72,실측,seolhwa/base/dash/dash,
+seolhwa.bdash,hi/sd/seolhwa_f/bdash.png,14,37,3,24,38,0,,seolhwa,528,72,실측,seolhwa/base/bdash/dash,
+seolhwa.dp_0,hi/sd/seolhwa_f/dp_0.png,11,28,3,21,28,0,,seolhwa,264,432,실측,seolhwa/base/sp2/준비,seolhwa.sp2/pre | seolhwa.sp2/rec
+seolhwa.dp_1,hi/sd/seolhwa_f/dp_1.png,11,32,3,27,32,0,seolhwa.dp_1__fx,seolhwa,352,432,실측,seolhwa/base/sp2/활성,seolhwa.sp2/act
+seolhwa.rush_0,hi/sd/seolhwa_f/rush_0.png,12,35,3,21,35,0,,seolhwa,616,360,실측,seolhwa/base/sp1/준비 | seolhwa/base/sp1/회복 | seolhwa/base/super/준비,seolhwa.sp1/pre | seolhwa.sp1/rec | seolhwa.super/pre | seolhwa.super/rec
+seolhwa.rush_1,hi/sd/seolhwa_f/rush_1.png,11,32,3,31,32,0,seolhwa.rush_1__fx,seolhwa,0,432,실측,seolhwa/base/sp1/활성 | seolhwa/base/super/throw,seolhwa.sp1/act | seolhwa.super/act
+seolhwa.sp_0,hi/sd/seolhwa_f/sp_0.png,10,34,3,22,34,0,,seolhwa,88,504,원본만,,
+seolhwa.sp_1,hi/sd/seolhwa_f/sp_1.png,14,31,3,29,31,0,,seolhwa,176,504,원본만,,
+seolhwa.ovh_0,hi/sd/seolhwa_f/ovh_0.png,12,39,3,19,39,0,,seolhwa,440,360,실측,seolhwa/base/ovh/준비 | seolhwa/base/ovh/회복,seolhwa.ovh/pre | seolhwa.ovh/rec
+seolhwa.ovh_1,hi/sd/seolhwa_f/ovh_1.png,17,34,3,28,34,0,seolhwa.ovh_1__fx,seolhwa,528,360,실측,seolhwa/base/ovh/활성 | seolhwa/base/super/throw,seolhwa.ovh/act
+seolhwa.intro,hi/sd/seolhwa_f/intro.png,11,34,3,22,34,0,,seolhwa,0,0,실측,seolhwa/base/intro/idle,
+seolhwa.win,hi/sd/seolhwa_f/win.png,12,34,3,20,34,0,,seolhwa,440,0,실측,seolhwa/base/win/idle,
+seolhwa.hk_t,hi/sd/seolhwa_f/hk_t.png,6,36,3,17,37,1,,seolhwa,264,288,실측,seolhwa/base/hk/준비 | seolhwa/base/super/throw,seolhwa.hk/pre
+seolhwa.hk_r,hi/sd/seolhwa_f/hk_r.png,12,37,3,19,37,0,,seolhwa,440,288,실측,seolhwa/base/hk/회복,seolhwa.hk/rec
+seolhwa.rush_2,hi/sd/seolhwa_f/rush_2.png,12,32,3,27,32,0,,seolhwa,88,432,실측,seolhwa/base/sp1/활성 | seolhwa/base/super/throw,seolhwa.sp1/act
+seolhwa.rush_3,hi/sd/seolhwa_f/rush_3.png,10,33,3,28,33,0,seolhwa.rush_3__fx,seolhwa,176,432,실측,seolhwa/base/sp1/활성,seolhwa.sp1/act
+seolhwa.dp_2,hi/sd/seolhwa_f/dp_2.png,5,19,3,35,19,0,,seolhwa,440,432,실측,seolhwa/base/sp2/활성,seolhwa.sp2/act
+seolhwa.dp_3,hi/sd/seolhwa_f/dp_3.png,6,36,3,17,35,-1,,seolhwa,528,432,실측,seolhwa/base/sp2/회복 | seolhwa/base/super/throw,seolhwa.sp2/act
+seolhwa.dp_4,hi/sd/seolhwa_f/dp_4.png,6,13,3,34,14,1,,seolhwa,616,432,실측,seolhwa/base/sp2/회복,seolhwa.sp2/act
+seolhwa.dp_5,hi/sd/seolhwa_f/dp_5.png,12,33,3,22,34,0,,seolhwa,0,504,실측,seolhwa/base/sp2/회복,seolhwa.sp2/act
+seolhwa.hp_p,hi/sd/seolhwa_f/hp_p.png,10,34,3,18,34,0,,seolhwa,264,216,실측,seolhwa/base/hp/준비,seolhwa.hp/pre
+seolhwa.hp_2,hi/sd/seolhwa_f/hp_2.png,10,35,3,18,35,0,,seolhwa,528,216,실측,seolhwa/base/hp/회복,seolhwa.hp/rec
+seolhwa.hp_3,hi/sd/seolhwa_f/hp_3.png,10,34,3,18,34,0,,seolhwa,616,216,실측,seolhwa/base/hp/회복,seolhwa.hp/rec
+heukrim.idle_0,hi/sd/heukrim_f/idle_0.png,11,40,3,23,41,0,,heukrim,176,0,실측,heukrim/armed/sp1/idle | heukrim/base/bdash/idle | heukrim/base/cguard/idle | heukrim/base/chit/idle | heukrim/base/chk/idle | heukrim/base/chp/idle | heukrim/base/clk/idle | heukrim/base/clp/idle | heukrim/base/crouch/idle | heukrim/base/dash/idle | heukrim/base/down/idle | heukrim/base/guard/idle | heukrim/base/hit/idle | heukrim/base/hk/idle | heukrim/base/hp/idle | heukrim/base/idle/idle | heukrim/base/intro/idle | heukrim/base/jk/idle | heukrim/base/jp/idle | heukrim/base/jump/idle | heukrim/base/lk/idle | heukrim/base/lp/idle | heukrim/base/ovh/idle | heukrim/base/roll/idle | heukrim/base/sp1/idle | heukrim/base/sp2/idle | heukrim/base/super/idle | heukrim/base/throw/idle | heukrim/base/thrown/idle | heukrim/base/walk/idle | heukrim/base/win/idle,
+heukrim.idle_1,hi/sd/heukrim_f/idle_1.png,10,40,3,24,40,0,,heukrim,88,0,실측,heukrim/armed/sp1/idle | heukrim/base/bdash/idle | heukrim/base/chk/idle | heukrim/base/chp/idle | heukrim/base/clk/idle | heukrim/base/clp/idle | heukrim/base/dash/idle | heukrim/base/down/idle | heukrim/base/hit/idle | heukrim/base/hk/idle | heukrim/base/hp/idle | heukrim/base/idle/idle | heukrim/base/intro/idle | heukrim/base/jk/idle | heukrim/base/jp/idle | heukrim/base/jump/idle | heukrim/base/lk/idle | heukrim/base/lp/idle | heukrim/base/ovh/idle | heukrim/base/sp2/idle | heukrim/base/super/idle | heukrim/base/throw/idle | heukrim/base/win/idle,
+heukrim.walk_0,hi/sd/heukrim_f/walk_0.png,10,40,3,24,40,0,,heukrim,88,72,실측,heukrim/base/dash/walk | heukrim/base/guard/walk | heukrim/base/roll/walk | heukrim/base/super/walk | heukrim/base/walk/walk,
+heukrim.walk_1,hi/sd/heukrim_f/walk_1.png,10,40,3,23,40,0,,heukrim,176,72,실측,heukrim/base/guard/walk | heukrim/base/roll/walk | heukrim/base/walk/walk,
+heukrim.walk_2,hi/sd/heukrim_f/walk_2.png,9,40,3,22,40,0,,heukrim,264,72,실측,heukrim/base/guard/walk | heukrim/base/roll/walk | heukrim/base/walk/walk,
+heukrim.walk_3,hi/sd/heukrim_f/walk_3.png,8,40,3,21,41,0,,heukrim,352,72,실측,heukrim/base/bdash/walk | heukrim/base/guard/walk | heukrim/base/roll/walk | heukrim/base/walk/walk,
+heukrim.crouch,hi/sd/heukrim_f/crouch.png,7,32,3,19,32,0,,heukrim,0,144,실측,heukrim/base/cguard/crouch | heukrim/base/chit/crouch | heukrim/base/chk/준비 | heukrim/base/chk/회복 | heukrim/base/clk/준비 | heukrim/base/clk/회복 | heukrim/base/clp/준비 | heukrim/base/clp/회복 | heukrim/base/crouch/crouch | heukrim/base/down/down | heukrim/base/roll/down | heukrim/base/sp1/crouch | heukrim/base/sp2/crouch | heukrim/base/super/crouch,heukrim.chk/pre | heukrim.chk/rec | heukrim.clk/pre | heukrim.clk/rec | heukrim.clp/pre | heukrim.clp/rec
+heukrim.jump,hi/sd/heukrim_f/jump.png,6,37,3,18,29,-8,,heukrim,176,144,실측,heukrim/base/jk/jump | heukrim/base/jk/준비 | heukrim/base/jk/회복 | heukrim/base/jp/jump | heukrim/base/jp/준비 | heukrim/base/jp/회복 | heukrim/base/jump/jump,heukrim.jk/pre | heukrim.jk/rec | heukrim.jp/pre | heukrim.jp/rec
+heukrim.lp_0,hi/sd/heukrim_f/lp_0.png,10,40,3,21,40,0,,heukrim,88,216,실측,heukrim/base/lp/준비 | heukrim/base/lp/회복,heukrim.lp/pre | heukrim.lp/rec
+heukrim.lp_1,hi/sd/heukrim_f/lp_1.png,10,40,3,26,40,0,heukrim.lp_1__fx,heukrim,176,216,실측,heukrim/base/lp/활성 | heukrim/base/super/throw,heukrim.lp/act
+heukrim.hp_0,hi/sd/heukrim_f/hp_0.png,10,42,3,22,42,0,,heukrim,352,216,실측,heukrim/base/hp/준비,heukrim.hp/pre
+heukrim.hp_1,hi/sd/heukrim_f/hp_1.png,14,35,3,30,35,0,heukrim.hp_1__fx,heukrim,440,216,실측,heukrim/base/hp/활성 | heukrim/base/super/throw,heukrim.hp/act
+heukrim.lk_0,hi/sd/heukrim_f/lk_0.png,7,42,3,22,42,0,,heukrim,0,288,실측,heukrim/base/lk/준비 | heukrim/base/lk/회복,heukrim.lk/pre | heukrim.lk/rec
+heukrim.lk_1,hi/sd/heukrim_f/lk_1.png,7,42,3,26,42,0,heukrim.lk_1__fx,heukrim,88,288,실측,heukrim/base/lk/활성,heukrim.lk/act
+heukrim.hk_0,hi/sd/heukrim_f/hk_0.png,8,42,3,24,42,0,,heukrim,264,288,실측,heukrim/base/hk/준비,heukrim.hk/pre
+heukrim.hk_1,hi/sd/heukrim_f/hk_1.png,9,41,3,30,41,0,heukrim.hk_1__fx,heukrim,352,288,실측,heukrim/base/hk/활성,heukrim.hk/act
+heukrim.clp,hi/sd/heukrim_f/clp.png,7,32,3,25,33,0,,heukrim,616,288,실측,heukrim/base/clp/활성,heukrim.clp/act
+heukrim.chp_0,hi/sd/heukrim_f/chp_0.png,7,32,3,21,32,0,,heukrim,0,360,실측,heukrim/base/chp/준비 | heukrim/base/chp/회복,heukrim.chp/pre | heukrim.chp/rec
+heukrim.chp_1,hi/sd/heukrim_f/chp_1.png,8,34,3,19,34,0,,heukrim,88,360,실측,heukrim/base/chp/활성 | heukrim/base/super/throw,heukrim.chp/act
+heukrim.clk,hi/sd/heukrim_f/clk.png,7,32,3,26,32,0,,heukrim,176,360,실측,heukrim/base/clk/활성,heukrim.clk/act
+heukrim.chk,hi/sd/heukrim_f/chk.png,8,24,3,27,25,1,,heukrim,264,360,실측,heukrim/base/chk/활성,heukrim.chk/act
+heukrim.jp,hi/sd/heukrim_f/jp.png,6,37,3,23,29,-9,,heukrim,352,360,실측,heukrim/base/jp/활성,heukrim.jp/act
+heukrim.jk,hi/sd/heukrim_f/jk.png,6,37,3,26,29,-8,,heukrim,440,360,실측,heukrim/base/jk/활성,heukrim.jk/act
+heukrim.guard,hi/sd/heukrim_f/guard.png,9,37,3,20,38,0,,heukrim,616,72,실측,heukrim/base/guard/guard,
+heukrim.cguard,hi/sd/heukrim_f/cguard.png,6,32,3,21,32,0,,heukrim,88,144,실측,heukrim/base/cguard/guard,
+heukrim.hit_0,hi/sd/heukrim_f/hit_0.png,8,38,3,20,38,0,,heukrim,528,0,실측,heukrim/base/hit/hit | heukrim/base/thrown/thrown,
+heukrim.hit_1,hi/sd/heukrim_f/hit_1.png,6,33,3,20,33,0,,heukrim,264,144,실측,heukrim/base/hit/hit,
+heukrim.chit,hi/sd/heukrim_f/chit.png,7,32,3,21,32,-1,,heukrim,352,144,실측,heukrim/base/chit/hit,
+heukrim.down_0,hi/sd/heukrim_f/down_0.png,22,26,3,27,27,0,,heukrim,616,0,실측,heukrim/base/down/down | heukrim/base/roll/down | heukrim/base/thrown/down,
+heukrim.down_1,hi/sd/heukrim_f/down_1.png,18,11,3,34,12,0,,heukrim,0,72,실측,heukrim/base/down/down | heukrim/base/roll/down | heukrim/base/thrown/down,
+heukrim.roll_0,hi/sd/heukrim_f/roll_0.png,9,27,3,30,27,0,,heukrim,440,144,실측,heukrim/base/roll/down,
+heukrim.roll_1,hi/sd/heukrim_f/roll_1.png,19,30,3,25,31,1,,heukrim,528,144,실측,heukrim/base/roll/down,
+heukrim.roll_2,hi/sd/heukrim_f/roll_2.png,8,27,3,28,28,0,,heukrim,616,144,실측,heukrim/base/roll/down,
+heukrim.roll_3,hi/sd/heukrim_f/roll_3.png,18,30,3,26,30,0,,heukrim,0,216,실측,heukrim/base/roll/down,
+heukrim.throw_0,hi/sd/heukrim_f/throw_0.png,9,37,3,27,38,1,,heukrim,264,0,실측,heukrim/base/throw/throw | heukrim/base/win/throw,heukrim.throw/pre | heukrim.throw/rec
+heukrim.throw_1,hi/sd/heukrim_f/throw_1.png,10,40,3,19,40,0,,heukrim,352,0,실측,heukrim/base/throw/throw | heukrim/base/win/throw,heukrim.throw/act
+heukrim.dash,hi/sd/heukrim_f/dash.png,15,35,3,30,35,0,,heukrim,440,72,실측,heukrim/base/dash/dash,
+heukrim.bdash,hi/sd/heukrim_f/bdash.png,9,39,3,18,39,0,,heukrim,528,72,실측,heukrim/base/bdash/dash,
+heukrim.dp_0,hi/sd/heukrim_f/dp_0.png,8,31,3,21,32,0,,heukrim,528,864,원본만,,
+heukrim.dp_1,hi/sd/heukrim_f/dp_1.png,10,40,3,20,40,0,,heukrim,616,864,원본만,,
+heukrim.rush_0,hi/sd/heukrim_f/rush_0.png,7,27,3,18,28,1,,heukrim,264,432,실측,heukrim/base/sp2/준비 | heukrim/base/sp2/회복 | heukrim/base/super/throw | heukrim/base/super/준비,heukrim.sp2/pre | heukrim.sp2/rec | heukrim.super/pre | heukrim.super/rec
+heukrim.rush_1,hi/sd/heukrim_f/rush_1.png,6,39,3,20,39,0,,heukrim,352,432,실측,heukrim/base/sp2/활성,heukrim.sp2/act
+heukrim.sp_0,hi/sd/heukrim_f/sp_0.png,8,37,3,26,38,1,,heukrim,88,936,원본만,,
+heukrim.sp_1,hi/sd/heukrim_f/sp_1.png,9,34,3,31,34,0,,heukrim,440,432,실측,heukrim/base/super/throw,heukrim.super/act
+heukrim.ovh_0,hi/sd/heukrim_f/ovh_0.png,8,45,3,18,45,0,,heukrim,528,360,실측,heukrim/base/ovh/준비 | heukrim/base/ovh/회복,heukrim.ovh/pre | heukrim.ovh/rec
+heukrim.ovh_1,hi/sd/heukrim_f/ovh_1.png,14,33,3,32,33,0,heukrim.ovh_1__fx,heukrim,616,360,실측,heukrim/base/ovh/활성,heukrim.ovh/act
+heukrim.intro,hi/sd/heukrim_f/intro.png,8,36,3,20,37,1,,heukrim,0,0,실측,heukrim/base/intro/idle,
+heukrim.win,hi/sd/heukrim_f/win.png,8,37,3,20,37,0,,heukrim,440,0,실측,heukrim/base/win/idle,
+heukrim.rush_2,hi/sd/heukrim_f/rush_2.png,8,25,3,23,25,0,,heukrim,0,936,원본만,,heukrim.sp2/pre
+heukrim.sp_a,hi/sd/heukrim_f/sp_a.png,9,38,3,22,38,0,,heukrim,176,936,원본만,,
+heukrim.draw_0,hi/sd/heukrim_f/draw_0.png,7,39,3,21,39,0,,heukrim,0,432,실측,heukrim/base/sp1/준비 | heukrim/base/sp1/활성 | heukrim/base/sp1/회복,heukrim.sp1/act | heukrim.sp1/pre | heukrim.sp1/rec
+heukrim.hp_p,hi/sd/heukrim_f/hp_p.png,11,40,3,22,40,0,,heukrim,264,216,실측,heukrim/base/hp/준비,heukrim.hp/pre
+heukrim.hp_2,hi/sd/heukrim_f/hp_2.png,13,39,3,29,39,0,,heukrim,528,216,실측,heukrim/base/hp/회복,heukrim.hp/rec
+heukrim.hp_3,hi/sd/heukrim_f/hp_3.png,12,39,3,25,40,1,,heukrim,616,216,실측,heukrim/base/hp/회복,heukrim.hp/rec
+heukrim.hk_p,hi/sd/heukrim_f/hk_p.png,7,42,3,22,42,0,,heukrim,176,288,실측,heukrim/base/hk/준비,heukrim.hk/pre
+heukrim.hk_2,hi/sd/heukrim_f/hk_2.png,8,41,3,27,41,0,,heukrim,440,288,실측,heukrim/base/hk/회복,heukrim.hk/rec
+heukrim.hk_3,hi/sd/heukrim_f/hk_3.png,9,41,3,24,41,0,,heukrim,528,288,실측,heukrim/base/hk/회복,heukrim.hk/rec
+heukrimsw.idle_0,hi/sd/heukrimsw_f/idle_0.png,9,41,3,26,42,1,,heukrim,88,432,실측,heukrim/armed/bdash/idle | heukrim/armed/chk/idle | heukrim/armed/chp/idle | heukrim/armed/clk/idle | heukrim/armed/clp/idle | heukrim/armed/dash/idle | heukrim/armed/down/idle | heukrim/armed/hit/idle | heukrim/armed/hk/idle | heukrim/armed/hp/idle | heukrim/armed/idle/idle | heukrim/armed/jk/idle | heukrim/armed/jp/idle | heukrim/armed/jump/idle | heukrim/armed/lk/idle | heukrim/armed/lp/idle | heukrim/armed/ovh/idle | heukrim/armed/roll/idle | heukrim/armed/sp2/idle | heukrim/armed/super/idle | heukrim/armed/throw/idle | heukrim/base/sp1/idle,
+heukrimsw.idle_1,hi/sd/heukrimsw_f/idle_1.png,10,41,3,25,42,1,,heukrim,176,432,실측,heukrim/armed/bdash/idle | heukrim/armed/cguard/idle | heukrim/armed/chit/idle | heukrim/armed/chk/idle | heukrim/armed/chp/idle | heukrim/armed/clk/idle | heukrim/armed/clp/idle | heukrim/armed/crouch/idle | heukrim/armed/dash/idle | heukrim/armed/down/idle | heukrim/armed/guard/idle | heukrim/armed/hit/idle | heukrim/armed/hk/idle | heukrim/armed/hp/idle | heukrim/armed/idle/idle | heukrim/armed/jk/idle | heukrim/armed/jp/idle | heukrim/armed/jump/idle | heukrim/armed/lk/idle | heukrim/armed/lp/idle | heukrim/armed/ovh/idle | heukrim/armed/roll/idle | heukrim/armed/sp1/idle | heukrim/armed/sp2/idle | heukrim/armed/super/idle | heukrim/armed/throw/idle | heukrim/armed/thrown/idle | heukrim/armed/walk/idle | heukrim/base/sp1/idle,
+heukrimsw.walk_0,hi/sd/heukrimsw_f/walk_0.png,10,41,3,26,42,1,,heukrim,88,504,실측,heukrim/armed/dash/walk | heukrim/armed/guard/walk | heukrim/armed/roll/walk | heukrim/armed/super/walk | heukrim/armed/walk/walk,
+heukrimsw.walk_1,hi/sd/heukrimsw_f/walk_1.png,10,41,3,25,41,0,,heukrim,176,504,실측,heukrim/armed/guard/walk | heukrim/armed/roll/walk | heukrim/armed/walk/walk,
+heukrimsw.walk_2,hi/sd/heukrimsw_f/walk_2.png,9,41,3,24,42,1,,heukrim,264,504,실측,heukrim/armed/guard/walk | heukrim/armed/roll/walk | heukrim/armed/walk/walk,
+heukrimsw.walk_3,hi/sd/heukrimsw_f/walk_3.png,9,41,3,25,42,1,,heukrim,352,504,실측,heukrim/armed/bdash/walk | heukrim/armed/guard/walk | heukrim/armed/roll/walk | heukrim/armed/walk/walk,
+heukrimsw.crouch,hi/sd/heukrimsw_f/crouch.png,8,32,3,30,33,1,,heukrim,0,576,실측,heukrim/armed/cguard/crouch | heukrim/armed/chit/crouch | heukrim/armed/chk/준비 | heukrim/armed/chk/회복 | heukrim/armed/clk/준비 | heukrim/armed/clk/회복 | heukrim/armed/clp/준비 | heukrim/armed/clp/회복 | heukrim/armed/crouch/crouch | heukrim/armed/down/down | heukrim/armed/roll/down | heukrim/armed/sp1/crouch | heukrim/armed/sp2/crouch | heukrim/armed/super/crouch,heukrimsw.chk/pre | heukrimsw.chk/rec | heukrimsw.clk/pre | heukrimsw.clk/rec | heukrimsw.clp/pre | heukrimsw.clp/rec
+heukrimsw.jump,hi/sd/heukrimsw_f/jump.png,8,37,3,28,33,-4,,heukrim,176,576,실측,heukrim/armed/jk/jump | heukrim/armed/jk/준비 | heukrim/armed/jk/회복 | heukrim/armed/jp/jump | heukrim/armed/jp/준비 | heukrim/armed/jp/회복 | heukrim/armed/jump/jump,heukrimsw.jk/pre | heukrimsw.jk/rec | heukrimsw.jp/pre | heukrimsw.jp/rec
+heukrimsw.lp_0,hi/sd/heukrimsw_f/lp_0.png,10,43,3,26,43,0,,heukrim,88,648,실측,heukrim/armed/lp/준비 | heukrim/armed/lp/회복,heukrimsw.lp/pre | heukrimsw.lp/rec
+heukrimsw.lp_1,hi/sd/heukrimsw_f/lp_1.png,10,42,3,33,43,1,heukrimsw.lp_1__fx,heukrim,176,648,실측,heukrim/armed/lp/활성 | heukrim/armed/super/throw,heukrimsw.lp/act
+heukrimsw.hp_0,hi/sd/heukrimsw_f/hp_0.png,10,48,3,26,49,1,,heukrim,352,648,실측,heukrim/armed/hp/준비,heukrimsw.hp/pre
+heukrimsw.hp_1,hi/sd/heukrimsw_f/hp_1.png,10,42,3,34,43,0,heukrimsw.hp_1__fx,heukrim,440,648,실측,heukrim/armed/hp/활성 | heukrim/armed/super/throw,heukrimsw.hp/act
+heukrimsw.lk_0,hi/sd/heukrimsw_f/lk_0.png,9,42,3,28,42,0,,heukrim,0,720,실측,heukrim/armed/lk/준비 | heukrim/armed/lk/회복,heukrimsw.lk/pre | heukrimsw.lk/rec
+heukrimsw.lk_1,hi/sd/heukrimsw_f/lk_1.png,9,42,3,27,42,0,heukrimsw.lk_1__fx,heukrim,88,720,실측,heukrim/armed/lk/활성,heukrimsw.lk/act
+heukrimsw.hk_0,hi/sd/heukrimsw_f/hk_0.png,10,42,3,24,42,0,,heukrim,264,720,실측,heukrim/armed/hk/준비,heukrimsw.hk/pre
+heukrimsw.hk_1,hi/sd/heukrimsw_f/hk_1.png,10,42,3,29,41,0,heukrimsw.hk_1__fx,heukrim,352,720,실측,heukrim/armed/hk/활성,heukrimsw.hk/act
+heukrimsw.clp,hi/sd/heukrimsw_f/clp.png,10,33,3,35,34,1,,heukrim,616,720,실측,heukrim/armed/clp/활성,heukrimsw.clp/act
+heukrimsw.chp_0,hi/sd/heukrimsw_f/chp_0.png,10,32,3,22,32,0,,heukrim,0,792,실측,heukrim/armed/chp/준비 | heukrim/armed/chp/회복,heukrimsw.chp/pre | heukrimsw.chp/rec
+heukrimsw.chp_1,hi/sd/heukrimsw_f/chp_1.png,8,50,3,20,50,0,heukrimsw.chp_1__fx,heukrim,88,792,실측,heukrim/armed/chp/활성 | heukrim/armed/super/throw,heukrimsw.chp/act
+heukrimsw.clk,hi/sd/heukrimsw_f/clk.png,8,32,3,27,32,0,,heukrim,176,792,실측,heukrim/armed/clk/활성,heukrimsw.clk/act
+heukrimsw.chk,hi/sd/heukrimsw_f/chk.png,8,32,3,28,34,1,,heukrim,264,792,실측,heukrim/armed/chk/활성,heukrimsw.chk/act
+heukrimsw.jp,hi/sd/heukrimsw_f/jp.png,9,37,3,27,36,-2,heukrimsw.jp__fx,heukrim,352,792,실측,heukrim/armed/jp/활성,heukrimsw.jp/act
+heukrimsw.jk,hi/sd/heukrimsw_f/jk.png,10,37,3,30,36,-1,,heukrim,440,792,실측,heukrim/armed/jk/활성,heukrimsw.jk/act
+heukrimsw.guard,hi/sd/heukrimsw_f/guard.png,10,41,3,20,43,1,,heukrim,616,504,실측,heukrim/armed/guard/guard,
+heukrimsw.cguard,hi/sd/heukrimsw_f/cguard.png,8,32,3,19,32,0,,heukrim,88,576,실측,heukrim/armed/cguard/guard,
+heukrimsw.hit_0,hi/sd/heukrimsw_f/hit_0.png,12,38,3,19,39,1,,heukrim,528,432,실측,heukrim/armed/hit/hit | heukrim/armed/thrown/thrown,
+heukrimsw.hit_1,hi/sd/heukrimsw_f/hit_1.png,10,39,3,23,39,0,,heukrim,264,576,실측,heukrim/armed/hit/hit,
+heukrimsw.chit,hi/sd/heukrimsw_f/chit.png,8,32,3,24,32,0,,heukrim,352,576,실측,heukrim/armed/chit/hit,
+heukrimsw.down_0,hi/sd/heukrimsw_f/down_0.png,27,41,3,34,41,0,,heukrim,616,432,실측,heukrim/armed/down/down | heukrim/armed/roll/down | heukrim/armed/thrown/down,
+heukrimsw.down_1,hi/sd/heukrimsw_f/down_1.png,33,16,3,52,17,0,,heukrim,0,504,실측,heukrim/armed/down/down | heukrim/armed/roll/down | heukrim/armed/thrown/down,
+heukrimsw.roll_0,hi/sd/heukrimsw_f/roll_0.png,10,38,3,26,38,0,,heukrim,440,576,실측,heukrim/armed/roll/down,
+heukrimsw.roll_1,hi/sd/heukrimsw_f/roll_1.png,26,34,3,33,34,0,,heukrim,528,576,실측,heukrim/armed/roll/down,
+heukrimsw.roll_2,hi/sd/heukrimsw_f/roll_2.png,2,33,3,31,33,0,,heukrim,616,576,실측,heukrim/armed/roll/down,
+heukrimsw.roll_3,hi/sd/heukrimsw_f/roll_3.png,31,33,3,35,35,1,,heukrim,0,648,실측,heukrim/armed/roll/down,
+heukrimsw.throw_0,hi/sd/heukrimsw_f/throw_0.png,10,39,3,36,40,1,,heukrim,0,864,실측,heukrim/armed/throw/throw,heukrimsw.throw/pre | heukrimsw.throw/rec
+heukrimsw.throw_1,hi/sd/heukrimsw_f/throw_1.png,8,50,3,21,51,1,,heukrim,88,864,실측,heukrim/armed/throw/throw,heukrimsw.throw/act
+heukrimsw.dash,hi/sd/heukrimsw_f/dash.png,16,35,3,40,36,1,,heukrim,440,504,실측,heukrim/armed/dash/dash,
+heukrimsw.bdash,hi/sd/heukrimsw_f/bdash.png,10,41,3,25,42,1,,heukrim,528,504,실측,heukrim/armed/bdash/dash,
+heukrimsw.dp_0,hi/sd/heukrimsw_f/dp_0.png,8,36,3,21,37,1,,heukrim,264,936,원본만,,
+heukrimsw.dp_1,hi/sd/heukrimsw_f/dp_1.png,8,30,3,23,31,0,,heukrim,352,936,원본만,,
+heukrimsw.rush_0,hi/sd/heukrimsw_f/rush_0.png,8,49,3,20,49,0,,heukrim,264,864,실측,heukrim/armed/sp2/준비 | heukrim/armed/sp2/회복 | heukrim/armed/super/throw | heukrim/armed/super/준비,heukrimsw.sp2/pre | heukrimsw.sp2/rec | heukrimsw.super/pre | heukrimsw.super/rec
+heukrimsw.rush_1,hi/sd/heukrimsw_f/rush_1.png,10,32,3,23,32,0,,heukrim,352,864,실측,heukrim/armed/sp2/활성,heukrimsw.sp2/act
+heukrimsw.sp_0,hi/sd/heukrimsw_f/sp_0.png,8,47,3,23,48,1,,heukrim,616,936,원본만,,
+heukrimsw.sp_1,hi/sd/heukrimsw_f/sp_1.png,14,36,3,37,36,0,,heukrim,440,864,실측,heukrim/armed/super/throw,heukrimsw.super/act
+heukrimsw.ovh_0,hi/sd/heukrimsw_f/ovh_0.png,8,50,3,21,51,1,,heukrim,528,792,실측,heukrim/armed/ovh/준비 | heukrim/armed/ovh/회복,heukrimsw.ovh/pre | heukrimsw.ovh/rec
+heukrimsw.ovh_1,hi/sd/heukrimsw_f/ovh_1.png,16,36,3,41,36,0,heukrimsw.ovh_1__fx,heukrim,616,792,실측,heukrim/armed/ovh/활성,heukrimsw.ovh/act
+heukrimsw.intro,hi/sd/heukrimsw_f/intro.png,8,44,3,18,44,0,,heukrim,440,936,원본만,,
+heukrimsw.win,hi/sd/heukrimsw_f/win.png,10,39,3,18,39,0,,heukrim,88,1008,원본만,,
+heukrimsw.rush_2,hi/sd/heukrimsw_f/rush_2.png,10,37,3,24,37,0,,heukrim,528,936,원본만,,heukrimsw.sp2/pre
+heukrimsw.sp_a,hi/sd/heukrimsw_f/sp_a.png,10,39,3,25,40,0,,heukrim,0,1008,원본만,,
+heukrimsw.draw_0,hi/sd/heukrimsw_f/draw_0.png,9,42,3,22,42,0,,heukrim,176,864,실측,heukrim/armed/sp1/준비 | heukrim/armed/sp1/활성 | heukrim/armed/sp1/회복,heukrimsw.sp1/act | heukrimsw.sp1/pre | heukrimsw.sp1/rec
+heukrimsw.hp_p,hi/sd/heukrimsw_f/hp_p.png,10,43,3,28,44,0,,heukrim,264,648,실측,heukrim/armed/hp/준비,heukrimsw.hp/pre
+heukrimsw.hp_2,hi/sd/heukrimsw_f/hp_2.png,10,42,3,27,43,1,,heukrim,528,648,실측,heukrim/armed/hp/회복,heukrimsw.hp/rec
+heukrimsw.hp_3,hi/sd/heukrimsw_f/hp_3.png,8,43,3,26,43,0,,heukrim,616,648,실측,heukrim/armed/hp/회복,heukrimsw.hp/rec
+heukrimsw.hk_p,hi/sd/heukrimsw_f/hk_p.png,10,42,3,26,43,1,,heukrim,176,720,실측,heukrim/armed/hk/준비,heukrimsw.hk/pre
+heukrimsw.hk_2,hi/sd/heukrimsw_f/hk_2.png,9,42,3,27,42,0,,heukrim,440,720,실측,heukrim/armed/hk/회복,heukrimsw.hk/rec
+heukrimsw.hk_3,hi/sd/heukrimsw_f/hk_3.png,10,41,3,28,42,0,,heukrim,528,720,실측,heukrim/armed/hk/회복,heukrimsw.hk/rec
+cheolsanrg.idle_0,cheolsanrg.txt#idle_0,13,39,3,31,40,0,,cheolsan,264,720,원본만,,
+cheolsanrg.idle_1,cheolsanrg.txt#idle_1,14,38,3,32,39,0,,cheolsan,352,720,원본만,,
+cheolsanrg.walk_0,cheolsanrg.txt#walk_0,13,39,3,31,40,0,,cheolsan,264,936,원본만,,
+cheolsanrg.walk_1,cheolsanrg.txt#walk_1,12,41,3,30,42,0,,cheolsan,352,936,원본만,,
+cheolsanrg.walk_2,cheolsanrg.txt#walk_2,11,39,3,29,40,0,,cheolsan,440,936,원본만,,
+cheolsanrg.walk_3,cheolsanrg.txt#walk_3,10,41,3,28,42,0,,cheolsan,528,936,원본만,,
+cheolsanrg.crouch,cheolsanrg.txt#crouch,7,34,3,23,35,0,,cheolsan,0,576,원본만,,
+cheolsanrg.jump,cheolsanrg.txt#jump,7,38,3,22,35,-4,,cheolsan,0,792,원본만,,
+cheolsanrg.lp_0,cheolsanrg.txt#lp_0,13,39,3,28,40,0,,cheolsan,264,792,원본만,,
+cheolsanrg.lp_1,cheolsanrg.txt#lp_1,14,38,3,34,39,0,,cheolsan,352,792,원본만,,
+cheolsanrg.hp_0,cheolsanrg.txt#hp_0,13,44,3,22,45,0,,cheolsan,528,648,원본만,,
+cheolsanrg.hp_1,cheolsanrg.txt#hp_1,17,38,3,38,39,0,,cheolsan,616,648,원본만,,
+cheolsanrg.lk_0,cheolsanrg.txt#lk_0,12,40,3,33,41,0,,cheolsan,88,792,원본만,,
+cheolsanrg.lk_1,cheolsanrg.txt#lk_1,12,39,3,35,40,0,,cheolsan,176,792,원본만,,
+cheolsanrg.hk_0,cheolsanrg.txt#hk_0,8,41,3,28,42,0,,cheolsan,88,648,원본만,,
+cheolsanrg.hk_1,cheolsanrg.txt#hk_1,10,41,3,31,42,0,,cheolsan,176,648,원본만,,
+cheolsanrg.clp,cheolsanrg.txt#clp,7,34,3,27,35,0,,cheolsan,616,504,원본만,,
+cheolsanrg.chp_0,cheolsanrg.txt#chp_0,7,33,3,20,34,0,,cheolsan,352,504,원본만,,
+cheolsanrg.chp_1,cheolsanrg.txt#chp_1,10,43,3,22,44,0,,cheolsan,440,504,원본만,,
+cheolsanrg.clk,cheolsanrg.txt#clk,7,31,3,27,33,1,,cheolsan,528,504,원본만,,
+cheolsanrg.chk,cheolsanrg.txt#chk,7,25,3,27,27,1,,cheolsan,264,504,원본만,,
+cheolsanrg.jp,cheolsanrg.txt#jp,7,38,3,23,35,-4,,cheolsan,616,720,원본만,,
+cheolsanrg.jk,cheolsanrg.txt#jk,10,38,3,30,33,-6,,cheolsan,528,720,원본만,,
+cheolsanrg.guard,cheolsanrg.txt#guard,12,41,3,22,42,0,,cheolsan,528,576,원본만,,
+cheolsanrg.cguard,cheolsanrg.txt#cguard,7,34,3,21,35,0,,cheolsan,88,504,원본만,,
+cheolsanrg.hit_0,cheolsanrg.txt#hit_0,14,39,3,21,40,0,,cheolsan,616,576,원본만,,
+cheolsanrg.hit_1,cheolsanrg.txt#hit_1,12,40,3,20,41,0,,cheolsan,0,648,원본만,,
+cheolsanrg.chit,cheolsanrg.txt#chit,10,34,3,23,35,0,,cheolsan,176,504,원본만,,
+cheolsanrg.down_0,cheolsanrg.txt#down_0,19,37,3,40,36,-2,,cheolsan,176,576,원본만,,
+cheolsanrg.down_1,cheolsanrg.txt#down_1,27,16,3,47,16,-1,,cheolsan,264,576,원본만,,
+cheolsanrg.roll_0,cheolsanrg.txt#roll_0,7,24,3,29,24,-1,,cheolsan,616,792,원본만,,
+cheolsanrg.roll_1,cheolsanrg.txt#roll_1,8,25,3,24,25,-1,,cheolsan,0,864,원본만,,
+cheolsanrg.roll_2,cheolsanrg.txt#roll_2,22,24,3,29,24,-1,,cheolsan,88,864,원본만,,
+cheolsanrg.roll_3,cheolsanrg.txt#roll_3,16,29,3,24,29,-1,,cheolsan,176,864,원본만,,
+cheolsanrg.throw_0,cheolsanrg.txt#throw_0,11,40,3,30,41,0,,cheolsan,88,936,원본만,,
+cheolsanrg.throw_1,cheolsanrg.txt#throw_1,14,45,3,21,46,0,,cheolsan,176,936,원본만,,
+cheolsanrg.dash,cheolsanrg.txt#dash,18,35,3,38,36,0,,cheolsan,88,576,원본만,,
+cheolsanrg.bdash,cheolsanrg.txt#bdash,11,38,3,22,40,1,,cheolsan,0,504,원본만,,
+cheolsanrg.dp_0,cheolsanrg.txt#dp_0,7,33,3,21,34,0,,cheolsan,352,576,원본만,,
+cheolsanrg.dp_1,cheolsanrg.txt#dp_1,11,44,3,24,47,2,,cheolsan,440,576,원본만,,
+cheolsanrg.rush_0,cheolsanrg.txt#rush_0,13,40,3,22,41,0,,cheolsan,264,864,원본만,,
+cheolsanrg.rush_1,cheolsanrg.txt#rush_1,18,33,3,40,34,0,,cheolsan,352,864,원본만,,
+cheolsanrg.sp_0,cheolsanrg.txt#sp_0,11,40,3,28,41,0,,cheolsan,616,864,원본만,,
+cheolsanrg.sp_1,cheolsanrg.txt#sp_1,16,37,3,38,38,0,,cheolsan,0,936,원본만,,
+cheolsanrg.ovh_0,cheolsanrg.txt#ovh_0,12,45,3,21,46,0,,cheolsan,440,792,원본만,,
+cheolsanrg.ovh_1,cheolsanrg.txt#ovh_1,17,40,3,37,41,0,,cheolsan,528,792,원본만,,
+cheolsanrg.intro,cheolsanrg.txt#intro,11,40,3,24,41,0,,cheolsan,440,720,원본만,,
+cheolsanrg.win,cheolsanrg.txt#win,13,39,3,24,40,0,,cheolsan,616,936,원본만,,
+cheolsanrg.rush_2,cheolsanrg.txt#rush_2,12,35,3,33,36,0,,cheolsan,440,864,원본만,,
+cheolsanrg.rush_3,cheolsanrg.txt#rush_3,11,37,3,31,38,0,,cheolsan,528,864,원본만,,
+cheolsanrg.hp_p,cheolsanrg.txt#hp_p,13,40,3,27,41,0,,cheolsan,176,720,원본만,,
+cheolsanrg.hp_2,cheolsanrg.txt#hp_2,16,36,3,37,37,0,,cheolsan,0,720,원본만,,
+cheolsanrg.hp_3,cheolsanrg.txt#hp_3,14,38,3,34,39,0,,cheolsan,88,720,원본만,,
+cheolsanrg.hk_p,cheolsanrg.txt#hk_p,11,40,3,32,41,0,,cheolsan,440,648,원본만,,
+cheolsanrg.hk_2,cheolsanrg.txt#hk_2,13,41,3,33,42,0,,cheolsan,264,648,원본만,,
+cheolsanrg.hk_3,cheolsanrg.txt#hk_3,15,40,3,32,41,0,,cheolsan,352,648,원본만,,
+hongryeon.idle_0,hi/sd/hongryeon_f/idle_0.png,9,39,3,22,39,0,,hongryeon,176,0,실측,hongryeon/base/bdash/idle | hongryeon/base/cguard/idle | hongryeon/base/chit/idle | hongryeon/base/chk/idle | hongryeon/base/chp/idle | hongryeon/base/clk/idle | hongryeon/base/clp/idle | hongryeon/base/crouch/idle | hongryeon/base/dash/idle | hongryeon/base/down/idle | hongryeon/base/guard/idle | hongryeon/base/hit/idle | hongryeon/base/hk/idle | hongryeon/base/hp/idle | hongryeon/base/idle/idle | hongryeon/base/intro/idle | hongryeon/base/jk/idle | hongryeon/base/jp/idle | hongryeon/base/jump/idle | hongryeon/base/lk/idle | hongryeon/base/lp/idle | hongryeon/base/ovh/idle | hongryeon/base/roll/idle | hongryeon/base/sp1/idle | hongryeon/base/sp2/idle | hongryeon/base/super/idle | hongryeon/base/throw/idle | hongryeon/base/thrown/idle | hongryeon/base/walk/idle | hongryeon/base/win/idle,hongryeon.hp/rec
+hongryeon.idle_1,hi/sd/hongryeon_f/idle_1.png,9,39,3,22,39,0,,hongryeon,88,0,실측,hongryeon/base/bdash/idle | hongryeon/base/chk/idle | hongryeon/base/chp/idle | hongryeon/base/clk/idle | hongryeon/base/clp/idle | hongryeon/base/dash/idle | hongryeon/base/down/idle | hongryeon/base/hit/idle | hongryeon/base/hk/idle | hongryeon/base/hk/회복 | hongryeon/base/hp/idle | hongryeon/base/idle/idle | hongryeon/base/intro/idle | hongryeon/base/jk/idle | hongryeon/base/jp/idle | hongryeon/base/jump/idle | hongryeon/base/lk/idle | hongryeon/base/lp/idle | hongryeon/base/ovh/idle | hongryeon/base/sp1/idle | hongryeon/base/super/idle | hongryeon/base/throw/idle | hongryeon/base/win/idle,hongryeon.hk/rec
+hongryeon.walk_0,hi/sd/hongryeon_f/walk_0.png,11,39,3,23,39,0,,hongryeon,88,72,실측,hongryeon/base/dash/walk | hongryeon/base/guard/walk | hongryeon/base/roll/walk | hongryeon/base/sp2/walk | hongryeon/base/super/walk | hongryeon/base/walk/walk,
+hongryeon.walk_1,hi/sd/hongryeon_f/walk_1.png,12,39,3,23,39,0,,hongryeon,176,72,실측,hongryeon/base/guard/walk | hongryeon/base/roll/walk | hongryeon/base/walk/walk,
+hongryeon.walk_2,hi/sd/hongryeon_f/walk_2.png,10,39,3,22,39,0,,hongryeon,264,72,실측,hongryeon/base/guard/walk | hongryeon/base/roll/walk | hongryeon/base/walk/walk,
+hongryeon.walk_3,hi/sd/hongryeon_f/walk_3.png,10,39,3,23,40,0,,hongryeon,352,72,실측,hongryeon/base/bdash/walk | hongryeon/base/guard/walk | hongryeon/base/roll/walk | hongryeon/base/walk/walk,
+hongryeon.crouch,hi/sd/hongryeon_f/crouch.png,6,31,3,24,32,0,,hongryeon,0,144,실측,hongryeon/base/cguard/crouch | hongryeon/base/chit/crouch | hongryeon/base/chk/준비 | hongryeon/base/chk/회복 | hongryeon/base/clk/준비 | hongryeon/base/clk/회복 | hongryeon/base/clp/준비 | hongryeon/base/clp/회복 | hongryeon/base/crouch/crouch | hongryeon/base/down/down | hongryeon/base/roll/down | hongryeon/base/sp1/crouch | hongryeon/base/sp2/crouch | hongryeon/base/sp2/land | hongryeon/base/super/crouch,hongryeon.chk/pre | hongryeon.chk/rec | hongryeon.clk/pre | hongryeon.clk/rec | hongryeon.clp/pre | hongryeon.clp/rec
+hongryeon.jump,hi/sd/hongryeon_f/jump.png,7,36,3,23,32,-5,,hongryeon,176,144,실측,hongryeon/base/jk/jump | hongryeon/base/jk/준비 | hongryeon/base/jk/회복 | hongryeon/base/jp/jump | hongryeon/base/jp/준비 | hongryeon/base/jp/회복 | hongryeon/base/jump/jump,hongryeon.jk/pre | hongryeon.jk/rec | hongryeon.jp/pre | hongryeon.jp/rec
+hongryeon.lp_0,hi/sd/hongryeon_f/lp_0.png,9,39,3,22,39,0,,hongryeon,88,216,실측,hongryeon/base/lp/준비 | hongryeon/base/lp/회복,hongryeon.lp/pre | hongryeon.lp/rec
+hongryeon.lp_1,hi/sd/hongryeon_f/lp_1.png,11,39,3,28,39,0,hongryeon.lp_1__fx,hongryeon,176,216,실측,hongryeon/base/lp/활성,hongryeon.lp/act
+hongryeon.hp_0,hi/sd/hongryeon_f/hp_0.png,11,38,3,23,38,0,,hongryeon,264,216,실측,hongryeon/base/hp/준비,hongryeon.hp/pre
+hongryeon.hp_1,hi/sd/hongryeon_f/hp_1.png,15,34,3,37,35,0,hongryeon.hp_1__fx,hongryeon,440,216,실측,hongryeon/base/hp/활성,hongryeon.hp/act
+hongryeon.lk_0,hi/sd/hongryeon_f/lk_0.png,9,39,3,22,40,0,,hongryeon,0,288,실측,hongryeon/base/lk/준비 | hongryeon/base/lk/회복,hongryeon.lk/pre | hongryeon.lk/rec
+hongryeon.lk_1,hi/sd/hongryeon_f/lk_1.png,9,39,3,26,39,0,hongryeon.lk_1__fx,hongryeon,88,288,실측,hongryeon/base/lk/활성,hongryeon.lk/act
+hongryeon.hk_0,hi/sd/hongryeon_f/hk_0.png,9,42,3,26,42,0,,hongryeon,176,288,실측,hongryeon/base/hk/준비,hongryeon.hk/pre
+hongryeon.hk_1,hi/sd/hongryeon_f/hk_1.png,6,45,3,30,45,0,hongryeon.hk_1__fx,hongryeon,352,288,실측,hongryeon/base/hk/활성,hongryeon.hk/act
+hongryeon.clp,hi/sd/hongryeon_f/clp.png,8,31,3,27,32,0,,hongryeon,528,288,실측,hongryeon/base/clp/활성,hongryeon.clp/act
+hongryeon.chp_0,hi/sd/hongryeon_f/chp_0.png,8,31,3,23,32,0,,hongryeon,616,288,실측,hongryeon/base/chp/준비 | hongryeon/base/chp/회복,hongryeon.chp/pre | hongryeon.chp/rec
+hongryeon.chp_1,hi/sd/hongryeon_f/chp_1.png,9,41,3,22,41,0,,hongryeon,0,360,실측,hongryeon/base/chp/활성,hongryeon.chp/act
+hongryeon.clk,hi/sd/hongryeon_f/clk.png,7,31,3,26,32,0,,hongryeon,88,360,실측,hongryeon/base/clk/활성,hongryeon.clk/act
+hongryeon.chk,hi/sd/hongryeon_f/chk.png,8,24,3,27,24,0,,hongryeon,176,360,실측,hongryeon/base/chk/활성,hongryeon.chk/act
+hongryeon.jp,hi/sd/hongryeon_f/jp.png,7,36,3,23,33,-4,,hongryeon,264,360,실측,hongryeon/base/jp/활성,hongryeon.jp/act
+hongryeon.jk,hi/sd/hongryeon_f/jk.png,7,35,3,27,31,-5,,hongryeon,352,360,실측,hongryeon/base/jk/활성,hongryeon.jk/act
+hongryeon.guard,hi/sd/hongryeon_f/guard.png,9,38,3,23,38,0,,hongryeon,616,72,실측,hongryeon/base/guard/guard,
+hongryeon.cguard,hi/sd/hongryeon_f/cguard.png,7,31,3,22,31,0,,hongryeon,88,144,실측,hongryeon/base/cguard/guard,
+hongryeon.hit_0,hi/sd/hongryeon_f/hit_0.png,13,36,3,24,36,0,,hongryeon,528,0,실측,hongryeon/base/hit/hit | hongryeon/base/thrown/thrown,
+hongryeon.hit_1,hi/sd/hongryeon_f/hit_1.png,10,36,3,23,37,0,,hongryeon,264,144,실측,hongryeon/base/hit/hit,
+hongryeon.chit,hi/sd/hongryeon_f/chit.png,9,30,3,21,32,1,,hongryeon,352,144,실측,hongryeon/base/chit/hit,
+hongryeon.down_0,hi/sd/hongryeon_f/down_0.png,25,31,3,30,31,0,,hongryeon,616,0,실측,hongryeon/base/down/down | hongryeon/base/roll/down | hongryeon/base/thrown/down,
+hongryeon.down_1,hi/sd/hongryeon_f/down_1.png,21,13,3,41,15,1,,hongryeon,0,72,실측,hongryeon/base/down/down | hongryeon/base/roll/down | hongryeon/base/thrown/down,
+hongryeon.roll_0,hi/sd/hongryeon_f/roll_0.png,7,29,3,29,29,0,,hongryeon,440,144,실측,hongryeon/base/roll/down,
+hongryeon.roll_1,hi/sd/hongryeon_f/roll_1.png,20,24,3,28,24,0,,hongryeon,528,144,실측,hongryeon/base/roll/down,
+hongryeon.roll_2,hi/sd/hongryeon_f/roll_2.png,12,28,3,26,28,0,,hongryeon,616,144,실측,hongryeon/base/roll/down,
+hongryeon.roll_3,hi/sd/hongryeon_f/roll_3.png,23,26,3,30,26,0,,hongryeon,0,216,실측,hongryeon/base/roll/down,
+hongryeon.throw_0,hi/sd/hongryeon_f/throw_0.png,9,33,3,27,34,0,,hongryeon,264,0,실측,hongryeon/base/throw/throw | hongryeon/base/win/throw,hongryeon.throw/pre | hongryeon.throw/rec
+hongryeon.throw_1,hi/sd/hongryeon_f/throw_1.png,10,39,3,21,39,0,,hongryeon,352,0,실측,hongryeon/base/throw/throw | hongryeon/base/win/throw,hongryeon.throw/act
+hongryeon.dash,hi/sd/hongryeon_f/dash.png,16,35,3,34,35,0,,hongryeon,440,72,실측,hongryeon/base/dash/dash,
+hongryeon.bdash,hi/sd/hongryeon_f/bdash.png,12,37,3,24,38,0,,hongryeon,528,72,실측,hongryeon/base/bdash/dash,
+hongryeon.dp_0,hi/sd/hongryeon_f/dp_0.png,9,34,3,28,35,0,,hongryeon,264,432,실측,hongryeon/base/sp2/준비,hongryeon.sp2/pre | hongryeon.sp2/rec
+hongryeon.dp_1,hi/sd/hongryeon_f/dp_1.png,12,41,3,31,42,0,,hongryeon,352,432,실측,hongryeon/base/sp2/활성 | hongryeon/base/sp2/회복,hongryeon.sp2/act
+hongryeon.rush_0,hi/sd/hongryeon_f/rush_0.png,10,38,3,23,39,0,,hongryeon,176,432,실측,hongryeon/base/sp1/회복,hongryeon.sp1/rec
+hongryeon.rush_1,hi/sd/hongryeon_f/rush_1.png,16,36,3,35,36,0,,hongryeon,264,504,원본만,,
+hongryeon.sp_0,hi/sd/hongryeon_f/sp_0.png,11,39,3,24,39,0,,hongryeon,616,360,실측,hongryeon/base/sp1/준비 | hongryeon/base/super/회복,hongryeon.sp1/pre | hongryeon.super/rec
+hongryeon.sp_1,hi/sd/hongryeon_f/sp_1.png,15,36,3,37,36,0,,hongryeon,0,432,실측,hongryeon/base/sp1/활성 | hongryeon/base/super/활성,hongryeon.sp1/act | hongryeon.super/act
+hongryeon.ovh_0,hi/sd/hongryeon_f/ovh_0.png,8,39,3,23,39,0,,hongryeon,440,360,실측,hongryeon/base/ovh/준비 | hongryeon/base/ovh/회복,hongryeon.ovh/pre | hongryeon.ovh/rec
+hongryeon.ovh_1,hi/sd/hongryeon_f/ovh_1.png,17,31,3,33,32,0,hongryeon.ovh_1__fx,hongryeon,528,360,실측,hongryeon/base/ovh/활성,hongryeon.ovh/act
+hongryeon.intro,hi/sd/hongryeon_f/intro.png,16,38,3,34,38,0,,hongryeon,0,0,실측,hongryeon/base/intro/idle,
+hongryeon.win,hi/sd/hongryeon_f/win.png,10,38,3,23,38,0,,hongryeon,440,0,실측,hongryeon/base/win/idle,
+hongryeon.hp_a,hi/sd/hongryeon_f/hp_a.png,9,39,3,20,39,0,,hongryeon,352,216,실측,hongryeon/base/hp/준비,hongryeon.hp/pre
+hongryeon.hp_k,hi/sd/hongryeon_f/hp_k.png,8,43,3,27,43,0,hongryeon.hp_k__fx,hongryeon,528,216,실측,hongryeon/base/hp/활성 | hongryeon/base/hp/회복,hongryeon.hp/act | hongryeon.hp/rec
+hongryeon.hp_r,hi/sd/hongryeon_f/hp_r.png,9,39,3,22,39,0,,hongryeon,616,216,실측,hongryeon/base/hp/회복,hongryeon.hp/rec
+hongryeon.hk_t,hi/sd/hongryeon_f/hk_t.png,13,39,3,34,39,0,,hongryeon,264,288,실측,hongryeon/base/hk/준비,hongryeon.hk/pre
+hongryeon.hk_r,hi/sd/hongryeon_f/hk_r.png,9,40,3,22,39,-1,,hongryeon,440,288,실측,hongryeon/base/hk/회복,hongryeon.hk/rec
+hongryeon.dp_2,hi/sd/hongryeon_f/dp_2.png,13,36,3,33,38,1,,hongryeon,440,432,실측,hongryeon/base/sp2/활성 | hongryeon/base/sp2/회복,hongryeon.sp2/act
+hongryeon.dp_3,hi/sd/hongryeon_f/dp_3.png,10,41,3,33,41,-1,,hongryeon,528,432,실측,hongryeon/base/sp2/활성 | hongryeon/base/sp2/회복,hongryeon.sp2/act
+hongryeon.dp_4,hi/sd/hongryeon_f/dp_4.png,6,40,3,23,40,0,,hongryeon,616,432,실측,hongryeon/base/sp2/회복,hongryeon.sp2/act
+hongryeon.dp_5,hi/sd/hongryeon_f/dp_5.png,8,35,3,23,35,0,,hongryeon,0,504,실측,hongryeon/base/sp2/회복,hongryeon.sp2/act
+hongryeon.sp_2,hi/sd/hongryeon_f/sp_2.png,8,40,3,24,40,0,,hongryeon,88,432,실측,hongryeon/base/sp1/회복,hongryeon.sp1/rec
+hongryeon.su_0,hi/sd/hongryeon_f/su_0.png,8,45,3,21,46,1,,hongryeon,88,504,실측,hongryeon/base/super/준비,hongryeon.super/pre
+hongryeon.su_1,hi/sd/hongryeon_f/su_1.png,11,45,3,23,46,0,,hongryeon,176,504,실측,hongryeon/base/super/준비,hongryeon.super/pre
+cheonma.idle_0,hi/sd/cheonma_f/idle_0.png,11,41,3,21,41,0,,cheonma,176,0,실측,cheonma/armed/sp2/idle | cheonma/awakened/lp/idle | cheonma/base/bdash/idle | cheonma/base/cguard/idle | cheonma/base/chit/idle | cheonma/base/chk/idle | cheonma/base/chp/idle | cheonma/base/clk/idle | cheonma/base/clp/idle | cheonma/base/crouch/idle | cheonma/base/dash/idle | cheonma/base/down/idle | cheonma/base/guard/idle | cheonma/base/hit/idle | cheonma/base/hk/idle | cheonma/base/hp/idle | cheonma/base/idle/idle | cheonma/base/intro/idle | cheonma/base/jk/idle | cheonma/base/jp/idle | cheonma/base/jump/idle | cheonma/base/lk/idle | cheonma/base/lp/idle | cheonma/base/ovh/idle | cheonma/base/roll/idle | cheonma/base/sp1/idle | cheonma/base/sp2/idle | cheonma/base/super/idle | cheonma/base/throw/idle | cheonma/base/thrown/idle | cheonma/base/walk/idle | cheonma/base/win/idle,
+cheonma.idle_1,hi/sd/cheonma_f/idle_1.png,11,41,3,21,40,0,,cheonma,88,0,실측,cheonma/armed/sp2/idle | cheonma/awakened/lp/idle | cheonma/base/bdash/idle | cheonma/base/chk/idle | cheonma/base/chp/idle | cheonma/base/clk/idle | cheonma/base/clp/idle | cheonma/base/dash/idle | cheonma/base/down/idle | cheonma/base/hit/idle | cheonma/base/hk/idle | cheonma/base/hp/idle | cheonma/base/idle/idle | cheonma/base/intro/idle | cheonma/base/jk/idle | cheonma/base/jp/idle | cheonma/base/jump/idle | cheonma/base/lk/idle | cheonma/base/lp/idle | cheonma/base/ovh/idle | cheonma/base/sp1/idle | cheonma/base/throw/idle | cheonma/base/win/idle,
+cheonma.walk_0,hi/sd/cheonma_f/walk_0.png,12,41,3,19,41,0,,cheonma,88,72,실측,cheonma/base/dash/walk | cheonma/base/guard/walk | cheonma/base/roll/walk | cheonma/base/sp2/walk | cheonma/base/super/walk | cheonma/base/walk/walk,
+cheonma.walk_1,hi/sd/cheonma_f/walk_1.png,12,41,3,17,41,0,,cheonma,176,72,실측,cheonma/base/guard/walk | cheonma/base/roll/walk | cheonma/base/walk/walk,
+cheonma.walk_2,hi/sd/cheonma_f/walk_2.png,13,41,3,20,41,0,,cheonma,264,72,실측,cheonma/base/guard/walk | cheonma/base/roll/walk | cheonma/base/walk/walk,
+cheonma.walk_3,hi/sd/cheonma_f/walk_3.png,11,41,3,19,41,0,,cheonma,352,72,실측,cheonma/base/bdash/walk | cheonma/base/guard/walk | cheonma/base/roll/walk | cheonma/base/walk/walk,
+cheonma.crouch,hi/sd/cheonma_f/crouch.png,11,31,3,20,32,0,,cheonma,0,144,실측,cheonma/base/cguard/crouch | cheonma/base/chit/crouch | cheonma/base/chk/준비 | cheonma/base/chk/회복 | cheonma/base/clk/준비 | cheonma/base/clk/회복 | cheonma/base/clp/준비 | cheonma/base/clp/회복 | cheonma/base/crouch/crouch | cheonma/base/down/down | cheonma/base/roll/down | cheonma/base/sp1/crouch | cheonma/base/sp2/crouch | cheonma/base/super/crouch,cheonma.chk/pre | cheonma.chk/rec | cheonma.clk/pre | cheonma.clk/rec | cheonma.clp/pre | cheonma.clp/rec
+cheonma.jump,hi/sd/cheonma_f/jump.png,10,39,3,19,34,-5,,cheonma,176,144,실측,cheonma/base/jk/jump | cheonma/base/jk/준비 | cheonma/base/jk/회복 | cheonma/base/jp/jump | cheonma/base/jp/준비 | cheonma/base/jp/회복 | cheonma/base/jump/jump,cheonma.jk/pre | cheonma.jk/rec | cheonma.jp/pre | cheonma.jp/rec
+cheonma.lp_0,hi/sd/cheonma_f/lp_0.png,11,41,3,19,41,0,,cheonma,88,216,실측,cheonma/awakened/lp/준비 | cheonma/awakened/lp/회복 | cheonma/base/lp/준비 | cheonma/base/lp/회복,cheonma.lp/pre | cheonma.lp/rec
+cheonma.lp_1,hi/sd/cheonma_f/lp_1.png,11,40,3,26,40,0,cheonma.lp_1__fx,cheonma,176,216,실측,cheonma/awakened/lp/활성 | cheonma/base/lp/활성,cheonma.lp/act
+cheonma.hp_0,hi/sd/cheonma_f/hp_0.png,12,41,3,22,41,0,,cheonma,352,216,실측,cheonma/base/hp/준비,cheonma.hp/pre
+cheonma.hp_1,hi/sd/cheonma_f/hp_1.png,14,39,3,28,39,0,cheonma.hp_1__fx,cheonma,440,216,실측,cheonma/base/hp/활성,cheonma.hp/act
+cheonma.lk_0,hi/sd/cheonma_f/lk_0.png,13,39,3,22,39,0,,cheonma,0,288,실측,cheonma/base/lk/준비 | cheonma/base/lk/회복,cheonma.lk/pre | cheonma.lk/rec
+cheonma.lk_1,hi/sd/cheonma_f/lk_1.png,10,39,3,27,40,0,cheonma.lk_1__fx,cheonma,88,288,실측,cheonma/base/lk/활성,cheonma.lk/act
+cheonma.hk_0,hi/sd/cheonma_f/hk_0.png,12,39,3,22,39,0,,cheonma,264,288,실측,cheonma/base/hk/준비,cheonma.hk/pre
+cheonma.hk_1,hi/sd/cheonma_f/hk_1.png,11,38,3,29,39,0,cheonma.hk_1__fx,cheonma,352,288,실측,cheonma/base/hk/활성,cheonma.hk/act
+cheonma.clp,hi/sd/cheonma_f/clp.png,11,31,3,23,31,0,,cheonma,616,288,실측,cheonma/base/clp/활성,cheonma.clp/act
+cheonma.chp_0,hi/sd/cheonma_f/chp_0.png,12,30,3,18,30,0,,cheonma,0,360,실측,cheonma/base/chp/준비 | cheonma/base/chp/회복,cheonma.chp/pre | cheonma.chp/rec
+cheonma.chp_1,hi/sd/cheonma_f/chp_1.png,11,36,3,19,36,0,,cheonma,88,360,실측,cheonma/base/chp/활성,cheonma.chp/act
+cheonma.clk,hi/sd/cheonma_f/clk.png,10,30,3,24,30,0,,cheonma,176,360,실측,cheonma/base/clk/활성,cheonma.clk/act
+cheonma.chk,hi/sd/cheonma_f/chk.png,11,26,3,24,26,0,,cheonma,264,360,실측,cheonma/base/chk/활성,cheonma.chk/act
+cheonma.jp,hi/sd/cheonma_f/jp.png,10,39,3,24,34,-5,,cheonma,352,360,실측,cheonma/base/jp/활성,cheonma.jp/act
+cheonma.jk,hi/sd/cheonma_f/jk.png,9,39,3,27,36,-3,,cheonma,440,360,실측,cheonma/base/jk/활성,cheonma.jk/act
+cheonma.guard,hi/sd/cheonma_f/guard.png,12,39,3,19,39,0,,cheonma,616,72,실측,cheonma/base/guard/guard,
+cheonma.cguard,hi/sd/cheonma_f/cguard.png,12,33,3,22,33,0,,cheonma,88,144,실측,cheonma/base/cguard/guard,
+cheonma.hit_0,hi/sd/cheonma_f/hit_0.png,13,39,3,24,39,0,,cheonma,528,0,실측,cheonma/base/hit/hit | cheonma/base/thrown/thrown,
+cheonma.hit_1,hi/sd/cheonma_f/hit_1.png,13,41,3,23,41,0,,cheonma,264,144,실측,cheonma/base/hit/hit,
+cheonma.chit,hi/sd/cheonma_f/chit.png,12,33,3,22,33,0,,cheonma,352,144,실측,cheonma/base/chit/hit,
+cheonma.down_0,hi/sd/cheonma_f/down_0.png,25,28,3,32,28,0,,cheonma,616,0,실측,cheonma/base/down/down | cheonma/base/roll/down | cheonma/base/thrown/down,
+cheonma.down_1,hi/sd/cheonma_f/down_1.png,17,13,3,34,13,0,,cheonma,0,72,실측,cheonma/base/down/down | cheonma/base/roll/down | cheonma/base/thrown/down,
+cheonma.roll_0,hi/sd/cheonma_f/roll_0.png,11,29,3,23,29,0,,cheonma,440,144,실측,cheonma/base/roll/down,
+cheonma.roll_1,hi/sd/cheonma_f/roll_1.png,13,24,3,25,25,1,,cheonma,528,144,실측,cheonma/base/roll/down,
+cheonma.roll_2,hi/sd/cheonma_f/roll_2.png,9,26,3,25,26,0,,cheonma,616,144,실측,cheonma/base/roll/down,
+cheonma.roll_3,hi/sd/cheonma_f/roll_3.png,12,27,3,23,27,0,,cheonma,0,216,실측,cheonma/base/roll/down,
+cheonma.throw_0,hi/sd/cheonma_f/throw_0.png,11,35,3,24,36,0,,cheonma,264,0,실측,cheonma/base/throw/throw | cheonma/base/win/throw,cheonma.throw/pre | cheonma.throw/rec
+cheonma.throw_1,hi/sd/cheonma_f/throw_1.png,16,35,3,31,35,0,,cheonma,352,0,실측,cheonma/base/throw/throw | cheonma/base/win/throw,cheonma.throw/act
+cheonma.dash,hi/sd/cheonma_f/dash.png,17,37,3,29,37,0,,cheonma,440,72,실측,cheonma/base/dash/dash,
+cheonma.bdash,hi/sd/cheonma_f/bdash.png,10,37,3,32,37,0,,cheonma,528,72,실측,cheonma/base/bdash/dash,
+cheonma.dp_0,cheonma.txt#dp_0,12,36,3,25,37,0,,cheonma,528,864,원본만,,
+cheonma.dp_1,cheonma.txt#dp_1,12,42,3,24,44,1,,cheonma,616,864,원본만,,
+cheonma.rush_0,cheonma.txt#rush_0,12,35,3,28,36,0,,cheonma,0,936,원본만,,
+cheonma.rush_1,cheonma.txt#rush_1,12,43,3,20,44,0,,cheonma,88,936,원본만,,
+cheonma.sp_0,cheonma.txt#sp_0,12,44,3,25,45,0,,cheonma,264,936,원본만,,
+cheonma.sp_1,cheonma.txt#sp_1,14,41,3,33,42,0,,cheonma,0,504,실측,cheonma/base/super/활성,cheonma.super/act
+cheonma.ovh_0,hi/sd/cheonma_f/ovh_0.png,11,38,3,21,38,0,,cheonma,528,360,실측,cheonma/base/ovh/준비 | cheonma/base/ovh/회복,cheonma.ovh/pre | cheonma.ovh/rec
+cheonma.ovh_1,hi/sd/cheonma_f/ovh_1.png,13,30,3,28,30,0,cheonma.ovh_1__fx,cheonma,616,360,실측,cheonma/base/ovh/활성,cheonma.ovh/act
+cheonma.intro,hi/sd/cheonma_f/intro.png,11,39,3,19,39,0,,cheonma,0,0,실측,cheonma/base/intro/idle,
+cheonma.win,hi/sd/cheonma_f/win.png,14,39,3,24,39,0,,cheonma,440,0,실측,cheonma/base/win/idle,
+cheonma.rush_2,cheonma.txt#rush_2,12,33,3,30,34,0,,cheonma,176,936,원본만,,
+cheonma.sp_a,cheonma.txt#sp_a,12,44,3,22,45,0,,cheonma,352,936,원본만,,cheonma.super/rec
+cheonma.draw_0,hi/sd/cheonma_f/draw_0.png,11,40,3,21,40,0,,cheonma,176,432,실측,cheonma/base/sp2/준비 | cheonma/base/sp2/활성 | cheonma/base/sp2/회복 | cheonma/base/super/준비,cheonma.sp2/act | cheonma.sp2/pre | cheonma.sp2/rec | cheonma.super/pre
+cheonma.palm_0,hi/sd/cheonma_f/palm_0.png,11,41,3,18,41,0,,cheonma,0,432,실측,cheonma/base/sp1/준비,cheonma.sp1/pre
+cheonma.palm_1,hi/sd/cheonma_f/palm_1.png,14,40,3,30,40,0,cheonma.palm_1__fx,cheonma,88,432,실측,cheonma/base/sp1/활성 | cheonma/base/sp1/회복,cheonma.sp1/act | cheonma.sp1/rec
+cheonma.hp_p,hi/sd/cheonma_f/hp_p.png,11,41,3,22,41,0,,cheonma,264,216,실측,cheonma/base/hp/준비,cheonma.hp/pre
+cheonma.hp_2,hi/sd/cheonma_f/hp_2.png,11,40,3,20,40,0,,cheonma,528,216,실측,cheonma/base/hp/회복,cheonma.hp/rec
+cheonma.hp_3,hi/sd/cheonma_f/hp_3.png,10,40,3,20,40,0,,cheonma,616,216,실측,cheonma/base/hp/회복 | cheonma/base/sp1/회복,cheonma.hp/rec | cheonma.sp1/rec
+cheonma.hk_p,hi/sd/cheonma_f/hk_p.png,10,39,3,20,39,0,,cheonma,176,288,실측,cheonma/base/hk/준비,cheonma.hk/pre
+cheonma.hk_2,hi/sd/cheonma_f/hk_2.png,12,39,3,28,39,0,,cheonma,440,288,실측,cheonma/base/hk/회복,cheonma.hk/rec
+cheonma.hk_3,hi/sd/cheonma_f/hk_3.png,11,39,3,24,39,0,,cheonma,528,288,실측,cheonma/base/hk/회복,cheonma.hk/rec
+cheonmasw.idle_0,hi/sd/cheonmasw_f/idle_0.png,11,42,3,29,43,0,cheonmasw.idle_0__fx,cheonma,264,432,실측,cheonma/armed/bdash/idle | cheonma/armed/chk/idle | cheonma/armed/chp/idle | cheonma/armed/clk/idle | cheonma/armed/clp/idle | cheonma/armed/dash/idle | cheonma/armed/down/idle | cheonma/armed/hit/idle | cheonma/armed/hk/idle | cheonma/armed/hp/idle | cheonma/armed/idle/idle | cheonma/armed/jk/idle | cheonma/armed/jp/idle | cheonma/armed/jump/idle | cheonma/armed/lk/idle | cheonma/armed/lp/idle | cheonma/armed/ovh/idle | cheonma/armed/roll/idle | cheonma/armed/sp1/idle | cheonma/armed/super/idle | cheonma/armed/throw/idle | cheonma/base/sp2/idle | cheonma/base/super/idle,
+cheonmasw.idle_1,hi/sd/cheonmasw_f/idle_1.png,11,42,3,29,43,0,cheonmasw.idle_1__fx,cheonma,352,432,실측,cheonma/armed/bdash/idle | cheonma/armed/cguard/idle | cheonma/armed/chit/idle | cheonma/armed/chk/idle | cheonma/armed/chp/idle | cheonma/armed/clk/idle | cheonma/armed/clp/idle | cheonma/armed/crouch/idle | cheonma/armed/dash/idle | cheonma/armed/down/idle | cheonma/armed/guard/idle | cheonma/armed/hit/idle | cheonma/armed/hk/idle | cheonma/armed/hp/idle | cheonma/armed/idle/idle | cheonma/armed/jk/idle | cheonma/armed/jp/idle | cheonma/armed/jump/idle | cheonma/armed/lk/idle | cheonma/armed/lp/idle | cheonma/armed/ovh/idle | cheonma/armed/roll/idle | cheonma/armed/sp1/idle | cheonma/armed/sp2/idle | cheonma/armed/super/idle | cheonma/armed/throw/idle | cheonma/armed/thrown/idle | cheonma/armed/walk/idle | cheonma/base/sp2/idle | cheonma/base/super/idle,
+cheonmasw.walk_0,hi/sd/cheonmasw_f/walk_0.png,12,42,3,30,43,1,cheonmasw.walk_0__fx,cheonma,352,504,실측,cheonma/armed/dash/walk | cheonma/armed/guard/walk | cheonma/armed/roll/walk | cheonma/armed/sp2/walk | cheonma/armed/super/walk | cheonma/armed/walk/walk,
+cheonmasw.walk_1,hi/sd/cheonmasw_f/walk_1.png,13,42,3,31,43,1,cheonmasw.walk_1__fx,cheonma,440,504,실측,cheonma/armed/guard/walk | cheonma/armed/roll/walk | cheonma/armed/walk/walk,
+cheonmasw.walk_2,hi/sd/cheonmasw_f/walk_2.png,13,42,3,30,43,0,cheonmasw.walk_2__fx,cheonma,528,504,실측,cheonma/armed/guard/walk | cheonma/armed/roll/walk | cheonma/armed/walk/walk,
+cheonmasw.walk_3,hi/sd/cheonmasw_f/walk_3.png,13,42,3,32,43,0,cheonmasw.walk_3__fx,cheonma,616,504,실측,cheonma/armed/bdash/walk | cheonma/armed/guard/walk | cheonma/armed/roll/walk | cheonma/armed/walk/walk,
+cheonmasw.crouch,hi/sd/cheonmasw_f/crouch.png,11,33,3,33,33,0,cheonmasw.crouch__fx,cheonma,264,576,실측,cheonma/armed/cguard/crouch | cheonma/armed/chit/crouch | cheonma/armed/chk/준비 | cheonma/armed/chk/회복 | cheonma/armed/clk/준비 | cheonma/armed/clk/회복 | cheonma/armed/clp/준비 | cheonma/armed/clp/회복 | cheonma/armed/crouch/crouch | cheonma/armed/down/down | cheonma/armed/roll/down | cheonma/armed/sp1/crouch | cheonma/armed/sp2/crouch | cheonma/armed/super/crouch,cheonmasw.chk/pre | cheonmasw.chk/rec | cheonmasw.clk/pre | cheonmasw.clk/rec | cheonmasw.clp/pre | cheonmasw.clp/rec
+cheonmasw.jump,hi/sd/cheonmasw_f/jump.png,10,38,3,27,34,-4,cheonmasw.jump__fx,cheonma,440,576,실측,cheonma/armed/jk/jump | cheonma/armed/jk/준비 | cheonma/armed/jk/회복 | cheonma/armed/jp/jump | cheonma/armed/jp/준비 | cheonma/armed/jp/회복 | cheonma/armed/jump/jump,cheonmasw.jk/pre | cheonmasw.jk/rec | cheonmasw.jp/pre | cheonmasw.jp/rec
+cheonmasw.lp_0,hi/sd/cheonmasw_f/lp_0.png,13,42,3,37,43,0,cheonmasw.lp_0__fx,cheonma,352,648,실측,cheonma/armed/lp/준비 | cheonma/armed/lp/회복,cheonmasw.lp/pre | cheonmasw.lp/rec
+cheonmasw.lp_1,hi/sd/cheonmasw_f/lp_1.png,17,39,3,42,40,1,cheonmasw.lp_1__fx,cheonma,616,432,실측,cheonma/armed/lp/활성 | cheonma/armed/lp/회복,cheonmasw.lp/act | cheonmasw.lp/rec
+cheonmasw.hp_0,hi/sd/cheonmasw_f/hp_0.png,11,50,3,24,51,1,cheonmasw.hp_0__fx,cheonma,440,648,실측,cheonma/armed/hp/준비,cheonmasw.hp/pre
+cheonmasw.hp_1,hi/sd/cheonmasw_f/hp_1.png,16,41,3,39,42,1,cheonmasw.hp_1__fx,cheonma,616,648,실측,cheonma/armed/hp/활성,cheonmasw.hp/act
+cheonmasw.lk_0,hi/sd/cheonmasw_f/lk_0.png,10,41,3,31,41,0,cheonmasw.lk_0__fx,cheonma,176,720,실측,cheonma/armed/lk/준비 | cheonma/armed/lk/회복,cheonmasw.lk/pre | cheonmasw.lk/rec
+cheonmasw.lk_1,hi/sd/cheonmasw_f/lk_1.png,10,41,3,31,41,0,cheonmasw.lk_1__fx,cheonma,264,720,실측,cheonma/armed/lk/활성,cheonmasw.lk/act
+cheonmasw.hk_0,hi/sd/cheonmasw_f/hk_0.png,10,41,3,26,43,1,cheonmasw.hk_0__fx,cheonma,440,720,실측,cheonma/armed/hk/준비,cheonmasw.hk/pre
+cheonmasw.hk_1,hi/sd/cheonmasw_f/hk_1.png,11,41,3,30,41,0,cheonmasw.hk_1__fx,cheonma,528,720,실측,cheonma/armed/hk/활성,cheonmasw.hk/act
+cheonmasw.clp,hi/sd/cheonmasw_f/clp.png,12,33,3,34,33,0,cheonmasw.clp__fx,cheonma,88,792,실측,cheonma/armed/clp/활성,cheonmasw.clp/act
+cheonmasw.chp_0,hi/sd/cheonmasw_f/chp_0.png,10,33,3,26,35,1,cheonmasw.chp_0__fx,cheonma,176,792,실측,cheonma/armed/chp/준비 | cheonma/armed/chp/회복,cheonmasw.chp/pre | cheonmasw.chp/rec
+cheonmasw.chp_1,hi/sd/cheonmasw_f/chp_1.png,10,46,3,19,47,1,cheonmasw.chp_1__fx,cheonma,264,792,실측,cheonma/armed/chp/활성,cheonmasw.chp/act
+cheonmasw.clk,hi/sd/cheonmasw_f/clk.png,10,33,3,29,33,0,cheonmasw.clk__fx,cheonma,352,792,실측,cheonma/armed/clk/활성,cheonmasw.clk/act
+cheonmasw.chk,hi/sd/cheonmasw_f/chk.png,14,33,3,37,34,1,cheonmasw.chk__fx,cheonma,440,792,실측,cheonma/armed/chk/활성,cheonmasw.chk/act
+cheonmasw.jp,hi/sd/cheonmasw_f/jp.png,10,38,3,29,35,-3,cheonmasw.jp__fx,cheonma,528,792,실측,cheonma/armed/jp/활성,cheonmasw.jp/act
+cheonmasw.jk,hi/sd/cheonmasw_f/jk.png,10,38,3,27,35,-3,cheonmasw.jk__fx,cheonma,616,792,실측,cheonma/armed/jk/활성,cheonmasw.jk/act
+cheonmasw.guard,hi/sd/cheonmasw_f/guard.png,12,41,3,22,42,0,cheonmasw.guard__fx,cheonma,176,576,실측,cheonma/armed/guard/guard,
+cheonmasw.cguard,hi/sd/cheonmasw_f/cguard.png,11,33,3,23,34,0,cheonmasw.cguard__fx,cheonma,352,576,실측,cheonma/armed/cguard/guard,
+cheonmasw.hit_0,hi/sd/cheonmasw_f/hit_0.png,11,39,3,23,39,0,cheonmasw.hit_0__fx,cheonma,88,504,실측,cheonma/armed/hit/hit | cheonma/armed/thrown/thrown,
+cheonmasw.hit_1,hi/sd/cheonmasw_f/hit_1.png,11,40,3,31,40,0,cheonmasw.hit_1__fx,cheonma,528,576,실측,cheonma/armed/hit/hit,
+cheonmasw.chit,hi/sd/cheonmasw_f/chit.png,10,33,3,30,34,1,cheonmasw.chit__fx,cheonma,616,576,실측,cheonma/armed/chit/hit,
+cheonmasw.down_0,hi/sd/cheonmasw_f/down_0.png,27,42,3,39,42,0,cheonmasw.down_0__fx,cheonma,176,504,실측,cheonma/armed/down/down | cheonma/armed/roll/down | cheonma/armed/thrown/down,
+cheonmasw.down_1,hi/sd/cheonmasw_f/down_1.png,33,18,3,53,20,1,cheonmasw.down_1__fx,cheonma,264,504,실측,cheonma/armed/down/down | cheonma/armed/roll/down | cheonma/armed/thrown/down,
+cheonmasw.roll_0,hi/sd/cheonmasw_f/roll_0.png,11,38,3,33,38,0,cheonmasw.roll_0__fx,cheonma,0,648,실측,cheonma/armed/roll/down,
+cheonmasw.roll_1,hi/sd/cheonmasw_f/roll_1.png,18,30,3,24,31,1,cheonmasw.roll_1__fx,cheonma,88,648,실측,cheonma/armed/roll/down,
+cheonmasw.roll_2,hi/sd/cheonmasw_f/roll_2.png,3,27,3,30,29,1,cheonmasw.roll_2__fx,cheonma,176,648,실측,cheonma/armed/roll/down,
+cheonmasw.roll_3,hi/sd/cheonmasw_f/roll_3.png,29,33,3,34,33,0,cheonmasw.roll_3__fx,cheonma,264,648,실측,cheonma/armed/roll/down,
+cheonmasw.throw_0,hi/sd/cheonmasw_f/throw_0.png,9,38,3,21,38,0,cheonmasw.throw_0__fx,cheonma,88,864,실측,cheonma/armed/throw/throw,cheonmasw.throw/pre | cheonmasw.throw/rec
+cheonmasw.throw_1,hi/sd/cheonmasw_f/throw_1.png,10,38,3,33,39,0,cheonmasw.throw_1__fx,cheonma,176,864,실측,cheonma/armed/throw/throw,cheonmasw.throw/act
+cheonmasw.dash,hi/sd/cheonmasw_f/dash.png,18,36,3,42,36,0,cheonmasw.dash__fx,cheonma,0,576,실측,cheonma/armed/dash/dash,
+cheonmasw.bdash,hi/sd/cheonmasw_f/bdash.png,11,39,3,27,39,0,cheonmasw.bdash__fx,cheonma,88,576,실측,cheonma/armed/bdash/dash,
+cheonmasw.dp_0,cheonmasw.txt#dp_0,12,36,3,34,37,0,,cheonma,440,936,원본만,,
+cheonmasw.dp_1,cheonmasw.txt#dp_1,12,55,3,24,57,1,,cheonma,528,936,원본만,,
+cheonmasw.rush_0,cheonmasw.txt#rush_0,13,43,3,21,44,0,,cheonma,0,1008,원본만,,
+cheonmasw.rush_1,cheonmasw.txt#rush_1,18,37,3,51,38,0,,cheonma,88,1008,원본만,,
+cheonmasw.sp_0,cheonmasw.txt#sp_0,13,44,3,21,45,0,,cheonma,352,1008,원본만,,
+cheonmasw.sp_1,hi/sd/cheonmasw_f/sp_1.png,17,39,3,42,40,1,cheonmasw.sp_1__fx,cheonma,616,432,실측,cheonma/armed/super/활성 | cheonma/armed/super/회복 | cheonma/base/super/활성 | cheonma/base/super/회복,cheonmasw.super/act
+cheonmasw.ovh_0,hi/sd/cheonmasw_f/ovh_0.png,10,48,3,20,48,0,cheonmasw.ovh_0__fx,cheonma,0,864,실측,cheonma/armed/ovh/준비 | cheonma/armed/ovh/회복,cheonmasw.ovh/pre | cheonmasw.ovh/rec
+cheonmasw.ovh_1,hi/sd/cheonmasw_f/ovh_1.png,14,33,3,35,33,0,cheonmasw.ovh_1__fx,cheonma,528,432,실측,cheonma/armed/ovh/활성 | cheonma/armed/super/활성 | cheonma/base/super/활성,cheonmasw.ovh/act
+cheonmasw.intro,hi/sd/cheonmasw_f/intro.png,10,43,3,21,44,0,cheonmasw.intro__fx,cheonma,616,936,원본만,,
+cheonmasw.win,hi/sd/cheonmasw_f/win.png,15,41,3,24,41,0,cheonmasw.win__fx,cheonma,440,1008,원본만,,
+cheonmasw.rush_2,cheonmasw.txt#rush_2,18,48,3,33,49,0,,cheonma,176,1008,원본만,,
+cheonmasw.sp_a,hi/sd/cheonmasw_f/sp_a.png,10,54,3,19,55,1,cheonmasw.sp_a__fx,cheonma,440,432,실측,cheonma/armed/super/준비 | cheonma/armed/super/활성 | cheonma/base/super/활성,cheonmasw.super/pre | cheonmasw.super/rec
+cheonmasw.draw_0,hi/sd/cheonmasw_f/draw_0.png,10,41,3,20,41,0,cheonmasw.draw_0__fx,cheonma,440,864,실측,cheonma/armed/sp2/준비 | cheonma/armed/sp2/활성 | cheonma/armed/sp2/회복,cheonmasw.sp2/act | cheonmasw.sp2/pre | cheonmasw.sp2/rec
+cheonmasw.palm_0,hi/sd/cheonmasw_f/palm_0.png,10,45,3,21,46,0,cheonmasw.palm_0__fx,cheonma,264,864,실측,cheonma/armed/sp1/준비 | cheonma/armed/sp1/회복,cheonmasw.sp1/pre | cheonmasw.sp1/rec
+cheonmasw.palm_1,hi/sd/cheonmasw_f/palm_1.png,19,36,3,41,36,0,cheonmasw.palm_1__fx,cheonma,352,864,실측,cheonma/armed/sp1/활성,cheonmasw.sp1/act
+cheonmasw.hp_a,hi/sd/cheonmasw_f/hp_a.png,11,51,3,22,51,0,cheonmasw.hp_a__fx,cheonma,528,648,실측,cheonma/armed/hp/준비,cheonmasw.hp/pre
+cheonmasw.hp_2,hi/sd/cheonmasw_f/hp_2.png,15,38,3,30,39,0,cheonmasw.hp_2__fx,cheonma,0,720,실측,cheonma/armed/hp/회복,cheonmasw.hp/rec
+cheonmasw.hp_3,hi/sd/cheonmasw_f/hp_3.png,12,42,3,32,43,1,cheonmasw.hp_3__fx,cheonma,88,720,실측,cheonma/armed/hp/회복,cheonmasw.hp/rec
+cheonmasw.rush_3,cheonmasw.txt#rush_3,18,39,3,33,40,0,,cheonma,264,1008,원본만,,
+cheonmasw.hk_p,hi/sd/cheonmasw_f/hk_p.png,10,41,3,27,41,0,cheonmasw.hk_p__fx,cheonma,352,720,실측,cheonma/armed/hk/준비,cheonmasw.hk/pre
+cheonmasw.hk_2,hi/sd/cheonmasw_f/hk_2.png,10,40,3,29,40,0,cheonmasw.hk_2__fx,cheonma,616,720,실측,cheonma/armed/hk/회복,cheonmasw.hk/rec
+cheonmasw.hk_3,hi/sd/cheonmasw_f/hk_3.png,10,40,3,27,40,0,cheonmasw.hk_3__fx,cheonma,0,792,실측,cheonma/armed/hk/회복,cheonmasw.hk/rec
+danwoo_chp.drive,danwoo_chp.txt#drive,11,31,3,20,32,0,,danwoo,88,360,실측,danwoo/base/chp/활성,
+danwoo_chp.rise,danwoo_chp.txt#rise,11,32,3,26,33,0,,danwoo,176,360,실측,danwoo/base/chp/활성,
+danwoo_chp.peak,danwoo_chp.txt#peak,11,35,3,24,36,0,,danwoo,264,360,실측,danwoo/base/chp/활성,
+cheonmasw.hp_p,hi/sd/cheonma_f/hp_p.png,11,41,3,22,41,0,,cheonma,264,216,원본만,,

@@ -1,0 +1,304 @@
+sprite,landmark (≈ estimated),source x,source y,foot dx,foot dy
+danwoo.idle_0,머리통,12,6,1,-34
+danwoo.idle_0,눈,13,11,2,-29
+danwoo.idle_0,턱,14,14,3,-26
+danwoo.idle_0,목,12,16,1,-24
+danwoo.idle_0,어깨≈,9,17,-2,-23
+danwoo.idle_0,띠,12,23,1,-17
+danwoo.idle_0,골반≈,12,28,1,-12
+danwoo.idle_0,무릎≈,15,32,4,-8
+danwoo.idle_0,장화 입구,15,35,4,-5
+danwoo.idle_0,주먹/쥔 손,18,18,7,-22
+danwoo.idle_0,발끝,18,39,7,-1
+danwoo.lp_0,머리통,11,6,-1,-27
+danwoo.lp_0,눈,12,11,0,-22
+danwoo.lp_0,턱,13,14,1,-19
+danwoo.lp_0,목,11,16,-1,-17
+danwoo.lp_0,어깨≈,8,17,-4,-16
+danwoo.lp_0,띠,10,22,-2,-11
+danwoo.lp_0,골반≈,11,25,-1,-8
+danwoo.lp_0,무릎≈,13,27,1,-6
+danwoo.lp_0,장화 입구,13,30,1,-3
+danwoo.lp_0,주먹/쥔 손,15,18,3,-15
+danwoo.lp_0,발끝,16,32,4,-1
+danwoo.lp_1,머리통,11,6,-1,-27
+danwoo.lp_1,눈,12,12,0,-21
+danwoo.lp_1,턱,12,14,0,-19
+danwoo.lp_1,목,11,15,-1,-18
+danwoo.lp_1,어깨≈,10,16,-2,-17
+danwoo.lp_1,띠,10,22,-2,-11
+danwoo.lp_1,골반≈,11,25,-1,-8
+danwoo.lp_1,무릎≈,13,27,1,-6
+danwoo.lp_1,장화 입구,13,30,1,-3
+danwoo.lp_1,주먹/쥔 손,18,16,6,-17
+danwoo.lp_1,발끝,16,32,4,-1
+seolhwa.idle_0,머리통,13,6,2,-33
+seolhwa.idle_0,눈,14,10,3,-29
+seolhwa.idle_0,턱,14,14,3,-25
+seolhwa.idle_0,목,13,16,2,-23
+seolhwa.idle_0,어깨≈,10,17,-1,-22
+seolhwa.idle_0,띠,12,23,1,-16
+seolhwa.idle_0,골반≈,12,29,1,-10
+seolhwa.idle_0,무릎≈,14,32,3,-7
+seolhwa.idle_0,장화 입구,15,35,4,-4
+seolhwa.idle_0,주먹/쥔 손,18,16,7,-23
+seolhwa.idle_0,발끝,18,38,7,-1
+seolhwa.lp_0,머리통,12,6,2,-28
+seolhwa.lp_0,눈,13,10,3,-24
+seolhwa.lp_0,턱,13,13,3,-21
+seolhwa.lp_0,목,11,15,1,-19
+seolhwa.lp_0,어깨≈,9,16,-1,-18
+seolhwa.lp_0,띠,11,20,1,-14
+seolhwa.lp_0,골반≈,11,26,1,-8
+seolhwa.lp_0,무릎≈,13,28,3,-6
+seolhwa.lp_0,장화 입구,14,31,4,-3
+seolhwa.lp_0,주먹/쥔 손,16,16,6,-18
+seolhwa.lp_0,발끝,16,33,6,-1
+seolhwa.lp_1,머리통,13,6,3,-28
+seolhwa.lp_1,눈,14,10,4,-24
+seolhwa.lp_1,턱,14,13,4,-21
+seolhwa.lp_1,목,13,14,3,-20
+seolhwa.lp_1,어깨≈,12,15,2,-19
+seolhwa.lp_1,띠,11,20,1,-14
+seolhwa.lp_1,골반≈,12,26,2,-8
+seolhwa.lp_1,무릎≈,15,28,5,-6
+seolhwa.lp_1,장화 입구,16,31,6,-3
+seolhwa.lp_1,주먹/쥔 손,22,16,12,-18
+seolhwa.lp_1,발끝,17,33,7,-1
+cheolsan.idle_0,머리통,16,2,3,-40
+cheolsan.idle_0,눈,18,7,5,-35
+cheolsan.idle_0,턱,17,11,4,-31
+cheolsan.idle_0,목,15,12,2,-30
+cheolsan.idle_0,어깨≈,10,13,-3,-29
+cheolsan.idle_0,띠,13,23,0,-19
+cheolsan.idle_0,골반≈,14,28,1,-14
+cheolsan.idle_0,무릎≈,19,32,6,-10
+cheolsan.idle_0,장화 입구,20,38,7,-4
+cheolsan.idle_0,주먹/쥔 손,22,16,9,-26
+cheolsan.idle_0,발끝,24,41,11,-1
+cheolsan.lp_0,머리통,15,2,2,-40
+cheolsan.lp_0,눈,18,7,5,-35
+cheolsan.lp_0,턱,17,11,4,-31
+cheolsan.lp_0,목,15,12,2,-30
+cheolsan.lp_0,어깨≈,10,13,-3,-29
+cheolsan.lp_0,띠,13,23,0,-19
+cheolsan.lp_0,골반≈,14,28,1,-14
+cheolsan.lp_0,무릎≈,20,32,7,-10
+cheolsan.lp_0,장화 입구,20,38,7,-4
+cheolsan.lp_0,주먹/쥔 손,22,16,9,-26
+cheolsan.lp_0,발끝,24,41,11,-1
+cheolsan.lp_1,머리통,15,2,1,-39
+cheolsan.lp_1,눈,18,7,4,-34
+cheolsan.lp_1,턱,18,10,4,-31
+cheolsan.lp_1,목,15,12,1,-29
+cheolsan.lp_1,어깨≈,10,12,-4,-29
+cheolsan.lp_1,띠,13,22,-1,-19
+cheolsan.lp_1,골반≈,14,27,0,-14
+cheolsan.lp_1,무릎≈,20,31,6,-10
+cheolsan.lp_1,장화 입구,20,37,6,-4
+cheolsan.lp_1,주먹/쥔 손,28,13,14,-28
+cheolsan.lp_1,발끝,24,40,10,-1
+muyeong.idle_0,머리통,15,2,3,-38
+muyeong.idle_0,눈,16,7,4,-33
+muyeong.idle_0,턱,16,11,4,-29
+muyeong.idle_0,목,14,12,2,-28
+muyeong.idle_0,어깨≈,11,14,-1,-26
+muyeong.idle_0,띠,14,21,2,-19
+muyeong.idle_0,골반≈,14,28,2,-12
+muyeong.idle_0,무릎≈,18,32,6,-8
+muyeong.idle_0,장화 입구,18,35,6,-5
+muyeong.idle_0,주먹/쥔 손,21,16,9,-24
+muyeong.idle_0,발끝,21,39,9,-1
+muyeong.lp_0,머리통,13,2,1,-35
+muyeong.lp_0,눈,15,8,3,-29
+muyeong.lp_0,턱,15,12,3,-25
+muyeong.lp_0,목,13,13,1,-24
+muyeong.lp_0,어깨≈,11,14,-1,-23
+muyeong.lp_0,띠,14,22,2,-15
+muyeong.lp_0,골반≈,14,28,2,-9
+muyeong.lp_0,무릎≈,17,31,5,-6
+muyeong.lp_0,장화 입구,17,33,5,-4
+muyeong.lp_0,주먹/쥔 손,19,18,7,-19
+muyeong.lp_0,발끝,21,36,9,-1
+muyeong.lp_1,머리통,18,3,4,-31
+muyeong.lp_1,눈,20,7,6,-27
+muyeong.lp_1,턱,20,10,6,-24
+muyeong.lp_1,목,17,12,3,-22
+muyeong.lp_1,어깨≈,15,13,1,-21
+muyeong.lp_1,띠,15,20,1,-14
+muyeong.lp_1,골반≈,15,23,1,-11
+muyeong.lp_1,무릎≈,22,24,8,-10
+muyeong.lp_1,장화 입구,21,29,7,-5
+muyeong.lp_1,주먹/쥔 손,28,13,14,-21
+muyeong.lp_1,발끝,25,33,11,-1
+heukrim.idle_0,머리통,15,1,4,-39
+heukrim.idle_0,눈,17,7,6,-33
+heukrim.idle_0,턱,16,11,5,-29
+heukrim.idle_0,목,14,12,3,-28
+heukrim.idle_0,어깨≈,12,13,1,-27
+heukrim.idle_0,띠,14,22,3,-18
+heukrim.idle_0,골반≈,14,28,3,-12
+heukrim.idle_0,무릎≈,16,32,5,-8
+heukrim.idle_0,장화 입구,16,35,5,-5
+heukrim.idle_0,주먹/쥔 손,21,15,10,-25
+heukrim.idle_0,발끝,20,39,9,-1
+heukrim.lp_0,머리통,12,1,2,-39
+heukrim.lp_0,눈,14,7,4,-33
+heukrim.lp_0,턱,14,11,4,-29
+heukrim.lp_0,목,12,12,2,-28
+heukrim.lp_0,어깨≈,9,13,-1,-27
+heukrim.lp_0,띠,12,22,2,-18
+heukrim.lp_0,골반≈,12,28,2,-12
+heukrim.lp_0,무릎≈,16,32,6,-8
+heukrim.lp_0,장화 입구,16,35,6,-5
+heukrim.lp_0,주먹/쥔 손,19,15,9,-25
+heukrim.lp_0,발끝,20,39,10,-1
+heukrim.lp_1,머리통,14,1,4,-39
+heukrim.lp_1,눈,16,7,6,-33
+heukrim.lp_1,턱,16,11,6,-29
+heukrim.lp_1,목,14,12,4,-28
+heukrim.lp_1,어깨≈,12,13,2,-27
+heukrim.lp_1,띠,14,22,4,-18
+heukrim.lp_1,골반≈,14,28,4,-12
+heukrim.lp_1,무릎≈,17,32,7,-8
+heukrim.lp_1,장화 입구,18,35,8,-5
+heukrim.lp_1,주먹/쥔 손,24,15,14,-25
+heukrim.lp_1,발끝,21,39,11,-1
+hongryeon.idle_0,머리통,10,5,1,-34
+hongryeon.idle_0,눈,12,9,3,-30
+hongryeon.idle_0,턱,12,13,3,-26
+hongryeon.idle_0,목,10,14,1,-25
+hongryeon.idle_0,어깨≈,8,15,-1,-24
+hongryeon.idle_0,띠,10,22,1,-17
+hongryeon.idle_0,골반≈,11,28,2,-11
+hongryeon.idle_0,무릎≈,12,32,3,-7
+hongryeon.idle_0,장화 입구,12,35,3,-4
+hongryeon.idle_0,주먹/쥔 손,16,13,7,-26
+hongryeon.idle_0,발끝,15,38,6,-1
+hongryeon.lp_0,머리통,10,5,1,-34
+hongryeon.lp_0,눈,12,9,3,-30
+hongryeon.lp_0,턱,12,13,3,-26
+hongryeon.lp_0,목,10,14,1,-25
+hongryeon.lp_0,어깨≈,8,15,-1,-24
+hongryeon.lp_0,띠,10,22,1,-17
+hongryeon.lp_0,골반≈,11,28,2,-11
+hongryeon.lp_0,무릎≈,12,32,3,-7
+hongryeon.lp_0,장화 입구,12,35,3,-4
+hongryeon.lp_0,주먹/쥔 손,17,13,8,-26
+hongryeon.lp_0,발끝,15,38,6,-1
+hongryeon.lp_1,머리통,13,5,2,-34
+hongryeon.lp_1,눈,15,9,4,-30
+hongryeon.lp_1,턱,15,13,4,-26
+hongryeon.lp_1,목,13,14,2,-25
+hongryeon.lp_1,어깨≈,11,15,0,-24
+hongryeon.lp_1,띠,12,22,1,-17
+hongryeon.lp_1,골반≈,12,28,1,-11
+hongryeon.lp_1,무릎≈,14,32,3,-7
+hongryeon.lp_1,장화 입구,14,35,3,-4
+hongryeon.lp_1,주먹/쥔 손,21,15,10,-24
+hongryeon.lp_1,발끝,17,38,6,-1
+cheonma.idle_0,머리통,12,7,1,-34
+cheonma.idle_0,눈,13,12,2,-29
+cheonma.idle_0,턱,13,16,2,-25
+cheonma.idle_0,목,12,17,1,-24
+cheonma.idle_0,어깨≈,9,18,-2,-23
+cheonma.idle_0,띠,12,25,1,-16
+cheonma.idle_0,골반≈,12,30,1,-11
+cheonma.idle_0,무릎≈,15,33,4,-8
+cheonma.idle_0,장화 입구,16,37,5,-4
+cheonma.idle_0,주먹/쥔 손,17,19,6,-22
+cheonma.idle_0,발끝,19,40,8,-1
+cheonma.lp_0,머리통,14,7,3,-34
+cheonma.lp_0,눈,15,12,4,-29
+cheonma.lp_0,턱,14,15,3,-26
+cheonma.lp_0,목,13,17,2,-24
+cheonma.lp_0,어깨≈,10,18,-1,-23
+cheonma.lp_0,띠,12,25,1,-16
+cheonma.lp_0,골반≈,12,30,1,-11
+cheonma.lp_0,무릎≈,15,33,4,-8
+cheonma.lp_0,장화 입구,16,37,5,-4
+cheonma.lp_0,주먹/쥔 손,17,19,6,-22
+cheonma.lp_0,발끝,18,40,7,-1
+cheonma.lp_1,머리통,13,7,2,-33
+cheonma.lp_1,눈,14,11,3,-29
+cheonma.lp_1,턱,14,15,3,-25
+cheonma.lp_1,목,12,16,1,-24
+cheonma.lp_1,어깨≈,10,17,-1,-23
+cheonma.lp_1,띠,12,24,1,-16
+cheonma.lp_1,골반≈,13,29,2,-11
+cheonma.lp_1,무릎≈,16,32,5,-8
+cheonma.lp_1,장화 입구,16,36,5,-4
+cheonma.lp_1,주먹/쥔 손,22,17,11,-23
+cheonma.lp_1,발끝,19,39,8,-1
+muyeong.idle_0,손,21,16,9,-24
+muyeong.idle_0,손잡이,20,21,8,-19
+muyeong.idle_0,끝,35,5,23,-35
+muyeong.lp_0,손,19,18,7,-19
+muyeong.lp_0,손잡이,21,21,9,-16
+muyeong.lp_0,끝,33,18,21,-19
+muyeong.lp_1,손,28,13,14,-21
+muyeong.lp_1,손잡이,25,19,11,-15
+muyeong.lp_1,끝,42,13,28,-21
+muyeong.hp_0,손,20,16,12,-31
+muyeong.hp_0,손잡이,22,21,14,-26
+muyeong.hp_0,끝,14,1,6,-46
+muyeong.hp_1,손,27,16,13,-19
+muyeong.hp_1,손잡이,25,21,11,-14
+muyeong.hp_1,끝,38,27,24,-8
+muyeong.hp_2,손,22,21,11,-12
+muyeong.hp_2,손잡이,19,24,8,-9
+muyeong.hp_2,끝,32,33,21,0
+hongryeon.idle_0,손,16,13,7,-26
+hongryeon.idle_0,손잡이/축≈,16,12,7,-27
+hongryeon.idle_0,끝,22,8,13,-31
+hongryeon.lp_0,손,17,13,8,-26
+hongryeon.lp_0,손잡이/축≈,17,12,8,-27
+hongryeon.lp_0,끝,22,9,13,-30
+hongryeon.lp_1,손,21,15,10,-24
+hongryeon.lp_1,손잡이/축≈,23,15,12,-24
+hongryeon.lp_1,끝,28,16,17,-23
+hongryeon.hp_0,손,16,15,5,-23
+hongryeon.hp_0,손잡이/축≈,16,13,5,-25
+hongryeon.hp_0,끝,23,12,12,-26
+hongryeon.hp_1,손,28,14,13,-20
+hongryeon.hp_1,손잡이/축≈,30,14,15,-20
+hongryeon.hp_1,끝,36,14,21,-20
+hongryeon.hp_r,손,15,14,6,-25
+hongryeon.hp_r,손잡이/축≈,16,12,7,-27
+hongryeon.hp_r,끝,21,11,12,-28
+heukrimsw.idle_0,손,15,16,6,-25
+heukrimsw.idle_0,손잡이/축≈,16,17,7,-24
+heukrimsw.idle_0,끝,26,13,17,-28
+heukrimsw.lp_0,손,17,16,7,-27
+heukrimsw.lp_0,손잡이/축≈,18,17,8,-26
+heukrimsw.lp_0,끝,26,13,16,-30
+heukrimsw.lp_1,손,25,14,15,-28
+heukrimsw.lp_1,손잡이/축≈,27,14,17,-28
+heukrimsw.lp_1,끝,33,13,23,-29
+heukrimsw.hp_0,손,8,6,-2,-42
+heukrimsw.hp_0,손잡이/축≈,7,7,-3,-41
+heukrimsw.hp_0,끝,17,1,7,-47
+heukrimsw.hp_1,손,25,22,15,-20
+heukrimsw.hp_1,손잡이/축≈,27,24,17,-18
+heukrimsw.hp_1,끝,33,26,23,-16
+heukrimsw.hp_2,손,18,19,8,-23
+heukrimsw.hp_2,손잡이/축≈,20,18,10,-24
+heukrimsw.hp_2,끝,26,15,16,-27
+cheonmasw.idle_0,손,17,20,6,-22
+cheonmasw.idle_0,손잡이/축≈,18,21,7,-21
+cheonmasw.idle_0,끝,29,11,18,-31
+cheonmasw.lp_0,손,21,19,8,-23
+cheonmasw.lp_0,손잡이/축≈,22,20,9,-22
+cheonmasw.lp_0,끝,37,15,24,-27
+cheonmasw.lp_1,손,27,17,10,-22
+cheonmasw.lp_1,손잡이/축≈,29,17,12,-22
+cheonmasw.lp_1,끝,42,16,25,-23
+cheonmasw.hp_0,손,21,17,10,-33
+cheonmasw.hp_0,손잡이/축≈,22,21,11,-29
+cheonmasw.hp_0,끝,14,1,3,-49
+cheonmasw.hp_1,손,26,19,10,-22
+cheonmasw.hp_1,손잡이/축≈,28,21,12,-20
+cheonmasw.hp_1,끝,38,29,22,-12
+cheonmasw.hp_2,손,21,24,6,-14
+cheonmasw.hp_2,손잡이/축≈,23,26,8,-12
+cheonmasw.hp_2,끝,30,37,15,-1
