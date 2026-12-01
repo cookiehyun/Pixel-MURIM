@@ -117,6 +117,8 @@ python3 tools/sd_build.py <char> /tmp/out --install                        # 시
 
 ## 3. 기술 (스킬)
 
+대전 동작을 추가하거나 고칠 때는 [대전 동작 기준서](docs/COMBAT_ACTIONS.md)에서 구현 여부와 채택 범위를 먼저 확인한다. 동작을 함께 선정하고 캐릭터별 모션을 확인한 뒤 리치·프레임·판정을 정한다.
+
 ### 데이터 — `web/data/moves.txt`
 - 한 줄 = 한 기술, 21~22열: `char move kind startup active recovery damage hitstun blockstun level kd hbX hbY hbW hbH sprStartup sprActive type p1 p2 cmd [ng]`.
 - level `U` = 가드 불가. 1 tick = 1/20초.
