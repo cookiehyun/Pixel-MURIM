@@ -39,7 +39,7 @@ flowchart LR
 입력 숫자는 단우 자신의 **1 왼손 / 2 오른손 / 3 왼발 / 4 오른발**이다. 아래 경로의 마지막은 한 기술 또는 별도로 비교할 입력이다. 철권 기술의 채택과 기존 게임의 약·강 공격 그림 대응은 각각 확인한다. [진 기술표](https://wavu.wiki/t/Jin_movelist) · [완전히 앉은 자세의 공통기](https://wavu.wiki/t/Generic_movelist#Generic-hFC.2)
 
 - **서서 시작**
-  - 손 → 왼손 잽(1) / 오른손 지르기(2). 발 → 왼발(3) / 오른발(4). 지지발과 뻗는 팔다리, 반대 손이 남는 자리를 본다.
+  - 손 → 왼손 잽(1) / 오른손 스트레이트(2). 발 → 왼발(3) / 오른발(4). 지지발과 뻗는 팔다리, 반대 손이 남는 자리를 본다.
   - 두 손 → 기존 양손 내려치기. 단우의 기존 동작으로 관리한다.
   - 방향을 함께 입력 → 서서 아래와 오른손을 함께 누르는 진의 고유기 `d+2`는 선택 후보. 달리며 쓰는 기술과 스텝 파생도 채택 후 개별 가지를 연다.
   - 앞 타에서 이어서 입력 → 연속기. 예시는 왼손 → 오른손(`1,2`). 첫 타에서 멈추는 회수와 다음 타로 이어지는 몸통 회전을 각각 확인한다.
@@ -73,7 +73,7 @@ flowchart LR
 |---|---|---|
 | A · 지상 자세·이동 | [양방향 대기](art/danwoo-idle-approved.png) · [방향 전환](art/danwoo-turn-approved.png) · [앞걷기](art/danwoo-walk-forward-approved.png) · [뒤걷기](art/danwoo-walk-backward-shoulder.png) · [전방 대시](art/danwoo-dash-forward-approved.png) · [백대시](art/danwoo-backdash-shoulder.png) | 여섯 항목은 승인 기록이 있다. 뒤걷기와 백대시는 어깨를 수정한 링크가 최신이다. 이전 [뒤걷기](art/danwoo-walk-backward-approved.png)와 [백대시](art/danwoo-backdash-motion-approved.png), [종전 이동 원화 135](art/sd/src/135.webp)는 변경 이력·비교용이다. |
 | A · 높이·점프 | [앉기·유지·일어서기 양방향](art/danwoo-crouch-rise-height-v2.png) | 이 그림의 두 번째 자세는 앉은 공격, 세 번째는 WS의 출발점이다. [138](art/sd/src/138.webp)에 기존 점프가 있다. 새 양방향 이륙·착지는 추가 확인 대상이다. |
-| B · 서서 손·발 | [손 원화 136](art/sd/src/136.webp) · [발 원화 142](art/sd/src/142.webp) · [왼잽 비교용 스트립](art/sd/danwoo-lp.png) · [기존 강손 스트립](art/sd/standing/danwoo.png) | [현재 단우 기본기 비교 화면](../evidence/standing-normals/poses/danwoo.png)으로 실제 뻗는 거리와 회수를 본다. 약손·강손 파일명만으로 해부학적 좌우를 정할 수 없다. 양손 내려치기는 [140](art/sd/src/140.webp)의 끝 두 자세다. |
+| B · 서서 손·발 | 양방향 3컷 승인본 두 장. [B1 서서 왼손 잽](art/danwoo-jab-approved.png) · [B2 서서 오른손 스트레이트 · `1,2`의 2타 겸용](art/danwoo-straight-approved.png) | [손 원화 136](art/sd/src/136.webp) · [발 원화 142](art/sd/src/142.webp) · [왼잽 비교용 스트립](art/sd/danwoo-lp.png) · [기존 강손 스트립](art/sd/standing/danwoo.png) · [현재 단우 기본기 비교 화면](../evidence/standing-normals/poses/danwoo.png)으로 뻗는 거리와 회수를 비교한다. 약손·강손 파일명만으로 해부학적 좌우를 정할 수 없다. 양손 내려치기는 [140](art/sd/src/140.webp)의 끝 두 자세다. |
 | B · 완전히 앉아서 | [앉은 오른손 시안](art/danwoo-fc2-crouch-straight-preview.png) · [종전 앉은 손발 138](art/sd/src/138.webp) | FC+2 시안은 **작화 보류**. 윗줄 두 번째와 세 번째의 왼손이 오른소매 아래·위로 바뀐다. 철권 8 진 FC+2 양쪽 시점에서 가려지는 순간을 확인해야 한다. |
 | B · 일어서며 | [종전 앉은 강손 원화 138](art/sd/src/138.webp) · [게임에서 위로 올라가는 강손의 단계](../evidence/fighter-proportions/moves.md) | 기존 강손의 상승 구간은 WS+2의 비교 자료다. 현재 게임의 앉은 강손에 WS 입력을 적용했다는 뜻으로 쓰지 않는다. WS+4는 진의 양방향 첫 킥으로 대조한다. |
 | B · 공중·연속기 | [공중 손 143](art/sd/src/143.webp) · [공중 발 138](art/sd/src/138.webp) | 서서 연속기는 136의 손 자세로 팔다리를 비교하고, 타와 타 사이의 연결은 진의 연속기 영상에서 고른다. |
