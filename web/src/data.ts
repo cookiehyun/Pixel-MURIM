@@ -5,7 +5,7 @@ export type LocalBox = [number, number, number, number];
 export type Grade = "high" | "mid" | "low";
 export interface StrikeWindow {
   from: number; until?: number; pose?: string; group: string; grade: Grade;
-  guard: "standing" | "crouching" | "either"; boxes: LocalBox[];
+  guard: "standing" | "crouching" | "either"; boxes: LocalBox[] | "move";
 }
 // Counts of occupied 60 Hz frames. Input is frame 1, active starts at startup+1.
 export interface MoveFrames { startup: number; active: number; recovery: number }
@@ -23,6 +23,7 @@ export const D = {
   SprCount: 0,
   SprW: [] as number[], SprH: [] as number[], SprAX: [] as number[], SprAY: [] as number[], SprOff: [] as number[],
   SprName: [] as string[],
+  SprLeft: [] as (number | undefined)[], // optional drawn left-facing view of a base sprite
   SprHi: [] as boolean[],               // hi-res art (PNG): drawn at the doubled screen resolution
   SprHiS: [] as number[],               // screen pixels per art pixel for hi-res art (0 = HI; 3 = SD fighter art at the classic size)
   SprFx: [] as number[],                // effect pixels lifted from the classic frame an SD fighter frame replaced (-1 = none)
@@ -82,6 +83,11 @@ export async function loadAll(): Promise<void> {
     loadStageFile("stage_" + STAGES[k * 2], k);
   }
   await loadHiSprites();
+  for (const [name, id] of sprIdx) {
+    if (!name.endsWith("_L")) continue;
+    const base = sprIdx.get(name.slice(0, -2));
+    if (base !== undefined) D.SprLeft[base] = id;
+  }
   buildSdFighters();
   loadMoves();
   for (let k = 0; k < frameNames.length; k++) D.AnimFrames[k] = spriteId(frameNames[k]);

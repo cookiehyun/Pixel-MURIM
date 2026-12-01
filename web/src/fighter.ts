@@ -41,6 +41,9 @@ const RAGE_SPEED = 1.35, RIFT_CUTS = 5, RIFT_BREAK = 26, RIFT_END = 40, FLURRY_K
 export class TFighter {
   prefix = ""; kit = ""; armed = false;
   state = 0; stTick = 0; subframe = 0; x = 0; footY = 0; vx = 0; vy = 0; slide = 0;
+  groundArt = false;
+  groundTransition: "turn" | "rise" | null = null;
+  transitionTicks = 0;
   onGround = true; crouch = false; backward = false; facing = 1;
   contact: "pending" | "whiff" | "guard" | "hit" | "counter" | "air" | "parried" = "pending";
   struckGroups: string[] = [];
@@ -139,6 +142,7 @@ const NAMES = ["lp", "hp", "lk", "hk", "clp", "chp", "clk", "chk", "jp", "jk", "
 function loadKit(i: number, kit: string): void {
   const f = F[i], p = kit;
   f.kit = kit;
+  f.groundArt = p === "danwoo" && hasSprite(p + ".stance");
   f.aIdle = animId(p + ".idle"); f.aWalk = animId(p + ".walk");
   f.sCrouch = spriteId(p + ".crouch"); f.sJump = spriteId(p + ".jump"); f.sGuard = spriteId(p + ".guard");
   f.sCGuard = spriteId(p + ".cguard"); f.sHit0 = spriteId(p + ".hit_0"); f.sHit1 = spriteId(p + ".hit_1");
@@ -190,6 +194,7 @@ function resetOne(i: number): void {
   f.stun = 0; f.wakeInv = 0; f.rollDir = 0; f.flash = 0; f.bufAtk = -1; f.bufDash = 0; f.chain = 0; f.meter = 0;
   f.naegong = NAEGONG_MAX; f.ngFlash = 0; f.inDir = 5; f.inPress = 0; f.inHeld = 0;
   f.hist.fill(5);
+  f.groundTransition = null; f.transitionTicks = 0;
   f.state = -1;
   setState(i, ST_IDLE);
 }
@@ -385,6 +390,7 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
   const back = f.inDir === 1 || f.inDir === 4 || f.inDir === 7;
   const u = f.inDir >= 7, d = f.inDir <= 3;
   const wantGuard = back && threatened(i);
+  if (f.transitionTicks > 0) f.transitionTicks = advanceTicks(f.transitionTicks, steps, -1);
   f.subframe = (f.subframe + 1) % steps;
   const beat = f.subframe === 0;
   if (beat) f.stTick++;
@@ -419,7 +425,7 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       if (u && !f.backward && f.stTick >= 2) {
         setState(i, ST_JUMP);
         f.onGround = false; f.airAttacked = false; f.vy = f.jumpVY; f.vx = f.facing * f.jumpVX * 1.7; f.footY = GROUND_Y;
-      } else if (f.backward) f.footY = GROUND_Y - backHop(f.stTick);
+      } else if (f.backward && f.prefix !== "danwoo") f.footY = GROUND_Y - backHop(f.stTick);
       if (f.state === ST_DASH && f.stTick >= DASH_TICKS) { f.footY = GROUND_Y; setState(i, ST_IDLE); }
       break;
     case ST_JUMP: {
@@ -814,6 +820,10 @@ export function setState(i: number, st: number): void {
     applyHit(1 - i, 4, 0, F[1 - i].health <= 0);
   }
   if (f.state !== st || st === ST_ATTACK || st === ST_HIT || st === ST_DOWN || st === ST_THROW || st === ST_DASH) { f.stTick = 0; f.subframe = 0; }
+  if (st !== ST_IDLE && st !== ST_WALK) f.transitionTicks = 0;
+  else if (f.groundArt && f.state === ST_CROUCH) {
+    f.groundTransition = "rise"; f.transitionTicks = 3;
+  }
   f.state = st;
   f.cineSpr = -1;
   if (st === ST_CROUCH) f.crouch = true;
@@ -885,8 +895,12 @@ function resolvePush(): void {
 function updateFacing(i: number): void {
   const o = 1 - i, f = F[i];
   if (f.state === ST_IDLE || f.state === ST_WALK || f.state === ST_CROUCH || f.state === ST_GUARD) {
+    const previous = f.facing;
     if (F[o].x > f.x) f.facing = 1;
     else if (F[o].x < f.x) f.facing = -1;
+    if (f.groundArt && f.facing !== previous && (f.state === ST_IDLE || f.state === ST_WALK)) {
+      f.groundTransition = "turn"; f.transitionTicks = 3;
+    }
   }
 }
 
@@ -981,7 +995,13 @@ export function strikes(i: number): {window?: StrikeWindow, boxes: Box[]}[] {
     const box = legacyHitRect(i);
     return box ? [{boxes: [box]}] : [];
   }
-  return windows.map(window => ({window, boxes: window.boxes.map(b => worldBox(i,b))}));
+  return windows.map(window => {
+    if (window.boxes === "move") {
+      const box = legacyHitRect(i);
+      return {window, boxes: box ? [box] : []};
+    }
+    return {window, boxes: window.boxes.map(b => worldBox(i,b))};
+  });
 }
 export const hitRects = (i: number) => strikes(i).flatMap(s => s.boxes);
 export function evades(i: number, strike?: StrikeWindow): boolean {
@@ -1105,12 +1125,46 @@ function drawGhosts(i: number): void {
   for (let k = 1; k <= GHOSTS - 1; k += 2) if (k < mGN[i]) R.drawSprite(mGId[i][k], mGX[i][k], mGY[i][k], mGFlip[i][k], c);
 }
 
+// These views have independent limbs on each side. Dedicated names keep borrowed
+// classic frames in specials, crouching attacks and story sequences intact.
+function groundSprite(i: number): number | undefined {
+  const f = F[i], t = f.stTick;
+  const pose = (name: string) => {
+    const key = f.prefix + "." + name;
+    return hasSprite(key) ? spriteId(key) : undefined;
+  };
+  if ((f.state === ST_IDLE || f.state === ST_WALK) && f.transitionTicks > 0) {
+    if (f.groundTransition === "turn") return pose(f.transitionTicks > 1 ? "turn_mid" : "turn_end");
+    return pose(f.transitionTicks > 1 ? "ground_squat_2" : "ground_squat_3");
+  }
+  switch (f.state) {
+    case ST_IDLE: return pose("stance");
+    case ST_WALK: return pose(f.backward ? "ground_retreat_" + (Math.floor(t / 3) % 4)
+                                         : "ground_walk_" + (Math.floor(t / 3) % 3));
+    case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
+    case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
+    case ST_ATTACK: {
+      const slot = f.moves.indexOf(f.mv);
+      if (slot < MV_LP || slot > MV_HK) return;
+      const kick = slot === MV_LK || slot === MV_HK;
+      let cut = kick && t >= 1 ? 1 : 0;
+      if (inActive(i)) cut = kick ? 2 : 1;
+      else if (inRecovery(i)) cut = kick ? 3 : 2;
+      return pose("ground_" + NAMES[slot] + "_" + cut);
+    }
+  }
+}
+
 export function currentSprite(i: number): number {
   const f = F[i], t = f.stTick;
   if (f.cineSpr >= 0) return f.cineSpr;
   if (mPose[i] >= 0 && f.onGround && (f.state === ST_IDLE || f.state === ST_WALK || f.state === ST_CROUCH))
     return mPoseAnim[i] >= 0 ? animFrameHold(mPoseAnim[i], mFrame - mPoseT[i]) : mPose[i];
   if (mLandShow[i] > 0 && f.sLand >= 0 && (f.state === ST_IDLE || f.state === ST_WALK)) return f.sLand;
+  if (f.groundArt) {
+    const id = groundSprite(i);
+    if (id !== undefined) return id;
+  }
   switch (f.state) {
     case ST_IDLE: return animFrame(f.aIdle, t);
     case ST_WALK: return animFrame(f.aWalk, t, f.backward);

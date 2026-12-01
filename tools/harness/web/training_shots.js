@@ -4,9 +4,9 @@ const { chromium } = require('playwright');
 const CHAR = process.argv[3] || 'baekmujin';
 (async () => {
   const out = process.argv[2];
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 576, height: 300 } });
+  const b = await chromium.launch({executablePath: process.env.CHROME_PATH}); const p = await b.newPage({ viewport: { width: 576, height: 300 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
-  await p.goto('http://localhost:4173/?sb=http://127.0.0.1:9&sbkey=x'); await p.waitForTimeout(2500);
+  await p.goto('http://localhost:4173/?sb=http://127.0.0.1:9&sbkey=x'); await p.waitForFunction(() => window.__pm);
   await p.evaluate((CHAR) => { const pm = window.__pm, G = pm.G; G.P1Char = CHAR; G.P2Char = 'danwoo'; G.StageIndex = 1; G.GameMode = pm.MODE_TRAINING; G.Multi = false; G.HumanIndex = 0; G.FieldStage = null; pm.startMatch(); pm.setDummy(1); for (let i = 0; i < 100; i++) pm.tick(); }, CHAR);
   const ticks = (n) => p.evaluate((n) => { for (let i = 0; i < n; i++) window.__pm.tick(); }, n);
   const seq = async (dirs, btn) => p.evaluate(([dirs, btn]) => {

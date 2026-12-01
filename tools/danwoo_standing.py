@@ -1,0 +1,121 @@
+"""Compile the approved two-view ground poses. Called by sd_build.py for Danwoo.
+
+All anchors refer to the same floor pixel. One scale per row comes from its
+standing pose, so a bent knee or forward lean doesn't enlarge the figure.
+"""
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ART = Path(__file__).resolve().parents[1] / "docs/art"
+STANDING = 40
+# Action, approved sheet, names in the order drawn.
+SHEETS = [
+    ("walk", "walk-forward-approved", 3), ("retreat", "walk-backward-shoulder", 4),
+    ("dash", "dash-forward-approved", 3), ("backdash", "backdash-shoulder", 3),
+    ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
+    ("lk", "246", 4), ("hk", "247", 4),
+]
+
+
+def figures(path, columns, rows):
+    rgb = np.array(Image.open(path).convert("RGB"))
+    r, g, b = rgb.astype(int).transpose(2, 0, 1)
+    # Blue-gray sheet backgrounds include lighter rectangular shoulder patches.
+    background = (b > 47) & (b < 170) & (g >= r-2) & (b >= g-2) & (g-r < 22) & (b-g < 35)
+    figures = []
+    for band in np.array_split(np.arange(len(rgb)), rows):
+        labels, _ = ndimage.label(~background[band])
+        sizes = np.bincount(labels.ravel())
+        parts = [(k, box) for k, box in enumerate(ndimage.find_objects(labels), 1) if sizes[k] > 8000]
+        if len(parts) != columns:
+            raise ValueError(f"{path}: expected {columns} figures in a row, found {len(parts)}")
+        row = []
+        for k, (ys, xs) in sorted(parts, key=lambda part: part[1][1].start):
+            color = rgb[band[ys], xs]
+            alpha = np.uint8(labels[ys, xs] == k) * 255
+            row.append(Image.fromarray(np.dstack((color, alpha))))
+        figures.append(row)
+    return figures
+
+
+def scaled(image, scale, height=None):
+    return image.resize((round(image.width * scale), height or round(image.height * scale)),
+                        Image.Resampling.NEAREST)
+
+
+def sole(image):
+    alpha = np.array(image.getchannel("A"))[-2:]
+    xs = np.where(alpha.any(axis=0))[0]
+    return int(xs[0]), int(xs[-1])
+
+
+def build(out):
+    out = Path(out)
+    anchors = []
+
+    def save(name, image, ax, left=False):
+        name += "_L" if left else ""
+        image.save(out / (name + ".png"))
+        anchors.append((name, ax, image.height - 1))
+
+    def center(image):
+        lo, hi = sole(image)
+        return (lo + hi) // 2
+
+    for side, image in enumerate(figures(ART / "danwoo-idle-approved.png", 2, 1)[0]):
+        pose = scaled(image, STANDING / image.height)
+        save("stance", pose, center(pose), side)
+
+    turn = figures(ART / "danwoo-turn-approved.png", 3, 1)[0]
+    for side in range(2):
+        scale = STANDING / turn[0].height
+        middle = scaled(turn[1], scale)
+        if not side:  # The sheet shows the turn towards screen left.
+            middle = middle.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        end = scaled(turn[2 if side else 0], scale)
+        save("turn_mid", middle, center(middle), side)
+        save("turn_end", end, center(end), side)
+
+    peaks = Image.open(ART / "sd/danwoo-standing-punch-peak.png").convert("RGBA")
+    for action, sheet, count in SHEETS:
+        path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
+        peak_reach = None
+        for side, row in enumerate(figures(path, count, 2)):
+            # Squat column 4 is fully upright. All other rows start upright.
+            scale = STANDING / row[-1 if action == "squat" else 0].height
+            for k, image in enumerate(row):
+                pose = scaled(image, scale, 32 if action == "squat" and k == 1 else None)
+                ax = center(pose)
+                sign = -1 if side else 1
+                if action in ("lp", "hp") and k == 1:
+                    col = int(action == "hp")
+                    cell = peaks.crop((88*col, 72*side, 88*(col+1), 72*(side+1)))
+                    bounds = cell.getchannel("A").getbbox()
+                    pose = cell.crop(bounds)
+                    ax = 42 - bounds[0]
+                    pose = pose.resize((pose.width, STANDING), Image.Resampling.NEAREST)
+                elif action == "retreat" and k == 1:
+                    # The rear boot lifts. Keep the planted front toe registered.
+                    lo, hi = sole(pose)
+                    ax = (lo if side else hi) - sign * 8
+                elif action in ("lp", "hp", "lk", "hk"):
+                    # Register the planted boot, including the one-foot kick poses.
+                    lo, hi = sole(pose)
+                    front = lo if side else hi
+                    # Rear support toe for B3, lead support toe for B4 and punches.
+                    support = -2 if action == "lk" and k > 0 else 8
+                    ax = front - sign * support
+                    if action in ("lk", "hk") and k == 2:
+                        alpha = np.array(pose.getchannel("A"))
+                        xs = np.where(alpha[:pose.height//2] != 0)[1]
+                        toe = int(xs.min() if side else xs.max())
+                        if side == 0:
+                            peak_reach = toe - ax
+                        else:
+                            # Match the authored right-facing reach to the same world pixel.
+                            ax = toe + peak_reach
+                save(f"ground_{action}_{k}", pose, ax, side)
+    return anchors

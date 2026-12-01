@@ -150,6 +150,8 @@ export const cellOffset = (x: number, flip: boolean, width = 1) => flip ? 1 - x 
 
 /** Draw sprite with its anchor (ground point under the hip) on world point (x, y). flip mirrors; tint >= 0 paints it one color. */
 export function drawSprite(id: number, x: number, y: number, flip: boolean, tint = -1, alt: boolean | number = false, artScale = 0): void {
+  const left = flip ? D.SprLeft[id] : undefined;
+  if (left !== undefined) { id = left; flip = false; }
   const w = D.SprW[id], h = D.SprH[id], ax = D.SprAX[id], ay = D.SprAY[id], off = D.SprOff[id];
   const pix = pixels(id, alt);
   const screenX = Math.round(x * PX);
@@ -203,6 +205,8 @@ export function drawSprite(id: number, x: number, y: number, flip: boolean, tint
 /** Sprite enlarged k times, clipped to world rect (cx0, cy0)-(cx1, cy1) (select screens). */
 export function drawSpriteScaled(id: number, x: number, y: number, flip: boolean, k: number,
   cx0: number, cy0: number, cx1: number, cy1: number, tint = -1, alt: boolean | number = false): void {
+  const left = flip ? D.SprLeft[id] : undefined;
+  if (left !== undefined) { id = left; flip = false; }
   const w = D.SprW[id], h = D.SprH[id], ax = D.SprAX[id], ay = D.SprAY[id], off = D.SprOff[id];
   const pix = pixels(id, alt);
   const small = D.SprHi[id] && D.SprHiS[id] !== 3;     // hi-res art with pixels smaller than world pixels (SD fighter art is world size)

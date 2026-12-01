@@ -3,10 +3,10 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage();
+  const b = await chromium.launch({executablePath: process.env.CHROME_PATH}); const p = await b.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   p.on('console', msg => { if (msg.type() === 'error') errs.push(msg.text()); });
-  await p.goto('http://localhost:4173/?sb=http://127.0.0.1:9&sbkey=x'); await p.waitForTimeout(1500);
+  await p.goto('http://localhost:4173/?sb=http://127.0.0.1:9&sbkey=x'); await p.waitForFunction(() => window.__pm);
   const r = await p.evaluate(() => {
     const pm = window.__pm, log = [];
     const press = (c) => { window.dispatchEvent(new KeyboardEvent('keydown', { keyCode: c })); pm.tick(); window.dispatchEvent(new KeyboardEvent('keyup', { keyCode: c })); pm.tick(); };

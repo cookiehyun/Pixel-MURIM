@@ -1,7 +1,9 @@
 {
   "danwoo": {
     "frames": {
-      "lp":  { "startup": 6,  "active": 6, "recovery": 10 },
+      "lp":  { "startup": 9,  "active": 6, "recovery": 10 },
+      "hp":  { "startup": 9,  "active": 6, "recovery": 13 },
+      "lk":  { "startup": 13, "active": 6, "recovery": 16 },
       "hk":  { "startup": 12, "active": 9, "recovery": 19 },
       "chp": { "startup": 9,  "active": 9, "recovery": 25 }
     },
@@ -191,31 +193,25 @@
           "group": "strike",
           "grade": "high",
           "guard": "either",
-          "boxes": [
-            [4, -19, 5, 5]
-          ]
+          "boxes": "move"
         }
       ],
       "hp": [
         {
           "from": 0,
           "group": "strike",
-          "grade": "mid",
+          "grade": "high",
           "guard": "either",
-          "boxes": [
-            [6, -18, 6, 5]
-          ]
+          "boxes": "move"
         }
       ],
       "lk": [
         {
           "from": 0,
           "group": "strike",
-          "grade": "mid",
-          "guard": "standing",
-          "boxes": [
-            [9, -18, 6, 6]
-          ]
+          "grade": "high",
+          "guard": "either",
+          "boxes": "move"
         }
       ],
       "hk": [
@@ -224,9 +220,7 @@
           "group": "strike",
           "grade": "high",
           "guard": "either",
-          "boxes": [
-            [8, -29, 8, 6]
-          ]
+          "boxes": "move"
         }
       ],
       "clp": [

@@ -332,6 +332,9 @@ for line in open(os.path.join(ROOT, "tools", "sd_sheets.txt")):
 
 for name, _, _ in anchors:
     clean(char, os.path.join(out, name + ".png"))
+if char == "danwoo":
+    from danwoo_standing import build as build_standing
+    anchors.extend(build_standing(out))
 with open(os.path.join(out, "anchors.txt"), "w") as fh:
     for n, x, y in anchors: fh.write(f"{n} {x} {y}\n")
 print(len(anchors), "frames")
