@@ -140,7 +140,6 @@ baekmujin 241u.webp 9.75 bs_0,bs_1,bs_2,bs_3,bs_4
 @skin cheonma
 @skin baekmujin
 @colors baekmujin 64
-@breathe baekmujin
 @keepbody baekmujin bs_4,gc_2
 @breathe cheonma
 @breathe hyeolma
@@ -165,6 +164,9 @@ baekmujin 241u.webp 9.75 bs_0,bs_1,bs_2,bs_3,bs_4
 @face baekmujin idle_0,idle_1,walk_0,walk_1,walk_2,walk_3,dash,bdash,lp_0,lp_1,hp_0,hp_a,hp_1,hp_2,hp_3,lk_0,lk_1,hk_p,hk_0,hk_1,hk_2,hk_3,crouch,clp,chp_0,chp_1,clk,chk,jump,jp,jk,guard,cguard,hit_0,hit_1,chit,down_0,down_1,intro,win,roll_0,roll_1,roll_2,roll_3,throw_0,throw_1,ovh_0,ovh_1,thrust_0,thrust_1,parry,counter,sky,finish,gw_0,gw_1,gw_hit,gc_0,gc_1,gc_2,bs_0,bs_1,bs_2,bs_3,bs_4
 
 # Registered native pixels, left to right. A dash is a reference-only cell.
+# Whole-body punch poses; sheet and cell numbers are 1-based (no arm or leg splices).
+# Danwoo LP: 136[3], 134[3]. HP: 134[1], 118[4,5,3], idle_0.
+# Seolhwa LP: 154[1,2]. HP: 154[3,4,5,6], idle_0.
 @strip danwoo danwoo-lp.png -,lp_0,lp_1
 @strip seolhwa seolhwa-lp.png -,lp_0,lp_1
 @strip danwoo standing/danwoo.png hp_p,hp_0,hp_1,hp_2,hp_3
