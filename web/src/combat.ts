@@ -2,9 +2,9 @@ import * as Training from "./trainingFrames";
 import { advanceTicks } from "./combatTime";
 // Port of Combat.bas: hit resolution, guard, combo scaling, meter, hit stop, KO.
 import { D, LV_LOW, LV_OVERHEAD, LV_UNBLOCK, MT_NORMAL, MT_RUSH, MT_SUPER_QUAKE, MT_SUPER_RUSH, MT_SUPER_TELE, MT_SUPER_RIFT } from "./data";
-import { profiledFight, fastFight } from "./game";
+import { profiledFight } from "./game";
 import * as FX from "./fx";
-import { F, MV_CHP, canAirFollow, inStartup, strikes, hurtRects, intersection, evades, applyHit, applyBlock, startSuperSlash, atWall, parrying, counterStrike, demonAwake, raging, METER_MAX, ST_GUARD, ST_ATTACK, ST_HIT, ST_THROWN, ST_DOWN } from "./fighter";
+import { F, canAirFollow, inStartup, strikes, hurtRects, intersection, evades, applyHit, applyBlock, startSuperSlash, atWall, parrying, counterStrike, demonAwake, raging, METER_MAX, ST_GUARD, ST_ATTACK, ST_HIT, ST_THROWN, ST_DOWN } from "./fighter";
 
 export const C = { HitStop: 0, SuperFreeze: 0, SuperOwner: 0, SlowMo: 0, ImpactDark: 0, WhiteFlash: 0, KoFinished: false };
 const KO_TICKS = 80;
@@ -155,9 +155,7 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (mCombo[a] >= 4) { stun = Math.max(2, stun - Math.floor((mCombo[a] - 3) * 1.5)); push *= 1 + 0.2 * (mCombo[a] - 3); }
     if (counter) stun += 4;
     const kd = (D.MvKD[mv] && lastHit) || ko;
-    const launch = !ko && !isProj && (counter || !fd.onGround) && !canAirFollow(d) && fastFight()
-      && F[a].kit === "danwoo" && mv === F[a].moves[MV_CHP];
-    applyHit(d, stun, push, kd, launch);
+    applyHit(d, stun, push, kd);
     F[d].flash = 2;
     addMeter(a, isProj ? 30 : 50);
     addMeter(d, 25);

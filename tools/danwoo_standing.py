@@ -16,7 +16,7 @@ SHEETS = [
     ("walk", "walk-forward-approved", 3), ("retreat", "walk-backward-shoulder", 4),
     ("dash", "dash-forward-approved", 3), ("backdash", "backdash-shoulder", 3),
     ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
-    ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3),
+    ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3), ("chp", "249", 3),
 ]
 
 
@@ -84,8 +84,9 @@ def build(out):
         path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
         peak_reach = None
         for side, row in enumerate(figures(path, count, 2)):
-            # The rise sheet ends upright. C1 stays fully crouched in all three cuts.
-            height = 32 if action == "clp" else STANDING
+            # The rise sheet ends upright. The crouching punches stay low throughout.
+            crouch_punch = action in ("clp", "chp")
+            height = 32 if crouch_punch else STANDING
             scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
                 pose = scaled(image, scale, 32 if action == "squat" and k == 1 else None)
@@ -98,7 +99,7 @@ def build(out):
                     pose = cell.crop(bounds)
                     ax = 42 - bounds[0]
                     pose = pose.resize((pose.width, STANDING), Image.Resampling.NEAREST)
-                elif action == "clp":
+                elif crouch_punch:
                     # Both views plant the lead sole 10px ahead of the floor origin.
                     lo, hi = sole(pose)
                     ax = (lo if side else hi) - sign * 10
