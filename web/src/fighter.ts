@@ -816,15 +816,16 @@ function airStep(i: number, steps: number): boolean {
 
 export function setState(i: number, st: number): void {
   const f = F[i];
-  const fromCrouchPunch = f.groundArt && f.state === ST_ATTACK && (f.mv === f.moves[MV_CLP] || f.mv === f.moves[MV_CHP]);
+  const fromCrouchAttack = f.groundArt && f.state === ST_ATTACK &&
+    (f.mv === f.moves[MV_CLP] || f.mv === f.moves[MV_CHP] || f.mv === f.moves[MV_CLK]);
   if (i < 2 && st !== ST_THROW && isDrain(i) && F[1 - i].state === ST_THROWN) {
     applyHit(1 - i, 4, 0, F[1 - i].health <= 0);
   }
   if (f.state !== st || st === ST_ATTACK || st === ST_HIT || st === ST_DOWN || st === ST_THROW || st === ST_DASH) { f.stTick = 0; f.subframe = 0; }
-  // Both punches end at full crouch height. Skip the entry pose if Down is held.
-  if (st === ST_CROUCH && fromCrouchPunch) f.stTick = 2;
+  // Approved crouching attacks recover low. Skip the crouch entry if Down is held.
+  if (st === ST_CROUCH && fromCrouchAttack) f.stTick = 2;
   if (st !== ST_IDLE && st !== ST_WALK) f.transitionTicks = 0;
-  else if (f.groundArt && (f.state === ST_CROUCH || fromCrouchPunch)) {
+  else if (f.groundArt && (f.state === ST_CROUCH || fromCrouchAttack)) {
     f.groundTransition = "rise"; f.transitionTicks = 3;
   }
   f.state = st;
@@ -1148,7 +1149,7 @@ function groundSprite(i: number): number | undefined {
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_ATTACK: {
       const slot = f.moves.indexOf(f.mv);
-      if (slot < MV_LP || slot > MV_CHP) return;
+      if (slot < MV_LP || slot > MV_CLK) return;
       const kick = slot === MV_LK || slot === MV_HK;
       let cut = kick && t >= 1 ? 1 : 0;
       if (inActive(i)) cut = kick ? 2 : 1;

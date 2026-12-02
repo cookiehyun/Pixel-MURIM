@@ -23,7 +23,7 @@ danwoo  lk  S  5  2  5  40  7  5  H  0  10  -27  5  2  lk_0  lk_1  N  0  0  -
 danwoo  hk  S  4  3  6  100  11  8  H  0  25  -24  6  2  hk_0  hk_1  N  1.2  0  -
 danwoo     clp   C    3       2      3        25     6       4         H     0  13  -15 4   3   crouch     clp       N    0    0  -
 danwoo     chp   C    3       3      8        80     10      7         H     0  15  -15 4   3   chp_0      chp_1     N    0    0  -
-danwoo     clk   C    3       2      4        30     8       4         L     0  10  -6  8   6   crouch     clk       N    0    0  -
+danwoo     clk   C    5       2      4        30     8       4         L     0  16  -5  5   2   crouch     clk       N    0    0  -
 danwoo     chk   C    5       3      10       90     12      8         L     1  10  -5  8   5   crouch     chk       N    0    0  -
 danwoo     jp    A    3       4      0        60     8       6         O     0  6   -19 7   6   jump       jp        N    0    0  -
 danwoo     jk    A    4       5      0        80     9       7         O     0  9   -11 8   6   jump       jk        N    0    0  -

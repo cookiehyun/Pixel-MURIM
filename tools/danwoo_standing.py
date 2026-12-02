@@ -17,6 +17,7 @@ SHEETS = [
     ("dash", "dash-forward-approved", 3), ("backdash", "backdash-shoulder", 3),
     ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
     ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3), ("chp", "249", 3),
+    ("clk", "250", 3),
 ]
 
 
@@ -84,12 +85,16 @@ def build(out):
         path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
         peak_reach = None
         for side, row in enumerate(figures(path, count, 2)):
-            # The rise sheet ends upright. The crouching punches stay low throughout.
-            crouch_punch = action in ("clp", "chp")
-            height = 32 if crouch_punch else STANDING
+            # The rise sheet ends upright. Crouching attacks begin in a 32px guard.
+            crouch_attack = action in ("clp", "chp", "clk")
+            height = 32 if crouch_attack else STANDING
             scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
-                pose = scaled(image, scale, 32 if action == "squat" and k == 1 else None)
+                pose_height = 32 if action == "squat" and k == 1 else None
+                if action == "clk":
+                    # Round toward the floor so the small authored dip survives on the game grid.
+                    pose_height = image.height * height // row[0].height
+                pose = scaled(image, scale, pose_height)
                 ax = center(pose)
                 sign = -1 if side else 1
                 if action in ("lp", "hp") and k == 1:
@@ -99,10 +104,18 @@ def build(out):
                     pose = cell.crop(bounds)
                     ax = 42 - bounds[0]
                     pose = pose.resize((pose.width, STANDING), Image.Resampling.NEAREST)
-                elif crouch_punch:
+                elif crouch_attack:
                     # Both views plant the lead sole 10px ahead of the floor origin.
                     lo, hi = sole(pose)
                     ax = (lo if side else hi) - sign * 10
+                    if action == "clk":
+                        # Register the bent rear boot. The sweeping boot can also touch the floor.
+                        floor = np.array(pose.getchannel("A"))[-1]
+                        soles = ndimage.find_objects(ndimage.label(floor)[0])
+                        rear_toe = soles[-1][0].start if side else soles[0][0].stop - 1
+                        if k == 0:
+                            support_offset = rear_toe - ax
+                        ax = rear_toe - support_offset
                 elif action == "retreat" and k == 1:
                     # The rear boot lifts. Keep the planted front toe registered.
                     lo, hi = sole(pose)
