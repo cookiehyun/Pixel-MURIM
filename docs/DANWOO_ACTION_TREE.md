@@ -41,14 +41,14 @@ flowchart LR
 - **서서 시작**
   - 손 → 왼손 잽(1) / 오른손 스트레이트(2). 발 → 왼발(3) / 오른발(4). 지지발과 뻗는 팔다리, 반대 손이 남는 자리를 본다.
   - 두 손 → 기존 양손 내려치기. 단우의 기존 동작으로 관리한다.
-  - 방향을 함께 입력 → 서서 아래와 오른손을 함께 누르는 진의 고유기 `d+2`는 선택 후보. 달리며 쓰는 기술과 스텝 파생도 채택 후 개별 가지를 연다.
+  - 방향을 함께 입력 → E1은 아래앞+A로 반걸음 들어가 명치 높이로 왼주먹을 낸다. 서서 아래와 오른손을 함께 누르는 진의 고유기 `d+2`는 선택 후보. 달리며 쓰는 기술과 스텝 파생도 채택 후 개별 가지를 연다.
   - 앞 타에서 이어서 입력 → 연속기. 예시는 왼손 → 오른손(`1,2`). 첫 타에서 멈추는 회수와 다음 타로 이어지는 몸통 회전을 각각 확인한다.
 - **완전히 앉아 시작**
   - 손 → 앉은 왼손(FC+1) / 앉은 오른손(FC+2). **먼저 비교할 오른손은 몸을 낮게 유지한 채 앞으로 뻗고 앉은 가드로 돌아온다.**
   - 발 → 앉은 왼발(FC+3) / 앉은 오른발(FC+4). 기존 낮은 발차기 두 종과 비교해 어느 다리가 나오는지 확인한다.
 - **앉았다 일어서는 중에 시작**
-  - 손 → 먼저 WS+2(오른손 올려치기). 발 → 먼저 WS+4(오른발). 양쪽 모두 무릎이 펴지는 중에 공격이 나온다.
-  - 왼손 WS+1 / 왼발 WS+3은 후속 비교 후보. 그림을 만들기 전에 진의 해당 동작과 단우에게 필요한 역할을 고른다.
+  - 손 → D3·WS+1(A, 왼손) / D1·WS+2(S, 오른손 올려치기). 발 → D2·WS+4(X, 오른발 앞차기).
+  - 왼발 WS+3은 후속 비교 후보다. 현재 일어서는 중 Z는 서서 왼발로 나간다.
 - **공중에서 시작**
   - 손 → 기존 점프 손 공격. 발 → 기존 점프 발 공격. 착지하면 A의 착지로 이어진다. 현재 웹판은 공중 손 한 종, 발 한 종을 쓴다.
 
@@ -75,7 +75,8 @@ flowchart LR
 | A · 높이·점프 | [앉기·유지·일어서기 양방향](art/danwoo-crouch-rise-height-v2.png) | 이 그림의 두 번째 자세는 앉은 공격, 세 번째는 WS의 출발점이다. [138](art/sd/src/138.webp)에 기존 점프가 있다. 새 양방향 이륙·착지는 추가 확인 대상이다. |
 | B · 서서 손·발 | 양방향 승인본. [B1 서서 왼손 잽 · 3컷](art/danwoo-jab-approved.png) · [B2 서서 오른손 스트레이트 · 3컷 · `1,2`의 2타 겸용](art/danwoo-straight-approved.png) · [B3 서서 왼발 차기 · 4컷](art/danwoo-lead-kick-approved.png) · [B4 서서 오른발 돌려차기 · 4컷](art/danwoo-rear-kick-approved.png) | [손 원화 136](art/sd/src/136.webp) · [발 원화 142](art/sd/src/142.webp) · [왼잽 비교용 스트립](art/sd/danwoo-lp.png) · [기존 강손 스트립](art/sd/standing/danwoo.png) · [현재 단우 기본기 비교 화면](../evidence/standing-normals/poses/danwoo.png)으로 뻗는 거리와 회수를 비교한다. 약손·강손 파일명만으로 해부학적 좌우를 정할 수 없다. 양손 내려치기는 [140](art/sd/src/140.webp)의 끝 두 자세다. |
 | C · 앉아서 | [C1 앉은 왼손 잽](art/danwoo-crouch-jab-approved.png) · [C2 앉은 오른손 스트레이트](art/danwoo-crouch-straight-approved.png) · [C3 앉은 왼발 쓸어차기](art/danwoo-crouch-sweep-approved.png) · [C4 앉은 오른발 정강이 차기](art/danwoo-crouch-shin-kick-approved.png) · [종전 앉은 손발 138](art/sd/src/138.webp) | **C그룹 4종 완료.** 네 기술 모두 양방향 3컷으로 웹판에 연결했다. C3는 왼발을 낮게 쓸고, C4는 오른발로 정강이를 짧게 찬다. [C1 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-왼손-잽-확정) · [C2 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-오른손-스트레이트-확정) · [C3 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-왼발-쓸어차기-확정) · [C4 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-오른발-정강이-차기-확정) |
-| B · 일어서며 | [종전 앉은 강손 원화 138](art/sd/src/138.webp) · [게임에서 위로 올라가는 강손의 단계](../evidence/fighter-proportions/moves.md) | 기존 강손의 상승 구간은 WS+2의 비교 자료다. 현재 게임의 앉은 강손에 WS 입력을 적용했다는 뜻으로 쓰지 않는다. WS+4는 진의 양방향 첫 킥으로 대조한다. |
+| D · 일어서며 | [D1 오른손 어퍼](art/danwoo-ws-uppercut-approved.png) · [D2 오른발 앞차기](art/danwoo-ws-kick-approved.png) · D3 왼손은 [C1 ①](art/danwoo-crouch-jab-approved.png)과 [E1 ②·③](art/danwoo-mid-punch-approved.png)을 공유 | ↓를 놓으며 S는 14F 띄우기, X는 11F 앞차기, A는 13F 왼손이다. [양방향 트레이닝 비교](art/danwoo-rising-mid-comparison.png) |
+| E · 방향 입력 | [E1 중단 왼주먹](art/danwoo-mid-punch-approved.png) | 선 자세에서 아래앞+A로 반걸음 전진한다. 첫 활성은 13F다. 완전히 앉아 누르면 C1이다. [리치와 가드 실측](FIGHTER_ACTION_LIST.md#일어서며방향-기본기) |
 | B · 공중·연속기 | [공중 손 143](art/sd/src/143.webp) · [공중 발 138](art/sd/src/138.webp) | 서서 연속기는 136의 손 자세로 팔다리를 비교하고, 타와 타 사이의 연결은 진의 연속기 영상에서 고른다. |
 | C · 가드·피격·다운 | [139의 선 가드·앉은 가드·피격·다운](art/sd/src/139.webp) · [140의 앞쪽 네 구르기 자세](art/sd/src/140.webp) | 막는 순간의 팔 겹침, 공중에서 바닥에 닿기 직전·직후, 앞·뒤 기상의 손 짚는 위치를 추가로 본다. |
 | C · 잡기·잡힘 | [140의 다섯째·여섯째 잡기 자세](art/sd/src/140.webp) | 단우 단독 그림이다. 양쪽 자리에 선 두 사람이 접촉할 때, 풀릴 때, 떨어질 때가 함께 보이는 장면이 필요하다. |
@@ -107,7 +108,7 @@ flowchart LR
 | 우선 모을 장면 | 이미 확보한 진의 공개 장면 | 추가로 필요할 장면 |
 |---|---|---|
 | B · 서서 손발 | 화면 왼쪽의 [1,2,1 첫 두 타](https://geppopotamus.info/game/tekken8/jin/video/00_100.mp4), 오른쪽의 [1,2](https://wavu.wiki/t/Jin_movelist#Jin-1,2) · [2,1,4 첫 타](https://wavu.wiki/t/Jin_movelist#Jin-2,1,4) · [3,1,4 첫 타](https://wavu.wiki/t/Jin_movelist#Jin-3,1,4) · [4](https://wavu.wiki/t/Jin_movelist#Jin-4) | 단독 잽의 회수, 화면 왼쪽의 기본 발차기. 연속기에서 다음 타를 준비하는 손을 단독기의 회수에 쓰지 않는다. |
-| B · FC+2와 WS | WS+2는 [화면 오른쪽](https://wavu.wiki/t/Jin_movelist#Jin-ws2), WS+4는 연속기의 첫 킥을 [화면 왼쪽](https://geppopotamus.info/game/tekken8/jin/video/ws_108.mp4)·[화면 오른쪽](https://wavu.wiki/t/Jin_movelist#Jin-ws4,4)에서 확인할 수 있다. | 앉은 오른손은 [C2 승인본](FIGHTER_ACTION_LIST.md#단우의-앉은-오른손-스트레이트-확정)을 쓴다. 일어서는 오른손 어퍼는 WS+2의 접촉과 상승을 참고해 새로 그린다. |
+| B · FC+2와 WS | WS+2는 [화면 오른쪽](https://wavu.wiki/t/Jin_movelist#Jin-ws2), WS+4는 연속기의 첫 킥을 [화면 왼쪽](https://geppopotamus.info/game/tekken8/jin/video/ws_108.mp4)·[화면 오른쪽](https://wavu.wiki/t/Jin_movelist#Jin-ws4,4)에서 확인할 수 있다. | 앉은 오른손은 [C2 승인본](FIGHTER_ACTION_LIST.md#단우의-앉은-오른손-스트레이트-확정)을 쓴다. 일어서는 오른손 어퍼는 [D1 승인본](FIGHTER_ACTION_LIST.md#단우의-일어서며-오른손-어퍼-확정)의 접촉과 상승을 확인한다. |
 | B · 방향 입력 고유기 후보 | 서서 시작하는 d+2는 [화면 왼쪽](https://geppopotamus.info/game/tekken8/jin/video/02_101.mp4)·[화면 오른쪽](https://wavu.wiki/t/Jin_movelist#Jin-d+2) 모두 있다. | 채택을 결정하면 두 방향의 낮아지는 몸통과 회수를 비교한다. |
 | A·C · 이동·방어·잡기 | 단우의 승인 지상 그림과 139·140 원화가 있다. | 진의 걷기·대시·턴은 발이 닿고 떨어지는 장면, 방어는 충격 전후, 잡기는 두 사람의 전신이 동시에 보이는 접촉·풀기·착지. |
 

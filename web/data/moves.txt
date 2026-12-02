@@ -1,9 +1,9 @@
 # Move frame data. 1 tick = 1/20 s. Edit freely; no code change needed.
 #
-# kind   S = standing, C = crouching, A = air
+# kind   S = standing, C = crouching, A = air, W = while rising
 # level  H = high/mid (stand or crouch guard), L = low (crouch guard only), O = overhead (stand guard only), U = unblockable
 #        T = high (standing guard, passes over crouching fighters), M = mid (standing guard only)
-# kd     1 = knocks down
+# kd     1 = knocks down, J = launch with one airborne follow-up
 # hb*    hitbox relative to the anchor (ground point under the hip), facing right:
 #        x = left edge (+ forward), y = top edge (negative = up), w, h in pixels.
 #        throws / grabs: hbX + hbW = reach. projectiles: hbW x hbH = projectile hitbox.
@@ -14,6 +14,7 @@
 #        | SC Cheonma sword art (p1 = form 1-3: three sword waves / three cuts / three blades from the sky; leaves the sword drawn)
 #        | CT counter stance (a hit landing during active is cancelled and answered by <char>.<move>c)
 # cmd    motion relative to facing (numpad: 6 = forward, 2 = down, 4 = back, 3 = down-forward) + P (A or S) / K (Z or X).
+#        W normals bind A/S/Z/X; standing 3A/3S/3Z/3X bind down-forward + button.
 #        "-" = plain button. Supers (SP / SG) cost a full gauge.
 # ng     (optional 22nd column) naegong cost of special moves 1 / 2; the gauge (max 1000) refills 7 per tick.
 # boxes  After ng, optional x,y,w,h rectangles extend the same melee strike along a bent limb.
@@ -215,3 +216,9 @@ sd_heuksa  sp1    S  6  4  10  85   14  12  H  0  10  -30  12  14  snake_0 snake
 sd_heuksa  sp2    S  8  1  14  70   10  6   H  0  0   0    9   9   bomb_0  bomb_1  P   2.6  1  214P  400
 sd_heuksa  super  S  8  1  12  320  10  6   H  1  0   0    30  36  bind_0  bind_1  SF  0    4  2626P
 sd_heuksa  ovh    S  8  2  10  75   11  6   O  0  9   -29  7   11  atk_0   atk_1   N   1.0  0  -
+
+# Danwoo: while rising and down-forward normals. Additional boxes belong to the same hit.
+danwoo ws2 W 4 2 6 90 10 7 M J 12 -28 5 1 ground_ws2_0 ground_ws2_2 N 0 0 S 0 12,-27,4,4 12,-23,3,1 8,-22,6,1 8,-21,4,1
+danwoo ws4 W 3 2 5 70 8 5 M 0 6 -17 12 4 ground_ws4_0 ground_ws4_2 N 0 0 X
+danwoo df1 S 4 2 4 35 7 4 M 0 11 -17 7 1 ground_df1_0 ground_df1_1 N 1 0 3A 0 7,-18,10,1 6,-19,8,1
+danwoo ws1 W 4 2 4 35 7 4 M 0 11 -17 7 1 ground_clp_0 ground_df1_1 N 0 0 A 0 7,-18,10,1 6,-19,8,1

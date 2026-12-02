@@ -92,7 +92,7 @@ async function main() {
       }
       console.log(name, 'both directions, 14–50px and both guards passed');
     }
-    // M has no shipped user yet. Feed a real M row through the loader and resolver,
+    // Override the jab with M to exercise the loader and resolver together,
     // including a defender whose old profile evades the jab's historical high grade.
     await page.route('**/moves.txt', async route => {
       const source = await route.fetch();

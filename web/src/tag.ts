@@ -89,6 +89,7 @@ export function tryTag(i: number): void {
   const f = F[i];
   f.x = x; f.facing = fc; f.meter = meter; f.footY = GROUND_Y - DROP_HEIGHT; f.vx = 0; f.vy = 0; f.onGround = false;
   f.bufAtk = -1; f.bufDash = 0; f.flash = 0; f.stun = 0; f.chain = 0; f.state = ST_JUMP; f.stTick = 0; f.subframe = 0; f.airAttacked = false;
+  f.groundTransition = null; f.transitionTicks = 0; f.crouchEntryFrames = 0;
   clearGhosts(i);
   mCool[i] = TAG_COOLDOWN;
   mTags[i]++;

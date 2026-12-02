@@ -156,7 +156,7 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (mCombo[a] >= 4) { stun = Math.max(2, stun - Math.floor((mCombo[a] - 3) * 1.5)); push *= 1 + 0.2 * (mCombo[a] - 3); }
     if (counter) stun += 4;
     const kd = (D.MvKD[mv] && lastHit) || ko;
-    applyHit(d, stun, push, kd);
+    applyHit(d, stun, push, kd, D.MvLaunch[mv] && lastHit && !ko);
     F[d].flash = 2;
     addMeter(a, isProj ? 30 : 50);
     addMeter(d, 25);

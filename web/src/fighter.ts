@@ -2,7 +2,7 @@ import * as Training from "./trainingFrames";
 import { FIGHT_STEPS, advanceTicks } from "./combatTime";
 // Port of Fighter.bas: the fighter state machine, input decoding, boxes and drawing.
 import {
-  D, profiles, type LocalBox, type StrikeWindow, animId, spriteId, moveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
+  D, profiles, groundInputs, type LocalBox, type StrikeWindow, animId, spriteId, moveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
   MK_CROUCH, LV_TOP, LV_MID, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
   MT_TELEPORT, MT_SUPER_TELE, MT_PROJ_BOOM, MT_SUPER_FIRE, MT_SUPER_QUAKE, MT_STANCE, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH, MT_COUNTER,
 } from "./data";
@@ -36,6 +36,7 @@ const GRAVITY = 0.5, BACK_WALK = 0.75, GUARD_RANGE = 60, DOWN_LIE_TICKS = 16, GE
 const ROLL_SPEED = 3.5, WAKE_THROW_INV = 6, DRAIN_NG = 400, DRAIN_FIRST = 4, DRAIN_EVERY = 5, DRAIN_PULSES = 4;
 const DRAIN_RELEASE = DRAIN_FIRST + DRAIN_EVERY * DRAIN_PULSES, DUMMY_INTERVAL = 30, BUF_TICKS = 5, MAX_CHAIN = 3, HIST_LEN = 32, MOTION_WINDOW = 12;
 const SUPER_WINDOW = 20, DASH_TICKS = 6, TECH_WINDOW = 3, SG_END = 46, SS_END = 40;
+const CROUCH_ENTRY_FRAMES = 2;
 const RAGE_SPEED = 1.35, RIFT_CUTS = 5, RIFT_BREAK = 26, RIFT_END = 40, FLURRY_KICKS = 7, FLURRY_END = 38;
 
 export class TFighter {
@@ -44,6 +45,7 @@ export class TFighter {
   groundArt = false;
   groundTransition: "turn" | "rise" | null = null;
   transitionTicks = 0;
+  crouchEntryFrames = 0;
   onGround = true; crouch = false; backward = false; facing = 1;
   contact: "pending" | "whiff" | "guard" | "hit" | "counter" | "air" | "parried" = "pending";
   struckGroups: string[] = [];
@@ -194,7 +196,7 @@ function resetOne(i: number): void {
   f.stun = 0; f.wakeInv = 0; f.rollDir = 0; f.flash = 0; f.bufAtk = -1; f.bufDash = 0; f.chain = 0; f.meter = 0;
   f.naegong = NAEGONG_MAX; f.ngFlash = 0; f.inDir = 5; f.inPress = 0; f.inHeld = 0;
   f.hist.fill(5);
-  f.groundTransition = null; f.transitionTicks = 0;
+  f.groundTransition = null; f.transitionTicks = 0; f.crouchEntryFrames = 0;
   f.state = -1;
   setState(i, ST_IDLE);
 }
@@ -244,6 +246,10 @@ export function stateHash(): number {
     h = hashMix(h, f.health); h = hashMix(h, f.state); h = hashMix(h, f.stTick);
     h = hashMix(h, f.meter); h = hashMix(h, f.naegong); h = hashMix(h, f.facing);
     h = hashMix(h, f.mv); h = hashMix(h, f.downPhase); h = hashMix(h, f.stun);
+    if (groundInputs[f.kit]) {
+      h = hashMix(h, f.crouchEntryFrames);
+      h = hashMix(h, f.groundTransition === "rise" ? Math.round(f.transitionTicks * FIGHT_STEPS) : 0);
+    }
     h = hashMix(h, f.kit.length); h = hashMix(h, f.rage);
   }
   if (Tag.active()) for (let i = 2; i <= 3; i++) {
@@ -597,7 +603,21 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
     if (tryThrow(i)) return;
     atk = MV_LP;
   }
-  if (atk >= 0 && startAttack(i, atk, d, false)) return;
+  const inputs = groundInputs[f.kit];
+  const rising = f.crouch || (f.groundTransition === "rise" && f.transitionTicks > 0);
+  const enteringCrouch = d && !f.crouch && !wantGuard && !!inputs?.downForward.length;
+  let contextual: number | undefined;
+  if (atk >= MV_LP && atk <= MV_HK && inputs) {
+    if (rising && !d && !u) contextual = inputs.rising[atk];
+    else if (enteringCrouch && f.inDir === 3 && f.crouchEntryFrames < CROUCH_ENTRY_FRAMES)
+      contextual = inputs.downForward[atk];
+  }
+  if (atk >= 0 && startAttack(i, atk, d, false, f.bufAge, contextual)) return;
+  if (enteringCrouch) {
+    f.crouchEntryFrames += FIGHT_STEPS / steps;
+    if (f.crouchEntryFrames <= CROUCH_ENTRY_FRAMES) { setState(i, ST_IDLE); return; }
+  }
+  f.crouchEntryFrames = 0;
   if (f.bufDash !== 0) {
     f.backward = f.bufDash < 0;
     f.vx = f.facing * f.dashSpeed * f.bufDash * (f.rage > 0 ? RAGE_SPEED : 1);
@@ -620,12 +640,13 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   } else setState(i, ST_IDLE);
 }
 
-function startAttack(i: number, atk: number, crouching: boolean, chained: boolean, bufferAge = F[i].bufAge): boolean {
+function startAttack(i: number, atk: number, crouching: boolean, chained: boolean, bufferAge = F[i].bufAge, contextual?: number): boolean {
   const f = F[i];
   let mv: number;
   if (atk === MV_THROW) atk = MV_LP;
   if (atk === MV_OVH && crouching) atk = MV_HP;
-  if (atk === MV_OVH) { mv = f.moves[MV_OVH]; crouching = false; }
+  if (contextual !== undefined) { mv = contextual; crouching = false; }
+  else if (atk === MV_OVH) { mv = f.moves[MV_OVH]; crouching = false; }
   else if (atk >= MV_SP1) {
     mv = f.moves[atk];
     if (atk === MV_SP1 && f.rage > 0 && f.prefix === "hyeolma") mv = bloodWaveMove();   // in the frenzy: the blood wave
@@ -823,8 +844,9 @@ export function setState(i: number, st: number): void {
   if (f.state !== st || st === ST_ATTACK || st === ST_HIT || st === ST_DOWN || st === ST_THROW || st === ST_DASH) { f.stTick = 0; f.subframe = 0; }
   // Approved crouching attacks recover low. Skip the crouch entry if Down is held.
   if (st === ST_CROUCH && fromCrouchAttack) f.stTick = 2;
-  if (st !== ST_IDLE && st !== ST_WALK) f.transitionTicks = 0;
-  else if (f.groundArt && (f.state === ST_CROUCH || fromCrouchAttack)) {
+  if (st !== ST_IDLE && st !== ST_WALK) { f.transitionTicks = 0; f.crouchEntryFrames = 0; }
+  else if ((f.groundArt || groundInputs[f.kit]?.rising.length) &&
+           (f.state === ST_CROUCH || (f.state === ST_GUARD && f.crouch) || fromCrouchAttack)) {
     f.groundTransition = "rise"; f.transitionTicks = 3;
   }
   f.state = st;
@@ -901,7 +923,7 @@ function updateFacing(i: number): void {
     const previous = f.facing;
     if (F[o].x > f.x) f.facing = 1;
     else if (F[o].x < f.x) f.facing = -1;
-    if (f.groundArt && f.facing !== previous && (f.state === ST_IDLE || f.state === ST_WALK)) {
+    if (f.groundArt && f.facing !== previous && !(f.groundTransition === "rise" && f.transitionTicks > 0) && (f.state === ST_IDLE || f.state === ST_WALK)) {
       f.groundTransition = "turn"; f.transitionTicks = 3;
     }
   }
@@ -1142,6 +1164,13 @@ function groundSprite(i: number): number | undefined {
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_ATTACK: {
+      const key = moveKey(i);
+      if (key === "ws1") return pose(inActive(i) ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : "ground_clp_0");
+      if (key === "ws2" || key === "ws4" || key === "df1") {
+        const peak = key === "df1" ? 1 : 2;
+        const cut = inActive(i) ? peak : inRecovery(i) ? peak+1 : peak === 2 && t >= 1 ? 1 : 0;
+        return pose("ground_" + key + "_" + cut);
+      }
       const slot = f.moves.indexOf(f.mv);
       if (slot < MV_LP || slot > MV_CHK) return;
       const kick = slot === MV_LK || slot === MV_HK;

@@ -18,6 +18,9 @@ export interface CombatProfile {
   moves: Record<string, StrikeWindow[]>; evades: Record<string, Grade[]>;
 }
 export let profiles: Record<string, CombatProfile> = {};
+// Optional ground normals indexed by the physical button (A/S/Z/X).
+interface GroundInputs { rising: number[]; downForward: number[] }
+export const groundInputs: Record<string, GroundInputs> = {};
 
 export const D = {
   SprCount: 0,
@@ -36,6 +39,7 @@ export const D = {
   MvCount: 0,
   MvKind: [] as number[], MvStartup: [] as number[], MvActive: [] as number[], MvRecovery: [] as number[],
   MvDamage: [] as number[], MvHitstun: [] as number[], MvBlockstun: [] as number[], MvLevel: [] as number[], MvKD: [] as boolean[],
+  MvLaunch: [] as boolean[],
   MvHbX: [] as number[], MvHbY: [] as number[], MvHbW: [] as number[], MvHbH: [] as number[],
   MvExtraBoxes: [] as LocalBox[][],
   MvSprS: [] as number[], MvSprA: [] as number[],
@@ -44,7 +48,7 @@ export const D = {
   MvSeqPre: [] as number[], MvSeqAct: [] as number[], MvSeqRec: [] as number[],
 };
 
-export const MK_STAND = 0, MK_CROUCH = 1, MK_AIR = 2;
+export const MK_STAND = 0, MK_CROUCH = 1, MK_AIR = 2, MK_RISING = 3;
 export const LV_HIGH = 0, LV_LOW = 1, LV_OVERHEAD = 2, LV_UNBLOCK = 3, LV_TOP = 4, LV_MID = 5;
 export const MT_NORMAL = 0, MT_THROW = 1, MT_PROJ = 2, MT_RISE = 3, MT_RUSH = 4, MT_GRAB = 5, MT_SUPER_PROJ = 6,
   MT_SUPER_GRAB = 7, MT_SUPER_RUSH = 8, MT_TELEPORT = 9, MT_SUPER_TELE = 10, MT_PROJ_BOOM = 11, MT_SUPER_FIRE = 12,
@@ -365,15 +369,23 @@ function loadMoves(): void {
     if (!ln || ln[0] === "#") continue;
     const p0 = ln.split(" ");
     if (p0.length < 21) throw new Error("moves.txt line " + (i + 1) + ": expected 21 columns");
+    const rising = p0[2] === "W";
+    const downForward = p0[2] === "S" && /^3[ASZX]$/.test(p0[20]);
     const rows = [p0];
-    for (const [sd, src] of Object.entries(SD_CLONES_MOVES)) if (p0[0] === src && sprIdx.has(sd + ".idle")) rows.push([sd, ...p0.slice(1)]);
+    // Story clones inherit the original move set; contextual normals require their own art and input row.
+    if (!rising && !downForward) {
+      for (const [sd, src] of Object.entries(SD_CLONES_MOVES)) {
+        if (p0[0] === src && sprIdx.has(sd + ".idle")) rows.push([sd, ...p0.slice(1)]);
+      }
+    }
     for (const p of rows) {
     const id = D.MvCount++;
-    D.MvKind[id] = p[2] === "S" ? MK_STAND : p[2] === "C" ? MK_CROUCH : MK_AIR;
+    D.MvKind[id] = p[2] === "S" ? MK_STAND : p[2] === "C" ? MK_CROUCH : p[2] === "W" ? MK_RISING : MK_AIR;
     D.MvStartup[id] = +p[3]; D.MvActive[id] = +p[4]; D.MvRecovery[id] = +p[5];
     D.MvDamage[id] = +p[6]; D.MvHitstun[id] = +p[7]; D.MvBlockstun[id] = +p[8];
     D.MvLevel[id] = ({ L: LV_LOW, O: LV_OVERHEAD, U: LV_UNBLOCK, T: LV_TOP, M: LV_MID } as Record<string, number>)[p[9]] ?? LV_HIGH;
     D.MvKD[id] = p[10] === "1";
+    D.MvLaunch[id] = p[10] === "J";
     D.MvHbX[id] = +p[11]; D.MvHbY[id] = +p[12]; D.MvHbW[id] = +p[13]; D.MvHbH[id] = +p[14];
     D.MvExtraBoxes[id] = p.slice(22).map(spec => {
       const box = spec.split(",").map(Number);
@@ -389,6 +401,13 @@ function loadMoves(): void {
     D.MvP1[id] = parseFloat(p[18]) || 0;
     D.MvP2[id] = parseFloat(p[19]) || 0;
     D.MvCmd[id] = p[20] === "-" ? "" : p[20];
+    if (rising || downForward) {
+      const inputs = groundInputs[p[0]] ??= {rising: [], downForward: []};
+      const key = rising ? p[20] : p[20][1];
+      if (!/^[ASZX]$/.test(key)) throw new Error("moves.txt line " + (i + 1) + ": expected one rising attack button");
+      const button = "ASZX".indexOf(key);
+      (rising ? inputs.rising : inputs.downForward)[button] = id;
+    }
     D.MvCost[id] = p.length >= 22 ? +p[21] : 0;
     moveIdx.set(p[0] + "." + p[1], id);
     mvKey[id] = p[0] + "." + p[1];

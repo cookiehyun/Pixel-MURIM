@@ -8,7 +8,11 @@
       "clp": { "startup": 9,  "active": 6, "recovery": 10 },
       "chp": { "startup": 10, "active": 9, "recovery": 25 },
       "clk": { "startup": 15, "active": 6, "recovery": 13 },
-      "chk": { "startup": 11, "active": 9, "recovery": 31 }
+      "chk": { "startup": 11, "active": 9, "recovery": 31 },
+      "ws2": { "startup": 13, "active": 6, "recovery": 19 },
+      "ws4": { "startup": 10, "active": 6, "recovery": 16 },
+      "df1": { "startup": 12, "active": 6, "recovery": 13 },
+      "ws1": { "startup": 12, "active": 6, "recovery": 13 }
     },
     "shapes": {
       "stand": {

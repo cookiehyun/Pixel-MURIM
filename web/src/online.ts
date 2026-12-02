@@ -137,6 +137,8 @@ export function buildTag(): string {
     h = hashMix(h, D.MvHbX[k] + 7 * D.MvHbY[k] + 101 * D.MvHbW[k] + 1013 * D.MvHbH[k]);
     for (const [x,y,w,height] of D.MvExtraBoxes[k]) h = hashMix(h, x + 7*y + 101*w + 1013*height);
     h = hashMix(h, D.MvType[k] + 17 * D.MvLevel[k] + 409 * D.MvCost[k]);
+    h = hashMix(h, D.MvKind[k] + 7 * Number(D.MvLaunch[k]));
+    for (const key of D.MvCmd[k]) h = hashMix(h, key.charCodeAt(0));
     h = hashMix(h, clng(D.MvP1[k] * 10) + 503 * clng(D.MvP2[k] * 10));
   }
   return GAME_BUILD + "-" + (clng(h) >>> 0).toString(16).toUpperCase();

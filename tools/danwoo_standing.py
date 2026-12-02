@@ -18,6 +18,7 @@ SHEETS = [
     ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
     ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3), ("chp", "249", 3),
     ("clk", "250", 3), ("chk", "251", 3),
+    ("ws2", "252", 4), ("ws4", "253", 4), ("df1", "254", 3),
 ]
 # C4 floor-origin x for the guard and recovery in each approved row.
 SHIN_KICK_ANCHORS = {0: (11, 10), 2: (10, 11)}
@@ -26,11 +27,11 @@ SHIN_KICK_ANCHORS = {0: (11, 10), 2: (10, 11)}
 PEAK_COLUMNS = ("lp", "hp", "lk", "hk", "clp", "chp", "chk")
 
 
-def figures(path, columns, rows):
+def figures(path, columns, rows, blue_gap=35):
     rgb = np.array(Image.open(path).convert("RGB"))
     r, g, b = rgb.astype(int).transpose(2, 0, 1)
     # Blue-gray sheet backgrounds include lighter rectangular shoulder patches.
-    background = (b > 47) & (b < 170) & (g >= r-2) & (b >= g-2) & (g-r < 22) & (b-g < 35)
+    background = (b > 47) & (b < 170) & (g >= r-2) & (b >= g-2) & (g-r < 22) & (b-g < blue_gap)
     figures = []
     for band in np.array_split(np.arange(len(rgb)), rows):
         labels, _ = ndimage.label(~background[band])
@@ -86,17 +87,18 @@ def build(out):
         save("turn_end", end, center(end), side)
 
     peaks = Image.open(ART / "sd/danwoo-normal-peaks.png").convert("RGBA")
+    uppercut = Image.open(ART / "sd/danwoo-ws2-peak.png").convert("RGBA")
     for action, sheet, count in SHEETS:
         path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
-        for side, row in enumerate(figures(path, count, 2)):
+        for side, row in enumerate(figures(path, count, 2, blue_gap=52 if action == "ws4" else 35)):
             # The rise sheet ends upright. Crouching attacks begin in a 32px guard.
             crouch_attack = action in ("clp", "chp", "clk", "chk")
             height = 32 if crouch_attack else STANDING
             scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
-                if action in PEAK_COLUMNS and k == (2 if action in ("lk", "hk") else 1):
-                    col = PEAK_COLUMNS.index(action)
-                    cell = peaks.crop((88*col, 72*side, 88*(col+1), 72*(side+1)))
+                if (action == "ws2" and k == 2) or (action in PEAK_COLUMNS and k == (2 if action in ("lk", "hk") else 1)):
+                    strip, col = (uppercut, 0) if action == "ws2" else (peaks, PEAK_COLUMNS.index(action))
+                    cell = strip.crop((88*col, 72*side, 88*(col+1), 72*(side+1)))
                     left, top, right, bottom = cell.getchannel("A").getbbox()
                     assert bottom == 62, f"{action}: support foot moved off the floor"
                     save(f"ground_{action}_{k}", cell.crop((left, top, right, bottom)), 42-left, side)
@@ -105,10 +107,22 @@ def build(out):
                 if action == "clk":
                     # Round toward the floor so the small authored dip survives on the game grid.
                     pose_height = image.height * height // row[0].height
+                if action in ("ws2", "ws4"):
+                    # Guard at 32px; the drawn rising, strike and recovery use the standing height.
+                    pose_height = 32 if k == 0 else STANDING
+                    scale = pose_height / image.height
                 pose = scaled(image, scale, pose_height)
                 ax = center(pose)
                 sign = -1 if side else 1
-                if action == "chk":
+                if action == "ws4" and k > 0:
+                    lo, hi = sole(pose)
+                    ax = (lo if side else hi) + sign * 2
+                    if k == 2 and side:
+                        ax += 1  # Register both extended toes at +17, within the planted sole.
+                elif action == "df1":
+                    lo, hi = sole(pose)
+                    ax = (hi if side else lo) + sign * 7  # rear heel stays 7px behind the root
+                elif action == "chk":
                     ax = SHIN_KICK_ANCHORS[k][side]
                 elif crouch_attack:
                     # Both views plant the lead sole 10px ahead of the floor origin.
