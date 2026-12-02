@@ -17,8 +17,12 @@ SHEETS = [
     ("dash", "dash-forward-approved", 3), ("backdash", "backdash-shoulder", 3),
     ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
     ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3), ("chp", "249", 3),
-    ("clk", "250", 3),
+    ("clk", "250", 3), ("chk", "251", 3),
 ]
+# C4 floor-origin x in each cropped 32px pose (guard, extension, recovery).
+# Register the torso by the topknot in guard; the left-facing extension needs
+# a one-pixel offset to put its rear toe at the same +17px as the right view.
+SHIN_KICK_ANCHORS = ((11, 10, 10), (10, 17, 11))
 
 
 def figures(path, columns, rows):
@@ -86,7 +90,7 @@ def build(out):
         peak_reach = None
         for side, row in enumerate(figures(path, count, 2)):
             # The rise sheet ends upright. Crouching attacks begin in a 32px guard.
-            crouch_attack = action in ("clp", "chp", "clk")
+            crouch_attack = action in ("clp", "chp", "clk", "chk")
             height = 32 if crouch_attack else STANDING
             scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
@@ -104,6 +108,8 @@ def build(out):
                     pose = cell.crop(bounds)
                     ax = 42 - bounds[0]
                     pose = pose.resize((pose.width, STANDING), Image.Resampling.NEAREST)
+                elif action == "chk":
+                    ax = SHIN_KICK_ANCHORS[side][k]
                 elif crouch_attack:
                     # Both views plant the lead sole 10px ahead of the floor origin.
                     lo, hi = sole(pose)

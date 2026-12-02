@@ -1,4 +1,4 @@
-// Against a built Vite preview: node danwoo_crouch_jab.cjs <comparison.png> [--with-c2 | --with-c3]
+// Against a built Vite preview: node danwoo_crouch_jab.cjs <comparison.png> [--with-c2 | --with-c3 | --with-c4]
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -20,7 +20,7 @@ async function main() {
     });
     await page.goto((process.env.GAME_URL || 'http://localhost:4173') + '/?sb=http://127.0.0.1:9&sbkey=x');
     await page.waitForFunction(() => window.__pm, null, {polling:50});
-    const count = process.argv.includes('--with-c3') ? 3 : process.argv.includes('--with-c2') ? 2 : 1;
+    const count = [4,3,2].find(n => process.argv.includes('--with-c'+n)) ?? 1;
     await page.evaluate(count => {
       const { G, F, D, fighter, MODE_TRAINING, startMatch, setDummy } = __pm;
       Object.assign(G, {GameMode:MODE_TRAINING, P1Char:'danwoo', P2Char:'danwoo', StageIndex:1, Multi:false, HumanIndex:0});
@@ -33,7 +33,7 @@ async function main() {
       const screen = document.querySelector('#screen');
       const sheet = document.createElement('canvas');
       const tile = 195, height = 132, header = 32;
-      sheet.width = (2 + count) * tile; sheet.height = 2 * count * (height + header);
+      sheet.width = Math.min(2 + count,5) * tile; sheet.height = 2 * count * (height + header);
       const ctx = sheet.getContext('2d');
       window.sheetPNG = () => sheet.toDataURL().split(',')[1];
       window.sample = (col = -1) => {
@@ -46,7 +46,7 @@ async function main() {
           const row = (a.facing > 0 ? 0 : 1) * count + moveIndex;
           const offset = row * (height + header);
           const labels = ['Guard','Extension','Recovery','Crouch hit'];
-          if (count === 3) {
+          if (count >= 3) {
             labels[3] = 'Stand '+a.contact.toUpperCase();
             labels[4] = 'Low '+a.contact.toUpperCase();
           }
@@ -88,6 +88,7 @@ async function main() {
       {slot:'clp',key:'a',first:10,recovery:16,done:25,reach:16,damage:25,stun:6,block:4,lastHit:23},
       {slot:'chp',key:'s',first:11,recovery:20,done:44,reach:18,damage:80,stun:10,block:7,lastHit:25},
       {slot:'clk',key:'z',first:16,recovery:22,done:34,reach:20,damage:30,stun:8,block:4,lastHit:25},
+      {slot:'chk',key:'x',first:12,recovery:21,done:51,reach:17,damage:90,stun:12,block:8,lastHit:22},
     ].slice(0,count);
     for (const face of [1,-1]) for (const move of moves) {
       const {slot,key,first,recovery,done,reach,damage,stun,block,lastHit} = move;
@@ -123,17 +124,30 @@ async function main() {
         }
         await step(1);
         const guardCol = ['DUMMY_GUARD','DUMMY_CGUARD'].indexOf(dummy);
-        const col = count===3 && guardCol>=0 ? 3+guardCol : -1;
+        const col = count>=3 && guardCol>=0 ? 3+guardCol : -1;
         const s = await page.evaluate(col => sample(col),col);
-        const hit = dummy==='DUMMY_IDLE' || (slot==='clk' && dummy==='DUMMY_GUARD');
+        const low = slot==='clk' || slot==='chk';
+        const hit = dummy==='DUMMY_IDLE' || (low && dummy==='DUMMY_GUARD');
         assert.deepEqual([s.frame,s.contact,hp-s.hp,s.stun,s.crouch,s.grounded],
           [first,hit?'hit':'guard',hit?damage:0,hit?stun:block,dummy==='DUMMY_CGUARD',true]);
         console.log(slot,face,dummy,s.frame+'F',s.contact,'damage',hp-s.hp,'stun',s.stun);
-        await page.keyboard.up('ArrowDown'); await step(54);
+        await page.keyboard.up('ArrowDown');
+        if (slot==='chk' && hit) {
+          await page.evaluate(() => {
+            const { F, fighter } = __pm, defender = F[1];
+            if (defender.state !== fighter.ST_HIT) throw Error('Expected grounded hitstun');
+            for (let f=0; f<54; f++) {
+              advance(1);
+              if (!defender.onGround || defender.footY!==88 || defender.state===fighter.ST_DOWN)
+                throw Error('Shin kick knocked down the defender');
+            }
+            if (defender.stun > 0) throw Error('Defender did not recover');
+          });
+        } else await step(54);
       }
       if (count>=2) {
         // Switch control after the attack starts. The defender now holds only Down.
-        for (const distance of [22,lastHit,lastHit+1]) {
+        for (const distance of new Set([22,lastHit,lastHit+1])) {
           await crouch(face,distance,'DUMMY_CGUARD');
           const hp = await page.evaluate(() => sample().hp);
           await tap(key);

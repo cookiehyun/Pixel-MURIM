@@ -3,7 +3,7 @@ import { FIGHT_STEPS, advanceTicks } from "./combatTime";
 // Port of Fighter.bas: the fighter state machine, input decoding, boxes and drawing.
 import {
   D, profiles, type LocalBox, type StrikeWindow, animId, spriteId, moveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
-  MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
+  MK_CROUCH, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
   MT_TELEPORT, MT_SUPER_TELE, MT_PROJ_BOOM, MT_SUPER_FIRE, MT_SUPER_QUAKE, MT_STANCE, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH, MT_COUNTER,
 } from "./data";
 import * as R from "./renderer";
@@ -816,8 +816,7 @@ function airStep(i: number, steps: number): boolean {
 
 export function setState(i: number, st: number): void {
   const f = F[i];
-  const fromCrouchAttack = f.groundArt && f.state === ST_ATTACK &&
-    (f.mv === f.moves[MV_CLP] || f.mv === f.moves[MV_CHP] || f.mv === f.moves[MV_CLK]);
+  const fromCrouchAttack = f.groundArt && f.state === ST_ATTACK && D.MvKind[f.mv] === MK_CROUCH;
   if (i < 2 && st !== ST_THROW && isDrain(i) && F[1 - i].state === ST_THROWN) {
     applyHit(1 - i, 4, 0, F[1 - i].health <= 0);
   }
@@ -1149,7 +1148,7 @@ function groundSprite(i: number): number | undefined {
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_ATTACK: {
       const slot = f.moves.indexOf(f.mv);
-      if (slot < MV_LP || slot > MV_CLK) return;
+      if (slot < MV_LP || slot > MV_CHK) return;
       const kick = slot === MV_LK || slot === MV_HK;
       let cut = kick && t >= 1 ? 1 : 0;
       if (inActive(i)) cut = kick ? 2 : 1;

@@ -1034,3 +1034,9 @@ danwoo.ground_clk_2 sd/danwoo_f/ground_clk_2.png 13 30 fight
 danwoo.ground_clk_0_L sd/danwoo_f/ground_clk_0_L.png 10 31 fight
 danwoo.ground_clk_1_L sd/danwoo_f/ground_clk_1_L.png 20 30 fight
 danwoo.ground_clk_2_L sd/danwoo_f/ground_clk_2_L.png 14 30 fight
+danwoo.ground_chk_0 sd/danwoo_f/ground_chk_0.png 11 31 fight
+danwoo.ground_chk_1 sd/danwoo_f/ground_chk_1.png 10 31 fight
+danwoo.ground_chk_2 sd/danwoo_f/ground_chk_2.png 10 31 fight
+danwoo.ground_chk_0_L sd/danwoo_f/ground_chk_0_L.png 10 31 fight
+danwoo.ground_chk_1_L sd/danwoo_f/ground_chk_1_L.png 17 31 fight
+danwoo.ground_chk_2_L sd/danwoo_f/ground_chk_2_L.png 11 31 fight

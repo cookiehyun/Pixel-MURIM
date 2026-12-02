@@ -7,7 +7,8 @@
       "hk":  { "startup": 12, "active": 9, "recovery": 19 },
       "clp": { "startup": 9,  "active": 6, "recovery": 10 },
       "chp": { "startup": 10, "active": 9, "recovery": 25 },
-      "clk": { "startup": 15, "active": 6, "recovery": 13 }
+      "clk": { "startup": 15, "active": 6, "recovery": 13 },
+      "chk": { "startup": 11, "active": 9, "recovery": 31 }
     },
     "shapes": {
       "stand": {
@@ -99,7 +100,8 @@
         "torso": [-6, -17, 11, 9],
         "legs": [-7, -8, 13, 8],
         "arm": [3, -15, 5, 5],
-        "strikingLimb": [6, -7, 6, 6]
+        "shin": [6, -8, 7, 2],
+        "strikingLimb": [13, -8, 5, 1]
       },
       "jp": {
         "head": [-4, -32, 10, 10],
@@ -241,9 +243,7 @@
           "group": "strike",
           "grade": "low",
           "guard": "crouching",
-          "boxes": [
-            [6, -7, 6, 6]
-          ]
+          "boxes": "move"
         }
       ],
       "jp": [
