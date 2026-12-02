@@ -1,7 +1,7 @@
 """Compile the approved two-view ground poses. Called by sd_build.py for Danwoo.
 
 All anchors refer to the same floor pixel. One scale per row comes from its
-standing pose, so a bent knee or forward lean doesn't enlarge the figure.
+reference pose, so a bent knee or forward lean doesn't enlarge the figure.
 """
 from pathlib import Path
 
@@ -16,7 +16,7 @@ SHEETS = [
     ("walk", "walk-forward-approved", 3), ("retreat", "walk-backward-shoulder", 4),
     ("dash", "dash-forward-approved", 3), ("backdash", "backdash-shoulder", 3),
     ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
-    ("lk", "246", 4), ("hk", "247", 4),
+    ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3),
 ]
 
 
@@ -84,8 +84,9 @@ def build(out):
         path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
         peak_reach = None
         for side, row in enumerate(figures(path, count, 2)):
-            # Squat column 4 is fully upright. All other rows start upright.
-            scale = STANDING / row[-1 if action == "squat" else 0].height
+            # The rise sheet ends upright. C1 stays fully crouched in all three cuts.
+            height = 32 if action == "clp" else STANDING
+            scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
                 pose = scaled(image, scale, 32 if action == "squat" and k == 1 else None)
                 ax = center(pose)
@@ -97,6 +98,10 @@ def build(out):
                     pose = cell.crop(bounds)
                     ax = 42 - bounds[0]
                     pose = pose.resize((pose.width, STANDING), Image.Resampling.NEAREST)
+                elif action == "clp":
+                    # Both views plant the lead sole 10px ahead of the floor origin.
+                    lo, hi = sole(pose)
+                    ax = (lo if side else hi) - sign * 10
                 elif action == "retreat" and k == 1:
                     # The rear boot lifts. Keep the planted front toe registered.
                     lo, hi = sole(pose)
