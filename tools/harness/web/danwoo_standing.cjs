@@ -29,7 +29,7 @@ async function main() {
         const a = F[0], base = fighter.currentSprite(0);
         const id = a.facing < 0 ? D.SprLeft[base] ?? base : base;
         return {name:D.SprName[id], face:a.facing, height:D.SprH[id], frame:fighter.attackFrame(0),
-          active:fighter.inActive(0), box:fighter.hitRects(0)[0], x:Math.trunc(a.x+0.5), y:a.footY};
+          active:fighter.inActive(0), boxes:fighter.hitRects(0), x:Math.trunc(a.x+0.5), y:a.footY};
       };
       // Each tile contains the two fighters at native screen scale.
       const result = document.createElement('canvas');
@@ -50,7 +50,7 @@ async function main() {
           count++;
         }
         if (matched !== count) throw Error(s.name + ' screen pixel match ' + matched + '/' + count);
-        for (let y = s.box.y; y < s.box.y+s.box.h; y++) for (let x = s.box.x; x < s.box.x+s.box.w; x++) {
+        for (const box of s.boxes) for (let y = box.y; y < box.y+box.h; y++) for (let x = box.x; x < box.x+box.w; x++) {
           const sx = x-s.x+D.SprAX[id], sy = y-s.y+D.SprAY[id];
           if (D.SprPix[D.SprOff[id]+sy*D.SprW[id]+sx] < 0) throw Error(s.name+' hitbox outside limb');
         }
@@ -64,7 +64,7 @@ async function main() {
       window.comparison = () => result.toDataURL().split(',')[1];
     });
     const step = n => page.evaluate(n => advance(n), n);
-    const inputs = [['a','lp',10,14],['s','hp',10,15],['z','lk',14,14],['x','hk',13,30]];
+    const inputs = [['a','lp',10,15],['s','hp',10,16],['z','lk',14,21],['x','hk',13,23]];
     for (const face of [1,-1]) {
       if (face < 0) {
         // Walk up, jump across the other fighter and let the facing logic turn 1P.
@@ -93,7 +93,7 @@ async function main() {
         assert.ok(trace.slice(0,-1).every((s,i) => !s.active && s.frame === i+1));
         if (cut===2) assert.ok(trace.some(s => s.name===name(1)));
         assert.ok(peak.active);
-        assert.equal(face>0 ? peak.box.x+peak.box.w-1-peak.x : peak.x-peak.box.x,reach);
+        assert.equal(Math.max(...peak.boxes.map(box => face>0 ? box.x+box.w-1-peak.x : peak.x-box.x)),reach);
         await page.evaluate(([col,row,label]) => capture(col,row,label),
           [col, face>0?0:1, '1P '+(face>0?'→':'←')+'    '+key.toUpperCase()+'    '+first+'F']);
         console.log(peak.name, peak.frame+'F', 'height', peak.height, 'reach', reach);

@@ -4,7 +4,7 @@ import { D, MT_PROJ_BOOM, MT_SUPER_FIRE, MT_SUPER_PROJ, animId, hasAnim, animFra
 import * as R from "./renderer";
 import { GROUND_Y, SCREEN_W } from "./renderer";
 import * as FX from "./fx";
-import { F, boxesShown, hurtRects, intersection, hashMix } from "./fighter";
+import { F, boxesShown, evades, hurtRects, intersection, hashMix } from "./fighter";
 import { applyAttack } from "./combat";
 import { RGB, clng, vint } from "./util";
 
@@ -99,6 +99,7 @@ function checkHit(k: number): void {
   if (mCD[k] > 0) return;
   if (mType[k] === MT_SUPER_FIRE && mAge[k] < FIRE_DELAY) return;
   const d = 1 - k;
+  if (evades(d, D.MvLevel[mMv[k]])) return;
   const box = attackBox(k);
   if (!hurtRects(d).some(u => intersection(box, u))) return;
   mHits[k]--;

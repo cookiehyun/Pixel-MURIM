@@ -37,6 +37,7 @@ export const D = {
   MvKind: [] as number[], MvStartup: [] as number[], MvActive: [] as number[], MvRecovery: [] as number[],
   MvDamage: [] as number[], MvHitstun: [] as number[], MvBlockstun: [] as number[], MvLevel: [] as number[], MvKD: [] as boolean[],
   MvHbX: [] as number[], MvHbY: [] as number[], MvHbW: [] as number[], MvHbH: [] as number[],
+  MvExtraBoxes: [] as LocalBox[][],
   MvSprS: [] as number[], MvSprA: [] as number[],
   MvType: [] as number[], MvP1: [] as number[], MvP2: [] as number[], MvCmd: [] as string[],
   MvCost: [] as number[],
@@ -44,7 +45,7 @@ export const D = {
 };
 
 export const MK_STAND = 0, MK_CROUCH = 1, MK_AIR = 2;
-export const LV_HIGH = 0, LV_LOW = 1, LV_OVERHEAD = 2, LV_UNBLOCK = 3;
+export const LV_HIGH = 0, LV_LOW = 1, LV_OVERHEAD = 2, LV_UNBLOCK = 3, LV_TOP = 4, LV_MID = 5;
 export const MT_NORMAL = 0, MT_THROW = 1, MT_PROJ = 2, MT_RISE = 3, MT_RUSH = 4, MT_GRAB = 5, MT_SUPER_PROJ = 6,
   MT_SUPER_GRAB = 7, MT_SUPER_RUSH = 8, MT_TELEPORT = 9, MT_SUPER_TELE = 10, MT_PROJ_BOOM = 11, MT_SUPER_FIRE = 12,
   MT_SUPER_QUAKE = 13, MT_STANCE = 14, MT_RAGE = 15, MT_SUPER_RIFT = 16, MT_SUPER_CRASH = 17, MT_COUNTER = 18;
@@ -371,9 +372,15 @@ function loadMoves(): void {
     D.MvKind[id] = p[2] === "S" ? MK_STAND : p[2] === "C" ? MK_CROUCH : MK_AIR;
     D.MvStartup[id] = +p[3]; D.MvActive[id] = +p[4]; D.MvRecovery[id] = +p[5];
     D.MvDamage[id] = +p[6]; D.MvHitstun[id] = +p[7]; D.MvBlockstun[id] = +p[8];
-    D.MvLevel[id] = ({ L: LV_LOW, O: LV_OVERHEAD, U: LV_UNBLOCK } as Record<string, number>)[p[9]] ?? LV_HIGH;
+    D.MvLevel[id] = ({ L: LV_LOW, O: LV_OVERHEAD, U: LV_UNBLOCK, T: LV_TOP, M: LV_MID } as Record<string, number>)[p[9]] ?? LV_HIGH;
     D.MvKD[id] = p[10] === "1";
     D.MvHbX[id] = +p[11]; D.MvHbY[id] = +p[12]; D.MvHbW[id] = +p[13]; D.MvHbH[id] = +p[14];
+    D.MvExtraBoxes[id] = p.slice(22).map(spec => {
+      const box = spec.split(",").map(Number);
+      if (box.length !== 4 || !box.every(Number.isInteger) || box[2] <= 0 || box[3] <= 0)
+        throw new Error("moves.txt line " + (i + 1) + ": invalid extra hitbox " + spec);
+      return [box[0], box[1], box[2], box[3]];
+    });
     D.MvSprS[id] = spriteId(p[0] + "." + p[15]);
     D.MvSprA[id] = spriteId(p[0] + "." + p[16]);
     D.MvType[id] = ({ T: MT_THROW, P: MT_PROJ, U: MT_RISE, R: MT_RUSH, G: MT_GRAB, SP: MT_SUPER_PROJ, SG: MT_SUPER_GRAB,

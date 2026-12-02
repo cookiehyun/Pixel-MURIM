@@ -179,7 +179,7 @@
           "from": 0,
           "group": "strike",
           "grade": "high",
-          "guard": "either",
+          "guard": "standing",
           "boxes": "move"
         }
       ],
@@ -188,7 +188,7 @@
           "from": 0,
           "group": "strike",
           "grade": "high",
-          "guard": "either",
+          "guard": "standing",
           "boxes": "move"
         }
       ],
@@ -197,7 +197,7 @@
           "from": 0,
           "group": "strike",
           "grade": "high",
-          "guard": "either",
+          "guard": "standing",
           "boxes": "move"
         }
       ],
@@ -206,7 +206,7 @@
           "from": 0,
           "group": "strike",
           "grade": "high",
-          "guard": "either",
+          "guard": "standing",
           "boxes": "move"
         }
       ],

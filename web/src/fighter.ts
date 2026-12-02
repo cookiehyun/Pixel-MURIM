@@ -3,7 +3,7 @@ import { FIGHT_STEPS, advanceTicks } from "./combatTime";
 // Port of Fighter.bas: the fighter state machine, input decoding, boxes and drawing.
 import {
   D, profiles, type LocalBox, type StrikeWindow, animId, spriteId, moveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
-  MK_CROUCH, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
+  MK_CROUCH, LV_TOP, LV_MID, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
   MT_TELEPORT, MT_SUPER_TELE, MT_PROJ_BOOM, MT_SUPER_FIRE, MT_SUPER_QUAKE, MT_STANCE, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH, MT_COUNTER,
 } from "./data";
 import * as R from "./renderer";
@@ -940,15 +940,14 @@ export function inRecovery(i: number): boolean {
 
 export interface Box { x: number; y: number; w: number; h: number }
 
-function legacyHitRect(i: number): Box | null {
-  if (!inActive(i)) return null;
+function moveHitBoxes(i: number): Box[] {
   const f = F[i], mv = f.mv, mt = D.MvType[mv];
-  if (mt === MT_PROJ || mt === MT_SUPER_PROJ || mt === MT_GRAB || mt === MT_SUPER_GRAB || mt === MT_THROW) return null;
-  if (mt === MT_PROJ_BOOM || mt === MT_SUPER_FIRE || mt === MT_TELEPORT || mt === MT_STANCE) return null;
-  if (mt === MT_RAGE || mt === MT_SUPER_RIFT || mt === MT_SUPER_CRASH) return null;
-  const w = D.MvHbW[mv], h = D.MvHbH[mv];
-  const x = f.facing > 0 ? vint(f.x + 0.5) + D.MvHbX[mv] : vint(f.x + 0.5) - D.MvHbX[mv] - w + 1;
-  return { x, y: vint(f.footY + 0.5) + D.MvHbY[mv], w, h };
+  if (mt === MT_PROJ || mt === MT_SUPER_PROJ || mt === MT_GRAB || mt === MT_SUPER_GRAB || mt === MT_THROW) return [];
+  if (mt === MT_PROJ_BOOM || mt === MT_SUPER_FIRE || mt === MT_TELEPORT || mt === MT_STANCE) return [];
+  if (mt === MT_RAGE || mt === MT_SUPER_RIFT || mt === MT_SUPER_CRASH) return [];
+  const boxes = [worldBox(i, [D.MvHbX[mv], D.MvHbY[mv], D.MvHbW[mv], D.MvHbH[mv]])];
+  for (const extra of D.MvExtraBoxes[mv]) boxes.push(worldBox(i, extra));
+  return boxes;
 }
 
 function legacyHurtRect(i: number): Box | null {
@@ -995,19 +994,15 @@ export function strikes(i: number): {window?: StrikeWindow, boxes: Box[]}[] {
   if (!inActive(i)) return [];
   const windows = activeWindows(i);
   if (windows === undefined) {
-    const box = legacyHitRect(i);
-    return box ? [{boxes: [box]}] : [];
+    const boxes = moveHitBoxes(i);
+    return boxes.length ? [{boxes}] : [];
   }
-  return windows.map(window => {
-    if (window.boxes === "move") {
-      const box = legacyHitRect(i);
-      return {window, boxes: box ? [box] : []};
-    }
-    return {window, boxes: window.boxes.map(b => worldBox(i,b))};
-  });
+  return windows.map(window => ({window, boxes: window.boxes === "move" ? moveHitBoxes(i) : window.boxes.map(b => worldBox(i,b))}));
 }
 export const hitRects = (i: number) => strikes(i).flatMap(s => s.boxes);
-export function evades(i: number, strike?: StrikeWindow): boolean {
+export function evades(i: number, level: number, strike?: StrikeWindow): boolean {
+  if (level === LV_TOP) return F[i].onGround && F[i].crouch;
+  if (level === LV_MID) return false;
   return !!strike && !!profile(i)?.evades[poseKey(i)]?.includes(strike.grade);
 }
 // Collision follows the opaque runs of the displayed hit sprite, using the

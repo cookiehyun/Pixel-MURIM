@@ -1,7 +1,7 @@
 import * as Training from "./trainingFrames";
 import { advanceTicks } from "./combatTime";
 // Port of Combat.bas: hit resolution, guard, combo scaling, meter, hit stop, KO.
-import { D, LV_LOW, LV_OVERHEAD, LV_UNBLOCK, MT_NORMAL, MT_RUSH, MT_SUPER_QUAKE, MT_SUPER_RUSH, MT_SUPER_TELE, MT_SUPER_RIFT } from "./data";
+import { D, LV_LOW, LV_OVERHEAD, LV_UNBLOCK, LV_TOP, LV_MID, MT_NORMAL, MT_RUSH, MT_SUPER_QUAKE, MT_SUPER_RUSH, MT_SUPER_TELE, MT_SUPER_RIFT } from "./data";
 import { profiledFight } from "./game";
 import * as FX from "./fx";
 import { F, canAirFollow, inStartup, strikes, hurtRects, intersection, evades, applyHit, applyBlock, startSuperSlash, atWall, parrying, counterStrike, demonAwake, raging, METER_MAX, ST_GUARD, ST_ATTACK, ST_HIT, ST_THROWN, ST_DOWN } from "./fighter";
@@ -82,13 +82,14 @@ function meleeContact(a: number) {
   const windows = strikes(a);
   if (!windows.length) return;
   const hurts = hurtRects(d);
+  const level = D.MvLevel[f.mv];
   for (const {window, boxes} of windows) {
     if (window ? f.struckGroups.includes(window.group) : f.hasHit) continue;
-    if (evades(d, window)) continue;
+    if (evades(d, level, window)) continue;
     for (const box of boxes) for (const hurt of hurts) {
       const overlap = intersection(box,hurt);
       if (!overlap) continue;
-      const blocked = window ? defender.state === ST_GUARD &&
+      const blocked = window && level !== LV_TOP && level !== LV_MID ? defender.state === ST_GUARD &&
         (window.guard === "either" || (window.guard === "crouching") === defender.crouch) : undefined;
       return {a, d, mv: f.mv, group: window?.group, blocked, overlap, awake: demonAwake(a)};
     }
@@ -177,7 +178,7 @@ export function blocks(d: number, level: number): boolean {
   const f = F[d];
   if (f.state !== ST_GUARD) return false;
   if (level === LV_LOW) return f.crouch;
-  if (level === LV_OVERHEAD) return !f.crouch;
+  if (level === LV_OVERHEAD || level === LV_TOP || level === LV_MID) return !f.crouch;
   if (level === LV_UNBLOCK) return false;
   return true;
 }

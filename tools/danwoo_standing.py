@@ -19,10 +19,11 @@ SHEETS = [
     ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3), ("chp", "249", 3),
     ("clk", "250", 3), ("chk", "251", 3),
 ]
-# C4 floor-origin x in each cropped 32px pose (guard, extension, recovery).
-# Register the torso by the topknot in guard; the left-facing extension needs
-# a one-pixel offset to put its rear toe at the same +17px as the right view.
-SHIN_KICK_ANCHORS = ((11, 10, 10), (10, 17, 11))
+# C4 floor-origin x for the guard and recovery in each approved row.
+SHIN_KICK_ANCHORS = {0: (11, 10), 2: (10, 11)}
+# Native game-pixel corrections. Each 88×72 cell has its floor origin at (42, 61).
+# The approved sheets still supply every preparation/recovery pose and the unchanged sweep.
+PEAK_COLUMNS = ("lp", "hp", "lk", "hk", "clp", "chp", "chk")
 
 
 def figures(path, columns, rows):
@@ -84,16 +85,22 @@ def build(out):
         save("turn_mid", middle, center(middle), side)
         save("turn_end", end, center(end), side)
 
-    peaks = Image.open(ART / "sd/danwoo-standing-punch-peak.png").convert("RGBA")
+    peaks = Image.open(ART / "sd/danwoo-normal-peaks.png").convert("RGBA")
     for action, sheet, count in SHEETS:
         path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
-        peak_reach = None
         for side, row in enumerate(figures(path, count, 2)):
             # The rise sheet ends upright. Crouching attacks begin in a 32px guard.
             crouch_attack = action in ("clp", "chp", "clk", "chk")
             height = 32 if crouch_attack else STANDING
             scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
+                if action in PEAK_COLUMNS and k == (2 if action in ("lk", "hk") else 1):
+                    col = PEAK_COLUMNS.index(action)
+                    cell = peaks.crop((88*col, 72*side, 88*(col+1), 72*(side+1)))
+                    left, top, right, bottom = cell.getchannel("A").getbbox()
+                    assert bottom == 62, f"{action}: support foot moved off the floor"
+                    save(f"ground_{action}_{k}", cell.crop((left, top, right, bottom)), 42-left, side)
+                    continue
                 pose_height = 32 if action == "squat" and k == 1 else None
                 if action == "clk":
                     # Round toward the floor so the small authored dip survives on the game grid.
@@ -101,15 +108,8 @@ def build(out):
                 pose = scaled(image, scale, pose_height)
                 ax = center(pose)
                 sign = -1 if side else 1
-                if action in ("lp", "hp") and k == 1:
-                    col = int(action == "hp")
-                    cell = peaks.crop((88*col, 72*side, 88*(col+1), 72*(side+1)))
-                    bounds = cell.getchannel("A").getbbox()
-                    pose = cell.crop(bounds)
-                    ax = 42 - bounds[0]
-                    pose = pose.resize((pose.width, STANDING), Image.Resampling.NEAREST)
-                elif action == "chk":
-                    ax = SHIN_KICK_ANCHORS[side][k]
+                if action == "chk":
+                    ax = SHIN_KICK_ANCHORS[k][side]
                 elif crouch_attack:
                     # Both views plant the lead sole 10px ahead of the floor origin.
                     lo, hi = sole(pose)
@@ -133,14 +133,5 @@ def build(out):
                     # Rear support toe for B3, lead support toe for B4 and punches.
                     support = -2 if action == "lk" and k > 0 else 8
                     ax = front - sign * support
-                    if action in ("lk", "hk") and k == 2:
-                        alpha = np.array(pose.getchannel("A"))
-                        xs = np.where(alpha[:pose.height//2] != 0)[1]
-                        toe = int(xs.min() if side else xs.max())
-                        if side == 0:
-                            peak_reach = toe - ax
-                        else:
-                            # Match the authored right-facing reach to the same world pixel.
-                            ax = toe + peak_reach
                 save(f"ground_{action}_{k}", pose, ax, side)
     return anchors

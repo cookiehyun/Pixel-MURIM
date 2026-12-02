@@ -85,10 +85,10 @@ async function main() {
       await page.keyboard.down(key); await step(1); await page.keyboard.up(key);
     }
     const moves = [
-      {slot:'clp',key:'a',first:10,recovery:16,done:25,reach:16,damage:25,stun:6,block:4,lastHit:23},
-      {slot:'chp',key:'s',first:11,recovery:20,done:44,reach:18,damage:80,stun:10,block:7,lastHit:25},
+      {slot:'clp',key:'a',first:10,recovery:16,done:25,reach:14,damage:25,stun:6,block:4,lastHit:21},
+      {slot:'chp',key:'s',first:11,recovery:20,done:44,reach:15,damage:80,stun:10,block:7,lastHit:22},
       {slot:'clk',key:'z',first:16,recovery:22,done:34,reach:20,damage:30,stun:8,block:4,lastHit:25},
-      {slot:'chk',key:'x',first:12,recovery:21,done:51,reach:17,damage:90,stun:12,block:8,lastHit:22},
+      {slot:'chk',key:'x',first:12,recovery:21,done:51,reach:19,damage:90,stun:12,block:8,lastHit:24},
     ].slice(0,count);
     for (const face of [1,-1]) for (const move of moves) {
       const {slot,key,first,recovery,done,reach,damage,stun,block,lastHit} = move;
@@ -147,7 +147,7 @@ async function main() {
       }
       if (count>=2) {
         // Switch control after the attack starts. The defender now holds only Down.
-        for (const distance of new Set([22,lastHit,lastHit+1])) {
+        for (const distance of new Set([18,lastHit,lastHit+1])) {
           await crouch(face,distance,'DUMMY_CGUARD');
           const hp = await page.evaluate(() => sample().hp);
           await tap(key);
@@ -156,7 +156,7 @@ async function main() {
           assert.ok(await page.evaluate(() => __pm.F[1].state===__pm.fighter.ST_CROUCH && __pm.F[1].inDir===2));
           await step(1);
           if (distance <= lastHit) {
-            const s = await page.evaluate(col => sample(col),count===2 && distance===22 ? 3 : -1);
+            const s = await page.evaluate(col => sample(col),count===2 && distance===lastHit ? 3 : -1);
             assert.deepEqual([s.frame,s.contact,hp-s.hp,s.stun,s.crouch,s.grounded],[first,'hit',damage,stun,true,true]);
           } else {
             await step(recovery-first);
