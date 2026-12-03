@@ -183,7 +183,7 @@ async function main() {
       await page.keyboard.up('x');
       await page.keyboard.up('ArrowDown');
       const knockdown=await page.evaluate(()=>Array.from({length:95},()=>{advance(1);return snapshot();}));
-      assert.ok(knockdown.some(f=>!f.ground && f.pose==='danwoo.down_0'));
+      assert.ok(knockdown.some(f=>!f.ground && f.pose==='danwoo.down_0'+suffix));
       assert.ok(knockdown.every(f=>!f.canFollow && !f.pose.includes('.launched_')));
     }
     if(process.argv[2]) fs.writeFileSync(process.argv[2],Buffer.from(await page.evaluate(()=>stripPng()),'base64'));

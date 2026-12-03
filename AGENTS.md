@@ -47,7 +47,7 @@ node ../tools/harness/web/prologue_run.js                          # 서장을 �
 - 단우는 약 2.9~3등신 (기준 그림 `src/134`). 백무진은 상투가 키를 차지해 얼굴이 조금 작다 → 맹주답게 어른스러움, 그대로 둔다.
 - 앉기(crouch)는 선 키의 **0.8배**로 맞춘다. 점프 프레임은 발 기준점을 올려 낮게 뛰어 보이지 않게 한다.
 
-- 새 단우 시트를 연결하거나 도트를 교정하면 설치 PNG와 아틀라스를 다시 만들고 `python3 tools/check_danwoo_size.py --warnings`를 반드시 실행한다. 새 자세의 머리·눈·몸 표식을 `evidence/danwoo-head-correction/landmarks.csv`에 등록한다. 방향별 대기 머리통의 허용차는 1px, 나머지 부위의 검토 허용차는 2px다.
+- 새 단우 시트를 연결하거나 도트를 교정하면 설치 PNG와 아틀라스를 다시 만들고 `python3 tools/check_danwoo_size.py --warnings`를 반드시 실행한다. 새 자세의 머리·눈·몸 표식을 `evidence/danwoo-head-correction/landmarks.csv`에 등록한다. 눈 좌표는 `docs/art/sd/danwoo-heads/eyes.csv`에도 등록한다. 모든 대전 자세의 눈은 같은 방향 대기의 1×2px 뜬 눈과 모양·색이 일치해야 한다. 방향별 대기 머리통의 허용차는 1px, 나머지 부위의 검토 허용차는 2px다.
 
 ### 인물별 색 (색은 "누구의 것"이 정해져 있다)
 | 인물 | 옷/몸 | 기술·이펙트 색 |

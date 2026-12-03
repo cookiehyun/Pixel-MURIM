@@ -334,7 +334,9 @@ for name, _, _ in anchors:
     clean(char, os.path.join(out, name + ".png"))
 if char == "danwoo":
     from danwoo_standing import build as build_standing
+    from danwoo_eyes import paint_sd
     anchors.extend(build_standing(out))
+    anchors.extend(paint_sd(out, anchors))
 with open(os.path.join(out, "anchors.txt"), "w") as fh:
     for n, x, y in anchors: fh.write(f"{n} {x} {y}\n")
 print(len(anchors), "frames")

@@ -1,4 +1,4 @@
-"""Measure the approved Danwoo fight sprites in native pixels. This never installs art."""
+"""Measure approved Danwoo body proportions and check eyes on every deployed fight view."""
 import argparse
 import csv
 import hashlib
@@ -6,6 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+
+from danwoo_eyes import eye_marks, idle_eyes
 
 ROOT = Path(__file__).resolve().parents[1]
 HI = ROOT / "web/data/hi"
@@ -20,7 +22,7 @@ SPANS = {"shoulder": "어깨폭≈", "belt": "보이는띠폭", "arm": "팔뚝�
          "shin_w": "정강이폭", "shin_h": "정강이높이≈", "palm": "편손두께"}
 GROUPS = ("A 대기", "A 전환", "A 전진", "A 후진", "A 대시", "A 백대시", "A 앉기",
           "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "D1", "D2", "D3",
-          "E1", "E3", "E4", "G6", "G7", "G8")
+          "E1", "E3", "E4", "G1", "G6", "G7", "G8")
 REUSE = {"D3": ("ground_clp_0", "ground_df1_1", "ground_df1_2"),
          "E3": ("ground_ws4_1", "ground_ws4_2", "ground_ws4_3")}
 A_LABELS = dict(zip(GROUPS[:7], ("idle", "turn", "walk", "retreat", "dash", "backdash", "squat")))
@@ -32,8 +34,9 @@ def approved_frames():
         parts = line.split()
         if len(parts) == 5 and parts[0].startswith("danwoo.") and parts[4] == "fight":
             manifest[parts[0].split(".", 1)[1]] = (parts[1], int(parts[2]), int(parts[3]))
-    # The installed approved group has a dedicated left view for each ground/launch pose.
-    names = {entry[:-2] for entry in manifest if entry.endswith("_L")}
+    # Legacy poses also have mirrored variants with left-facing ink.
+    mirrors = {key.split(".")[1] for key, mark in eye_marks().items() if mark["source"] == "sd-mirror"}
+    names = {entry[:-2] for entry in manifest if entry.endswith("_L")} - mirrors
     return {name: manifest[name] for base in names for name in (base, base + "_L")}
 
 
@@ -75,23 +78,85 @@ def check_master_heads(frames):
     stamps = [line.split() for line in (folder / "cells.txt").read_text().splitlines()]
     for side, suffix in (("right", ""), ("left", "_L")):
         master = Image.open(folder / (side + "-open.png")).convert("RGBA")
-        closed = Image.open(folder / (side + "-closed.png")).convert("RGBA")
         alpha = master.getchannel("A")
         idle = frames["stance" + suffix]
         x = min(idle["boxes"][part][0] for part in ("bun", "ribbon_extents"))
-        if master.size != (18, 16) or closed.size != master.size or alpha.tobytes() != closed.getchannel("A").tobytes():
-            raise ValueError(f"{side}: 기본·감은 눈 머리의 크기 또는 외곽 차이")
-        eye_x, eye_y, _, eye_bottom = idle["boxes"]["eye"]
-        changed = [(i, j) for j in range(master.height) for i in range(master.width)
-                   if master.getpixel((i, j)) != closed.getpixel((i, j))]
-        if not changed or any(abs(i-(eye_x-x)) > 1 or not eye_y <= j <= eye_bottom for i, j in changed):
-            raise ValueError(f"{side}: 감은 눈 표정 도트를 확인하세요")
+        if master.size != (18, 16):
+            raise ValueError(f"{side}: 기준 머리의 외곽 크기를 확인하세요")
         targets = [(name, int(pos[0]), int(pos[1])) for name, *pos in stamps
                    if pos != ["-"] and name.endswith("_L") == bool(suffix)]
         for name, left, top in [("stance" + suffix, x, 0), *targets]:
             crop = frames[name]["image"].crop((left, top, left+master.width, top+master.height))
             if Image.composite(master, crop, alpha).tobytes() != crop.tobytes():
                 raise ValueError(f"{name}: 기준 머리와 설치된 도트 차이")
+
+
+def classic_pixels():
+    """Read the same native palette and row order as the web sprite loader."""
+    images = {}
+    for actor in ("danwoo", "danwoo_chp"):
+        lines = iter((HI.parent / (actor + ".txt")).read_text().splitlines())
+        palette = {".": (0, 0, 0, 0)}
+        for line in lines:
+            p = line.split()
+            if not p:
+                continue
+            if p[0] == "PAL":
+                palette[p[1]] = (*bytes.fromhex(p[2]), 255)
+            elif p[0] == "SPRITE":
+                width, height = map(int, p[2:4])
+                im = Image.new("RGBA", (width, height))
+                im.putdata([palette[c] for _ in range(height) for c in next(lines)])
+                images[actor + "." + p[1]] = im
+    return images
+
+
+def check_eyes(frames):
+    images = classic_pixels()
+    atlas = {p[0]: tuple(map(int, p[1:])) for line in (HI / "atlas.txt").read_text().splitlines()
+             if (p := line.split())}
+    pages = {}
+    for line in (HI / "manifest.txt").read_text().splitlines():
+        p = line.split()
+        if len(p) != 5 or p[4] != "fight" or p[0].split(".")[0] not in ("danwoo", "danwoo_chp"):
+            continue
+        page, x, y, w, h = atlas[p[1]]
+        if page not in pages:
+            pages[page] = Image.open(HI / f"atlas_{page}.png").convert("RGBA")
+        pixels = pages[page].crop((x, y, x+w, y+h))
+        native = Image.open(HI / p[1]).convert("RGBA")
+        if native.size != pixels.size or native.tobytes() != pixels.tobytes():
+            raise ValueError(f"{p[0]}: 설치 PNG와 아틀라스가 다릅니다")
+        images[p[0]] = pixels
+
+    marks = {}
+    for name, r in eye_marks().items():
+        x, y = int(r["x"]), int(r["y"])
+        marks[name] = (x, y)
+        if r["source"] == "approved":
+            if frames[name.split(".")[1]]["boxes"]["eye"] != (x, y, x, y+1):
+                raise ValueError(f"{name}: 머리 표식과 눈 좌표가 다릅니다")
+        else:
+            marks[name + "_L"] = (images[name].width-1-x, y)
+    if marks.keys() != images.keys():
+        raise ValueError(f"대전 프레임 눈 표식 누락 또는 잉여: {sorted(marks.keys() ^ images.keys())}")
+    brushes = idle_eyes()
+    for name, (x, y) in marks.items():
+        im = images[name]
+        brush = brushes[name.endswith("_L")]
+        if not (0 < x < im.width-1 and 0 < y < im.height-2):
+            raise ValueError(f"{name}: 얼굴 밖의 눈 표식 ({x}, {y})")
+        if im.crop((x, y, x+1, y+2)).tobytes() != brush.tobytes():
+            raise ValueError(f"{name}: ({x}, {y}) 대기 눈 1×2 RGBA 불일치")
+        # Read the actual cheek immediately around the stroke to catch a third pixel or a frown.
+        for j in range(y-1, y+3):
+            for i in range(x-1, x+2):
+                if i == x and j in (y, y+1):
+                    continue
+                r, g, b, alpha = im.getpixel((i, j))
+                if alpha >= 128 and max(r, g, b) < 75:
+                    raise ValueError(f"{name}: ({i}, {j})에서 눈과 주변 윤곽이 붙었습니다")
+    return len(images)
 
 
 def sequence(frames):
@@ -238,6 +303,7 @@ def main():
     try:
         frames = load_frames()
         check_master_heads(frames)
+        eye_count = check_eyes(frames)
     except ValueError as exc:
         parser.exit(1, f"검토 필요: {exc}\n")
     rows, differences = measured_tables(frames)
@@ -252,6 +318,7 @@ def main():
         write_csv(args.out / "frames.csv", rows)
         write_csv(args.out / "differences.csv", differences)
         comparison(frames, args.out / "danwoo-size-comparison.png")
+    print(f"{eye_count} fight views: all eyes match the facing idle 1x2 RGBA, 0 mismatches")
     counts = Counter(r["방향"] for r in rows)
     print(f'{counts["R"]} R + {counts["L"]} L, {len(differences)} differences >= 1 px, {len(head_warnings)} head flags > 1 px, {len(other_warnings)} other flags > 2 px')
 

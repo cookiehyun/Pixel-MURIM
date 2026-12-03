@@ -1,0 +1,44 @@
+기준
+main 926b752 (G1 승인 원화 5baac3d, 이전 머리 교정 b4f308c).
+범위는 대전 단우이며 2P의 색 교체에 앞선 기본 게임 팔레트에서 비교했다.
+
+크기 및 눈 검사
+python3 tools/check_danwoo_size.py --warnings
+286 fight views: all eyes match the facing idle 1x2 RGBA, 0 mismatches
+75 R + 75 L, 1287 differences >= 1 px, 0 head flags > 1 px, 197 other flags > 2 px
+머리 이외 197건은 대기 대비 부위별 비율 차이로 분류한 기존 감사 항목이다.
+검사 반례: 고전 sp_a의 눈 옆에 세 번째 짙은 점을 넣은 메모리 사본은 (14,6)에서 실패했다.
+
+원화 재빌드와 게임 로딩
+python3 tools/sd_build.py danwoo <임시 디렉터리>
+SD PNG 262장 전부 설치 도트 및 크기와 동일. 팔레트 문자 자세 24장을 포함해 브라우저가 읽은 286장의 눈이 방향별 대기 두 픽셀과 일치.
+오른쪽 RGB 0a0806 / 0a0806, 왼쪽 000000 / 030001. 위에서 아래 순서, 불투명도 모두 255.
+
+G1 훈련 입력
+CHROME_PATH=/usr/bin/chromium node tools/harness/web/danwoo_guard.cjs docs/art/danwoo-guard-training.png
+방향 · 방어 자세 · 공격 · 첫 활성 F · 결과 · 피해 · 실제 방어자 그림
+1	stand	lp	10	guard	0	danwoo.guard_stand_recoil
+1	stand	df1	13	guard	0	danwoo.guard_stand_recoil
+1	stand	clk	16	hit	30	danwoo.hit_0
+1	crouch	lp	10	whiff	0	danwoo.guard_low
+1	crouch	df1	13	hit	35	danwoo.chit
+1	crouch	clk	16	guard	0	danwoo.guard_low_recoil
+-1	stand	lp	10	guard	0	danwoo.guard_stand_recoil_L
+-1	stand	df1	13	guard	0	danwoo.guard_stand_recoil_L
+-1	stand	clk	16	hit	30	danwoo.hit_0_L
+-1	crouch	lp	10	whiff	0	danwoo.guard_low_L
+-1	crouch	df1	13	hit	35	danwoo.chit_L
+-1	crouch	clk	16	guard	0	danwoo.guard_low_recoil_L
+12 Danwoo trials; Cheolsan retained his original guard on both sides; zero browser errors.
+
+서장 및 온라인
+cd web && npx tsc --noEmit -p . && npx vite build  (통과)
+prologue_run.js
+done {"done":{"prologue":1},"clues":{},"diff":{}}
+6 personal routes opened, 0 browser errors
+danwoo_launched.cjs
+D1 launch, landing, prone C3 and G8 wakeup matched in both views for 130 lockstep frames; zero browser errors.
+danwoo_knockdown.cjs
+G7 landing, prone attacks, grounded KO and recovery passed.
+danwoo_wakeup.cjs
+12 protected wake frames; post-wake throw protection lasted 16, 17 or 18 frames. No browser errors.

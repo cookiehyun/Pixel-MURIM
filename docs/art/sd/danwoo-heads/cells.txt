@@ -60,3 +60,11 @@ ground_uf4_1_L -
 ground_uf4_2 -
 ground_uf4_2_L -
 ground_uf4_3_L 3 0
+guard_stand 1 0
+guard_stand_L 4 0
+guard_stand_recoil -
+guard_stand_recoil_L -
+guard_low 2 0
+guard_low_L 4 0
+guard_low_recoil -
+guard_low_recoil_L -

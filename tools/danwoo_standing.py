@@ -215,4 +215,13 @@ def build(out):
                            ("getup_stand", scaled(row[3], standing_scale))):
             heel, toe = sole(pose)
             save(name, pose, heel + 9 if side else toe - 9, side)
+    guard_names = ("guard_stand", "guard_stand_recoil", "guard_low", "guard_low_recoil")
+    for side, row in enumerate(figures(ART / "sd/src/259.webp", 4, 2)):
+        for cut, (name, image) in enumerate(zip(guard_names, row)):
+            height = STANDING if cut < 2 else 32
+            pose = scaled(image, height / image.height)
+            lo, hi = sole(pose)
+            # Register the leading sole in both guard and recoil, as in the ground normals.
+            lead = 9 if cut < 2 else 10
+            save(name, pose, lo + lead if side else hi - lead, side)
     return anchors

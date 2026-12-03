@@ -1221,6 +1221,10 @@ function groundSprite(i: number): number | undefined {
   }
   switch (f.state) {
     case ST_IDLE: return pose("stance");
+    case ST_GUARD: {
+      const guard = f.crouch ? "guard_low" : "guard_stand";
+      return pose(f.stun > 0 ? guard + "_recoil" : guard);
+    }
     case ST_WALK: return pose(f.backward ? "ground_retreat_" + (Math.floor(t / 3) % 4)
                                          : "ground_walk_" + (Math.floor(t / 3) % 3));
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
