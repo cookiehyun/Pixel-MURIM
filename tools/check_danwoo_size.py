@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from danwoo_eyes import eye_marks, idle_eyes
+from danwoo_eyes import archived_views, eye_marks, idle_eyes
 
 ROOT = Path(__file__).resolve().parents[1]
 HI = ROOT / "web/data/hi"
@@ -112,7 +112,9 @@ def classic_pixels():
 
 
 def check_eyes(frames):
-    images = classic_pixels()
+    retired = {"danwoo." + name for name in archived_views()}
+    # The palette templates for story clones are not deployed Danwoo SD views.
+    images = {name:im for name, im in classic_pixels().items() if name not in retired}
     atlas = {p[0]: tuple(map(int, p[1:])) for line in (HI / "atlas.txt").read_text().splitlines()
              if (p := line.split())}
     pages = {}
@@ -120,6 +122,8 @@ def check_eyes(frames):
         p = line.split()
         if len(p) != 5 or p[4] != "fight" or p[0].split(".")[0] not in ("danwoo", "danwoo_chp"):
             continue
+        if p[0] in retired:
+            raise ValueError(f"{p[0]}: 보관 그림이 대전 매니페스트에 등록되어 있습니다")
         page, x, y, w, h = atlas[p[1]]
         if page not in pages:
             pages[page] = Image.open(HI / f"atlas_{page}.png").convert("RGBA")
@@ -132,12 +136,13 @@ def check_eyes(frames):
     marks = {}
     for name, r in eye_marks().items():
         x, y = int(r["x"]), int(r["y"])
-        marks[name] = (x, y)
+        if name not in retired:
+            marks[name] = (x, y)
         if r["source"] == "approved":
             if frames[name.split(".")[1]]["boxes"]["eye"] != (x, y, x, y+1):
                 raise ValueError(f"{name}: 머리 표식과 눈 좌표가 다릅니다")
-        else:
-            marks[name + "_L"] = (images[name].width-1-x, y)
+        elif name + "_L" not in retired:
+            marks[name + "_L"] = (images[name + "_L"].width-1-x, y)
     if marks.keys() != images.keys():
         raise ValueError(f"대전 프레임 눈 표식 누락 또는 잉여: {sorted(marks.keys() ^ images.keys())}")
     brushes = idle_eyes()

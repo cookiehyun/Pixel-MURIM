@@ -12,6 +12,8 @@ from sd_matte import clean
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 char, out = sys.argv[1], sys.argv[2]
+if os.path.realpath(out) == os.path.join(ROOT, "web/data/hi/sd/danwoo_f_legacy"):
+    sys.exit("Choose a build directory outside the preserved Danwoo archive.")
 os.makedirs(out, exist_ok=True)
 anchors = []
 jobs = []
@@ -332,11 +334,19 @@ for line in open(os.path.join(ROOT, "tools", "sd_sheets.txt")):
 
 for name, _, _ in anchors:
     clean(char, os.path.join(out, name + ".png"))
+archived = set()
 if char == "danwoo":
     from danwoo_standing import build as build_standing
-    from danwoo_eyes import paint_sd
+    from danwoo_eyes import archived_views, paint_sd
     anchors.extend(build_standing(out))
     anchors.extend(paint_sd(out, anchors))
+    # Source cuts participate in the original shared colour quantization. Only live
+    # views are emitted or installed. Left and right can have different consumers.
+    archived = archived_views()
+    for n, _, _ in anchors:
+        if n in archived:
+            os.unlink(os.path.join(out, n + ".png"))
+    anchors = [entry for entry in anchors if entry[0] not in archived]
 with open(os.path.join(out, "anchors.txt"), "w") as fh:
     for n, x, y in anchors: fh.write(f"{n} {x} {y}\n")
 print(len(anchors), "frames")
@@ -350,6 +360,7 @@ if len(sys.argv) > 3 and sys.argv[3] == "--install":
     man = os.path.join(ROOT, "web", "data", "hi", "manifest.txt")
     head = f"# {char}: SD fighter art (tools/sd_build.py), drawn at the classic size"
     mine = {f"{char}.{n}" for n, _, _ in anchors}           # only this build's frames are replaced (an @alias may supply the rest)
+    mine.update(f"{char}.{name}" for name in archived)
     lines = [l for l in open(man).read().split("\n") if l != head and not (l.split(" ")[0] in mine and l.endswith(" fight"))]
     while lines and lines[-1] == "": lines.pop()
     lines.append(head)

@@ -20,14 +20,14 @@
 # boxes  After ng, optional x,y,w,h rectangles extend the same melee strike along a bent limb.
 #
 # char     move  kind startup active recovery damage hitstun blockstun level kd hbX hbY hbW hbH sprStartup sprActive type p1   p2 cmd
-danwoo  lp  S  3  2  3  30  6  4  T  0  6  -23  10  2  lp_0  lp_1  N  0  0  -
-danwoo  hp  S  3  2  4  90  10  7  T  0  6  -23  11  2  hp_0  hp_1  N  1.2  0  -
-danwoo  lk  S  5  2  5  40  7  5  T  0  16  -27  6  2  lk_0  lk_1  N  0  0  -  0  12,-25,6,2  9,-23,7,1  8,-22,6,2
-danwoo  hk  S  4  3  6  100  11  8  T  0  17  -24  7  2  hk_0  hk_1  N  1.2  0  -  0  14,-23,7,2  12,-21,5,2
-danwoo     clp   C    3       2      3        25     6       4         H     0  6  -15 9   3   crouch     clp       N    0    0  -
-danwoo     chp   C    3       3      8        80     10      7         H     0  6  -15 10   3   chp_0      chp_1     N    0    0  -
-danwoo     clk   C    5       2      4        30     8       4         L     0  8  -5  13   2   crouch     clk       N    0    0  -
-danwoo     chk   C    4       3      10       90     12      8         L     0  7  -8  13   1   crouch     chk       N    0    0  -
+danwoo  lp  S  3  2  3  30  6  4  T  0  6  -23  10  2  ground_lp_0  ground_lp_1  N  0  0  -
+danwoo  hp  S  3  2  4  90  10  7  T  0  6  -23  11  2  ground_hp_0  ground_hp_1  N  1.2  0  -
+danwoo  lk  S  5  2  5  40  7  5  T  0  16  -27  6  2  ground_lk_0  ground_lk_2  N  0  0  -  0  12,-25,6,2  9,-23,7,1  8,-22,6,2
+danwoo  hk  S  4  3  6  100  11  8  T  0  17  -24  7  2  ground_hk_0  ground_hk_2  N  1.2  0  -  0  14,-23,7,2  12,-21,5,2
+danwoo     clp   C    3       2      3        25     6       4         H     0  6  -15 9   3   ground_clp_0  ground_clp_1       N    0    0  -
+danwoo     chp   C    3       3      8        80     10      7         H     0  6  -15 10   3   ground_chp_0  ground_chp_1     N    0    0  -
+danwoo     clk   C    5       2      4        30     8       4         L     0  8  -5  13   2   ground_clk_0  ground_clk_1       N    0    0  -
+danwoo     chk   C    4       3      10       90     12      8         L     0  7  -8  13   1   ground_chk_0  ground_chk_1       N    0    0  -
 danwoo     jp    A    3       4      0        60     8       6         O     0  6   -19 7   6   jump       jp        N    0    0  -
 danwoo     jk    A    4       5      0        80     9       7         O     0  9   -11 8   6   jump       jk        N    0    0  -
 danwoo     throw S    3       1      8        110    0       0         H     1  0   -30 16  10  throw_0    throw_1   T    0    0  -

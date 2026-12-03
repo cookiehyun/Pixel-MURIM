@@ -2343,19 +2343,15 @@ krrkkhhssssk...........
 ..kknnk................
 ....kk.................
 ANIM idle 6 idle_0 idle_1
-ANIM walk 3 walk_0 walk_1 walk_2 walk_3
-ANIM crouch 1 crouch
+ANIM walk 3 ground_walk_0 ground_walk_1 ground_walk_2
+ANIM crouch 1 ground_squat_1
 ANIM jump 1 jump
 ANIM sp1_pre 2 palm_0
 ANIM sp1_rec 4 palm_1 sp_0
 ANIM sp2_pre 2 spin_0 spin_0 spin_t spin_t
 ANIM sp2_rec 5 spin_1 spin_1 idle_0
 ANIM super_pre 2 slam_0
-ANIM super_rec 6 slam_1 slam_1 crouch
-ANIM hp_pre 2 hp_p hp_0
-ANIM hp_rec 3 hp_2 hp_3
-ANIM hk_pre 2 hk_p hk_0
-ANIM hk_rec 3 hk_2 hk_3
+ANIM super_rec 6 slam_1 slam_1 ground_squat_1
 SPRITE dp_0_L 18 32 10 31
 ....kk............
 ...khhk...........

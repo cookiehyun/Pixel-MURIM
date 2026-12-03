@@ -150,20 +150,27 @@ const NAMES = ["lp", "hp", "lk", "hk", "clp", "chp", "clk", "chk", "jp", "jk", "
 function loadKit(i: number, kit: string): void {
   const f = F[i], p = kit;
   f.kit = kit;
-  f.groundArt = p === "danwoo" && hasSprite(p + ".stance");
+  f.groundArt = p === "danwoo";
+  const pose = (common: string, approved: string) => spriteId(p + "." + (f.groundArt ? approved : common));
   f.aIdle = animId(p + ".idle"); f.aWalk = animId(p + ".walk");
-  f.sCrouch = spriteId(p + ".crouch"); f.sJump = spriteId(p + ".jump"); f.sGuard = spriteId(p + ".guard");
-  f.sCGuard = spriteId(p + ".cguard"); f.sHit0 = spriteId(p + ".hit_0"); f.sHit1 = spriteId(p + ".hit_1");
-  f.sCHit = spriteId(p + ".chit"); f.sDown0 = spriteId(p + ".down_0"); f.sDown1 = spriteId(p + ".down_1");
+  f.sCrouch = pose("crouch", "ground_squat_1"); f.sJump = spriteId(p + ".jump"); f.sGuard = pose("guard", "guard_stand");
+  f.sCGuard = pose("cguard", "guard_low"); f.sHit0 = spriteId(p + ".hit_0"); f.sHit1 = spriteId(p + ".hit_1");
+  f.sCHit = spriteId(p + ".chit"); f.sDown0 = spriteId(p + ".down_0"); f.sDown1 = pose("down_1", "down_prone");
   f.sRoll0 = spriteId(p + ".roll_0"); f.sRoll1 = spriteId(p + ".roll_1"); f.sRoll2 = spriteId(p + ".roll_2");
-  f.sRoll3 = spriteId(p + ".roll_3"); f.sDash = spriteId(p + ".dash"); f.sBDash = spriteId(p + ".bdash");
+  f.sRoll3 = spriteId(p + ".roll_3"); f.sDash = pose("dash", "ground_dash_0"); f.sBDash = pose("bdash", "ground_backdash_0");
   const opt = (n: string) => (hasSprite(p + "." + n) ? spriteId(p + "." + n) : -1);
   f.sCrouchIn = opt("crouch_in"); f.sJumpPrep = opt("jump_prep"); f.sJumpUp = opt("jump_up"); f.sJumpDown = opt("jump_down");
-  f.sLand = opt("land"); f.sGetup0 = opt("getup_0"); f.sGetup1 = opt("getup_1"); f.sDownB = opt("down_b");
+  f.sLand = opt("land"); f.sGetup0 = f.groundArt ? spriteId(p + ".getup_0") : opt("getup_0");
+  f.sGetup1 = f.groundArt ? spriteId(p + ".getup_1") : opt("getup_1"); f.sDownB = opt("down_b");
   f.sDash1 = opt("dash_1"); f.sBDash1 = opt("bdash_1");
-  f.sPunchA = spriteId(p + ".lp_1"); f.sPunchB = spriteId(p + ".hp_1"); f.sLift = spriteId(p + ".throw_1");
-  f.sSlam = spriteId(p + ".sp_1"); f.sSlashA = spriteId(p + ".hp_1"); f.sSlashB = spriteId(p + ".chp_1");
-  f.sSlashC = spriteId(p + ".lp_1");
+  // Only the cinematic grab/rush kits consume these slots. Danwoo has neither.
+  if (!f.groundArt) {
+    f.sPunchA = spriteId(p + ".lp_1"); f.sPunchB = spriteId(p + ".hp_1"); f.sLift = spriteId(p + ".throw_1");
+    f.sSlam = spriteId(p + ".sp_1"); f.sSlashA = spriteId(p + ".hp_1"); f.sSlashB = spriteId(p + ".chp_1");
+    f.sSlashC = spriteId(p + ".lp_1");
+  } else {
+    f.sPunchA = f.sPunchB = f.sLift = f.sSlam = f.sSlashA = f.sSlashB = f.sSlashC = -1;
+  }
   for (let k = 0; k <= 14; k++) f.moves[k] = moveId(p + "." + NAMES[k]);
   f.spOrder = [MV_SUPER, MV_SP1, MV_SP2];
   for (let a = 0; a <= 1; a++)
@@ -1210,10 +1217,7 @@ function drawGhosts(i: number): void {
 // classic frames in specials, crouching attacks and story sequences intact.
 function groundSprite(i: number): number | undefined {
   const f = F[i], t = f.stTick;
-  const pose = (name: string) => {
-    const key = f.prefix + "." + name;
-    return hasSprite(key) ? spriteId(key) : undefined;
-  };
+  const pose = (name: string) => spriteId(f.prefix + "." + name);
   if ((f.state === ST_IDLE || f.state === ST_WALK) && f.transitionTicks > 0) {
     if (f.groundTransition === "turn") return pose(f.transitionTicks > 1 ? "turn_mid" : "turn_end");
     if (f.groundTransition === "rise") return pose(f.transitionTicks > 1 ? "ground_squat_2" : "ground_squat_3");

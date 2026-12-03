@@ -8,6 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 HEADS = ROOT / "docs/art/sd/danwoo-heads"
 
 
+def archived_views():
+    """Names of preserved SD rasters excluded from the deployed fighter."""
+    folder = ROOT / "web/data/hi/sd/danwoo_f_legacy"
+    return {path.stem for path in folder.glob("*.png")}
+
+
 def eye_marks():
     with (HEADS / "eyes.csv").open(encoding="utf-8") as source:
         marks = {}

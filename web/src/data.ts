@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 // Port of Data.bas: loads the shared text data (sprites, stages, moves) that the Excel version uses.
 import { RGB } from "./util";
 
@@ -93,6 +94,12 @@ export async function loadAll(): Promise<void> {
   }
   await loadHiSprites();
   for (const [name, id] of sprIdx) {
+    if (approvedDanwoo.test(name)) {
+      // A missing authored direction must never mirror its partner.
+      const base = name.replace(/_L$/, "");
+      D.SprLeft[spriteId(base)] = spriteId(base + "_L");
+      continue;
+    }
     if (!name.endsWith("_L")) continue;
     const base = sprIdx.get(name.slice(0, -2));
     if (base !== undefined) D.SprLeft[base] = id;
@@ -198,7 +205,10 @@ async function loadHiSprites(): Promise<void> {
     }
     if (p.length < 4 || p[0].startsWith("#")) continue;
     const data = cache.get(p[1]);
-    if (!data) continue;
+    if (!data) {
+      if (p[1].startsWith("sd/danwoo_f/")) missingDanwooFrame(p[0]);
+      continue;
+    }
     if (!sprIdx.has(p[0])) {                              // a new frame that classic art never had
       const nid = D.SprCount++;
       sprIdx.set(p[0], nid); D.SprName[nid] = p[0];
@@ -237,8 +247,31 @@ export function moveId(nm: string): number {
   if (v === undefined) throw new Error("Move not found: " + nm + " (data/moves.txt)");
   return v;
 }
+// These combat poses require authored views in both directions. A missing view
+// stays visibly empty and names its asset once in dev, without changing the fight.
+const approvedDanwoo = /^danwoo\.(?:ground_|stance(?:_L)?$|turn_|launched_|getup_|guard_(?:stand|low)|down_(?:impact|bounce|prone))/;
+function missingDanwooFrame(name: string): number {
+  if (import.meta.env.DEV) console.warn("Missing Danwoo fight sprite: " + name);
+  const id = sprIdx.get(name) ?? D.SprCount++;
+  sprIdx.set(name, id);
+  D.SprName[id] = name;
+  D.SprW[id] = D.SprH[id] = 1;
+  D.SprAX[id] = D.SprAY[id] = 0;
+  D.SprHi[id] = true;
+  D.SprHiS[id] = 3;
+  D.SprFx[id] = -1;
+  D.SprOff[id] = D.SprPix.push(-1) - 1;
+  return id;
+}
 export function spriteId(nm: string): number {
   const v = sprIdx.get(nm);
+  if (v === undefined && approvedDanwoo.test(nm)) {
+    const base = nm.replace(/_L$/, ""), left = base + "_L";
+    const rightId = sprIdx.get(base) ?? missingDanwooFrame(base);
+    const leftId = sprIdx.get(left) ?? missingDanwooFrame(left);
+    D.SprLeft[rightId] = leftId;
+    return nm === base ? rightId : leftId;
+  }
   if (v === undefined) throw new Error("Sprite not found: " + nm);
   return v;
 }
@@ -331,6 +364,15 @@ const SD_NEAR: Record<string, string[]> = {
   palm: ["palm", "atk"], spin: ["spin", "atk"], spin_t: ["spin_0", "atk_0"], slam: ["slam", "atk"],
 };
 function sdFrame(sd: string, rest: string): number {
+  // The map fighters keep their own punch, kick and crouch art when cloning
+  // the stats of Danwoo's directional combat drawings.
+  if (rest === "ground_squat_1") rest = "crouch";
+  const normal = /^ground_(lp|hp|lk|hk|clp|chp|clk|chk)_([012])$/.exec(rest);
+  if (normal) {
+    const [, move, cut] = normal;
+    if (["clp", "clk", "chk"].includes(move)) rest = cut === "0" ? "crouch" : move;
+    else rest = move + (cut === "0" ? "_0" : "_1");
+  }
   const m = /^(.*?)(?:_(\d+))?$/.exec(rest)!, base = m[1], idx = m[2] === undefined ? -1 : +m[2];
   const cands = SD_NEAR[rest] ?? SD_NEAR[base] ?? [base];
   for (const c of cands) {
@@ -360,7 +402,11 @@ function buildSdFighters(): void {
       animIdx.set(nm, D.AnimCount++);
       const b = animIdx.get(nm)!;
       D.AnimTPF[b] = D.AnimTPF[a]; D.AnimStart[b] = frameNames.length; D.AnimLen[b] = D.AnimLen[a];
-      for (let k = 0; k < D.AnimLen[a]; k++) frameNames.push(sd + "." + frameNames[D.AnimStart[a] + k].slice(tpl.length + 1));
+      for (let k = 0; k < D.AnimLen[a]; k++) {
+        const pose = frameNames[D.AnimStart[a] + k].slice(tpl.length + 1);
+        // Resolve the clone's own drawing even if the template PNG is missing.
+        frameNames.push(pose.startsWith("ground_") ? D.SprName[sdFrame(sd, pose)] : sd + "." + pose);
+      }
     }
   }
 }
@@ -397,8 +443,10 @@ function loadMoves(): void {
         throw new Error("moves.txt line " + (i + 1) + ": invalid extra hitbox " + spec);
       return [box[0], box[1], box[2], box[3]];
     });
-    D.MvSprS[id] = spriteId(p[0] + "." + p[15]);
-    D.MvSprA[id] = spriteId(p[0] + "." + p[16]);
+    const moveSprite = (pose: string) => SD_CLONES_MOVES[p[0]] && pose.startsWith("ground_")
+      ? sdFrame(p[0], pose) : spriteId(p[0] + "." + pose);
+    D.MvSprS[id] = moveSprite(p[15]);
+    D.MvSprA[id] = moveSprite(p[16]);
     D.MvType[id] = ({ T: MT_THROW, P: MT_PROJ, U: MT_RISE, R: MT_RUSH, G: MT_GRAB, SP: MT_SUPER_PROJ, SG: MT_SUPER_GRAB,
       SR: MT_SUPER_RUSH, TP: MT_TELEPORT, ST: MT_SUPER_TELE, PB: MT_PROJ_BOOM, SF: MT_SUPER_FIRE, SQ: MT_SUPER_QUAKE,
       SW: MT_STANCE, BK: MT_RAGE, SV: MT_SUPER_RIFT, SC: MT_SUPER_CRASH, CT: MT_COUNTER } as Record<string, number>)[p[17]] ?? MT_NORMAL;
