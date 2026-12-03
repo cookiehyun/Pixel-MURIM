@@ -1,0 +1,1546 @@
+사용처/순서,프레임,방향,항목,기준,기준값,실제값,차이px,검토
+A 전환/1,turn_mid,R,머리폭,stance,13,12,-1,1px
+A 전환/1,turn_mid,R,머리높이,stance,13,12,-1,1px
+A 전환/1,turn_mid,R,상투포함폭,stance,15,12,-3,2px 이상
+A 전환/1,turn_mid,R,신발폭,stance,8,7,-1,1px
+A 전환/1,turn_mid,R,끈끝포함머리폭,stance,18,17,-1,1px
+A 전환/1,turn_mid,R,끈끝포함머리높이,stance,13,12,-1,1px
+A 전환/1,turn_mid,R,끈끝과상투포함폭,stance,18,17,-1,1px
+A 전환/1,turn_mid,R,어깨폭≈,stance,9,11,2,2px 이상
+A 전환/1,turn_mid,R,보이는띠폭,stance,8,7,-1,1px
+A 전환/1,turn_mid_L,L,머리폭,stance_L,13,12,-1,1px
+A 전환/1,turn_mid_L,L,머리높이,stance_L,13,12,-1,1px
+A 전환/1,turn_mid_L,L,상투포함폭,stance_L,15,12,-3,2px 이상
+A 전환/1,turn_mid_L,L,신발폭,stance_L,8,7,-1,1px
+A 전환/1,turn_mid_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+A 전환/1,turn_mid_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+A 전환/1,turn_mid_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+A 전환/1,turn_mid_L,L,어깨폭≈,stance_L,7,11,4,2px 이상
+A 전환/1,turn_mid_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+A 전환/1,turn_mid_L,L,주먹굵기,stance_L,6,5,-1,1px
+A 전환/1,turn_mid_L,L,정강이폭,stance_L,8,7,-1,1px
+A 전환/2,turn_end_L,L,머리폭,stance_L,13,12,-1,1px
+A 전환/2,turn_end_L,L,상투포함폭,stance_L,15,14,-1,1px
+A 전환/2,turn_end_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+A 전환/2,turn_end_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+A 전환/2,turn_end_L,L,어깨폭≈,stance_L,7,6,-1,1px
+A 전진/1,ground_walk_0,R,머리폭,stance,13,16,3,2px 이상
+A 전진/1,ground_walk_0,R,머리높이,stance,13,15,2,2px 이상
+A 전진/1,ground_walk_0,R,상투포함폭,stance,15,18,3,2px 이상
+A 전진/1,ground_walk_0,R,상투포함높이,stance,16,18,2,2px 이상
+A 전진/1,ground_walk_0,R,눈높이,stance,2,3,1,1px
+A 전진/1,ground_walk_0,R,신발폭,stance,8,9,1,1px
+A 전진/1,ground_walk_0,R,신발높이,stance,6,5,-1,1px
+A 전진/1,ground_walk_0,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+A 전진/1,ground_walk_0,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 전진/1,ground_walk_0,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+A 전진/1,ground_walk_0,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 전진/1,ground_walk_0,R,어깨폭≈,stance,9,10,1,1px
+A 전진/1,ground_walk_0,R,보이는띠폭,stance,8,9,1,1px
+A 전진/1,ground_walk_0,R,팔뚝굵기,stance,5,6,1,1px
+A 전진/1,ground_walk_0,R,주먹굵기,stance,5,6,1,1px
+A 전진/1,ground_walk_0_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 전진/1,ground_walk_0_L,L,머리높이,stance_L,13,14,1,1px
+A 전진/1,ground_walk_0_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 전진/1,ground_walk_0_L,L,상투포함높이,stance_L,16,17,1,1px
+A 전진/1,ground_walk_0_L,L,신발폭,stance_L,8,9,1,1px
+A 전진/1,ground_walk_0_L,L,신발높이,stance_L,6,5,-1,1px
+A 전진/1,ground_walk_0_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 전진/1,ground_walk_0_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 전진/1,ground_walk_0_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 전진/1,ground_walk_0_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 전진/1,ground_walk_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 전진/2,ground_walk_1,R,머리폭,stance,13,16,3,2px 이상
+A 전진/2,ground_walk_1,R,머리높이,stance,13,15,2,2px 이상
+A 전진/2,ground_walk_1,R,상투포함폭,stance,15,18,3,2px 이상
+A 전진/2,ground_walk_1,R,상투포함높이,stance,16,18,2,2px 이상
+A 전진/2,ground_walk_1,R,눈높이,stance,2,3,1,1px
+A 전진/2,ground_walk_1,R,신발폭,stance,8,10,2,2px 이상
+A 전진/2,ground_walk_1,R,신발높이,stance,6,5,-1,1px
+A 전진/2,ground_walk_1,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+A 전진/2,ground_walk_1,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 전진/2,ground_walk_1,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+A 전진/2,ground_walk_1,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 전진/2,ground_walk_1,R,어깨폭≈,stance,9,10,1,1px
+A 전진/2,ground_walk_1,R,보이는띠폭,stance,8,9,1,1px
+A 전진/2,ground_walk_1,R,팔뚝굵기,stance,5,6,1,1px
+A 전진/2,ground_walk_1,R,주먹굵기,stance,5,6,1,1px
+A 전진/2,ground_walk_1,R,정강이폭,stance,7,8,1,1px
+A 전진/2,ground_walk_1,R,정강이높이≈,stance,4,5,1,1px
+A 전진/2,ground_walk_1_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 전진/2,ground_walk_1_L,L,머리높이,stance_L,13,14,1,1px
+A 전진/2,ground_walk_1_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 전진/2,ground_walk_1_L,L,상투포함높이,stance_L,16,17,1,1px
+A 전진/2,ground_walk_1_L,L,신발폭,stance_L,8,10,2,2px 이상
+A 전진/2,ground_walk_1_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 전진/2,ground_walk_1_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 전진/2,ground_walk_1_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 전진/2,ground_walk_1_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 전진/2,ground_walk_1_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 전진/2,ground_walk_1_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 전진/3,ground_walk_2,R,머리폭,stance,13,16,3,2px 이상
+A 전진/3,ground_walk_2,R,머리높이,stance,13,15,2,2px 이상
+A 전진/3,ground_walk_2,R,상투포함폭,stance,15,18,3,2px 이상
+A 전진/3,ground_walk_2,R,상투포함높이,stance,16,18,2,2px 이상
+A 전진/3,ground_walk_2,R,눈높이,stance,2,3,1,1px
+A 전진/3,ground_walk_2,R,신발폭,stance,8,9,1,1px
+A 전진/3,ground_walk_2,R,신발높이,stance,6,5,-1,1px
+A 전진/3,ground_walk_2,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+A 전진/3,ground_walk_2,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 전진/3,ground_walk_2,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+A 전진/3,ground_walk_2,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 전진/3,ground_walk_2,R,어깨폭≈,stance,9,10,1,1px
+A 전진/3,ground_walk_2,R,팔뚝굵기,stance,5,6,1,1px
+A 전진/3,ground_walk_2,R,주먹굵기,stance,5,6,1,1px
+A 전진/3,ground_walk_2_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 전진/3,ground_walk_2_L,L,머리높이,stance_L,13,14,1,1px
+A 전진/3,ground_walk_2_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 전진/3,ground_walk_2_L,L,상투포함높이,stance_L,16,17,1,1px
+A 전진/3,ground_walk_2_L,L,신발폭,stance_L,8,9,1,1px
+A 전진/3,ground_walk_2_L,L,신발높이,stance_L,6,5,-1,1px
+A 전진/3,ground_walk_2_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 전진/3,ground_walk_2_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 전진/3,ground_walk_2_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 전진/3,ground_walk_2_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 전진/3,ground_walk_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 전진/3,ground_walk_2_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 후진/1,ground_retreat_0,R,머리폭,stance,13,15,2,2px 이상
+A 후진/1,ground_retreat_0,R,머리높이,stance,13,15,2,2px 이상
+A 후진/1,ground_retreat_0,R,상투포함폭,stance,15,17,2,2px 이상
+A 후진/1,ground_retreat_0,R,상투포함높이,stance,16,18,2,2px 이상
+A 후진/1,ground_retreat_0,R,눈높이,stance,2,3,1,1px
+A 후진/1,ground_retreat_0,R,신발폭,stance,8,9,1,1px
+A 후진/1,ground_retreat_0,R,신발높이,stance,6,5,-1,1px
+A 후진/1,ground_retreat_0,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 후진/1,ground_retreat_0,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 후진/1,ground_retreat_0,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 후진/1,ground_retreat_0,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 후진/1,ground_retreat_0,R,어깨폭≈,stance,9,10,1,1px
+A 후진/1,ground_retreat_0,R,팔뚝굵기,stance,5,6,1,1px
+A 후진/1,ground_retreat_0,R,주먹굵기,stance,5,6,1,1px
+A 후진/1,ground_retreat_0_L,L,머리폭,stance_L,13,16,3,2px 이상
+A 후진/1,ground_retreat_0_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 후진/1,ground_retreat_0_L,L,상투포함높이,stance_L,16,17,1,1px
+A 후진/1,ground_retreat_0_L,L,신발폭,stance_L,8,9,1,1px
+A 후진/1,ground_retreat_0_L,L,신발높이,stance_L,6,5,-1,1px
+A 후진/1,ground_retreat_0_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 후진/1,ground_retreat_0_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 후진/1,ground_retreat_0_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 후진/1,ground_retreat_0_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+A 후진/1,ground_retreat_0_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 후진/1,ground_retreat_0_L,L,팔뚝굵기,stance_L,5,6,1,1px
+A 후진/2,ground_retreat_1,R,머리폭,stance,13,15,2,2px 이상
+A 후진/2,ground_retreat_1,R,머리높이,stance,13,15,2,2px 이상
+A 후진/2,ground_retreat_1,R,상투포함폭,stance,15,18,3,2px 이상
+A 후진/2,ground_retreat_1,R,상투포함높이,stance,16,18,2,2px 이상
+A 후진/2,ground_retreat_1,R,눈높이,stance,2,3,1,1px
+A 후진/2,ground_retreat_1,R,신발폭,stance,8,9,1,1px
+A 후진/2,ground_retreat_1,R,신발높이,stance,6,5,-1,1px
+A 후진/2,ground_retreat_1,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 후진/2,ground_retreat_1,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 후진/2,ground_retreat_1,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 후진/2,ground_retreat_1,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 후진/2,ground_retreat_1,R,어깨폭≈,stance,9,10,1,1px
+A 후진/2,ground_retreat_1,R,보이는띠폭,stance,8,7,-1,1px
+A 후진/2,ground_retreat_1,R,팔뚝굵기,stance,5,6,1,1px
+A 후진/2,ground_retreat_1,R,주먹굵기,stance,5,6,1,1px
+A 후진/2,ground_retreat_1_L,L,머리폭,stance_L,13,16,3,2px 이상
+A 후진/2,ground_retreat_1_L,L,상투포함폭,stance_L,15,18,3,2px 이상
+A 후진/2,ground_retreat_1_L,L,상투포함높이,stance_L,16,17,1,1px
+A 후진/2,ground_retreat_1_L,L,신발폭,stance_L,8,9,1,1px
+A 후진/2,ground_retreat_1_L,L,신발높이,stance_L,6,5,-1,1px
+A 후진/2,ground_retreat_1_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 후진/2,ground_retreat_1_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 후진/2,ground_retreat_1_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 후진/2,ground_retreat_1_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+A 후진/2,ground_retreat_1_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 후진/2,ground_retreat_1_L,L,팔뚝굵기,stance_L,5,6,1,1px
+A 후진/2,ground_retreat_1_L,L,정강이폭,stance_L,8,9,1,1px
+A 후진/3,ground_retreat_2,R,머리폭,stance,13,16,3,2px 이상
+A 후진/3,ground_retreat_2,R,머리높이,stance,13,15,2,2px 이상
+A 후진/3,ground_retreat_2,R,상투포함폭,stance,15,18,3,2px 이상
+A 후진/3,ground_retreat_2,R,상투포함높이,stance,16,18,2,2px 이상
+A 후진/3,ground_retreat_2,R,눈폭,stance,1,2,1,1px
+A 후진/3,ground_retreat_2,R,눈높이,stance,2,3,1,1px
+A 후진/3,ground_retreat_2,R,신발폭,stance,8,10,2,2px 이상
+A 후진/3,ground_retreat_2,R,신발높이,stance,6,5,-1,1px
+A 후진/3,ground_retreat_2,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 후진/3,ground_retreat_2,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 후진/3,ground_retreat_2,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 후진/3,ground_retreat_2,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 후진/3,ground_retreat_2,R,어깨폭≈,stance,9,10,1,1px
+A 후진/3,ground_retreat_2,R,보이는띠폭,stance,8,6,-2,2px 이상
+A 후진/3,ground_retreat_2,R,팔뚝굵기,stance,5,6,1,1px
+A 후진/3,ground_retreat_2,R,주먹굵기,stance,5,6,1,1px
+A 후진/3,ground_retreat_2,R,정강이폭,stance,7,8,1,1px
+A 후진/3,ground_retreat_2,R,정강이높이≈,stance,4,5,1,1px
+A 후진/3,ground_retreat_2_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 후진/3,ground_retreat_2_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 후진/3,ground_retreat_2_L,L,상투포함높이,stance_L,16,17,1,1px
+A 후진/3,ground_retreat_2_L,L,신발폭,stance_L,8,10,2,2px 이상
+A 후진/3,ground_retreat_2_L,L,신발높이,stance_L,6,5,-1,1px
+A 후진/3,ground_retreat_2_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 후진/3,ground_retreat_2_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 후진/3,ground_retreat_2_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 후진/3,ground_retreat_2_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+A 후진/3,ground_retreat_2_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 후진/3,ground_retreat_2_L,L,팔뚝굵기,stance_L,5,6,1,1px
+A 후진/3,ground_retreat_2_L,L,정강이높이≈,stance_L,4,5,1,1px
+A 후진/4,ground_retreat_3,R,머리폭,stance,13,15,2,2px 이상
+A 후진/4,ground_retreat_3,R,머리높이,stance,13,15,2,2px 이상
+A 후진/4,ground_retreat_3,R,상투포함폭,stance,15,17,2,2px 이상
+A 후진/4,ground_retreat_3,R,상투포함높이,stance,16,18,2,2px 이상
+A 후진/4,ground_retreat_3,R,눈높이,stance,2,3,1,1px
+A 후진/4,ground_retreat_3,R,신발폭,stance,8,9,1,1px
+A 후진/4,ground_retreat_3,R,신발높이,stance,6,5,-1,1px
+A 후진/4,ground_retreat_3,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 후진/4,ground_retreat_3,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 후진/4,ground_retreat_3,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 후진/4,ground_retreat_3,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 후진/4,ground_retreat_3,R,어깨폭≈,stance,9,10,1,1px
+A 후진/4,ground_retreat_3,R,보이는띠폭,stance,8,7,-1,1px
+A 후진/4,ground_retreat_3,R,정강이폭,stance,7,8,1,1px
+A 후진/4,ground_retreat_3_L,L,머리폭,stance_L,13,16,3,2px 이상
+A 후진/4,ground_retreat_3_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 후진/4,ground_retreat_3_L,L,상투포함높이,stance_L,16,17,1,1px
+A 후진/4,ground_retreat_3_L,L,신발폭,stance_L,8,9,1,1px
+A 후진/4,ground_retreat_3_L,L,신발높이,stance_L,6,5,-1,1px
+A 후진/4,ground_retreat_3_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 후진/4,ground_retreat_3_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 후진/4,ground_retreat_3_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 후진/4,ground_retreat_3_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+A 후진/4,ground_retreat_3_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+A 후진/4,ground_retreat_3_L,L,팔뚝굵기,stance_L,5,7,2,2px 이상
+A 후진/4,ground_retreat_3_L,L,주먹굵기,stance_L,6,7,1,1px
+A 후진/4,ground_retreat_3_L,L,정강이폭,stance_L,8,7,-1,1px
+A 대시/1,ground_dash_0,R,머리폭,stance,13,15,2,2px 이상
+A 대시/1,ground_dash_0,R,머리높이,stance,13,15,2,2px 이상
+A 대시/1,ground_dash_0,R,상투포함폭,stance,15,17,2,2px 이상
+A 대시/1,ground_dash_0,R,상투포함높이,stance,16,18,2,2px 이상
+A 대시/1,ground_dash_0,R,눈높이,stance,2,3,1,1px
+A 대시/1,ground_dash_0,R,신발폭,stance,8,9,1,1px
+A 대시/1,ground_dash_0,R,신발높이,stance,6,5,-1,1px
+A 대시/1,ground_dash_0,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 대시/1,ground_dash_0,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 대시/1,ground_dash_0,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 대시/1,ground_dash_0,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 대시/1,ground_dash_0,R,어깨폭≈,stance,9,10,1,1px
+A 대시/1,ground_dash_0,R,보이는띠폭,stance,8,10,2,2px 이상
+A 대시/1,ground_dash_0,R,팔뚝굵기,stance,5,6,1,1px
+A 대시/1,ground_dash_0,R,주먹굵기,stance,5,6,1,1px
+A 대시/1,ground_dash_0_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 대시/1,ground_dash_0_L,L,머리높이,stance_L,13,14,1,1px
+A 대시/1,ground_dash_0_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 대시/1,ground_dash_0_L,L,상투포함높이,stance_L,16,17,1,1px
+A 대시/1,ground_dash_0_L,L,신발폭,stance_L,8,9,1,1px
+A 대시/1,ground_dash_0_L,L,신발높이,stance_L,6,5,-1,1px
+A 대시/1,ground_dash_0_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 대시/1,ground_dash_0_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 대시/1,ground_dash_0_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 대시/1,ground_dash_0_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 대시/1,ground_dash_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 대시/1,ground_dash_0_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 대시/2,ground_dash_1,R,머리폭,stance,13,15,2,2px 이상
+A 대시/2,ground_dash_1,R,머리높이,stance,13,14,1,1px
+A 대시/2,ground_dash_1,R,상투포함폭,stance,15,17,2,2px 이상
+A 대시/2,ground_dash_1,R,상투포함높이,stance,16,18,2,2px 이상
+A 대시/2,ground_dash_1,R,신발폭,stance,8,10,2,2px 이상
+A 대시/2,ground_dash_1,R,신발높이,stance,6,5,-1,1px
+A 대시/2,ground_dash_1,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 대시/2,ground_dash_1,R,끈끝포함머리높이,stance,13,14,1,1px
+A 대시/2,ground_dash_1,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 대시/2,ground_dash_1,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 대시/2,ground_dash_1,R,주먹굵기,stance,5,6,1,1px
+A 대시/2,ground_dash_1,R,전체키,stance,40,37,-3,2px 이상
+A 대시/2,ground_dash_1,R,발원점Y,stance,39,36,-3,2px 이상
+A 대시/2,ground_dash_1_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 대시/2,ground_dash_1_L,L,머리높이,stance_L,13,15,2,2px 이상
+A 대시/2,ground_dash_1_L,L,상투포함폭,stance_L,15,18,3,2px 이상
+A 대시/2,ground_dash_1_L,L,상투포함높이,stance_L,16,18,2,2px 이상
+A 대시/2,ground_dash_1_L,L,눈높이,stance_L,2,3,1,1px
+A 대시/2,ground_dash_1_L,L,신발폭,stance_L,8,10,2,2px 이상
+A 대시/2,ground_dash_1_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 대시/2,ground_dash_1_L,L,끈끝포함머리높이,stance_L,13,15,2,2px 이상
+A 대시/2,ground_dash_1_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 대시/2,ground_dash_1_L,L,끈끝과상투포함높이,stance_L,16,18,2,2px 이상
+A 대시/2,ground_dash_1_L,L,전체키,stance_L,40,38,-2,2px 이상
+A 대시/2,ground_dash_1_L,L,발원점Y,stance_L,39,37,-2,2px 이상
+A 대시/3,ground_dash_2,R,머리폭,stance,13,16,3,2px 이상
+A 대시/3,ground_dash_2,R,머리높이,stance,13,15,2,2px 이상
+A 대시/3,ground_dash_2,R,상투포함폭,stance,15,18,3,2px 이상
+A 대시/3,ground_dash_2,R,상투포함높이,stance,16,18,2,2px 이상
+A 대시/3,ground_dash_2,R,눈높이,stance,2,3,1,1px
+A 대시/3,ground_dash_2,R,신발높이,stance,6,5,-1,1px
+A 대시/3,ground_dash_2,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+A 대시/3,ground_dash_2,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 대시/3,ground_dash_2,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+A 대시/3,ground_dash_2,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 대시/3,ground_dash_2,R,어깨폭≈,stance,9,10,1,1px
+A 대시/3,ground_dash_2,R,보이는띠폭,stance,8,9,1,1px
+A 대시/3,ground_dash_2,R,팔뚝굵기,stance,5,3,-2,2px 이상
+A 대시/3,ground_dash_2_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 대시/3,ground_dash_2_L,L,머리높이,stance_L,13,14,1,1px
+A 대시/3,ground_dash_2_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 대시/3,ground_dash_2_L,L,상투포함높이,stance_L,16,17,1,1px
+A 대시/3,ground_dash_2_L,L,신발폭,stance_L,8,9,1,1px
+A 대시/3,ground_dash_2_L,L,신발높이,stance_L,6,5,-1,1px
+A 대시/3,ground_dash_2_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 대시/3,ground_dash_2_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 대시/3,ground_dash_2_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 대시/3,ground_dash_2_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 대시/3,ground_dash_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 대시/3,ground_dash_2_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 대시/3,ground_dash_2_L,L,정강이폭,stance_L,8,7,-1,1px
+A 백대시/1,ground_backdash_0,R,머리폭,stance,13,15,2,2px 이상
+A 백대시/1,ground_backdash_0,R,머리높이,stance,13,14,1,1px
+A 백대시/1,ground_backdash_0,R,상투포함폭,stance,15,17,2,2px 이상
+A 백대시/1,ground_backdash_0,R,상투포함높이,stance,16,18,2,2px 이상
+A 백대시/1,ground_backdash_0,R,신발폭,stance,8,9,1,1px
+A 백대시/1,ground_backdash_0,R,신발높이,stance,6,5,-1,1px
+A 백대시/1,ground_backdash_0,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 백대시/1,ground_backdash_0,R,끈끝포함머리높이,stance,13,14,1,1px
+A 백대시/1,ground_backdash_0,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 백대시/1,ground_backdash_0,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 백대시/1,ground_backdash_0,R,어깨폭≈,stance,9,10,1,1px
+A 백대시/1,ground_backdash_0,R,팔뚝굵기,stance,5,6,1,1px
+A 백대시/1,ground_backdash_0,R,주먹굵기,stance,5,6,1,1px
+A 백대시/1,ground_backdash_0_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 백대시/1,ground_backdash_0_L,L,상투포함폭,stance_L,15,18,3,2px 이상
+A 백대시/1,ground_backdash_0_L,L,상투포함높이,stance_L,16,17,1,1px
+A 백대시/1,ground_backdash_0_L,L,신발폭,stance_L,8,9,1,1px
+A 백대시/1,ground_backdash_0_L,L,신발높이,stance_L,6,5,-1,1px
+A 백대시/1,ground_backdash_0_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 백대시/1,ground_backdash_0_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 백대시/1,ground_backdash_0_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 백대시/1,ground_backdash_0_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+A 백대시/1,ground_backdash_0_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+A 백대시/1,ground_backdash_0_L,L,팔뚝굵기,stance_L,5,6,1,1px
+A 백대시/1,ground_backdash_0_L,L,주먹굵기,stance_L,6,7,1,1px
+A 백대시/2,ground_backdash_1,R,머리폭,stance,13,16,3,2px 이상
+A 백대시/2,ground_backdash_1,R,머리높이,stance,13,14,1,1px
+A 백대시/2,ground_backdash_1,R,상투포함폭,stance,15,18,3,2px 이상
+A 백대시/2,ground_backdash_1,R,상투포함높이,stance,16,18,2,2px 이상
+A 백대시/2,ground_backdash_1,R,신발폭,stance,8,11,3,2px 이상
+A 백대시/2,ground_backdash_1,R,신발높이,stance,6,5,-1,1px
+A 백대시/2,ground_backdash_1,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+A 백대시/2,ground_backdash_1,R,끈끝포함머리높이,stance,13,14,1,1px
+A 백대시/2,ground_backdash_1,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+A 백대시/2,ground_backdash_1,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 백대시/2,ground_backdash_1,R,주먹굵기,stance,5,6,1,1px
+A 백대시/2,ground_backdash_1,R,전체키,stance,40,38,-2,2px 이상
+A 백대시/2,ground_backdash_1,R,발원점Y,stance,39,37,-2,2px 이상
+A 백대시/2,ground_backdash_1_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 백대시/2,ground_backdash_1_L,L,머리높이,stance_L,13,14,1,1px
+A 백대시/2,ground_backdash_1_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 백대시/2,ground_backdash_1_L,L,상투포함높이,stance_L,16,17,1,1px
+A 백대시/2,ground_backdash_1_L,L,신발폭,stance_L,8,12,4,2px 이상
+A 백대시/2,ground_backdash_1_L,L,신발높이,stance_L,6,5,-1,1px
+A 백대시/2,ground_backdash_1_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 백대시/2,ground_backdash_1_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 백대시/2,ground_backdash_1_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 백대시/2,ground_backdash_1_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 백대시/2,ground_backdash_1_L,L,주먹굵기,stance_L,6,7,1,1px
+A 백대시/2,ground_backdash_1_L,L,전체키,stance_L,40,38,-2,2px 이상
+A 백대시/2,ground_backdash_1_L,L,발원점Y,stance_L,39,37,-2,2px 이상
+A 백대시/3,ground_backdash_2,R,머리폭,stance,13,15,2,2px 이상
+A 백대시/3,ground_backdash_2,R,머리높이,stance,13,15,2,2px 이상
+A 백대시/3,ground_backdash_2,R,상투포함폭,stance,15,17,2,2px 이상
+A 백대시/3,ground_backdash_2,R,상투포함높이,stance,16,18,2,2px 이상
+A 백대시/3,ground_backdash_2,R,신발폭,stance,8,10,2,2px 이상
+A 백대시/3,ground_backdash_2,R,신발높이,stance,6,5,-1,1px
+A 백대시/3,ground_backdash_2,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 백대시/3,ground_backdash_2,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 백대시/3,ground_backdash_2,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 백대시/3,ground_backdash_2,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 백대시/3,ground_backdash_2,R,어깨폭≈,stance,9,10,1,1px
+A 백대시/3,ground_backdash_2,R,보이는띠폭,stance,8,10,2,2px 이상
+A 백대시/3,ground_backdash_2,R,팔뚝굵기,stance,5,6,1,1px
+A 백대시/3,ground_backdash_2,R,주먹굵기,stance,5,6,1,1px
+A 백대시/3,ground_backdash_2,R,정강이폭,stance,7,8,1,1px
+A 백대시/3,ground_backdash_2_L,L,머리폭,stance_L,13,16,3,2px 이상
+A 백대시/3,ground_backdash_2_L,L,상투포함폭,stance_L,15,18,3,2px 이상
+A 백대시/3,ground_backdash_2_L,L,상투포함높이,stance_L,16,17,1,1px
+A 백대시/3,ground_backdash_2_L,L,신발폭,stance_L,8,9,1,1px
+A 백대시/3,ground_backdash_2_L,L,신발높이,stance_L,6,5,-1,1px
+A 백대시/3,ground_backdash_2_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 백대시/3,ground_backdash_2_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 백대시/3,ground_backdash_2_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 백대시/3,ground_backdash_2_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+A 백대시/3,ground_backdash_2_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 백대시/3,ground_backdash_2_L,L,팔뚝굵기,stance_L,5,6,1,1px
+A 백대시/3,ground_backdash_2_L,L,주먹굵기,stance_L,6,7,1,1px
+A 앉기/1,ground_squat_0,R,머리폭,stance,13,14,1,1px
+A 앉기/1,ground_squat_0,R,머리높이,stance,13,14,1,1px
+A 앉기/1,ground_squat_0,R,상투포함폭,stance,15,18,3,2px 이상
+A 앉기/1,ground_squat_0,R,상투포함높이,stance,16,17,1,1px
+A 앉기/1,ground_squat_0,R,신발폭,stance,8,9,1,1px
+A 앉기/1,ground_squat_0,R,끈끝포함머리폭,stance,18,20,2,2px 이상
+A 앉기/1,ground_squat_0,R,끈끝포함머리높이,stance,13,14,1,1px
+A 앉기/1,ground_squat_0,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+A 앉기/1,ground_squat_0,R,끈끝과상투포함높이,stance,16,17,1,1px
+A 앉기/1,ground_squat_0,R,팔뚝굵기,stance,5,6,1,1px
+A 앉기/1,ground_squat_0,R,전체키,stance,40,39,-1,1px
+A 앉기/1,ground_squat_0,R,발원점Y,stance,39,38,-1,1px
+A 앉기/1,ground_squat_0_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 앉기/1,ground_squat_0_L,L,머리높이,stance_L,13,14,1,1px
+A 앉기/1,ground_squat_0_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 앉기/1,ground_squat_0_L,L,상투포함높이,stance_L,16,17,1,1px
+A 앉기/1,ground_squat_0_L,L,신발폭,stance_L,8,9,1,1px
+A 앉기/1,ground_squat_0_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 앉기/1,ground_squat_0_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 앉기/1,ground_squat_0_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 앉기/1,ground_squat_0_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 앉기/1,ground_squat_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 앉기/1,ground_squat_0_L,L,보이는띠폭,stance_L,5,6,1,1px
+A 앉기/1,ground_squat_0_L,L,팔뚝굵기,stance_L,5,7,2,2px 이상
+A 앉기/1,ground_squat_0_L,L,정강이폭,stance_L,8,7,-1,1px
+A 앉기/1,ground_squat_0_L,L,전체키,stance_L,40,39,-1,1px
+A 앉기/1,ground_squat_0_L,L,발원점Y,stance_L,39,38,-1,1px
+A 앉기/2,ground_squat_1,R,머리폭,stance,13,14,1,1px
+A 앉기/2,ground_squat_1,R,머리높이,stance,13,14,1,1px
+A 앉기/2,ground_squat_1,R,상투포함폭,stance,15,17,2,2px 이상
+A 앉기/2,ground_squat_1,R,상투포함높이,stance,16,17,1,1px
+A 앉기/2,ground_squat_1,R,신발폭,stance,8,9,1,1px
+A 앉기/2,ground_squat_1,R,신발높이,stance,6,5,-1,1px
+A 앉기/2,ground_squat_1,R,끈끝포함머리폭,stance,18,20,2,2px 이상
+A 앉기/2,ground_squat_1,R,끈끝포함머리높이,stance,13,14,1,1px
+A 앉기/2,ground_squat_1,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+A 앉기/2,ground_squat_1,R,끈끝과상투포함높이,stance,16,17,1,1px
+A 앉기/2,ground_squat_1,R,어깨폭≈,stance,9,8,-1,1px
+A 앉기/2,ground_squat_1,R,보이는띠폭,stance,8,6,-2,2px 이상
+A 앉기/2,ground_squat_1,R,팔뚝굵기,stance,5,4,-1,1px
+A 앉기/2,ground_squat_1,R,정강이폭,stance,7,8,1,1px
+A 앉기/2,ground_squat_1,R,전체키,stance,40,32,-8,2px 이상
+A 앉기/2,ground_squat_1,R,발원점Y,stance,39,31,-8,2px 이상
+A 앉기/2,ground_squat_1_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 앉기/2,ground_squat_1_L,L,머리높이,stance_L,13,14,1,1px
+A 앉기/2,ground_squat_1_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 앉기/2,ground_squat_1_L,L,상투포함높이,stance_L,16,17,1,1px
+A 앉기/2,ground_squat_1_L,L,신발폭,stance_L,8,9,1,1px
+A 앉기/2,ground_squat_1_L,L,신발높이,stance_L,6,4,-2,2px 이상
+A 앉기/2,ground_squat_1_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 앉기/2,ground_squat_1_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 앉기/2,ground_squat_1_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 앉기/2,ground_squat_1_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 앉기/2,ground_squat_1_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 앉기/2,ground_squat_1_L,L,전체키,stance_L,40,32,-8,2px 이상
+A 앉기/2,ground_squat_1_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+A 앉기/3,ground_squat_2,R,머리폭,stance,13,15,2,2px 이상
+A 앉기/3,ground_squat_2,R,상투포함폭,stance,15,18,3,2px 이상
+A 앉기/3,ground_squat_2,R,신발폭,stance,8,10,2,2px 이상
+A 앉기/3,ground_squat_2,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 앉기/3,ground_squat_2,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 앉기/3,ground_squat_2,R,보이는띠폭,stance,8,6,-2,2px 이상
+A 앉기/3,ground_squat_2,R,전체키,stance,40,37,-3,2px 이상
+A 앉기/3,ground_squat_2,R,발원점Y,stance,39,36,-3,2px 이상
+A 앉기/3,ground_squat_2_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 앉기/3,ground_squat_2_L,L,머리높이,stance_L,13,14,1,1px
+A 앉기/3,ground_squat_2_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 앉기/3,ground_squat_2_L,L,상투포함높이,stance_L,16,17,1,1px
+A 앉기/3,ground_squat_2_L,L,신발폭,stance_L,8,10,2,2px 이상
+A 앉기/3,ground_squat_2_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 앉기/3,ground_squat_2_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+A 앉기/3,ground_squat_2_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 앉기/3,ground_squat_2_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 앉기/3,ground_squat_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 앉기/3,ground_squat_2_L,L,팔뚝굵기,stance_L,5,4,-1,1px
+A 앉기/3,ground_squat_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+A 앉기/3,ground_squat_2_L,L,전체키,stance_L,40,37,-3,2px 이상
+A 앉기/3,ground_squat_2_L,L,발원점Y,stance_L,39,36,-3,2px 이상
+A 앉기/4,ground_squat_3,R,머리폭,stance,13,15,2,2px 이상
+A 앉기/4,ground_squat_3,R,머리높이,stance,13,15,2,2px 이상
+A 앉기/4,ground_squat_3,R,상투포함폭,stance,15,17,2,2px 이상
+A 앉기/4,ground_squat_3,R,상투포함높이,stance,16,18,2,2px 이상
+A 앉기/4,ground_squat_3,R,신발폭,stance,8,9,1,1px
+A 앉기/4,ground_squat_3,R,신발높이,stance,6,5,-1,1px
+A 앉기/4,ground_squat_3,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+A 앉기/4,ground_squat_3,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+A 앉기/4,ground_squat_3,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+A 앉기/4,ground_squat_3,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+A 앉기/4,ground_squat_3,R,어깨폭≈,stance,9,10,1,1px
+A 앉기/4,ground_squat_3,R,보이는띠폭,stance,8,9,1,1px
+A 앉기/4,ground_squat_3,R,팔뚝굵기,stance,5,6,1,1px
+A 앉기/4,ground_squat_3,R,주먹굵기,stance,5,6,1,1px
+A 앉기/4,ground_squat_3_L,L,머리폭,stance_L,13,15,2,2px 이상
+A 앉기/4,ground_squat_3_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+A 앉기/4,ground_squat_3_L,L,상투포함높이,stance_L,16,17,1,1px
+A 앉기/4,ground_squat_3_L,L,신발폭,stance_L,8,9,1,1px
+A 앉기/4,ground_squat_3_L,L,신발높이,stance_L,6,5,-1,1px
+A 앉기/4,ground_squat_3_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+A 앉기/4,ground_squat_3_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+A 앉기/4,ground_squat_3_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+A 앉기/4,ground_squat_3_L,L,어깨폭≈,stance_L,7,8,1,1px
+A 앉기/4,ground_squat_3_L,L,팔뚝굵기,stance_L,5,3,-2,2px 이상
+B1/1,ground_lp_0,R,끈끝포함머리폭,stance,18,19,1,1px
+B1/1,ground_lp_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+B1/1,ground_lp_0,R,보이는띠폭,stance,8,7,-1,1px
+B1/1,ground_lp_0,R,주먹굵기,stance,5,6,1,1px
+B1/1,ground_lp_0_L,L,머리폭,stance_L,13,12,-1,1px
+B1/1,ground_lp_0_L,L,머리높이,stance_L,13,12,-1,1px
+B1/1,ground_lp_0_L,L,상투포함폭,stance_L,15,14,-1,1px
+B1/1,ground_lp_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+B1/1,ground_lp_0_L,L,신발높이,stance_L,6,7,1,1px
+B1/1,ground_lp_0_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+B1/1,ground_lp_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B1/1,ground_lp_0_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+B1/1,ground_lp_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B1/1,ground_lp_0_L,L,주먹굵기,stance_L,6,5,-1,1px
+B1/1,ground_lp_0_L,L,정강이폭,stance_L,8,7,-1,1px
+B1/1,ground_lp_0_L,L,정강이높이≈,stance_L,4,3,-1,1px
+B1/2,ground_lp_1,R,머리폭,stance,13,14,1,1px
+B1/2,ground_lp_1,R,끈끝포함머리폭,stance,18,19,1,1px
+B1/2,ground_lp_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+B1/2,ground_lp_1,R,보이는띠폭,stance,8,6,-2,2px 이상
+B1/2,ground_lp_1,R,주먹굵기,stance,5,4,-1,1px
+B1/2,ground_lp_1_L,L,눈높이,stance_L,2,3,1,1px
+B1/2,ground_lp_1_L,L,어깨폭≈,stance_L,7,10,3,2px 이상
+B1/2,ground_lp_1_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+B1/2,ground_lp_1_L,L,팔뚝굵기,stance_L,5,4,-1,1px
+B1/2,ground_lp_1_L,L,주먹굵기,stance_L,6,4,-2,2px 이상
+B1/3,ground_lp_2,R,머리폭,stance,13,14,1,1px
+B1/3,ground_lp_2,R,끈끝포함머리폭,stance,18,19,1,1px
+B1/3,ground_lp_2,R,끈끝과상투포함폭,stance,18,19,1,1px
+B1/3,ground_lp_2,R,어깨폭≈,stance,9,8,-1,1px
+B1/3,ground_lp_2,R,보이는띠폭,stance,8,7,-1,1px
+B1/3,ground_lp_2,R,팔뚝굵기,stance,5,2,-3,2px 이상
+B1/3,ground_lp_2,R,주먹굵기,stance,5,6,1,1px
+B1/3,ground_lp_2_L,L,머리높이,stance_L,13,12,-1,1px
+B1/3,ground_lp_2_L,L,상투포함높이,stance_L,16,15,-1,1px
+B1/3,ground_lp_2_L,L,신발높이,stance_L,6,7,1,1px
+B1/3,ground_lp_2_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B1/3,ground_lp_2_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B1/3,ground_lp_2_L,L,어깨폭≈,stance_L,7,6,-1,1px
+B1/3,ground_lp_2_L,L,보이는띠폭,stance_L,5,6,1,1px
+B1/3,ground_lp_2_L,L,팔뚝굵기,stance_L,5,6,1,1px
+B1/3,ground_lp_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+B1/3,ground_lp_2_L,L,정강이높이≈,stance_L,4,3,-1,1px
+B2/1,ground_hp_0,R,끈끝포함머리폭,stance,18,19,1,1px
+B2/1,ground_hp_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+B2/1,ground_hp_0,R,보이는띠폭,stance,8,7,-1,1px
+B2/1,ground_hp_0,R,주먹굵기,stance,5,6,1,1px
+B2/1,ground_hp_0_L,L,머리폭,stance_L,13,12,-1,1px
+B2/1,ground_hp_0_L,L,머리높이,stance_L,13,12,-1,1px
+B2/1,ground_hp_0_L,L,상투포함폭,stance_L,15,14,-1,1px
+B2/1,ground_hp_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+B2/1,ground_hp_0_L,L,신발높이,stance_L,6,7,1,1px
+B2/1,ground_hp_0_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+B2/1,ground_hp_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B2/1,ground_hp_0_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+B2/1,ground_hp_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B2/1,ground_hp_0_L,L,보이는띠폭,stance_L,5,4,-1,1px
+B2/1,ground_hp_0_L,L,주먹굵기,stance_L,6,5,-1,1px
+B2/1,ground_hp_0_L,L,정강이폭,stance_L,8,7,-1,1px
+B2/1,ground_hp_0_L,L,정강이높이≈,stance_L,4,3,-1,1px
+B2/2,ground_hp_1,R,머리폭,stance,13,14,1,1px
+B2/2,ground_hp_1,R,신발높이,stance,6,5,-1,1px
+B2/2,ground_hp_1,R,끈끝포함머리폭,stance,18,19,1,1px
+B2/2,ground_hp_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+B2/2,ground_hp_1,R,어깨폭≈,stance,9,10,1,1px
+B2/2,ground_hp_1,R,주먹굵기,stance,5,4,-1,1px
+B2/2,ground_hp_1,R,정강이높이≈,stance,4,5,1,1px
+B2/2,ground_hp_1_L,L,상투포함폭,stance_L,15,14,-1,1px
+B2/2,ground_hp_1_L,L,신발폭,stance_L,8,9,1,1px
+B2/2,ground_hp_1_L,L,신발높이,stance_L,6,7,1,1px
+B2/2,ground_hp_1_L,L,어깨폭≈,stance_L,7,10,3,2px 이상
+B2/2,ground_hp_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+B2/2,ground_hp_1_L,L,정강이높이≈,stance_L,4,3,-1,1px
+B2/3,ground_hp_2,R,끈끝포함머리폭,stance,18,19,1,1px
+B2/3,ground_hp_2,R,끈끝과상투포함폭,stance,18,19,1,1px
+B2/3,ground_hp_2,R,보이는띠폭,stance,8,6,-2,2px 이상
+B2/3,ground_hp_2_L,L,머리폭,stance_L,13,12,-1,1px
+B2/3,ground_hp_2_L,L,머리높이,stance_L,13,12,-1,1px
+B2/3,ground_hp_2_L,L,상투포함폭,stance_L,15,14,-1,1px
+B2/3,ground_hp_2_L,L,상투포함높이,stance_L,16,15,-1,1px
+B2/3,ground_hp_2_L,L,신발높이,stance_L,6,7,1,1px
+B2/3,ground_hp_2_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+B2/3,ground_hp_2_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B2/3,ground_hp_2_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+B2/3,ground_hp_2_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B2/3,ground_hp_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+B2/3,ground_hp_2_L,L,보이는띠폭,stance_L,5,4,-1,1px
+B2/3,ground_hp_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+B2/3,ground_hp_2_L,L,정강이폭,stance_L,8,7,-1,1px
+B2/3,ground_hp_2_L,L,정강이높이≈,stance_L,4,3,-1,1px
+B3/1,ground_lk_0,R,머리높이,stance,13,12,-1,1px
+B3/1,ground_lk_0,R,상투포함폭,stance,15,14,-1,1px
+B3/1,ground_lk_0,R,상투포함높이,stance,16,15,-1,1px
+B3/1,ground_lk_0,R,눈높이,stance,2,3,1,1px
+B3/1,ground_lk_0,R,신발폭,stance,8,7,-1,1px
+B3/1,ground_lk_0,R,끈끝포함머리높이,stance,13,12,-1,1px
+B3/1,ground_lk_0,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B3/1,ground_lk_0,R,어깨폭≈,stance,9,7,-2,2px 이상
+B3/1,ground_lk_0,R,주먹굵기,stance,5,7,2,2px 이상
+B3/1,ground_lk_0_L,L,머리높이,stance_L,13,12,-1,1px
+B3/1,ground_lk_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+B3/1,ground_lk_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B3/1,ground_lk_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B3/1,ground_lk_0_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+B3/1,ground_lk_0_L,L,정강이폭,stance_L,8,7,-1,1px
+B3/2,ground_lk_1,R,머리높이,stance,13,12,-1,1px
+B3/2,ground_lk_1,R,상투포함폭,stance,15,14,-1,1px
+B3/2,ground_lk_1,R,상투포함높이,stance,16,15,-1,1px
+B3/2,ground_lk_1,R,눈높이,stance,2,3,1,1px
+B3/2,ground_lk_1,R,차는신발폭,stance,8,7,-1,1px
+B3/2,ground_lk_1,R,차는신발높이,stance,6,8,2,2px 이상
+B3/2,ground_lk_1,R,끈끝포함머리높이,stance,13,12,-1,1px
+B3/2,ground_lk_1,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B3/2,ground_lk_1,R,어깨폭≈,stance,9,8,-1,1px
+B3/2,ground_lk_1,R,주먹굵기,stance,5,7,2,2px 이상
+B3/2,ground_lk_1,R,정강이폭,stance,7,6,-1,1px
+B3/2,ground_lk_1,R,정강이높이≈,stance,4,5,1,1px
+B3/2,ground_lk_1_L,L,머리높이,stance_L,13,12,-1,1px
+B3/2,ground_lk_1_L,L,상투포함높이,stance_L,16,15,-1,1px
+B3/2,ground_lk_1_L,L,신발폭,stance_L,8,9,1,1px
+B3/2,ground_lk_1_L,L,차는신발폭,stance_L,8,7,-1,1px
+B3/2,ground_lk_1_L,L,차는신발높이,stance_L,6,8,2,2px 이상
+B3/2,ground_lk_1_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B3/2,ground_lk_1_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B3/2,ground_lk_1_L,L,보이는띠폭,stance_L,5,6,1,1px
+B3/2,ground_lk_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+B3/2,ground_lk_1_L,L,정강이높이≈,stance_L,4,5,1,1px
+B3/3,ground_lk_2,R,머리높이,stance,13,12,-1,1px
+B3/3,ground_lk_2,R,상투포함폭,stance,15,14,-1,1px
+B3/3,ground_lk_2,R,상투포함높이,stance,16,15,-1,1px
+B3/3,ground_lk_2,R,눈높이,stance,2,3,1,1px
+B3/3,ground_lk_2,R,신발폭,stance,8,9,1,1px
+B3/3,ground_lk_2,R,차는신발높이,stance,6,7,1,1px
+B3/3,ground_lk_2,R,끈끝포함머리높이,stance,13,12,-1,1px
+B3/3,ground_lk_2,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B3/3,ground_lk_2,R,주먹굵기,stance,5,4,-1,1px
+B3/3,ground_lk_2_L,L,머리폭,stance_L,13,12,-1,1px
+B3/3,ground_lk_2_L,L,머리높이,stance_L,13,12,-1,1px
+B3/3,ground_lk_2_L,L,상투포함폭,stance_L,15,14,-1,1px
+B3/3,ground_lk_2_L,L,상투포함높이,stance_L,16,15,-1,1px
+B3/3,ground_lk_2_L,L,신발폭,stance_L,8,9,1,1px
+B3/3,ground_lk_2_L,L,차는신발폭,stance_L,8,7,-1,1px
+B3/3,ground_lk_2_L,L,차는신발높이,stance_L,6,8,2,2px 이상
+B3/3,ground_lk_2_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+B3/3,ground_lk_2_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B3/3,ground_lk_2_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+B3/3,ground_lk_2_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B3/3,ground_lk_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+B3/4,ground_lk_3,R,머리높이,stance,13,12,-1,1px
+B3/4,ground_lk_3,R,상투포함폭,stance,15,14,-1,1px
+B3/4,ground_lk_3,R,상투포함높이,stance,16,15,-1,1px
+B3/4,ground_lk_3,R,눈높이,stance,2,3,1,1px
+B3/4,ground_lk_3,R,차는신발높이,stance,6,7,1,1px
+B3/4,ground_lk_3,R,끈끝포함머리높이,stance,13,12,-1,1px
+B3/4,ground_lk_3,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B3/4,ground_lk_3,R,어깨폭≈,stance,9,7,-2,2px 이상
+B3/4,ground_lk_3,R,보이는띠폭,stance,8,6,-2,2px 이상
+B3/4,ground_lk_3,R,주먹굵기,stance,5,7,2,2px 이상
+B3/4,ground_lk_3,R,정강이높이≈,stance,4,5,1,1px
+B3/4,ground_lk_3_L,L,머리높이,stance_L,13,12,-1,1px
+B3/4,ground_lk_3_L,L,상투포함높이,stance_L,16,15,-1,1px
+B3/4,ground_lk_3_L,L,신발폭,stance_L,8,9,1,1px
+B3/4,ground_lk_3_L,L,차는신발폭,stance_L,8,6,-2,2px 이상
+B3/4,ground_lk_3_L,L,차는신발높이,stance_L,6,7,1,1px
+B3/4,ground_lk_3_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B3/4,ground_lk_3_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B3/4,ground_lk_3_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+B3/4,ground_lk_3_L,L,주먹굵기,stance_L,6,5,-1,1px
+B3/4,ground_lk_3_L,L,정강이폭,stance_L,8,7,-1,1px
+B3/4,ground_lk_3_L,L,정강이높이≈,stance_L,4,5,1,1px
+B4/1,ground_hk_0,R,머리높이,stance,13,12,-1,1px
+B4/1,ground_hk_0,R,상투포함폭,stance,15,14,-1,1px
+B4/1,ground_hk_0,R,상투포함높이,stance,16,15,-1,1px
+B4/1,ground_hk_0,R,신발폭,stance,8,7,-1,1px
+B4/1,ground_hk_0,R,끈끝포함머리높이,stance,13,12,-1,1px
+B4/1,ground_hk_0,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B4/1,ground_hk_0,R,어깨폭≈,stance,9,8,-1,1px
+B4/1,ground_hk_0,R,주먹굵기,stance,5,7,2,2px 이상
+B4/1,ground_hk_0_L,L,머리폭,stance_L,13,12,-1,1px
+B4/1,ground_hk_0_L,L,머리높이,stance_L,13,12,-1,1px
+B4/1,ground_hk_0_L,L,상투포함폭,stance_L,15,14,-1,1px
+B4/1,ground_hk_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+B4/1,ground_hk_0_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+B4/1,ground_hk_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B4/1,ground_hk_0_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+B4/1,ground_hk_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B4/1,ground_hk_0_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+B4/1,ground_hk_0_L,L,주먹굵기,stance_L,6,5,-1,1px
+B4/1,ground_hk_0_L,L,정강이폭,stance_L,8,7,-1,1px
+B4/2,ground_hk_1,R,머리폭,stance,13,12,-1,1px
+B4/2,ground_hk_1,R,머리높이,stance,13,12,-1,1px
+B4/2,ground_hk_1,R,상투포함폭,stance,15,13,-2,2px 이상
+B4/2,ground_hk_1,R,상투포함높이,stance,16,15,-1,1px
+B4/2,ground_hk_1,R,차는신발폭,stance,8,7,-1,1px
+B4/2,ground_hk_1,R,차는신발높이,stance,6,7,1,1px
+B4/2,ground_hk_1,R,끈끝포함머리폭,stance,18,17,-1,1px
+B4/2,ground_hk_1,R,끈끝포함머리높이,stance,13,12,-1,1px
+B4/2,ground_hk_1,R,끈끝과상투포함폭,stance,18,17,-1,1px
+B4/2,ground_hk_1,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B4/2,ground_hk_1,R,어깨폭≈,stance,9,8,-1,1px
+B4/2,ground_hk_1,R,보이는띠폭,stance,8,3,-5,2px 이상
+B4/2,ground_hk_1,R,정강이폭,stance,7,6,-1,1px
+B4/2,ground_hk_1,R,정강이높이≈,stance,4,5,1,1px
+B4/2,ground_hk_1_L,L,머리높이,stance_L,13,12,-1,1px
+B4/2,ground_hk_1_L,L,상투포함높이,stance_L,16,15,-1,1px
+B4/2,ground_hk_1_L,L,신발폭,stance_L,8,9,1,1px
+B4/2,ground_hk_1_L,L,차는신발폭,stance_L,8,6,-2,2px 이상
+B4/2,ground_hk_1_L,L,차는신발높이,stance_L,6,8,2,2px 이상
+B4/2,ground_hk_1_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B4/2,ground_hk_1_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B4/2,ground_hk_1_L,L,보이는띠폭,stance_L,5,3,-2,2px 이상
+B4/2,ground_hk_1_L,L,주먹굵기,stance_L,6,4,-2,2px 이상
+B4/2,ground_hk_1_L,L,정강이폭,stance_L,8,7,-1,1px
+B4/2,ground_hk_1_L,L,정강이높이≈,stance_L,4,5,1,1px
+B4/3,ground_hk_2,R,머리높이,stance,13,11,-2,2px 이상
+B4/3,ground_hk_2,R,상투포함높이,stance,16,14,-2,2px 이상
+B4/3,ground_hk_2,R,차는신발폭,stance,8,9,1,1px
+B4/3,ground_hk_2,R,차는신발높이,stance,6,8,2,2px 이상
+B4/3,ground_hk_2,R,끈끝포함머리폭,stance,18,17,-1,1px
+B4/3,ground_hk_2,R,끈끝포함머리높이,stance,13,11,-2,2px 이상
+B4/3,ground_hk_2,R,끈끝과상투포함폭,stance,18,17,-1,1px
+B4/3,ground_hk_2,R,끈끝과상투포함높이,stance,16,14,-2,2px 이상
+B4/3,ground_hk_2,R,주먹굵기,stance,5,4,-1,1px
+B4/3,ground_hk_2,R,전체키,stance,40,38,-2,2px 이상
+B4/3,ground_hk_2,R,발원점Y,stance,39,37,-2,2px 이상
+B4/3,ground_hk_2_L,L,머리높이,stance_L,13,11,-2,2px 이상
+B4/3,ground_hk_2_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+B4/3,ground_hk_2_L,L,차는신발높이,stance_L,6,7,1,1px
+B4/3,ground_hk_2_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+B4/3,ground_hk_2_L,L,끈끝포함머리높이,stance_L,13,11,-2,2px 이상
+B4/3,ground_hk_2_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+B4/3,ground_hk_2_L,L,끈끝과상투포함높이,stance_L,16,14,-2,2px 이상
+B4/3,ground_hk_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+B4/3,ground_hk_2_L,L,전체키,stance_L,40,39,-1,1px
+B4/3,ground_hk_2_L,L,발원점Y,stance_L,39,38,-1,1px
+B4/4,ground_hk_3,R,머리폭,stance,13,12,-1,1px
+B4/4,ground_hk_3,R,머리높이,stance,13,12,-1,1px
+B4/4,ground_hk_3,R,상투포함폭,stance,15,14,-1,1px
+B4/4,ground_hk_3,R,상투포함높이,stance,16,15,-1,1px
+B4/4,ground_hk_3,R,차는신발폭,stance,8,6,-2,2px 이상
+B4/4,ground_hk_3,R,차는신발높이,stance,6,7,1,1px
+B4/4,ground_hk_3,R,끈끝포함머리폭,stance,18,17,-1,1px
+B4/4,ground_hk_3,R,끈끝포함머리높이,stance,13,12,-1,1px
+B4/4,ground_hk_3,R,끈끝과상투포함폭,stance,18,17,-1,1px
+B4/4,ground_hk_3,R,끈끝과상투포함높이,stance,16,15,-1,1px
+B4/4,ground_hk_3,R,어깨폭≈,stance,9,8,-1,1px
+B4/4,ground_hk_3,R,보이는띠폭,stance,8,6,-2,2px 이상
+B4/4,ground_hk_3,R,주먹굵기,stance,5,6,1,1px
+B4/4,ground_hk_3,R,정강이높이≈,stance,4,5,1,1px
+B4/4,ground_hk_3_L,L,머리높이,stance_L,13,12,-1,1px
+B4/4,ground_hk_3_L,L,상투포함높이,stance_L,16,15,-1,1px
+B4/4,ground_hk_3_L,L,신발폭,stance_L,8,9,1,1px
+B4/4,ground_hk_3_L,L,차는신발폭,stance_L,8,6,-2,2px 이상
+B4/4,ground_hk_3_L,L,차는신발높이,stance_L,6,7,1,1px
+B4/4,ground_hk_3_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+B4/4,ground_hk_3_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+B4/4,ground_hk_3_L,L,팔뚝굵기,stance_L,5,7,2,2px 이상
+B4/4,ground_hk_3_L,L,주먹굵기,stance_L,6,5,-1,1px
+B4/4,ground_hk_3_L,L,정강이폭,stance_L,8,7,-1,1px
+B4/4,ground_hk_3_L,L,정강이높이≈,stance_L,4,5,1,1px
+C1/1 · D3/1,ground_clp_0,R,머리높이,stance,13,14,1,1px
+C1/1 · D3/1,ground_clp_0,R,상투포함높이,stance,16,17,1,1px
+C1/1 · D3/1,ground_clp_0,R,눈높이,stance,2,3,1,1px
+C1/1 · D3/1,ground_clp_0,R,신발폭,stance,8,10,2,2px 이상
+C1/1 · D3/1,ground_clp_0,R,신발높이,stance,6,5,-1,1px
+C1/1 · D3/1,ground_clp_0,R,끈끝포함머리폭,stance,18,19,1,1px
+C1/1 · D3/1,ground_clp_0,R,끈끝포함머리높이,stance,13,14,1,1px
+C1/1 · D3/1,ground_clp_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+C1/1 · D3/1,ground_clp_0,R,끈끝과상투포함높이,stance,16,17,1,1px
+C1/1 · D3/1,ground_clp_0,R,어깨폭≈,stance,9,10,1,1px
+C1/1 · D3/1,ground_clp_0,R,보이는띠폭,stance,8,7,-1,1px
+C1/1 · D3/1,ground_clp_0,R,정강이폭,stance,7,8,1,1px
+C1/1 · D3/1,ground_clp_0,R,전체키,stance,40,32,-8,2px 이상
+C1/1 · D3/1,ground_clp_0,R,발원점Y,stance,39,31,-8,2px 이상
+C1/1 · D3/1,ground_clp_0_L,L,신발폭,stance_L,8,9,1,1px
+C1/1 · D3/1,ground_clp_0_L,L,신발높이,stance_L,6,5,-1,1px
+C1/1 · D3/1,ground_clp_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+C1/1 · D3/1,ground_clp_0_L,L,보이는띠폭,stance_L,5,6,1,1px
+C1/1 · D3/1,ground_clp_0_L,L,정강이폭,stance_L,8,7,-1,1px
+C1/1 · D3/1,ground_clp_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+C1/1 · D3/1,ground_clp_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C1/2,ground_clp_1,R,머리높이,stance,13,14,1,1px
+C1/2,ground_clp_1,R,상투포함높이,stance,16,17,1,1px
+C1/2,ground_clp_1,R,눈높이,stance,2,3,1,1px
+C1/2,ground_clp_1,R,신발폭,stance,8,10,2,2px 이상
+C1/2,ground_clp_1,R,신발높이,stance,6,5,-1,1px
+C1/2,ground_clp_1,R,끈끝포함머리폭,stance,18,19,1,1px
+C1/2,ground_clp_1,R,끈끝포함머리높이,stance,13,16,3,2px 이상
+C1/2,ground_clp_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+C1/2,ground_clp_1,R,끈끝과상투포함높이,stance,16,19,3,2px 이상
+C1/2,ground_clp_1,R,어깨폭≈,stance,9,10,1,1px
+C1/2,ground_clp_1,R,보이는띠폭,stance,8,7,-1,1px
+C1/2,ground_clp_1,R,팔뚝굵기,stance,5,6,1,1px
+C1/2,ground_clp_1,R,정강이폭,stance,7,8,1,1px
+C1/2,ground_clp_1,R,전체키,stance,40,32,-8,2px 이상
+C1/2,ground_clp_1,R,발원점Y,stance,39,31,-8,2px 이상
+C1/2,ground_clp_1_L,L,신발높이,stance_L,6,5,-1,1px
+C1/2,ground_clp_1_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+C1/2,ground_clp_1_L,L,보이는띠폭,stance_L,5,7,2,2px 이상
+C1/2,ground_clp_1_L,L,팔뚝굵기,stance_L,5,6,1,1px
+C1/2,ground_clp_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+C1/2,ground_clp_1_L,L,전체키,stance_L,40,32,-8,2px 이상
+C1/2,ground_clp_1_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C1/3,ground_clp_2,R,머리폭,stance,13,14,1,1px
+C1/3,ground_clp_2,R,머리높이,stance,13,14,1,1px
+C1/3,ground_clp_2,R,상투포함높이,stance,16,17,1,1px
+C1/3,ground_clp_2,R,눈높이,stance,2,3,1,1px
+C1/3,ground_clp_2,R,신발폭,stance,8,10,2,2px 이상
+C1/3,ground_clp_2,R,신발높이,stance,6,5,-1,1px
+C1/3,ground_clp_2,R,끈끝포함머리폭,stance,18,19,1,1px
+C1/3,ground_clp_2,R,끈끝포함머리높이,stance,13,14,1,1px
+C1/3,ground_clp_2,R,끈끝과상투포함폭,stance,18,19,1,1px
+C1/3,ground_clp_2,R,끈끝과상투포함높이,stance,16,17,1,1px
+C1/3,ground_clp_2,R,어깨폭≈,stance,9,10,1,1px
+C1/3,ground_clp_2,R,보이는띠폭,stance,8,7,-1,1px
+C1/3,ground_clp_2,R,주먹굵기,stance,5,6,1,1px
+C1/3,ground_clp_2,R,정강이폭,stance,7,8,1,1px
+C1/3,ground_clp_2,R,전체키,stance,40,32,-8,2px 이상
+C1/3,ground_clp_2,R,발원점Y,stance,39,31,-8,2px 이상
+C1/3,ground_clp_2_L,L,신발폭,stance_L,8,9,1,1px
+C1/3,ground_clp_2_L,L,신발높이,stance_L,6,5,-1,1px
+C1/3,ground_clp_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+C1/3,ground_clp_2_L,L,보이는띠폭,stance_L,5,6,1,1px
+C1/3,ground_clp_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+C1/3,ground_clp_2_L,L,정강이폭,stance_L,8,7,-1,1px
+C1/3,ground_clp_2_L,L,전체키,stance_L,40,32,-8,2px 이상
+C1/3,ground_clp_2_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C2/1,ground_chp_0,R,머리높이,stance,13,14,1,1px
+C2/1,ground_chp_0,R,상투포함높이,stance,16,17,1,1px
+C2/1,ground_chp_0,R,신발폭,stance,8,10,2,2px 이상
+C2/1,ground_chp_0,R,신발높이,stance,6,5,-1,1px
+C2/1,ground_chp_0,R,끈끝포함머리폭,stance,18,19,1,1px
+C2/1,ground_chp_0,R,끈끝포함머리높이,stance,13,16,3,2px 이상
+C2/1,ground_chp_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+C2/1,ground_chp_0,R,끈끝과상투포함높이,stance,16,19,3,2px 이상
+C2/1,ground_chp_0,R,어깨폭≈,stance,9,10,1,1px
+C2/1,ground_chp_0,R,보이는띠폭,stance,8,7,-1,1px
+C2/1,ground_chp_0,R,주먹굵기,stance,5,6,1,1px
+C2/1,ground_chp_0,R,정강이폭,stance,7,8,1,1px
+C2/1,ground_chp_0,R,전체키,stance,40,32,-8,2px 이상
+C2/1,ground_chp_0,R,발원점Y,stance,39,31,-8,2px 이상
+C2/1,ground_chp_0_L,L,신발폭,stance_L,8,9,1,1px
+C2/1,ground_chp_0_L,L,신발높이,stance_L,6,5,-1,1px
+C2/1,ground_chp_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+C2/1,ground_chp_0_L,L,정강이폭,stance_L,8,7,-1,1px
+C2/1,ground_chp_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+C2/1,ground_chp_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C2/2,ground_chp_1,R,신발폭,stance,8,9,1,1px
+C2/2,ground_chp_1,R,신발높이,stance,6,5,-1,1px
+C2/2,ground_chp_1,R,끈끝포함머리폭,stance,18,19,1,1px
+C2/2,ground_chp_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+C2/2,ground_chp_1,R,어깨폭≈,stance,9,10,1,1px
+C2/2,ground_chp_1,R,보이는띠폭,stance,8,6,-2,2px 이상
+C2/2,ground_chp_1,R,팔뚝굵기,stance,5,7,2,2px 이상
+C2/2,ground_chp_1,R,정강이폭,stance,7,8,1,1px
+C2/2,ground_chp_1,R,전체키,stance,40,32,-8,2px 이상
+C2/2,ground_chp_1,R,발원점Y,stance,39,31,-8,2px 이상
+C2/2,ground_chp_1_L,L,신발폭,stance_L,8,9,1,1px
+C2/2,ground_chp_1_L,L,신발높이,stance_L,6,5,-1,1px
+C2/2,ground_chp_1_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+C2/2,ground_chp_1_L,L,팔뚝굵기,stance_L,5,6,1,1px
+C2/2,ground_chp_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+C2/2,ground_chp_1_L,L,정강이폭,stance_L,8,7,-1,1px
+C2/2,ground_chp_1_L,L,전체키,stance_L,40,32,-8,2px 이상
+C2/2,ground_chp_1_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C2/3,ground_chp_2,R,머리높이,stance,13,14,1,1px
+C2/3,ground_chp_2,R,상투포함높이,stance,16,17,1,1px
+C2/3,ground_chp_2,R,신발폭,stance,8,9,1,1px
+C2/3,ground_chp_2,R,신발높이,stance,6,5,-1,1px
+C2/3,ground_chp_2,R,끈끝포함머리폭,stance,18,19,1,1px
+C2/3,ground_chp_2,R,끈끝포함머리높이,stance,13,14,1,1px
+C2/3,ground_chp_2,R,끈끝과상투포함폭,stance,18,19,1,1px
+C2/3,ground_chp_2,R,끈끝과상투포함높이,stance,16,17,1,1px
+C2/3,ground_chp_2,R,어깨폭≈,stance,9,8,-1,1px
+C2/3,ground_chp_2,R,정강이폭,stance,7,8,1,1px
+C2/3,ground_chp_2,R,전체키,stance,40,32,-8,2px 이상
+C2/3,ground_chp_2,R,발원점Y,stance,39,31,-8,2px 이상
+C2/3,ground_chp_2_L,L,머리폭,stance_L,13,14,1,1px
+C2/3,ground_chp_2_L,L,상투포함폭,stance_L,15,16,1,1px
+C2/3,ground_chp_2_L,L,신발높이,stance_L,6,5,-1,1px
+C2/3,ground_chp_2_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+C2/3,ground_chp_2_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+C2/3,ground_chp_2_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+C2/3,ground_chp_2_L,L,전체키,stance_L,40,32,-8,2px 이상
+C2/3,ground_chp_2_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C3/1,ground_clk_0,R,머리높이,stance,13,14,1,1px
+C3/1,ground_clk_0,R,상투포함높이,stance,16,17,1,1px
+C3/1,ground_clk_0,R,눈높이,stance,2,3,1,1px
+C3/1,ground_clk_0,R,신발폭,stance,8,10,2,2px 이상
+C3/1,ground_clk_0,R,신발높이,stance,6,5,-1,1px
+C3/1,ground_clk_0,R,끈끝포함머리폭,stance,18,19,1,1px
+C3/1,ground_clk_0,R,끈끝포함머리높이,stance,13,14,1,1px
+C3/1,ground_clk_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+C3/1,ground_clk_0,R,끈끝과상투포함높이,stance,16,17,1,1px
+C3/1,ground_clk_0,R,어깨폭≈,stance,9,10,1,1px
+C3/1,ground_clk_0,R,보이는띠폭,stance,8,7,-1,1px
+C3/1,ground_clk_0,R,팔뚝굵기,stance,5,4,-1,1px
+C3/1,ground_clk_0,R,주먹굵기,stance,5,6,1,1px
+C3/1,ground_clk_0,R,정강이폭,stance,7,8,1,1px
+C3/1,ground_clk_0,R,전체키,stance,40,32,-8,2px 이상
+C3/1,ground_clk_0,R,발원점Y,stance,39,31,-8,2px 이상
+C3/1,ground_clk_0_L,L,신발폭,stance_L,8,9,1,1px
+C3/1,ground_clk_0_L,L,신발높이,stance_L,6,5,-1,1px
+C3/1,ground_clk_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+C3/1,ground_clk_0_L,L,정강이폭,stance_L,8,7,-1,1px
+C3/1,ground_clk_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+C3/1,ground_clk_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C3/2,ground_clk_1,R,머리높이,stance,13,12,-1,1px
+C3/2,ground_clk_1,R,상투포함폭,stance,15,14,-1,1px
+C3/2,ground_clk_1,R,상투포함높이,stance,16,15,-1,1px
+C3/2,ground_clk_1,R,눈높이,stance,2,1,-1,1px
+C3/2,ground_clk_1,R,신발폭,stance,8,9,1,1px
+C3/2,ground_clk_1,R,신발높이,stance,6,5,-1,1px
+C3/2,ground_clk_1,R,차는신발폭,stance,8,9,1,1px
+C3/2,ground_clk_1,R,차는신발높이,stance,6,7,1,1px
+C3/2,ground_clk_1,R,끈끝포함머리폭,stance,18,19,1,1px
+C3/2,ground_clk_1,R,끈끝포함머리높이,stance,13,12,-1,1px
+C3/2,ground_clk_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+C3/2,ground_clk_1,R,끈끝과상투포함높이,stance,16,15,-1,1px
+C3/2,ground_clk_1,R,주먹굵기,stance,5,6,1,1px
+C3/2,ground_clk_1,R,전체키,stance,40,31,-9,2px 이상
+C3/2,ground_clk_1,R,발원점Y,stance,39,30,-9,2px 이상
+C3/2,ground_clk_1_L,L,머리높이,stance_L,13,12,-1,1px
+C3/2,ground_clk_1_L,L,상투포함높이,stance_L,16,15,-1,1px
+C3/2,ground_clk_1_L,L,신발폭,stance_L,8,9,1,1px
+C3/2,ground_clk_1_L,L,신발높이,stance_L,6,5,-1,1px
+C3/2,ground_clk_1_L,L,차는신발폭,stance_L,8,9,1,1px
+C3/2,ground_clk_1_L,L,차는신발높이,stance_L,6,7,1,1px
+C3/2,ground_clk_1_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+C3/2,ground_clk_1_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+C3/2,ground_clk_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+C3/2,ground_clk_1_L,L,전체키,stance_L,40,31,-9,2px 이상
+C3/2,ground_clk_1_L,L,발원점Y,stance_L,39,30,-9,2px 이상
+C3/3,ground_clk_2,R,머리폭,stance,13,14,1,1px
+C3/3,ground_clk_2,R,신발폭,stance,8,9,1,1px
+C3/3,ground_clk_2,R,신발높이,stance,6,5,-1,1px
+C3/3,ground_clk_2,R,차는신발폭,stance,8,9,1,1px
+C3/3,ground_clk_2,R,차는신발높이,stance,6,7,1,1px
+C3/3,ground_clk_2,R,끈끝포함머리폭,stance,18,20,2,2px 이상
+C3/3,ground_clk_2,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+C3/3,ground_clk_2,R,정강이폭,stance,7,9,2,2px 이상
+C3/3,ground_clk_2,R,전체키,stance,40,31,-9,2px 이상
+C3/3,ground_clk_2,R,발원점Y,stance,39,30,-9,2px 이상
+C3/3,ground_clk_2_L,L,머리높이,stance_L,13,12,-1,1px
+C3/3,ground_clk_2_L,L,상투포함높이,stance_L,16,15,-1,1px
+C3/3,ground_clk_2_L,L,신발폭,stance_L,8,9,1,1px
+C3/3,ground_clk_2_L,L,신발높이,stance_L,6,5,-1,1px
+C3/3,ground_clk_2_L,L,차는신발폭,stance_L,8,9,1,1px
+C3/3,ground_clk_2_L,L,차는신발높이,stance_L,6,7,1,1px
+C3/3,ground_clk_2_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+C3/3,ground_clk_2_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+C3/3,ground_clk_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+C3/3,ground_clk_2_L,L,정강이폭,stance_L,8,10,2,2px 이상
+C3/3,ground_clk_2_L,L,전체키,stance_L,40,31,-9,2px 이상
+C3/3,ground_clk_2_L,L,발원점Y,stance_L,39,30,-9,2px 이상
+C4/1,ground_chk_0,R,신발폭,stance,8,10,2,2px 이상
+C4/1,ground_chk_0,R,신발높이,stance,6,5,-1,1px
+C4/1,ground_chk_0,R,끈끝포함머리폭,stance,18,19,1,1px
+C4/1,ground_chk_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+C4/1,ground_chk_0,R,어깨폭≈,stance,9,10,1,1px
+C4/1,ground_chk_0,R,팔뚝굵기,stance,5,4,-1,1px
+C4/1,ground_chk_0,R,주먹굵기,stance,5,6,1,1px
+C4/1,ground_chk_0,R,정강이폭,stance,7,8,1,1px
+C4/1,ground_chk_0,R,전체키,stance,40,32,-8,2px 이상
+C4/1,ground_chk_0,R,발원점Y,stance,39,31,-8,2px 이상
+C4/1,ground_chk_0_L,L,신발폭,stance_L,8,9,1,1px
+C4/1,ground_chk_0_L,L,신발높이,stance_L,6,5,-1,1px
+C4/1,ground_chk_0_L,L,어깨폭≈,stance_L,7,8,1,1px
+C4/1,ground_chk_0_L,L,정강이폭,stance_L,8,7,-1,1px
+C4/1,ground_chk_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+C4/1,ground_chk_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C4/2,ground_chk_1,R,머리높이,stance,13,14,1,1px
+C4/2,ground_chk_1,R,상투포함폭,stance,15,14,-1,1px
+C4/2,ground_chk_1,R,상투포함높이,stance,16,17,1,1px
+C4/2,ground_chk_1,R,신발폭,stance,8,10,2,2px 이상
+C4/2,ground_chk_1,R,신발높이,stance,6,4,-2,2px 이상
+C4/2,ground_chk_1,R,차는신발폭,stance,8,9,1,1px
+C4/2,ground_chk_1,R,차는신발높이,stance,6,7,1,1px
+C4/2,ground_chk_1,R,끈끝포함머리폭,stance,18,19,1,1px
+C4/2,ground_chk_1,R,끈끝포함머리높이,stance,13,14,1,1px
+C4/2,ground_chk_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+C4/2,ground_chk_1,R,끈끝과상투포함높이,stance,16,17,1,1px
+C4/2,ground_chk_1,R,보이는띠폭,stance,8,5,-3,2px 이상
+C4/2,ground_chk_1,R,팔뚝굵기,stance,5,4,-1,1px
+C4/2,ground_chk_1,R,정강이폭,stance,7,9,2,2px 이상
+C4/2,ground_chk_1,R,전체키,stance,40,32,-8,2px 이상
+C4/2,ground_chk_1,R,발원점Y,stance,39,31,-8,2px 이상
+C4/2,ground_chk_1_L,L,신발폭,stance_L,8,9,1,1px
+C4/2,ground_chk_1_L,L,신발높이,stance_L,6,5,-1,1px
+C4/2,ground_chk_1_L,L,차는신발폭,stance_L,8,9,1,1px
+C4/2,ground_chk_1_L,L,차는신발높이,stance_L,6,7,1,1px
+C4/2,ground_chk_1_L,L,어깨폭≈,stance_L,7,8,1,1px
+C4/2,ground_chk_1_L,L,전체키,stance_L,40,32,-8,2px 이상
+C4/2,ground_chk_1_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+C4/3,ground_chk_2,R,머리높이,stance,13,14,1,1px
+C4/3,ground_chk_2,R,상투포함폭,stance,15,14,-1,1px
+C4/3,ground_chk_2,R,상투포함높이,stance,16,17,1,1px
+C4/3,ground_chk_2,R,신발폭,stance,8,10,2,2px 이상
+C4/3,ground_chk_2,R,신발높이,stance,6,5,-1,1px
+C4/3,ground_chk_2,R,차는신발폭,stance,8,7,-1,1px
+C4/3,ground_chk_2,R,끈끝포함머리폭,stance,18,19,1,1px
+C4/3,ground_chk_2,R,끈끝포함머리높이,stance,13,14,1,1px
+C4/3,ground_chk_2,R,끈끝과상투포함폭,stance,18,19,1,1px
+C4/3,ground_chk_2,R,끈끝과상투포함높이,stance,16,17,1,1px
+C4/3,ground_chk_2,R,어깨폭≈,stance,9,10,1,1px
+C4/3,ground_chk_2,R,팔뚝굵기,stance,5,4,-1,1px
+C4/3,ground_chk_2,R,주먹굵기,stance,5,6,1,1px
+C4/3,ground_chk_2,R,정강이폭,stance,7,9,2,2px 이상
+C4/3,ground_chk_2,R,전체키,stance,40,32,-8,2px 이상
+C4/3,ground_chk_2,R,발원점Y,stance,39,31,-8,2px 이상
+C4/3,ground_chk_2_L,L,신발폭,stance_L,8,9,1,1px
+C4/3,ground_chk_2_L,L,신발높이,stance_L,6,5,-1,1px
+C4/3,ground_chk_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+C4/3,ground_chk_2_L,L,보이는띠폭,stance_L,5,4,-1,1px
+C4/3,ground_chk_2_L,L,주먹굵기,stance_L,6,7,1,1px
+C4/3,ground_chk_2_L,L,전체키,stance_L,40,32,-8,2px 이상
+C4/3,ground_chk_2_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+D1/1,ground_ws2_0,R,머리폭,stance,13,12,-1,1px
+D1/1,ground_ws2_0,R,머리높이,stance,13,12,-1,1px
+D1/1,ground_ws2_0,R,상투포함폭,stance,15,13,-2,2px 이상
+D1/1,ground_ws2_0,R,상투포함높이,stance,16,15,-1,1px
+D1/1,ground_ws2_0,R,눈높이,stance,2,1,-1,1px
+D1/1,ground_ws2_0,R,신발폭,stance,8,10,2,2px 이상
+D1/1,ground_ws2_0,R,신발높이,stance,6,5,-1,1px
+D1/1,ground_ws2_0,R,끈끝포함머리폭,stance,18,17,-1,1px
+D1/1,ground_ws2_0,R,끈끝포함머리높이,stance,13,12,-1,1px
+D1/1,ground_ws2_0,R,끈끝과상투포함폭,stance,18,17,-1,1px
+D1/1,ground_ws2_0,R,끈끝과상투포함높이,stance,16,15,-1,1px
+D1/1,ground_ws2_0,R,보이는띠폭,stance,8,6,-2,2px 이상
+D1/1,ground_ws2_0,R,주먹굵기,stance,5,7,2,2px 이상
+D1/1,ground_ws2_0,R,정강이폭,stance,7,8,1,1px
+D1/1,ground_ws2_0,R,전체키,stance,40,32,-8,2px 이상
+D1/1,ground_ws2_0,R,발원점Y,stance,39,31,-8,2px 이상
+D1/1,ground_ws2_0_L,L,머리폭,stance_L,13,12,-1,1px
+D1/1,ground_ws2_0_L,L,머리높이,stance_L,13,12,-1,1px
+D1/1,ground_ws2_0_L,L,상투포함폭,stance_L,15,14,-1,1px
+D1/1,ground_ws2_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+D1/1,ground_ws2_0_L,L,신발폭,stance_L,8,9,1,1px
+D1/1,ground_ws2_0_L,L,신발높이,stance_L,6,5,-1,1px
+D1/1,ground_ws2_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+D1/1,ground_ws2_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+D1/1,ground_ws2_0_L,L,보이는띠폭,stance_L,5,4,-1,1px
+D1/1,ground_ws2_0_L,L,주먹굵기,stance_L,6,5,-1,1px
+D1/1,ground_ws2_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+D1/1,ground_ws2_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+D1/2,ground_ws2_1,R,머리폭,stance,13,14,1,1px
+D1/2,ground_ws2_1,R,머리높이,stance,13,15,2,2px 이상
+D1/2,ground_ws2_1,R,상투포함폭,stance,15,16,1,1px
+D1/2,ground_ws2_1,R,상투포함높이,stance,16,18,2,2px 이상
+D1/2,ground_ws2_1,R,신발폭,stance,8,10,2,2px 이상
+D1/2,ground_ws2_1,R,끈끝포함머리폭,stance,18,21,3,2px 이상
+D1/2,ground_ws2_1,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+D1/2,ground_ws2_1,R,끈끝과상투포함폭,stance,18,21,3,2px 이상
+D1/2,ground_ws2_1,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+D1/2,ground_ws2_1,R,어깨폭≈,stance,9,10,1,1px
+D1/2,ground_ws2_1,R,보이는띠폭,stance,8,6,-2,2px 이상
+D1/2,ground_ws2_1,R,주먹굵기,stance,5,6,1,1px
+D1/2,ground_ws2_1,R,정강이폭,stance,7,9,2,2px 이상
+D1/2,ground_ws2_1_L,L,머리폭,stance_L,13,14,1,1px
+D1/2,ground_ws2_1_L,L,머리높이,stance_L,13,14,1,1px
+D1/2,ground_ws2_1_L,L,상투포함폭,stance_L,15,16,1,1px
+D1/2,ground_ws2_1_L,L,상투포함높이,stance_L,16,17,1,1px
+D1/2,ground_ws2_1_L,L,신발폭,stance_L,8,10,2,2px 이상
+D1/2,ground_ws2_1_L,L,끈끝포함머리폭,stance_L,18,20,2,2px 이상
+D1/2,ground_ws2_1_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+D1/2,ground_ws2_1_L,L,끈끝과상투포함폭,stance_L,18,20,2,2px 이상
+D1/2,ground_ws2_1_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+D1/2,ground_ws2_1_L,L,어깨폭≈,stance_L,7,8,1,1px
+D1/2,ground_ws2_1_L,L,보이는띠폭,stance_L,5,4,-1,1px
+D1/2,ground_ws2_1_L,L,주먹굵기,stance_L,6,4,-2,2px 이상
+D1/2,ground_ws2_1_L,L,정강이폭,stance_L,8,7,-1,1px
+D1/3,ground_ws2_2,R,머리높이,stance,13,14,1,1px
+D1/3,ground_ws2_2,R,상투포함폭,stance,15,14,-1,1px
+D1/3,ground_ws2_2,R,상투포함높이,stance,16,17,1,1px
+D1/3,ground_ws2_2,R,눈높이,stance,2,3,1,1px
+D1/3,ground_ws2_2,R,신발폭,stance,8,9,1,1px
+D1/3,ground_ws2_2,R,끈끝포함머리높이,stance,13,14,1,1px
+D1/3,ground_ws2_2,R,끈끝과상투포함높이,stance,16,17,1,1px
+D1/3,ground_ws2_2,R,보이는띠폭,stance,8,7,-1,1px
+D1/3,ground_ws2_2,R,팔뚝굵기,stance,5,4,-1,1px
+D1/3,ground_ws2_2_L,L,상투포함폭,stance_L,15,16,1,1px
+D1/3,ground_ws2_2_L,L,신발폭,stance_L,8,10,2,2px 이상
+D1/3,ground_ws2_2_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+D1/3,ground_ws2_2_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+D1/3,ground_ws2_2_L,L,어깨폭≈,stance_L,7,10,3,2px 이상
+D1/4,ground_ws2_3,R,머리폭,stance,13,14,1,1px
+D1/4,ground_ws2_3,R,머리높이,stance,13,14,1,1px
+D1/4,ground_ws2_3,R,상투포함높이,stance,16,17,1,1px
+D1/4,ground_ws2_3,R,눈높이,stance,2,3,1,1px
+D1/4,ground_ws2_3,R,신발폭,stance,8,9,1,1px
+D1/4,ground_ws2_3,R,끈끝포함머리폭,stance,18,19,1,1px
+D1/4,ground_ws2_3,R,끈끝포함머리높이,stance,13,14,1,1px
+D1/4,ground_ws2_3,R,끈끝과상투포함폭,stance,18,19,1,1px
+D1/4,ground_ws2_3,R,끈끝과상투포함높이,stance,16,17,1,1px
+D1/4,ground_ws2_3,R,어깨폭≈,stance,9,8,-1,1px
+D1/4,ground_ws2_3,R,보이는띠폭,stance,8,5,-3,2px 이상
+D1/4,ground_ws2_3,R,팔뚝굵기,stance,5,7,2,2px 이상
+D1/4,ground_ws2_3,R,주먹굵기,stance,5,8,3,2px 이상
+D1/4,ground_ws2_3,R,정강이폭,stance,7,6,-1,1px
+D1/4,ground_ws2_3_L,L,머리폭,stance_L,13,14,1,1px
+D1/4,ground_ws2_3_L,L,머리높이,stance_L,13,14,1,1px
+D1/4,ground_ws2_3_L,L,상투포함폭,stance_L,15,17,2,2px 이상
+D1/4,ground_ws2_3_L,L,상투포함높이,stance_L,16,17,1,1px
+D1/4,ground_ws2_3_L,L,신발폭,stance_L,8,10,2,2px 이상
+D1/4,ground_ws2_3_L,L,신발높이,stance_L,6,5,-1,1px
+D1/4,ground_ws2_3_L,L,끈끝포함머리폭,stance_L,18,20,2,2px 이상
+D1/4,ground_ws2_3_L,L,끈끝포함머리높이,stance_L,13,14,1,1px
+D1/4,ground_ws2_3_L,L,끈끝과상투포함폭,stance_L,18,20,2,2px 이상
+D1/4,ground_ws2_3_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+D1/4,ground_ws2_3_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+D1/4,ground_ws2_3_L,L,보이는띠폭,stance_L,5,4,-1,1px
+D1/4,ground_ws2_3_L,L,팔뚝굵기,stance_L,5,3,-2,2px 이상
+D1/4,ground_ws2_3_L,L,주먹굵기,stance_L,6,8,2,2px 이상
+D1/4,ground_ws2_3_L,L,정강이높이≈,stance_L,4,5,1,1px
+D2/1,ground_ws4_0,R,머리높이,stance,13,12,-1,1px
+D2/1,ground_ws4_0,R,상투포함폭,stance,15,14,-1,1px
+D2/1,ground_ws4_0,R,상투포함높이,stance,16,15,-1,1px
+D2/1,ground_ws4_0,R,신발폭,stance,8,10,2,2px 이상
+D2/1,ground_ws4_0,R,신발높이,stance,6,5,-1,1px
+D2/1,ground_ws4_0,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+D2/1,ground_ws4_0,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+D2/1,ground_ws4_0,R,팔뚝굵기,stance,5,4,-1,1px
+D2/1,ground_ws4_0,R,정강이폭,stance,7,8,1,1px
+D2/1,ground_ws4_0,R,전체키,stance,40,32,-8,2px 이상
+D2/1,ground_ws4_0,R,발원점Y,stance,39,31,-8,2px 이상
+D2/1,ground_ws4_0_L,L,머리폭,stance_L,13,11,-2,2px 이상
+D2/1,ground_ws4_0_L,L,머리높이,stance_L,13,11,-2,2px 이상
+D2/1,ground_ws4_0_L,L,상투포함폭,stance_L,15,13,-2,2px 이상
+D2/1,ground_ws4_0_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+D2/1,ground_ws4_0_L,L,신발폭,stance_L,8,9,1,1px
+D2/1,ground_ws4_0_L,L,신발높이,stance_L,6,5,-1,1px
+D2/1,ground_ws4_0_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+D2/1,ground_ws4_0_L,L,끈끝포함머리높이,stance_L,13,11,-2,2px 이상
+D2/1,ground_ws4_0_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+D2/1,ground_ws4_0_L,L,끈끝과상투포함높이,stance_L,16,14,-2,2px 이상
+D2/1,ground_ws4_0_L,L,어깨폭≈,stance_L,7,6,-1,1px
+D2/1,ground_ws4_0_L,L,보이는띠폭,stance_L,5,4,-1,1px
+D2/1,ground_ws4_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+D2/1,ground_ws4_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+D2/2 · E3/1,ground_ws4_1,R,신발폭,stance,8,9,1,1px
+D2/2 · E3/1,ground_ws4_1,R,차는신발폭,stance,8,6,-2,2px 이상
+D2/2 · E3/1,ground_ws4_1,R,차는신발높이,stance,6,7,1,1px
+D2/2 · E3/1,ground_ws4_1,R,끈끝포함머리폭,stance,18,19,1,1px
+D2/2 · E3/1,ground_ws4_1,R,끈끝포함머리높이,stance,13,18,5,2px 이상
+D2/2 · E3/1,ground_ws4_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+D2/2 · E3/1,ground_ws4_1,R,끈끝과상투포함높이,stance,16,21,5,2px 이상
+D2/2 · E3/1,ground_ws4_1,R,어깨폭≈,stance,9,8,-1,1px
+D2/2 · E3/1,ground_ws4_1,R,팔뚝굵기,stance,5,3,-2,2px 이상
+D2/2 · E3/1,ground_ws4_1,R,정강이높이≈,stance,4,5,1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,신발폭,stance_L,8,9,1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,차는신발폭,stance_L,8,7,-1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,보이는띠폭,stance_L,5,6,1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+D2/2 · E3/1,ground_ws4_1_L,L,정강이높이≈,stance_L,4,5,1,1px
+D2/3 · E3/2,ground_ws4_2,R,상투포함폭,stance,15,14,-1,1px
+D2/3 · E3/2,ground_ws4_2,R,신발폭,stance,8,9,1,1px
+D2/3 · E3/2,ground_ws4_2,R,차는신발폭,stance,8,6,-2,2px 이상
+D2/3 · E3/2,ground_ws4_2,R,차는신발높이,stance,6,8,2,2px 이상
+D2/3 · E3/2,ground_ws4_2_L,L,상투포함폭,stance_L,15,16,1,1px
+D2/3 · E3/2,ground_ws4_2_L,L,신발폭,stance_L,8,9,1,1px
+D2/3 · E3/2,ground_ws4_2_L,L,차는신발폭,stance_L,8,6,-2,2px 이상
+D2/3 · E3/2,ground_ws4_2_L,L,차는신발높이,stance_L,6,9,3,2px 이상
+D2/3 · E3/2,ground_ws4_2_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+D2/3 · E3/2,ground_ws4_2_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+D2/3 · E3/2,ground_ws4_2_L,L,주먹굵기,stance_L,6,5,-1,1px
+D2/4 · E3/3,ground_ws4_3,R,상투포함폭,stance,15,14,-1,1px
+D2/4 · E3/3,ground_ws4_3,R,신발폭,stance,8,9,1,1px
+D2/4 · E3/3,ground_ws4_3,R,차는신발폭,stance,8,6,-2,2px 이상
+D2/4 · E3/3,ground_ws4_3,R,차는신발높이,stance,6,7,1,1px
+D2/4 · E3/3,ground_ws4_3,R,어깨폭≈,stance,9,8,-1,1px
+D2/4 · E3/3,ground_ws4_3,R,보이는띠폭,stance,8,4,-4,2px 이상
+D2/4 · E3/3,ground_ws4_3,R,팔뚝굵기,stance,5,3,-2,2px 이상
+D2/4 · E3/3,ground_ws4_3,R,주먹굵기,stance,5,7,2,2px 이상
+D2/4 · E3/3,ground_ws4_3,R,정강이높이≈,stance,4,5,1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,상투포함폭,stance_L,15,16,1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,차는신발폭,stance_L,8,7,-1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,차는신발높이,stance_L,6,7,1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,어깨폭≈,stance_L,7,8,1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,보이는띠폭,stance_L,5,4,-1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,팔뚝굵기,stance_L,5,3,-2,2px 이상
+D2/4 · E3/3,ground_ws4_3_L,L,정강이폭,stance_L,8,7,-1,1px
+D2/4 · E3/3,ground_ws4_3_L,L,정강이높이≈,stance_L,4,5,1,1px
+E1/1,ground_df1_0,R,끈끝포함머리폭,stance,18,19,1,1px
+E1/1,ground_df1_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+E1/1,ground_df1_0,R,보이는띠폭,stance,8,7,-1,1px
+E1/1,ground_df1_0,R,팔뚝굵기,stance,5,1,-4,2px 이상
+E1/1,ground_df1_0,R,주먹굵기,stance,5,6,1,1px
+E1/1,ground_df1_0_L,L,머리폭,stance_L,13,12,-1,1px
+E1/1,ground_df1_0_L,L,머리높이,stance_L,13,12,-1,1px
+E1/1,ground_df1_0_L,L,상투포함폭,stance_L,15,14,-1,1px
+E1/1,ground_df1_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+E1/1,ground_df1_0_L,L,신발높이,stance_L,6,7,1,1px
+E1/1,ground_df1_0_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+E1/1,ground_df1_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+E1/1,ground_df1_0_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+E1/1,ground_df1_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+E1/1,ground_df1_0_L,L,보이는띠폭,stance_L,5,4,-1,1px
+E1/1,ground_df1_0_L,L,주먹굵기,stance_L,6,5,-1,1px
+E1/1,ground_df1_0_L,L,정강이폭,stance_L,8,7,-1,1px
+E1/1,ground_df1_0_L,L,정강이높이≈,stance_L,4,3,-1,1px
+D3/2 · E1/2,ground_df1_1,R,신발폭,stance,8,9,1,1px
+D3/2 · E1/2,ground_df1_1,R,끈끝포함머리폭,stance,18,19,1,1px
+D3/2 · E1/2,ground_df1_1,R,끈끝과상투포함폭,stance,18,19,1,1px
+D3/2 · E1/2,ground_df1_1,R,보이는띠폭,stance,8,7,-1,1px
+D3/2 · E1/2,ground_df1_1,R,팔뚝굵기,stance,5,6,1,1px
+D3/2 · E1/2,ground_df1_1,R,주먹굵기,stance,5,4,-1,1px
+D3/2 · E1/2,ground_df1_1,R,전체키,stance,40,38,-2,2px 이상
+D3/2 · E1/2,ground_df1_1,R,발원점Y,stance,39,37,-2,2px 이상
+D3/2 · E1/2,ground_df1_1_L,L,머리높이,stance_L,13,12,-1,1px
+D3/2 · E1/2,ground_df1_1_L,L,상투포함높이,stance_L,16,15,-1,1px
+D3/2 · E1/2,ground_df1_1_L,L,신발폭,stance_L,8,9,1,1px
+D3/2 · E1/2,ground_df1_1_L,L,신발높이,stance_L,6,7,1,1px
+D3/2 · E1/2,ground_df1_1_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+D3/2 · E1/2,ground_df1_1_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+D3/2 · E1/2,ground_df1_1_L,L,어깨폭≈,stance_L,7,9,2,2px 이상
+D3/2 · E1/2,ground_df1_1_L,L,보이는띠폭,stance_L,5,8,3,2px 이상
+D3/2 · E1/2,ground_df1_1_L,L,팔뚝굵기,stance_L,5,6,1,1px
+D3/2 · E1/2,ground_df1_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+D3/2 · E1/2,ground_df1_1_L,L,전체키,stance_L,40,39,-1,1px
+D3/2 · E1/2,ground_df1_1_L,L,발원점Y,stance_L,39,38,-1,1px
+D3/3 · E1/3,ground_df1_2,R,머리폭,stance,13,14,1,1px
+D3/3 · E1/3,ground_df1_2,R,신발폭,stance,8,9,1,1px
+D3/3 · E1/3,ground_df1_2,R,끈끝포함머리폭,stance,18,19,1,1px
+D3/3 · E1/3,ground_df1_2,R,끈끝과상투포함폭,stance,18,19,1,1px
+D3/3 · E1/3,ground_df1_2,R,보이는띠폭,stance,8,7,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,머리폭,stance_L,13,12,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,머리높이,stance_L,13,12,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,상투포함폭,stance_L,15,14,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,상투포함높이,stance_L,16,15,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+D3/3 · E1/3,ground_df1_2_L,L,어깨폭≈,stance_L,7,8,1,1px
+D3/3 · E1/3,ground_df1_2_L,L,보이는띠폭,stance_L,5,3,-2,2px 이상
+D3/3 · E1/3,ground_df1_2_L,L,주먹굵기,stance_L,6,4,-2,2px 이상
+D3/3 · E1/3,ground_df1_2_L,L,정강이폭,stance_L,8,7,-1,1px
+G6/1,launched_0,R,머리폭,stance,13,16,3,2px 이상
+G6/1,launched_0,R,머리높이,stance,13,14,1,1px
+G6/1,launched_0,R,상투포함폭,stance,15,19,4,2px 이상
+G6/1,launched_0,R,눈폭,stance,1,2,1,1px
+G6/1,launched_0,R,눈높이,stance,2,1,-1,1px
+G6/1,launched_0,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+G6/1,launched_0,R,끈끝포함머리높이,stance,13,15,2,2px 이상
+G6/1,launched_0,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+G6/1,launched_0,R,끈끝과상투포함높이,stance,16,17,1,1px
+G6/1,launched_0_L,L,머리폭,stance_L,13,16,3,2px 이상
+G6/1,launched_0_L,L,머리높이,stance_L,13,14,1,1px
+G6/1,launched_0_L,L,상투포함폭,stance_L,15,19,4,2px 이상
+G6/1,launched_0_L,L,눈폭,stance_L,1,2,1,1px
+G6/1,launched_0_L,L,신발폭,stance_L,8,9,1,1px
+G6/1,launched_0_L,L,끈끝포함머리폭,stance_L,18,22,4,2px 이상
+G6/1,launched_0_L,L,끈끝포함머리높이,stance_L,13,16,3,2px 이상
+G6/1,launched_0_L,L,끈끝과상투포함폭,stance_L,18,22,4,2px 이상
+G6/1,launched_0_L,L,끈끝과상투포함높이,stance_L,16,18,2,2px 이상
+G6/2,launched_1,R,머리폭,stance,13,16,3,2px 이상
+G6/2,launched_1,R,머리높이,stance,13,14,1,1px
+G6/2,launched_1,R,상투포함폭,stance,15,20,5,2px 이상
+G6/2,launched_1,R,상투포함높이,stance,16,15,-1,1px
+G6/2,launched_1,R,눈폭,stance,1,2,1,1px
+G6/2,launched_1,R,신발폭,stance,8,9,1,1px
+G6/2,launched_1,R,신발높이,stance,6,7,1,1px
+G6/2,launched_1,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+G6/2,launched_1,R,끈끝포함머리높이,stance,13,16,3,2px 이상
+G6/2,launched_1,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+G6/2,launched_1,R,끈끝과상투포함높이,stance,16,17,1,1px
+G6/2,launched_1,R,전체키,stance,40,32,-8,2px 이상
+G6/2,launched_1,R,발원점Y,stance,39,36,-3,2px 이상
+G6/2,launched_1,R,하단−발원점,stance,0,-5,-5,2px 이상
+G6/2,launched_1_L,L,머리폭,stance_L,13,15,2,2px 이상
+G6/2,launched_1_L,L,머리높이,stance_L,13,14,1,1px
+G6/2,launched_1_L,L,상투포함폭,stance_L,15,19,4,2px 이상
+G6/2,launched_1_L,L,상투포함높이,stance_L,16,15,-1,1px
+G6/2,launched_1_L,L,눈폭,stance_L,1,2,1,1px
+G6/2,launched_1_L,L,신발폭,stance_L,8,10,2,2px 이상
+G6/2,launched_1_L,L,신발높이,stance_L,6,8,2,2px 이상
+G6/2,launched_1_L,L,끈끝포함머리폭,stance_L,18,21,3,2px 이상
+G6/2,launched_1_L,L,끈끝포함머리높이,stance_L,13,17,4,2px 이상
+G6/2,launched_1_L,L,끈끝과상투포함폭,stance_L,18,21,3,2px 이상
+G6/2,launched_1_L,L,끈끝과상투포함높이,stance_L,16,18,2,2px 이상
+G6/2,launched_1_L,L,전체키,stance_L,40,35,-5,2px 이상
+G6/2,launched_1_L,L,발원점Y,stance_L,39,37,-2,2px 이상
+G6/2,launched_1_L,L,하단−발원점,stance_L,0,-3,-3,2px 이상
+G6/3,launched_2,R,머리폭,stance,13,16,3,2px 이상
+G6/3,launched_2,R,머리높이,stance,13,15,2,2px 이상
+G6/3,launched_2,R,상투포함폭,stance,15,21,6,2px 이상
+G6/3,launched_2,R,상투포함높이,stance,16,15,-1,1px
+G6/3,launched_2,R,눈폭,stance,1,2,1,1px
+G6/3,launched_2,R,눈높이,stance,2,1,-1,1px
+G6/3,launched_2,R,신발높이,stance,6,7,1,1px
+G6/3,launched_2,R,끈끝포함머리폭,stance,18,22,4,2px 이상
+G6/3,launched_2,R,끈끝포함머리높이,stance,13,17,4,2px 이상
+G6/3,launched_2,R,끈끝과상투포함폭,stance,18,22,4,2px 이상
+G6/3,launched_2,R,끈끝과상투포함높이,stance,16,17,1,1px
+G6/3,launched_2,R,전체키,stance,40,24,-16,2px 이상
+G6/3,launched_2,R,발원점Y,stance,39,30,-9,2px 이상
+G6/3,launched_2,R,하단−발원점,stance,0,-7,-7,2px 이상
+G6/3,launched_2_L,L,머리폭,stance_L,13,15,2,2px 이상
+G6/3,launched_2_L,L,머리높이,stance_L,13,14,1,1px
+G6/3,launched_2_L,L,상투포함폭,stance_L,15,19,4,2px 이상
+G6/3,launched_2_L,L,상투포함높이,stance_L,16,15,-1,1px
+G6/3,launched_2_L,L,눈높이,stance_L,2,1,-1,1px
+G6/3,launched_2_L,L,신발폭,stance_L,8,9,1,1px
+G6/3,launched_2_L,L,신발높이,stance_L,6,8,2,2px 이상
+G6/3,launched_2_L,L,끈끝포함머리폭,stance_L,18,22,4,2px 이상
+G6/3,launched_2_L,L,끈끝포함머리높이,stance_L,13,17,4,2px 이상
+G6/3,launched_2_L,L,끈끝과상투포함폭,stance_L,18,22,4,2px 이상
+G6/3,launched_2_L,L,끈끝과상투포함높이,stance_L,16,18,2,2px 이상
+G6/3,launched_2_L,L,전체키,stance_L,40,28,-12,2px 이상
+G6/3,launched_2_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+G6/3,launched_2_L,L,하단−발원점,stance_L,0,-4,-4,2px 이상
+G6/4,launched_3,R,머리폭,stance,13,14,1,1px
+G6/4,launched_3,R,머리높이,stance,13,14,1,1px
+G6/4,launched_3,R,상투포함폭,stance,15,20,5,2px 이상
+G6/4,launched_3,R,상투포함높이,stance,16,14,-2,2px 이상
+G6/4,launched_3,R,눈높이,stance,2,1,-1,1px
+G6/4,launched_3,R,신발폭,stance,8,7,-1,1px
+G6/4,launched_3,R,신발높이,stance,6,9,3,2px 이상
+G6/4,launched_3,R,끈끝포함머리폭,stance,18,19,1,1px
+G6/4,launched_3,R,끈끝포함머리높이,stance,13,18,5,2px 이상
+G6/4,launched_3,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+G6/4,launched_3,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+G6/4,launched_3,R,전체키,stance,40,27,-13,2px 이상
+G6/4,launched_3,R,발원점Y,stance,39,31,-8,2px 이상
+G6/4,launched_3,R,하단−발원점,stance,0,-5,-5,2px 이상
+G6/4,launched_3_L,L,머리폭,stance_L,13,14,1,1px
+G6/4,launched_3_L,L,머리높이,stance_L,13,14,1,1px
+G6/4,launched_3_L,L,상투포함폭,stance_L,15,20,5,2px 이상
+G6/4,launched_3_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+G6/4,launched_3_L,L,신발폭,stance_L,8,7,-1,1px
+G6/4,launched_3_L,L,신발높이,stance_L,6,9,3,2px 이상
+G6/4,launched_3_L,L,끈끝포함머리높이,stance_L,13,20,7,2px 이상
+G6/4,launched_3_L,L,끈끝과상투포함폭,stance_L,18,20,2,2px 이상
+G6/4,launched_3_L,L,끈끝과상투포함높이,stance_L,16,20,4,2px 이상
+G6/4,launched_3_L,L,전체키,stance_L,40,29,-11,2px 이상
+G6/4,launched_3_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+G6/4,launched_3_L,L,하단−발원점,stance_L,0,-3,-3,2px 이상
+G7/1,down_impact,R,머리폭,stance,13,14,1,1px
+G7/1,down_impact,R,머리높이,stance,13,14,1,1px
+G7/1,down_impact,R,상투포함폭,stance,15,20,5,2px 이상
+G7/1,down_impact,R,상투포함높이,stance,16,14,-2,2px 이상
+G7/1,down_impact,R,눈높이,stance,2,1,-1,1px
+G7/1,down_impact,R,신발폭,stance,8,7,-1,1px
+G7/1,down_impact,R,신발높이,stance,6,8,2,2px 이상
+G7/1,down_impact,R,끈끝포함머리폭,stance,18,19,1,1px
+G7/1,down_impact,R,끈끝포함머리높이,stance,13,17,4,2px 이상
+G7/1,down_impact,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+G7/1,down_impact,R,끈끝과상투포함높이,stance,16,17,1,1px
+G7/1,down_impact,R,전체키,stance,40,20,-20,2px 이상
+G7/1,down_impact,R,발원점Y,stance,39,19,-20,2px 이상
+G7/1,down_impact_L,L,상투포함폭,stance_L,15,19,4,2px 이상
+G7/1,down_impact_L,L,상투포함높이,stance_L,16,13,-3,2px 이상
+G7/1,down_impact_L,L,눈높이,stance_L,2,1,-1,1px
+G7/1,down_impact_L,L,신발폭,stance_L,8,7,-1,1px
+G7/1,down_impact_L,L,신발높이,stance_L,6,8,2,2px 이상
+G7/1,down_impact_L,L,끈끝포함머리높이,stance_L,13,18,5,2px 이상
+G7/1,down_impact_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+G7/1,down_impact_L,L,끈끝과상투포함높이,stance_L,16,18,2,2px 이상
+G7/1,down_impact_L,L,전체키,stance_L,40,22,-18,2px 이상
+G7/1,down_impact_L,L,발원점Y,stance_L,39,20,-19,2px 이상
+G7/1,down_impact_L,L,하단−발원점,stance_L,0,1,1,1px
+G7/2,down_bounce,R,머리폭,stance,13,14,1,1px
+G7/2,down_bounce,R,머리높이,stance,13,14,1,1px
+G7/2,down_bounce,R,상투포함폭,stance,15,20,5,2px 이상
+G7/2,down_bounce,R,상투포함높이,stance,16,14,-2,2px 이상
+G7/2,down_bounce,R,눈높이,stance,2,1,-1,1px
+G7/2,down_bounce,R,신발폭,stance,8,7,-1,1px
+G7/2,down_bounce,R,신발높이,stance,6,9,3,2px 이상
+G7/2,down_bounce,R,끈끝포함머리폭,stance,18,19,1,1px
+G7/2,down_bounce,R,끈끝포함머리높이,stance,13,18,5,2px 이상
+G7/2,down_bounce,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+G7/2,down_bounce,R,끈끝과상투포함높이,stance,16,18,2,2px 이상
+G7/2,down_bounce,R,전체키,stance,40,19,-21,2px 이상
+G7/2,down_bounce,R,발원점Y,stance,39,20,-19,2px 이상
+G7/2,down_bounce,R,하단−발원점,stance,0,-2,-2,2px 이상
+G7/2,down_bounce_L,L,머리높이,stance_L,13,14,1,1px
+G7/2,down_bounce_L,L,상투포함폭,stance_L,15,19,4,2px 이상
+G7/2,down_bounce_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+G7/2,down_bounce_L,L,눈폭,stance_L,1,2,1,1px
+G7/2,down_bounce_L,L,눈높이,stance_L,2,1,-1,1px
+G7/2,down_bounce_L,L,신발폭,stance_L,8,7,-1,1px
+G7/2,down_bounce_L,L,신발높이,stance_L,6,9,3,2px 이상
+G7/2,down_bounce_L,L,끈끝포함머리높이,stance_L,13,18,5,2px 이상
+G7/2,down_bounce_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+G7/2,down_bounce_L,L,끈끝과상투포함높이,stance_L,16,18,2,2px 이상
+G7/2,down_bounce_L,L,전체키,stance_L,40,18,-22,2px 이상
+G7/2,down_bounce_L,L,발원점Y,stance_L,39,18,-21,2px 이상
+G7/2,down_bounce_L,L,하단−발원점,stance_L,0,-1,-1,1px
+G7/3 · G8/1,down_prone,R,머리폭,stance,13,14,1,1px
+G7/3 · G8/1,down_prone,R,상투포함폭,stance,15,20,5,2px 이상
+G7/3 · G8/1,down_prone,R,상투포함높이,stance,16,13,-3,2px 이상
+G7/3 · G8/1,down_prone,R,눈높이,stance,2,1,-1,1px
+G7/3 · G8/1,down_prone,R,신발폭,stance,8,6,-2,2px 이상
+G7/3 · G8/1,down_prone,R,신발높이,stance,6,9,3,2px 이상
+G7/3 · G8/1,down_prone,R,끈끝포함머리폭,stance,18,19,1,1px
+G7/3 · G8/1,down_prone,R,끈끝포함머리높이,stance,13,17,4,2px 이상
+G7/3 · G8/1,down_prone,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+G7/3 · G8/1,down_prone,R,끈끝과상투포함높이,stance,16,17,1,1px
+G7/3 · G8/1,down_prone,R,전체키,stance,40,17,-23,2px 이상
+G7/3 · G8/1,down_prone,R,발원점Y,stance,39,15,-24,2px 이상
+G7/3 · G8/1,down_prone,R,하단−발원점,stance,0,1,1,1px
+G7/3 · G8/1,down_prone_L,L,머리폭,stance_L,13,14,1,1px
+G7/3 · G8/1,down_prone_L,L,머리높이,stance_L,13,14,1,1px
+G7/3 · G8/1,down_prone_L,L,상투포함폭,stance_L,15,20,5,2px 이상
+G7/3 · G8/1,down_prone_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+G7/3 · G8/1,down_prone_L,L,눈높이,stance_L,2,1,-1,1px
+G7/3 · G8/1,down_prone_L,L,신발폭,stance_L,8,7,-1,1px
+G7/3 · G8/1,down_prone_L,L,신발높이,stance_L,6,10,4,2px 이상
+G7/3 · G8/1,down_prone_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+G7/3 · G8/1,down_prone_L,L,끈끝포함머리높이,stance_L,13,17,4,2px 이상
+G7/3 · G8/1,down_prone_L,L,끈끝과상투포함폭,stance_L,18,20,2,2px 이상
+G7/3 · G8/1,down_prone_L,L,끈끝과상투포함높이,stance_L,16,17,1,1px
+G7/3 · G8/1,down_prone_L,L,전체키,stance_L,40,17,-23,2px 이상
+G7/3 · G8/1,down_prone_L,L,발원점Y,stance_L,39,15,-24,2px 이상
+G7/3 · G8/1,down_prone_L,L,하단−발원점,stance_L,0,1,1,1px
+E4/1,ground_uf4_0,R,머리높이,stance,13,12,-1,1px
+E4/1,ground_uf4_0,R,상투포함폭,stance,15,14,-1,1px
+E4/1,ground_uf4_0,R,상투포함높이,stance,16,15,-1,1px
+E4/1,ground_uf4_0,R,신발폭,stance,8,10,2,2px 이상
+E4/1,ground_uf4_0,R,신발높이,stance,6,5,-1,1px
+E4/1,ground_uf4_0,R,끈끝포함머리높이,stance,13,12,-1,1px
+E4/1,ground_uf4_0,R,끈끝과상투포함높이,stance,16,15,-1,1px
+E4/1,ground_uf4_0,R,보이는띠폭,stance,8,7,-1,1px
+E4/1,ground_uf4_0,R,전체키,stance,40,32,-8,2px 이상
+E4/1,ground_uf4_0,R,발원점Y,stance,39,31,-8,2px 이상
+E4/1,ground_uf4_0_L,L,머리폭,stance_L,13,11,-2,2px 이상
+E4/1,ground_uf4_0_L,L,머리높이,stance_L,13,11,-2,2px 이상
+E4/1,ground_uf4_0_L,L,상투포함폭,stance_L,15,13,-2,2px 이상
+E4/1,ground_uf4_0_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+E4/1,ground_uf4_0_L,L,신발폭,stance_L,8,9,1,1px
+E4/1,ground_uf4_0_L,L,신발높이,stance_L,6,5,-1,1px
+E4/1,ground_uf4_0_L,L,끈끝포함머리폭,stance_L,18,16,-2,2px 이상
+E4/1,ground_uf4_0_L,L,끈끝포함머리높이,stance_L,13,11,-2,2px 이상
+E4/1,ground_uf4_0_L,L,끈끝과상투포함폭,stance_L,18,16,-2,2px 이상
+E4/1,ground_uf4_0_L,L,끈끝과상투포함높이,stance_L,16,14,-2,2px 이상
+E4/1,ground_uf4_0_L,L,팔뚝굵기,stance_L,5,3,-2,2px 이상
+E4/1,ground_uf4_0_L,L,전체키,stance_L,40,32,-8,2px 이상
+E4/1,ground_uf4_0_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+E4/2,ground_uf4_1,R,머리폭,stance,13,11,-2,2px 이상
+E4/2,ground_uf4_1,R,머리높이,stance,13,12,-1,1px
+E4/2,ground_uf4_1,R,상투포함폭,stance,15,13,-2,2px 이상
+E4/2,ground_uf4_1,R,상투포함높이,stance,16,15,-1,1px
+E4/2,ground_uf4_1,R,신발폭,stance,8,6,-2,2px 이상
+E4/2,ground_uf4_1,R,신발높이,stance,6,7,1,1px
+E4/2,ground_uf4_1,R,차는신발폭,stance,8,6,-2,2px 이상
+E4/2,ground_uf4_1,R,끈끝포함머리폭,stance,18,17,-1,1px
+E4/2,ground_uf4_1,R,끈끝포함머리높이,stance,13,12,-1,1px
+E4/2,ground_uf4_1,R,끈끝과상투포함폭,stance,18,17,-1,1px
+E4/2,ground_uf4_1,R,끈끝과상투포함높이,stance,16,15,-1,1px
+E4/2,ground_uf4_1,R,전체키,stance,40,33,-7,2px 이상
+E4/2,ground_uf4_1,R,발원점Y,stance,39,32,-7,2px 이상
+E4/2,ground_uf4_1_L,L,머리폭,stance_L,13,10,-3,2px 이상
+E4/2,ground_uf4_1_L,L,머리높이,stance_L,13,11,-2,2px 이상
+E4/2,ground_uf4_1_L,L,상투포함폭,stance_L,15,12,-3,2px 이상
+E4/2,ground_uf4_1_L,L,상투포함높이,stance_L,16,13,-3,2px 이상
+E4/2,ground_uf4_1_L,L,눈폭,stance_L,1,0,-1,1px
+E4/2,ground_uf4_1_L,L,눈높이,stance_L,2,0,-2,2px 이상
+E4/2,ground_uf4_1_L,L,신발폭,stance_L,8,5,-3,2px 이상
+E4/2,ground_uf4_1_L,L,차는신발폭,stance_L,8,6,-2,2px 이상
+E4/2,ground_uf4_1_L,L,차는신발높이,stance_L,6,7,1,1px
+E4/2,ground_uf4_1_L,L,끈끝포함머리폭,stance_L,18,15,-3,2px 이상
+E4/2,ground_uf4_1_L,L,끈끝포함머리높이,stance_L,13,11,-2,2px 이상
+E4/2,ground_uf4_1_L,L,끈끝과상투포함폭,stance_L,18,15,-3,2px 이상
+E4/2,ground_uf4_1_L,L,끈끝과상투포함높이,stance_L,16,13,-3,2px 이상
+E4/2,ground_uf4_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+E4/2,ground_uf4_1_L,L,전체키,stance_L,40,30,-10,2px 이상
+E4/2,ground_uf4_1_L,L,발원점Y,stance_L,39,29,-10,2px 이상
+E4/3,ground_uf4_2,R,머리폭,stance,13,12,-1,1px
+E4/3,ground_uf4_2,R,머리높이,stance,13,11,-2,2px 이상
+E4/3,ground_uf4_2,R,상투포함폭,stance,15,14,-1,1px
+E4/3,ground_uf4_2,R,상투포함높이,stance,16,14,-2,2px 이상
+E4/3,ground_uf4_2,R,신발폭,stance,8,4,-4,2px 이상
+E4/3,ground_uf4_2,R,신발높이,stance,6,5,-1,1px
+E4/3,ground_uf4_2,R,차는신발폭,stance,8,5,-3,2px 이상
+E4/3,ground_uf4_2,R,차는신발높이,stance,6,7,1,1px
+E4/3,ground_uf4_2,R,끈끝포함머리폭,stance,18,17,-1,1px
+E4/3,ground_uf4_2,R,끈끝포함머리높이,stance,13,11,-2,2px 이상
+E4/3,ground_uf4_2,R,끈끝과상투포함폭,stance,18,17,-1,1px
+E4/3,ground_uf4_2,R,끈끝과상투포함높이,stance,16,14,-2,2px 이상
+E4/3,ground_uf4_2,R,전체키,stance,40,30,-10,2px 이상
+E4/3,ground_uf4_2,R,발원점Y,stance,39,29,-10,2px 이상
+E4/3,ground_uf4_2_L,L,머리폭,stance_L,13,11,-2,2px 이상
+E4/3,ground_uf4_2_L,L,머리높이,stance_L,13,10,-3,2px 이상
+E4/3,ground_uf4_2_L,L,상투포함폭,stance_L,15,13,-2,2px 이상
+E4/3,ground_uf4_2_L,L,상투포함높이,stance_L,16,13,-3,2px 이상
+E4/3,ground_uf4_2_L,L,신발폭,stance_L,8,4,-4,2px 이상
+E4/3,ground_uf4_2_L,L,신발높이,stance_L,6,4,-2,2px 이상
+E4/3,ground_uf4_2_L,L,차는신발폭,stance_L,8,6,-2,2px 이상
+E4/3,ground_uf4_2_L,L,차는신발높이,stance_L,6,7,1,1px
+E4/3,ground_uf4_2_L,L,끈끝포함머리폭,stance_L,18,16,-2,2px 이상
+E4/3,ground_uf4_2_L,L,끈끝포함머리높이,stance_L,13,10,-3,2px 이상
+E4/3,ground_uf4_2_L,L,끈끝과상투포함폭,stance_L,18,16,-2,2px 이상
+E4/3,ground_uf4_2_L,L,끈끝과상투포함높이,stance_L,16,13,-3,2px 이상
+E4/3,ground_uf4_2_L,L,주먹굵기,stance_L,6,4,-2,2px 이상
+E4/3,ground_uf4_2_L,L,전체키,stance_L,40,27,-13,2px 이상
+E4/3,ground_uf4_2_L,L,발원점Y,stance_L,39,28,-11,2px 이상
+E4/3,ground_uf4_2_L,L,하단−발원점,stance_L,0,-2,-2,2px 이상
+E4/4,ground_uf4_3,R,머리폭,stance,13,12,-1,1px
+E4/4,ground_uf4_3,R,머리높이,stance,13,12,-1,1px
+E4/4,ground_uf4_3,R,상투포함폭,stance,15,14,-1,1px
+E4/4,ground_uf4_3,R,상투포함높이,stance,16,15,-1,1px
+E4/4,ground_uf4_3,R,신발폭,stance,8,10,2,2px 이상
+E4/4,ground_uf4_3,R,끈끝포함머리높이,stance,13,12,-1,1px
+E4/4,ground_uf4_3,R,끈끝과상투포함높이,stance,16,15,-1,1px
+E4/4,ground_uf4_3,R,보이는띠폭,stance,8,7,-1,1px
+E4/4,ground_uf4_3,R,주먹굵기,stance,5,6,1,1px
+E4/4,ground_uf4_3,R,전체키,stance,40,32,-8,2px 이상
+E4/4,ground_uf4_3,R,발원점Y,stance,39,31,-8,2px 이상
+E4/4,ground_uf4_3_L,L,머리폭,stance_L,13,11,-2,2px 이상
+E4/4,ground_uf4_3_L,L,머리높이,stance_L,13,11,-2,2px 이상
+E4/4,ground_uf4_3_L,L,상투포함폭,stance_L,15,14,-1,1px
+E4/4,ground_uf4_3_L,L,상투포함높이,stance_L,16,14,-2,2px 이상
+E4/4,ground_uf4_3_L,L,눈높이,stance_L,2,1,-1,1px
+E4/4,ground_uf4_3_L,L,신발폭,stance_L,8,9,1,1px
+E4/4,ground_uf4_3_L,L,끈끝포함머리폭,stance_L,18,17,-1,1px
+E4/4,ground_uf4_3_L,L,끈끝포함머리높이,stance_L,13,11,-2,2px 이상
+E4/4,ground_uf4_3_L,L,끈끝과상투포함폭,stance_L,18,17,-1,1px
+E4/4,ground_uf4_3_L,L,끈끝과상투포함높이,stance_L,16,14,-2,2px 이상
+E4/4,ground_uf4_3_L,L,보이는띠폭,stance_L,5,6,1,1px
+E4/4,ground_uf4_3_L,L,전체키,stance_L,40,32,-8,2px 이상
+E4/4,ground_uf4_3_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+G8/2,getup_0,R,머리높이,stance,13,12,-1,1px
+G8/2,getup_0,R,상투포함폭,stance,15,17,2,2px 이상
+G8/2,getup_0,R,상투포함높이,stance,16,15,-1,1px
+G8/2,getup_0,R,눈높이,stance,2,3,1,1px
+G8/2,getup_0,R,신발높이,stance,6,7,1,1px
+G8/2,getup_0,R,끈끝포함머리폭,stance,18,19,1,1px
+G8/2,getup_0,R,끈끝과상투포함폭,stance,18,19,1,1px
+G8/2,getup_0,R,전체키,stance,40,26,-14,2px 이상
+G8/2,getup_0,R,발원점Y,stance,39,25,-14,2px 이상
+G8/2,getup_0_L,L,머리높이,stance_L,13,12,-1,1px
+G8/2,getup_0_L,L,상투포함높이,stance_L,16,15,-1,1px
+G8/2,getup_0_L,L,신발폭,stance_L,8,7,-1,1px
+G8/2,getup_0_L,L,끈끝포함머리높이,stance_L,13,12,-1,1px
+G8/2,getup_0_L,L,끈끝과상투포함높이,stance_L,16,15,-1,1px
+G8/2,getup_0_L,L,전체키,stance_L,40,27,-13,2px 이상
+G8/2,getup_0_L,L,발원점Y,stance_L,39,26,-13,2px 이상
+G8/3,getup_1,R,머리폭,stance,13,14,1,1px
+G8/3,getup_1,R,상투포함폭,stance,15,16,1,1px
+G8/3,getup_1,R,신발폭,stance,8,10,2,2px 이상
+G8/3,getup_1,R,신발높이,stance,6,5,-1,1px
+G8/3,getup_1,R,끈끝포함머리폭,stance,18,20,2,2px 이상
+G8/3,getup_1,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+G8/3,getup_1,R,전체키,stance,40,32,-8,2px 이상
+G8/3,getup_1,R,발원점Y,stance,39,31,-8,2px 이상
+G8/3,getup_1_L,L,머리폭,stance_L,13,14,1,1px
+G8/3,getup_1_L,L,신발폭,stance_L,8,9,1,1px
+G8/3,getup_1_L,L,신발높이,stance_L,6,5,-1,1px
+G8/3,getup_1_L,L,끈끝포함머리폭,stance_L,18,19,1,1px
+G8/3,getup_1_L,L,끈끝과상투포함폭,stance_L,18,19,1,1px
+G8/3,getup_1_L,L,주먹굵기,stance_L,6,5,-1,1px
+G8/3,getup_1_L,L,전체키,stance_L,40,32,-8,2px 이상
+G8/3,getup_1_L,L,발원점Y,stance_L,39,31,-8,2px 이상
+G8/4,getup_stand,R,머리폭,stance,13,14,1,1px
+G8/4,getup_stand,R,상투포함폭,stance,15,16,1,1px
+G8/4,getup_stand,R,신발폭,stance,8,9,1,1px
+G8/4,getup_stand,R,끈끝포함머리폭,stance,18,20,2,2px 이상
+G8/4,getup_stand,R,끈끝과상투포함폭,stance,18,20,2,2px 이상
+G8/4,getup_stand,R,팔뚝굵기,stance,5,6,1,1px
+G8/4,getup_stand,R,주먹굵기,stance,5,7,2,2px 이상
+G8/4,getup_stand_L,L,머리폭,stance_L,13,14,1,1px
+G8/4,getup_stand_L,L,상투포함폭,stance_L,15,16,1,1px
+G8/4,getup_stand_L,L,눈높이,stance_L,2,3,1,1px
+G8/4,getup_stand_L,L,신발폭,stance_L,8,9,1,1px
+G8/4,getup_stand_L,L,끈끝포함머리폭,stance_L,18,20,2,2px 이상
+G8/4,getup_stand_L,L,끈끝과상투포함폭,stance_L,18,20,2,2px 이상
+G8/4,getup_stand_L,L,어깨폭≈,stance_L,7,8,1,1px
+G8/4,getup_stand_L,L,보이는띠폭,stance_L,5,6,1,1px
+G8/4,getup_stand_L,L,팔뚝굵기,stance_L,5,6,1,1px

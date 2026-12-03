@@ -1,0 +1,230 @@
+"""Measure the approved Danwoo fight sprites in native pixels. This never installs art."""
+import argparse
+import csv
+import hashlib
+from collections import Counter
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+HI = ROOT / "web/data/hi"
+AUDIT = ROOT / "evidence/danwoo-size"
+BOXES = ("head", "bun", "eye", "eye2", "shoulder", "belt", "arm", "fist",
+         "shin_w", "shin_h", "boot", "kick_boot", "palm", "knot_center", "idle_rear_boot", "ribbon_extents")
+DIMS = {"head": "머리", "bun": "상투포함", "eye": "눈", "eye2": "둘째눈",
+        "boot": "신발", "kick_boot": "차는신발"}
+SPANS = {"shoulder": "어깨폭≈", "belt": "보이는띠폭", "arm": "팔뚝굵기", "fist": "주먹굵기",
+         "shin_w": "정강이폭", "shin_h": "정강이높이≈", "palm": "편손두께"}
+GROUPS = ("A 대기", "A 전환", "A 전진", "A 후진", "A 대시", "A 백대시", "A 앉기",
+          "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "D1", "D2", "D3",
+          "E1", "E3", "E4", "G6", "G7", "G8")
+REUSE = {"D3": ("ground_clp_0", "ground_df1_1", "ground_df1_2"),
+         "E3": ("ground_ws4_1", "ground_ws4_2", "ground_ws4_3")}
+A_LABELS = dict(zip(GROUPS[:7], ("idle", "turn", "walk", "retreat", "dash", "backdash", "squat")))
+
+
+def approved_frames():
+    manifest = {}
+    for line in (HI / "manifest.txt").read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 5 and parts[0].startswith("danwoo.") and parts[4] == "fight":
+            manifest[parts[0].split(".", 1)[1]] = (parts[1], int(parts[2]), int(parts[3]))
+    # The installed approved group has a dedicated left view for each ground/launch pose.
+    names = {entry[:-2] for entry in manifest if entry.endswith("_L")}
+    return {name: manifest[name] for base in names for name in (base, base + "_L")}
+
+
+def load_frames():
+    with (AUDIT / "landmarks.csv").open(encoding="utf-8") as source:
+        marks = {row["sprite"]: row for row in csv.DictReader(source)}
+    assets = approved_frames()
+    if marks.keys() != assets.keys():
+        raise ValueError(f"표식과 양방향 등록 목록 차이: {sorted(marks.keys() ^ assets.keys())}")
+    atlas = {}
+    for line in (HI / "atlas.txt").read_text().splitlines():
+        path, *values = line.split()
+        atlas[path] = tuple(map(int, values))
+    pages, frames = {}, {}
+    for name, row in marks.items():
+        path, ax, ay = assets[name]
+        page, x, y, w, h = atlas[path]
+        if page not in pages:
+            pages[page] = Image.open(HI / f"atlas_{page}.png").convert("RGBA")
+        im = pages[page].crop((x, y, x + w, y + h))
+        if im.tobytes() != Image.open(HI / path).convert("RGBA").tobytes():
+            raise ValueError(f"{name}: 아틀라스와 설치 PNG 불일치")
+        if hashlib.sha256(im.tobytes()).hexdigest() != row["rgba_sha256"]:
+            raise ValueError(f"{name}: 도트 변경. 측정 좌표를 검토하고 서명을 갱신하세요.")
+        boxes = {}
+        for part in BOXES:
+            if row[part]:
+                l, t, r, b = map(int, row[part].split())
+                if not (0 <= l <= r < w and 0 <= t <= b < h):
+                    raise ValueError(f"{name}.{part}: 원본 도트 밖의 표식")
+                boxes[part] = (l, t, r, b)
+        frames[name] = dict(row=row, image=im, boxes=boxes, ax=ax, ay=ay)
+    return frames
+
+
+def sequence(frames):
+    # Names in the landmark file follow the cuts in the approved sheet.
+    groups = list(GROUPS) + sorted({f["row"]["group"] for f in frames.values()} - set(GROUPS))
+    for group in groups:
+        if group in REUSE:
+            names = REUSE[group]
+        else:
+            names = [n for n, f in frames.items() if f["row"]["group"] == group and f["row"]["view"] == "R"]
+        if group == "G8":
+            names = ["down_prone", *names]
+        for i, name in enumerate(names):
+            yield group, i + 1, name
+
+
+def center(rect):
+    x, y, u, v = rect
+    return (x + u) / 2, (y + v) / 2
+
+
+def measurements(frame):
+    boxes = frame["boxes"]
+    values = {}
+    for key, label in DIMS.items():
+        rect = boxes.get(key)
+        values[label + "폭"] = rect[2] - rect[0] + 1 if rect else None
+        values[label + "높이"] = rect[3] - rect[1] + 1 if rect else None
+    # Also report the full red headband including its loose ends in both head conventions.
+    tail = boxes["ribbon_extents"]
+    for key, label in (("head", "끈끝포함머리"), ("bun", "끈끝과상투포함")):
+        l, t, r, b = boxes[key]
+        values[label + "폭"] = max(r, tail[2]) - min(l, tail[0]) + 1
+        values[label + "높이"] = max(b, tail[3]) - min(t, tail[1]) + 1
+    if frame["row"]["eye_status"] == "원화 눈이 축소 중 소실":
+        values["눈폭"] = values["눈높이"] = 0
+    for key, label in SPANS.items():
+        rect = boxes.get(key)
+        values[label] = max(rect[2] - rect[0], rect[3] - rect[1]) + 1 if rect else None
+    values["눈사이중심거리"] = (abs(center(boxes["eye"])[0] - center(boxes["eye2"])[0])
+                                  if "eye2" in boxes else None)
+    _, t, _, b = frame["image"].getchannel("A").getbbox()
+    values.update({"전체키": b - t, "발원점Y": frame["ay"], "하단−발원점": b - 1 - frame["ay"]})
+    return values
+
+
+def measured_tables(frames):
+    uses = {}
+    for group, cut, name in sequence(frames):
+        uses.setdefault(name, []).append(f"{group}/{cut}")
+    rows, differences = [], []
+    for name, f in frames.items():
+        side = f["row"]["view"]
+        ref = "stance_L" if side == "L" else "stance"
+        base_values = measurements(frames[ref])
+        # In Danwoo's stance the left foot leads. Match kicks to the same anatomical foot.
+        boot = "idle_rear_boot" if f["row"]["group"] in ("B4", "C4", "D2", "E4") else "boot"
+        left, top, right, bottom = frames[ref]["boxes"][boot]
+        base_values["차는신발폭"], base_values["차는신발높이"] = right-left+1, bottom-top+1
+        values = measurements(f)
+        movement = " · ".join(uses[name.removesuffix("_L")])
+        rows.append({"사용처/순서": movement, "프레임": name, "방향": side, "기준": ref,
+                     "자세": f["row"]["posture"], "눈 표시": f["row"]["eye_status"], "발원점X": f["ax"], **values})
+        for metric, value in values.items():
+            base = base_values[metric]
+            if value is None or base is None or abs(value - base) < 1:
+                continue
+            diff = value - base
+            differences.append({"사용처/순서": movement, "프레임": name, "방향": side,
+                                "항목": metric, "기준": ref, "기준값": base, "실제값": value, "차이px": diff,
+                                "검토": "2px 이상" if abs(diff) > 1 else "1px"})
+    return rows, differences
+
+
+def write_csv(path, rows):
+    with path.open("w", encoding="utf-8", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=rows[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def font(size):
+    return ImageFont.truetype("DejaVuSans.ttf", size)
+
+
+def comparison(frames, path):
+    cuts = list(sequence(frames))
+    z = 3
+    # Common root for all cuts, including cuts with both feet above that root.
+    left = max(f["ax"] for f in frames.values()) + 3
+    right = max(f["image"].width - f["ax"] for f in frames.values()) + 3
+    top = max(f["ay"] for f in frames.values()) + 3
+    bottom = max(f["image"].height - f["ay"] for f in frames.values()) + 2
+    cw, rh = (left + right) * z, (top + bottom) * z + 53
+    band = 38
+    sheet = Image.new("RGB", (len(cuts)*cw, band + 2*rh), "#17202b")
+    d = ImageDraw.Draw(sheet)
+    label, title = font(13), font(18)
+    legend = "DANWOO   /   3x native pixels    |    solid cyan: idle skull    |    dashed gold: idle with topknot    |    crosses: game foot origins"
+    # Repeat the key so it stays in view when scrolling the wide strip at 100%.
+    for col in range(0, len(cuts), 10):
+        d.text((col*cw+9, 10), legend, font=title, fill="white")
+    for col, (group, cut, name) in enumerate(cuts):
+        for idx, side in enumerate(("", "_L")):
+            f = frames[name + side]
+            x, y = col*cw, band + idx*rh
+            d.rectangle((x,y,x+cw-2,y+rh-2), fill=("#293441" if col%2 else "#303d4c"))
+            origin_x, baseline = x + left*z, y + 42 + top*z
+            d.line((x,baseline+z,x+cw-1,baseline+z), fill="#8c9baa")
+            im = f["image"].resize((f["image"].width*z, f["image"].height*z), Image.Resampling.NEAREST)
+            ox, oy = origin_x - f["ax"]*z, baseline - f["ay"]*z
+            sheet.paste(im, (ox,oy), im)
+            ref = frames["stance"+side]["boxes"]
+            # Centre each idle-size outline on its corresponding observed anatomical box.
+            for key, color in (("bun", "#ffd071"), ("head", "#5ae0e7")):
+                col_x, col_y = center(f["boxes"][key])
+                w, h = ref[key][2]-ref[key][0]+1, ref[key][3]-ref[key][1]+1
+                l = round(ox+(col_x-(w-1)/2)*z)
+                t = round(oy+(col_y-(h-1)/2)*z)
+                r, b = l+w*z-1, t+h*z-1
+                if key == "head":
+                    d.rectangle((l,t,r,b),outline=color)
+                else:
+                    for a in range(l,r+1,6):
+                        for yy in (t,b):
+                            d.line((a,yy,min(a+2,r),yy),fill=color)
+                    for a in range(t,b+1,6):
+                        for xx in (l,r):
+                            d.line((xx,a,xx,min(a+2,b)),fill=color)
+            d.line((origin_x-3,baseline+2,origin_x+6,baseline+2),fill="white")
+            d.line((origin_x+2,baseline-2,origin_x+2,baseline+6),fill="white")
+            g = A_LABELS.get(group,group)
+            direction = "LEFT" if idx else "RIGHT"
+            d.text((x+6,y+3), f"{direction}    {g}/{cut}", font=label, fill="white")
+            d.text((x+6,y+20), name.removeprefix("ground_"), font=label, fill="#c6d4e2")
+    sheet.save(path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="write the two measurement tables and the comparison PNG")
+    parser.add_argument("--warnings", action="store_true", help="print each difference above one native pixel")
+    args = parser.parse_args()
+    try:
+        frames = load_frames()
+    except ValueError as exc:
+        parser.exit(1, f"검토 필요: {exc}\n")
+    rows, differences = measured_tables(frames)
+    warnings = [r for r in differences if abs(r["차이px"]) > 1]
+    if args.warnings:
+        for r in warnings:
+            print(r["프레임"], r["항목"], r["기준값"], "→", r["실제값"])
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=True)
+        write_csv(args.out / "frames.csv", rows)
+        write_csv(args.out / "differences.csv", differences)
+        comparison(frames, args.out / "danwoo-size-comparison.png")
+    counts = Counter(r["방향"] for r in rows)
+    print(f'{counts["R"]} R + {counts["L"]} L, {len(differences)} differences >= 1 px, {len(warnings)} review flags > 1 px')
+
+
+if __name__ == "__main__":
+    main()
