@@ -10,6 +10,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 HI = ROOT / "web/data/hi"
 AUDIT = ROOT / "evidence/danwoo-size"
+CURRENT = ROOT / "evidence/danwoo-head-correction"
+HEAD_METRICS = {"머리폭", "머리높이"}
 BOXES = ("head", "bun", "eye", "eye2", "shoulder", "belt", "arm", "fist",
          "shin_w", "shin_h", "boot", "kick_boot", "palm", "knot_center", "idle_rear_boot", "ribbon_extents")
 DIMS = {"head": "머리", "bun": "상투포함", "eye": "눈", "eye2": "둘째눈",
@@ -35,8 +37,8 @@ def approved_frames():
     return {name: manifest[name] for base in names for name in (base, base + "_L")}
 
 
-def load_frames():
-    with (AUDIT / "landmarks.csv").open(encoding="utf-8") as source:
+def load_frames(landmarks=CURRENT / "landmarks.csv"):
+    with landmarks.open(encoding="utf-8") as source:
         marks = {row["sprite"]: row for row in csv.DictReader(source)}
     assets = approved_frames()
     if marks.keys() != assets.keys():
@@ -65,6 +67,31 @@ def load_frames():
                 boxes[part] = (l, t, r, b)
         frames[name] = dict(row=row, image=im, boxes=boxes, ax=ax, ay=ay)
     return frames
+
+
+def check_master_heads(frames):
+    folder = ROOT / "docs/art/sd/danwoo-heads"
+    # The idle skull occupies 13×13. Its authored knot and ties fill an 18×16 layer.
+    stamps = [line.split() for line in (folder / "cells.txt").read_text().splitlines()]
+    for side, suffix in (("right", ""), ("left", "_L")):
+        master = Image.open(folder / (side + "-open.png")).convert("RGBA")
+        closed = Image.open(folder / (side + "-closed.png")).convert("RGBA")
+        alpha = master.getchannel("A")
+        idle = frames["stance" + suffix]
+        x = min(idle["boxes"][part][0] for part in ("bun", "ribbon_extents"))
+        if master.size != (18, 16) or closed.size != master.size or alpha.tobytes() != closed.getchannel("A").tobytes():
+            raise ValueError(f"{side}: 기본·감은 눈 머리의 크기 또는 외곽 차이")
+        eye_x, eye_y, _, eye_bottom = idle["boxes"]["eye"]
+        changed = [(i, j) for j in range(master.height) for i in range(master.width)
+                   if master.getpixel((i, j)) != closed.getpixel((i, j))]
+        if not changed or any(abs(i-(eye_x-x)) > 1 or not eye_y <= j <= eye_bottom for i, j in changed):
+            raise ValueError(f"{side}: 감은 눈 표정 도트를 확인하세요")
+        targets = [(name, int(pos[0]), int(pos[1])) for name, *pos in stamps
+                   if pos != ["-"] and name.endswith("_L") == bool(suffix)]
+        for name, left, top in [("stance" + suffix, x, 0), *targets]:
+            crop = frames[name]["image"].crop((left, top, left+master.width, top+master.height))
+            if Image.composite(master, crop, alpha).tobytes() != crop.tobytes():
+                raise ValueError(f"{name}: 기준 머리와 설치된 도트 차이")
 
 
 def sequence(frames):
@@ -206,14 +233,17 @@ def comparison(frames, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="write the two measurement tables and the comparison PNG")
-    parser.add_argument("--warnings", action="store_true", help="print each difference above one native pixel")
+    parser.add_argument("--warnings", action="store_true", help="show head differences over 1px and other differences over 2px")
     args = parser.parse_args()
     try:
         frames = load_frames()
+        check_master_heads(frames)
     except ValueError as exc:
         parser.exit(1, f"검토 필요: {exc}\n")
     rows, differences = measured_tables(frames)
-    warnings = [r for r in differences if abs(r["차이px"]) > 1]
+    head_warnings = [r for r in differences if r["항목"] in HEAD_METRICS and abs(r["차이px"]) > 1]
+    other_warnings = [r for r in differences if r["항목"] not in HEAD_METRICS and abs(r["차이px"]) > 2]
+    warnings = head_warnings + other_warnings
     if args.warnings:
         for r in warnings:
             print(r["프레임"], r["항목"], r["기준값"], "→", r["실제값"])
@@ -223,7 +253,10 @@ def main():
         write_csv(args.out / "differences.csv", differences)
         comparison(frames, args.out / "danwoo-size-comparison.png")
     counts = Counter(r["방향"] for r in rows)
-    print(f'{counts["R"]} R + {counts["L"]} L, {len(differences)} differences >= 1 px, {len(warnings)} review flags > 1 px')
+    print(f'{counts["R"]} R + {counts["L"]} L, {len(differences)} differences >= 1 px, {len(head_warnings)} head flags > 1 px, {len(other_warnings)} other flags > 2 px')
+
+    if head_warnings:
+        parser.exit(1, "머리통 허용차 초과: 해당 컷의 실제 도트를 검토하세요.\n")
 
 
 if __name__ == "__main__":

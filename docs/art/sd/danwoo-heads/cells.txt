@@ -1,0 +1,62 @@
+turn_mid 0 0
+turn_mid_L 1 0
+turn_end 0 0
+turn_end_L 3 0
+ground_walk_0 2 0
+ground_walk_0_L 5 0
+ground_walk_1 4 0
+ground_walk_1_L 8 0
+ground_walk_2 2 0
+ground_walk_2_L 4 0
+ground_retreat_0 2 0
+ground_retreat_0_L 6 0
+ground_retreat_1 4 0
+ground_retreat_1_L 6 0
+ground_retreat_2 6 0
+ground_retreat_2_L 7 0
+ground_retreat_3 2 0
+ground_retreat_3_L 5 0
+ground_dash_0 2 0
+ground_dash_0_L 5 0
+ground_dash_1 9 0
+ground_dash_1_L 3 0
+ground_dash_2 2 0
+ground_dash_2_L 4 0
+ground_backdash_0 2 0
+ground_backdash_0_L 6 0
+ground_backdash_1 2 0
+ground_backdash_1_L 13 0
+ground_backdash_2 2 0
+ground_backdash_2_L 5 0
+ground_squat_0 2 0
+ground_squat_0_L 4 0
+ground_squat_1 4 0
+ground_squat_1_L 3 0
+ground_squat_2 3 0
+ground_squat_2_L 3 0
+ground_squat_3 2 0
+ground_squat_3_L 4 0
+ground_hk_2 -
+ground_hk_2_L -
+ground_ws2_1 -
+ground_ws4_0_L 3 0
+launched_0 -
+launched_0_L -
+launched_1 -
+launched_1_L -
+launched_2 -
+launched_2_L -
+launched_3 -
+launched_3_L -
+down_impact -
+down_impact_L -
+down_bounce -
+down_bounce_L -
+down_prone -
+down_prone_L -
+ground_uf4_0_L -
+ground_uf4_1 -
+ground_uf4_1_L -
+ground_uf4_2 -
+ground_uf4_2_L -
+ground_uf4_3_L 3 0

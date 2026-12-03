@@ -59,12 +59,38 @@ def sole(image):
     return int(xs[0]), int(xs[-1])
 
 
+def head_edits():
+    """Native-pixel retouches in installed PNG coordinates, before atlas packing."""
+    folder = ART / "sd/danwoo-heads"
+    sheet = Image.open(folder / "edits.png").convert("RGBA")
+    masters = {left: Image.open(folder / (side + "-open.png")).convert("RGBA")
+               for left, side in ((False, "right"), (True, "left"))}
+    edits = {}
+    for i, line in enumerate((folder / "cells.txt").read_text().splitlines()):
+        name, *position = line.split()
+        x, y = i % 8 * 48, i // 8 * 30
+        layer = np.array(sheet.crop((x, y, x + 48, y + 30)))
+        erase = np.all(layer == (255, 0, 255, 255), axis=2)
+        layer[erase] = 0
+        stamp = None if position == ["-"] else tuple(map(int, position))
+        edits[name] = stamp, Image.fromarray(layer), Image.fromarray(erase)
+    return masters, edits
+
+
 def build(out):
     out = Path(out)
     anchors = []
+    masters, edits = head_edits()
 
     def save(name, image, ax, left=False, ay=None):
         name += "_L" if left else ""
+        if name in edits:
+            stamp, layer, erase = edits[name]
+            image = image.copy()
+            if stamp is not None:
+                image.alpha_composite(masters[bool(left)], stamp)
+            image.paste((0, 0, 0, 0), (0, 0, erase.width, erase.height), erase)
+            image.alpha_composite(layer)
         image.save(out / (name + ".png"))
         anchors.append((name, ax, image.height - 1 if ay is None else ay))
 

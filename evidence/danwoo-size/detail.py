@@ -33,7 +33,11 @@ def outline_counts(image):
 
 
 def draw():
-    frames = load_frames()
+    # This figure documents the old atlas, including the missing E4 eye.
+    try:
+        frames = load_frames(AUDIT / "landmarks.csv")
+    except ValueError as exc:
+        raise SystemExit("교정 전 상세 그림은 c05d4e3 체크아웃에서 재현하세요.") from exc
     names = ("stance", "launched_3", "down_impact", "down_bounce", "down_prone", "getup_0")
     labels = ("Idle", "G6 / fall", "G7 / impact", "G7 / bounce", "G7 / prone", "G8 / sit")
     cw, zoom = 215, 4
