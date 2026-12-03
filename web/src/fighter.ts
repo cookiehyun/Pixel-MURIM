@@ -25,7 +25,7 @@ export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
 export const canAirFollow = (i: number) => F[i].state === ST_DOWN && F[i].downPhase === DOWN_JUGGLE;
 
-const IMPACT_TICKS = 2, PRONE_START_TICK = 4;
+const IMPACT_TICKS = 2, PRONE_START_TICK = 4, GETUP_KNEEL_TICK = 2;
 function isProne(f: TFighter): boolean {
   return f.groundArt && f.state === ST_DOWN && f.downPhase === 1 && f.stTick >= PRONE_START_TICK;
 }
@@ -48,7 +48,7 @@ export class TFighter {
   prefix = ""; kit = ""; armed = false;
   state = 0; stTick = 0; subframe = 0; x = 0; footY = 0; vx = 0; vy = 0; slide = 0;
   groundArt = false;
-  groundTransition: "turn" | "rise" | null = null;
+  groundTransition: "turn" | "rise" | "wakeup" | null = null;
   transitionTicks = 0;
   crouchEntryFrames = 0;
   jumpEntryFrames = 0;
@@ -478,7 +478,14 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
           if (f.stTick >= ROLL_TICKS) { f.downPhase = 2; f.stTick = 0; }
           break;
         default:
-          if (f.stTick >= GETUP_TICKS) { setState(i, ST_IDLE); f.wakeInv = WAKE_THROW_INV; }
+          if (f.stTick >= GETUP_TICKS) {
+            setState(i, ST_IDLE);
+            f.wakeInv = WAKE_THROW_INV;
+            if (f.groundArt) {
+              f.groundTransition = "wakeup";
+              f.transitionTicks = 1;
+            }
+          }
       }
       break;
     case ST_THROW: {
@@ -935,7 +942,7 @@ function clampX(i: number): void {
   if (f.x < f.halfW) f.x = f.halfW;
   if (f.x > SCREEN_W - f.halfW) f.x = SCREEN_W - f.halfW;
   if (f.state === ST_DOWN) {
-    const {id, flip} = R.spriteView(currentSprite(i), f.facing < 0);
+    const {id, flip} = R.spriteView(currentSprite(i), spriteFacing(i) < 0);
     let l: number, r: number;
     if (flip) { l = vint(f.x + 0.5) + D.SprAX[id] - (D.SprW[id] - 1); r = vint(f.x + 0.5) + D.SprAX[id]; }
     else { l = vint(f.x + 0.5) - D.SprAX[id]; r = l + D.SprW[id] - 1; }
@@ -970,7 +977,8 @@ function updateFacing(i: number): void {
     const previous = f.facing;
     if (F[o].x > f.x) f.facing = 1;
     else if (F[o].x < f.x) f.facing = -1;
-    if (f.groundArt && f.facing !== previous && !(f.groundTransition === "rise" && f.transitionTicks > 0) && (f.state === ST_IDLE || f.state === ST_WALK)) {
+    const alreadyTurning = f.transitionTicks > 0 && (f.groundTransition === "rise" || f.groundTransition === "wakeup");
+    if (f.groundArt && f.facing !== previous && !alreadyTurning && (f.state === ST_IDLE || f.state === ST_WALK)) {
       f.groundTransition = "turn"; f.transitionTicks = 3;
     }
   }
@@ -1208,7 +1216,8 @@ function groundSprite(i: number): number | undefined {
   };
   if ((f.state === ST_IDLE || f.state === ST_WALK) && f.transitionTicks > 0) {
     if (f.groundTransition === "turn") return pose(f.transitionTicks > 1 ? "turn_mid" : "turn_end");
-    return pose(f.transitionTicks > 1 ? "ground_squat_2" : "ground_squat_3");
+    if (f.groundTransition === "rise") return pose(f.transitionTicks > 1 ? "ground_squat_2" : "ground_squat_3");
+    if (f.groundTransition === "wakeup" && f.state === ST_IDLE) return pose("getup_stand");
   }
   switch (f.state) {
     case ST_IDLE: return pose("stance");
@@ -1334,18 +1343,27 @@ export function currentSprite(i: number): number {
           return [f.sRoll0, f.sRoll1, f.sRoll2, f.sRoll3][k];
         }
         default:                                                          // getting up: sit up, then one knee
-          if (f.sGetup0 >= 0) return t < 2 || f.sGetup1 < 0 ? f.sGetup0 : f.sGetup1;
+          if (f.sGetup0 >= 0) return t < GETUP_KNEEL_TICK || f.sGetup1 < 0 ? f.sGetup0 : f.sGetup1;
           return f.sCrouch;
       }
   }
   return animFrame(f.aIdle, t);
 }
 
+// In G8 the seated cut continues the fall. On one knee Danwoo turns toward
+// the opponent even if they crossed over. His input facing still updates on wake.
+export function spriteFacing(i: number): number {
+  const f = F[i];
+  if (i < 2 && f.groundArt && f.state === ST_DOWN && f.downPhase === 2 && f.stTick >= GETUP_KNEEL_TICK)
+    return Math.sign(F[1 - i].x - f.x) || f.facing;
+  return f.facing;
+}
+
 function drawOne(i: number): void {
   if (vanished(i)) return;
   const f = F[i];
   const tint = f.flash > 0 ? RGB(255, 255, 255) : -1;
-  const x = vint(f.x + 0.5), y = vint(f.footY + 0.5), flip = f.facing < 0;
+  const x = vint(f.x + 0.5), y = vint(f.footY + 0.5), flip = spriteFacing(i) < 0;
   if (rageShown(i)) {
     const id = rageSprite(currentSprite(i));
     if (f.prefix === "hyeolma") {

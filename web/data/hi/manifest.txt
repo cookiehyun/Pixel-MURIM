@@ -1084,3 +1084,9 @@ danwoo.ground_uf4_0_L sd/danwoo_f/ground_uf4_0_L.png 11 31 fight
 danwoo.ground_uf4_1_L sd/danwoo_f/ground_uf4_1_L.png 11 29 fight
 danwoo.ground_uf4_2_L sd/danwoo_f/ground_uf4_2_L.png 18 28 fight
 danwoo.ground_uf4_3_L sd/danwoo_f/ground_uf4_3_L.png 11 31 fight
+danwoo.getup_0 sd/danwoo_f/getup_0.png 15 25 fight
+danwoo.getup_1 sd/danwoo_f/getup_1.png 14 31 fight
+danwoo.getup_stand sd/danwoo_f/getup_stand.png 12 39 fight
+danwoo.getup_0_L sd/danwoo_f/getup_0_L.png 17 26 fight
+danwoo.getup_1_L sd/danwoo_f/getup_1_L.png 9 31 fight
+danwoo.getup_stand_L sd/danwoo_f/getup_stand_L.png 11 39 fight

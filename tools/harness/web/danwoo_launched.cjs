@@ -100,7 +100,7 @@ async function online(page, local, face) {
     startMatch(137);
     F[0].x=96; F[1].x=96+16*face;
     net.begin(local,2);
-    const hashes=[], poses=[], downPoses=[];
+    const hashes=[], poses=[], downPoses=[], wakePoses=[];
     let lowHit=false;
     const raw = (side,t) => {
       if (side!==1) return 0;
@@ -117,13 +117,14 @@ async function online(page, local, face) {
       const id = fighter.currentSprite(0);
       const pose = D.SprName[face<0 ? D.SprLeft[id] ?? id : id];
       if (fighter.canAirFollow(0) && pose!==poses.at(-1)) poses.push(pose);
+      if (pose.startsWith('danwoo.getup_') && pose!==wakePoses.at(-1)) wakePoses.push(pose);
       if (F[0].downPhase===1 && F[0].state===fighter.ST_DOWN) {
         if (pose!==downPoses.at(-1)) downPoses.push(pose);
         if (F[0].health===880 && F[1].contact==='hit' && F[1].mv===__pm.moveId('danwoo.clk')) lowHit=true;
       }
     }
     net.finish();
-    return {hashes,poses,downPoses,lowHit};
+    return {hashes,poses,downPoses,wakePoses,lowHit};
   },{local,face});
 }
 
@@ -156,7 +157,8 @@ async function main() {
         const old=await flight(base,'danwoo',face);
         const wake=old.findIndex((f,i)=>i>landing && !f.pose.startsWith('danwoo.down_'));
         assert.ok(wake>landing);
-        assert.deepEqual(trace.slice(wake),old.slice(wake),'wakeup');
+        assert.deepEqual(trace.slice(wake).map(f=>f.hurts),old.slice(wake).map(f=>f.hurts),'wakeup protection');
+        assert.deepEqual(trace.slice(wake+15),old.slice(wake+15),'idle after G8');
         const physics=t=>t.slice(13).map(({x,y,vy,hp,ground,canFollow})=>[x,y,vy,hp,ground,canFollow]);
         assert.deepEqual(physics(trace),physics(old));
       }
@@ -190,10 +192,11 @@ async function main() {
       assert.deepEqual(await online(page,1,face),p1);
       assert.deepEqual(p1.poses,[0,1,2,3].map(cut=>'danwoo.launched_'+cut+(face<0?'_L':'')));
       assert.deepEqual(p1.downPoses,['impact','bounce','prone'].map(cut=>'danwoo.down_'+cut+(face<0?'_L':'')));
+      assert.deepEqual(p1.wakePoses,['0','1','stand'].map(cut=>'danwoo.getup_'+cut+(face<0?'_L':'')));
       assert.ok(p1.lowHit, 'grounded C3 after D1');
     }
     assert.deepEqual(errors,[]);
-    console.log('D1 launch, landing and prone C3 matched in both views for 130 lockstep frames; zero browser errors.');
+    console.log('D1 launch, landing, prone C3 and G8 wakeup matched in both views for 130 lockstep frames; zero browser errors.');
   } finally { await browser.close(); }
 }
 main().catch(err=>{console.error(err);process.exitCode=1;});

@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium} = require('playwright');
-const {openTraining} = require('./danwoo_training.cjs');
+const {openTraining, danwooAttack:attack} = require('./danwoo_training.cjs');
 
 const url = process.env.GAME_URL || 'http://localhost:4173';
 const cases = [
@@ -12,30 +12,6 @@ const cases = [
   {move:'sp2', label:'벽력권', damage:80, cuts:[133,139,145], wake:181},
 ];
 const step = (page,n) => page.evaluate(n=>advance(n),n);
-
-async function attack(page, move, face) {
-  const keys = page.keyboard, down = 'ArrowDown', forward = face>0?'ArrowLeft':'ArrowRight';
-  let buttons;
-  switch (move) {
-    case 'ws2':
-      await keys.down(down); await step(page,12); await keys.up(down);
-      buttons=['s']; break;
-    case 'throw': buttons=['a','z']; break;
-    case 'sp2':
-      await keys.down(forward); await step(page,2); await keys.up(forward);
-      await keys.down(down); await step(page,2);
-      buttons=[forward,'s']; break;
-    case 'lp': buttons=['a']; break;
-    case 'clk': buttons=[down,'z']; break;
-    case 'df1': buttons=[down,forward,'a']; break;
-    default: throw Error('Unknown input '+move);
-  }
-  for (const key of buttons) await keys.down(key);
-  await step(page,1);
-  for (const key of buttons) await keys.up(key);
-  if (move==='sp2') await keys.up(down);
-  assert.ok(await page.evaluate(name=>__pm.F[1].mv===__pm.moveId('danwoo.'+name),move),'2P input '+move);
-}
 
 async function prepareStrip(page) {
   await page.evaluate(labels=>{
@@ -115,7 +91,7 @@ async function groundTrial(page, face, move, defender='danwoo', ko=false) {
     assert.ok(frames[first].ground && frames[first].down===1);
     assert.ok(frames[first].pose.startsWith('danwoo.down_prone'));
     if(ko) assert.ok(frames.slice(first).every(f=>f.ground && f.down===1 && f.hp===0));
-    else assert.ok(frames.slice(first).some(f=>f.pose==='danwoo.crouch'));
+    else assert.ok(frames.slice(first).some(f=>f.pose.startsWith('danwoo.getup_0')));
   }
   return {move,face,hp:before.hp,damage,contact,active:90+active};
 }
@@ -136,14 +112,14 @@ async function main() {
           assert.equal(trace[cut-1].hp,1000-test.damage);
           assert.equal(trace[cut-1].hurts.length>0,i===2);
         }
-        assert.equal(trace[test.wake-1].pose,'danwoo.crouch');
-        assert.equal(trace[test.wake+11].pose,'danwoo.stance'+(face<0?'_L':''));
+        assert.equal(trace[test.wake-1].pose,'danwoo.getup_0'+(face<0?'_L':''));
+        assert.equal(trace[test.wake+11].pose,'danwoo.getup_stand'+(face<0?'_L':''));
         if(base) {
           const old=await sequence(base,test,face);
           assert.deepEqual(trace.slice(0,test.cuts[0]-1),old.slice(0,test.cuts[0]-1));
           const physics=t=>t.map(({x,y,vy,ground,hp,state})=>[x,y,vy,ground,hp,state]);
           assert.deepEqual(physics(trace),physics(old));
-          assert.deepEqual(trace.slice(test.wake-1),old.slice(test.wake-1));
+          assert.deepEqual(trace.slice(test.wake-1).map(f=>f.hurts),old.slice(test.wake-1).map(f=>f.hurts));
         }
         console.log(test.move,face,'cuts',test.cuts,'wake',test.wake);
       }

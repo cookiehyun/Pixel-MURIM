@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+
 // Step the real RAF/input loop one 60Hz frame at a time with 2P on the keyboard.
 async function openTraining(browser, base, errors) {
   const page = await browser.newPage();
@@ -27,7 +29,8 @@ async function openTraining(browser, base, errors) {
     window.snapshot = () => {
       const [d,a] = F;
       const base = fighter.currentSprite(0);
-      const id = d.facing < 0 ? D.SprLeft[base] ?? base : base;
+      const facing = fighter.spriteFacing?.(0) ?? d.facing;
+      const id = facing < 0 ? D.SprLeft[base] ?? base : base;
       return {
         pose:D.SprName[id], x:d.x, y:d.footY, vy:d.vy, hp:d.health,
         ground:d.onGround, canFollow:fighter.canAirFollow(0), state:d.state,
@@ -38,4 +41,29 @@ async function openTraining(browser, base, errors) {
   return page;
 }
 
-module.exports = {openTraining};
+async function danwooAttack(page, move, face) {
+  const step = n => page.evaluate(n => advance(n), n);
+  const keys = page.keyboard, down = 'ArrowDown', forward = face>0?'ArrowLeft':'ArrowRight';
+  let buttons;
+  switch (move) {
+    case 'ws2':
+      await keys.down(down); await step(12); await keys.up(down);
+      buttons=['s']; break;
+    case 'throw': buttons=['a','z']; break;
+    case 'sp2':
+      await keys.down(forward); await step(2); await keys.up(forward);
+      await keys.down(down); await step(2);
+      buttons=[forward,'s']; break;
+    case 'lp': buttons=['a']; break;
+    case 'clk': buttons=[down,'z']; break;
+    case 'df1': buttons=[down,forward,'a']; break;
+    default: throw Error('Unknown input '+move);
+  }
+  for (const key of buttons) await keys.down(key);
+  await step(1);
+  for (const key of buttons) await keys.up(key);
+  if (move==='sp2') await keys.up(down);
+  assert.ok(await page.evaluate(name=>__pm.F[1].mv===__pm.moveId('danwoo.'+name),move),'2P input '+move);
+}
+
+module.exports = {openTraining, danwooAttack};

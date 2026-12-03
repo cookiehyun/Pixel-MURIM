@@ -178,4 +178,15 @@ def build(out):
             image.putalpha(Image.fromarray(solid.astype("uint8") * 255))
             save(down_names[cut], scaled(image, 0.11), down_belts[side][cut],
                  side, ay=down_floor[side][cut])
+    # G7 already supplies the lying cut. Scale the two low poses together,
+    # then register the lead sole of the kneel and stand to the idle stance.
+    for side, row in enumerate(figures(ART / "sd/src/258.webp", 4, 2)):
+        standing_scale = STANDING / row[3].height
+        low_scale = min(standing_scale, 32 / row[2].height)
+        sitting = scaled(row[1], low_scale)
+        save("getup_0", sitting, 17 if side else 15, side)  # seated hip
+        for name, pose in (("getup_1", scaled(row[2], low_scale)),
+                           ("getup_stand", scaled(row[3], standing_scale))):
+            heel, toe = sole(pose)
+            save(name, pose, heel + 9 if side else toe - 9, side)
     return anchors
