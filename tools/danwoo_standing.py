@@ -18,7 +18,7 @@ SHEETS = [
     ("squat", "crouch-rise-height-v2", 4), ("lp", "244", 3), ("hp", "245", 3),
     ("lk", "246", 4), ("hk", "247", 4), ("clp", "248", 3), ("chp", "249", 3),
     ("clk", "250", 3), ("chk", "251", 3),
-    ("ws2", "252", 4), ("ws4", "253", 4), ("df1", "254", 3),
+    ("ws2", "252", 4), ("ws4", "253", 4), ("df1", "254", 3), ("uf4", "257", 4),
 ]
 # C4 floor-origin x for the guard and recovery in each approved row.
 SHIN_KICK_ANCHORS = {0: (11, 10), 2: (10, 11)}
@@ -90,10 +90,10 @@ def build(out):
     uppercut = Image.open(ART / "sd/danwoo-ws2-peak.png").convert("RGBA")
     for action, sheet, count in SHEETS:
         path = ART / "sd/src" / (sheet + ".webp") if sheet.isdigit() else ART / ("danwoo-" + sheet + ".png")
-        for side, row in enumerate(figures(path, count, 2, blue_gap=52 if action == "ws4" else 35)):
+        for side, row in enumerate(figures(path, count, 2, blue_gap=52 if action in ("ws4", "uf4") else 35)):
             # The rise sheet ends upright. Crouching attacks begin in a 32px guard.
             crouch_attack = action in ("clp", "chp", "clk", "chk")
-            height = 32 if crouch_attack else STANDING
+            height = 32 if crouch_attack or action == "uf4" else STANDING
             scale = height / row[-1 if action == "squat" else 0].height
             for k, image in enumerate(row):
                 if (action == "ws2" and k == 2) or (action in PEAK_COLUMNS and k == (2 if action in ("lk", "hk") else 1)):
@@ -114,6 +114,13 @@ def build(out):
                 pose = scaled(image, scale, pose_height)
                 ax = center(pose)
                 sign = -1 if side else 1
+                if action == "uf4":
+                    # Keep the hip over the moving root, registering the two toes
+                    # at +18 and their top edges 19px above the airborne root.
+                    ax, ay = (((11, 31), (9, 32), (9, 29), (11, 31)),
+                              ((11, 31), (11, 29), (18, 28), (11, 31)))[side][k]
+                    save(f"ground_uf4_{k}", pose, ax, side, ay)
+                    continue
                 if action == "ws4" and k > 0:
                     lo, hi = sole(pose)
                     ax = (lo if side else hi) + sign * 2

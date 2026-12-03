@@ -14,7 +14,7 @@
 #        | SC Cheonma sword art (p1 = form 1-3: three sword waves / three cuts / three blades from the sky; leaves the sword drawn)
 #        | CT counter stance (a hit landing during active is cancelled and answered by <char>.<move>c)
 # cmd    motion relative to facing (numpad: 6 = forward, 2 = down, 4 = back, 3 = down-forward) + P (A or S) / K (Z or X).
-#        W normals bind A/S/Z/X; standing 3A/3S/3Z/3X bind down-forward + button.
+#        W normals bind A/S/Z/X; standing 3/6/9 bind down-forward/forward/up-forward + A/S/Z/X.
 #        "-" = plain button. Supers (SP / SG) cost a full gauge.
 # ng     (optional 22nd column) naegong cost of special moves 1 / 2; the gauge (max 1000) refills 7 per tick.
 # boxes  After ng, optional x,y,w,h rectangles extend the same melee strike along a bent limb.
@@ -222,3 +222,5 @@ danwoo ws2 W 4 2 6 90 10 7 M J 12 -28 5 1 ground_ws2_0 ground_ws2_2 N 0 0 S 0 12
 danwoo ws4 W 3 2 5 70 8 5 M 0 6 -17 12 4 ground_ws4_0 ground_ws4_2 N 0 0 X
 danwoo df1 S 4 2 4 35 7 4 M 0 11 -17 7 1 ground_df1_0 ground_df1_1 N 1 0 3A 0 7,-18,10,1 6,-19,8,1
 danwoo ws1 W 4 2 4 35 7 4 M 0 11 -17 7 1 ground_clp_0 ground_df1_1 N 0 0 A 0 7,-18,10,1 6,-19,8,1
+danwoo f4  S 5 2 5 70 8 5 M 0 6 -17 12 4 ground_ws4_1 ground_ws4_2 N 1 0 6X
+danwoo uf4 S 5 2 6 90 10 7 M J 14 -17 5 2 ground_uf4_0 ground_uf4_2 N 0 0 9X 0 16,-19,2,2 11,-15,6,1 8,-14,6,2 5,-12,7,2 4,-10,6,1

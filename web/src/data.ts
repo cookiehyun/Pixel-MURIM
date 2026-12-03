@@ -8,7 +8,11 @@ export interface StrikeWindow {
   guard: "standing" | "crouching" | "either"; boxes: LocalBox[] | "move";
 }
 // Counts of occupied 60 Hz frames. Input is frame 1, active starts at startup+1.
-export interface MoveFrames { startup: number; active: number; recovery: number }
+export interface MoveFrames {
+  startup: number; active: number; recovery: number;
+  // First airborne frame (input = 1F), forward travel and peak height in world pixels.
+  hop?: { takeoff: number; travel: number; height: number };
+}
 export interface CombatProfile {
   fight60Only?: boolean;
   frames?: Record<string, MoveFrames>;
@@ -19,7 +23,7 @@ export interface CombatProfile {
 }
 export let profiles: Record<string, CombatProfile> = {};
 // Optional ground normals indexed by the physical button (A/S/Z/X).
-interface GroundInputs { rising: number[]; downForward: number[] }
+interface GroundInputs { rising: number[]; downForward: number[]; forward: number[]; upForward: number[] }
 export const groundInputs: Record<string, GroundInputs> = {};
 
 export const D = {
@@ -370,10 +374,10 @@ function loadMoves(): void {
     const p0 = ln.split(" ");
     if (p0.length < 21) throw new Error("moves.txt line " + (i + 1) + ": expected 21 columns");
     const rising = p0[2] === "W";
-    const downForward = p0[2] === "S" && /^3[ASZX]$/.test(p0[20]);
+    const directional = p0[2] === "S" && /^[369][ASZX]$/.test(p0[20]);
     const rows = [p0];
     // Story clones inherit the original move set; contextual normals require their own art and input row.
-    if (!rising && !downForward) {
+    if (!rising && !directional) {
       for (const [sd, src] of Object.entries(SD_CLONES_MOVES)) {
         if (p0[0] === src && sprIdx.has(sd + ".idle")) rows.push([sd, ...p0.slice(1)]);
       }
@@ -401,12 +405,13 @@ function loadMoves(): void {
     D.MvP1[id] = parseFloat(p[18]) || 0;
     D.MvP2[id] = parseFloat(p[19]) || 0;
     D.MvCmd[id] = p[20] === "-" ? "" : p[20];
-    if (rising || downForward) {
-      const inputs = groundInputs[p[0]] ??= {rising: [], downForward: []};
+    if (rising || directional) {
+      const inputs = groundInputs[p[0]] ??= {rising: [], downForward: [], forward: [], upForward: []};
       const key = rising ? p[20] : p[20][1];
       if (!/^[ASZX]$/.test(key)) throw new Error("moves.txt line " + (i + 1) + ": expected one rising attack button");
       const button = "ASZX".indexOf(key);
-      (rising ? inputs.rising : inputs.downForward)[button] = id;
+      const binding = rising ? "rising" : p[20][0] === "3" ? "downForward" : p[20][0] === "6" ? "forward" : "upForward";
+      inputs[binding][button] = id;
     }
     D.MvCost[id] = p.length >= 22 ? +p[21] : 0;
     moveIdx.set(p[0] + "." + p[1], id);

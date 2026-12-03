@@ -41,7 +41,7 @@ const GRAVITY = 0.5, BACK_WALK = 0.75, GUARD_RANGE = 60, DOWN_LIE_TICKS = 16, GE
 const ROLL_SPEED = 3.5, WAKE_THROW_INV = 6, DRAIN_NG = 400, DRAIN_FIRST = 4, DRAIN_EVERY = 5, DRAIN_PULSES = 4;
 const DRAIN_RELEASE = DRAIN_FIRST + DRAIN_EVERY * DRAIN_PULSES, DUMMY_INTERVAL = 30, BUF_TICKS = 5, MAX_CHAIN = 3, HIST_LEN = 32, MOTION_WINDOW = 12;
 const SUPER_WINDOW = 20, DASH_TICKS = 6, TECH_WINDOW = 3, SG_END = 46, SS_END = 40;
-const CROUCH_ENTRY_FRAMES = 2;
+const DIAGONAL_ENTRY_FRAMES = 2;
 const RAGE_SPEED = 1.35, RIFT_CUTS = 5, RIFT_BREAK = 26, RIFT_END = 40, FLURRY_KICKS = 7, FLURRY_END = 38;
 
 export class TFighter {
@@ -51,6 +51,7 @@ export class TFighter {
   groundTransition: "turn" | "rise" | null = null;
   transitionTicks = 0;
   crouchEntryFrames = 0;
+  jumpEntryFrames = 0;
   onGround = true; crouch = false; backward = false; facing = 1;
   contact: "pending" | "whiff" | "guard" | "hit" | "counter" | "air" | "parried" = "pending";
   struckGroups: string[] = [];
@@ -201,7 +202,7 @@ function resetOne(i: number): void {
   f.stun = 0; f.wakeInv = 0; f.rollDir = 0; f.flash = 0; f.bufAtk = -1; f.bufDash = 0; f.chain = 0; f.meter = 0;
   f.naegong = NAEGONG_MAX; f.ngFlash = 0; f.inDir = 5; f.inPress = 0; f.inHeld = 0;
   f.hist.fill(5);
-  f.groundTransition = null; f.transitionTicks = 0; f.crouchEntryFrames = 0;
+  f.groundTransition = null; f.transitionTicks = 0; f.crouchEntryFrames = 0; f.jumpEntryFrames = 0;
   f.state = -1;
   setState(i, ST_IDLE);
 }
@@ -253,6 +254,7 @@ export function stateHash(): number {
     h = hashMix(h, f.mv); h = hashMix(h, f.downPhase); h = hashMix(h, f.stun);
     if (groundInputs[f.kit]) {
       h = hashMix(h, f.crouchEntryFrames);
+      h = hashMix(h, f.jumpEntryFrames);
       h = hashMix(h, f.groundTransition === "rise" ? Math.round(f.transitionTicks * FIGHT_STEPS) : 0);
     }
     h = hashMix(h, f.kit.length); h = hashMix(h, f.rage);
@@ -515,6 +517,23 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
   // authored pose boundary; repeats would spawn extra projectiles or damage.
   const nextTick = beat ? t : t + 1;
   const timing = frameTiming(i);
+  const hop = profiles[f.kit]?.frames?.[moveKey(i)]?.hop;
+  if (hop) {
+    const frame = attackFrame(i), stride = FIGHT_STEPS / steps;
+    const landing = 1 + (timing ? timing.startup + timing.active : (D.MvStartup[f.mv] + D.MvActive[f.mv]) * FIGHT_STEPS);
+    if (frame >= hop.takeoff && frame < landing) {
+      // Sample the arc at the middle of each simulation step at either clock rate.
+      const span = landing - hop.takeoff, phase = (frame - hop.takeoff + stride / 2) / span;
+      const y = GROUND_Y - 4 * hop.height * phase * (1 - phase);
+      f.onGround = false; f.vy = (y - f.footY) * steps; f.footY = y;
+      f.vx = f.facing * hop.travel * FIGHT_STEPS / span;
+      f.x += f.vx / steps;
+      return;
+    }
+    if (!f.onGround) {
+      f.footY = GROUND_Y; f.vx = 0; f.vy = 0; f.onGround = true;
+    }
+  }
   if (mt === MT_NORMAL && f.onGround && D.MvP1[f.mv] > 0) {
     // Forward travel stops one authored pose (three frames) before activation.
     const advancing = timing ? attackFrame(i) <= timing.startup + 1 - FIGHT_STEPS : nextTick < D.MvStartup[f.mv];
@@ -603,36 +622,47 @@ function canCancelIntoSpecial(i: number, slot: number): boolean {
 }
 
 function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boolean, wantGuard: boolean, steps: number): void {
-  let atk = takeAttack(i);
   const f = F[i];
+  const inputs = groundInputs[f.kit];
+  const enteringJump = f.inDir === 9 && !f.crouch && !!inputs?.upForward.length;
+  const otherJumpAttack = f.bufAtk >= 0 && inputs?.upForward[f.bufAtk] === undefined;
+  if (f.jumpEntryFrames && (!enteringJump || f.jumpEntryFrames >= DIAGONAL_ENTRY_FRAMES || otherJumpAttack)) {
+    // A short diagonal tap still commits its jump. A later buffered kick belongs to ST_JUMP.
+    jump(i, 1);
+    return;
+  }
+  let atk = takeAttack(i);
   if (atk === MV_THROW) {
     if (tryThrow(i)) return;
     atk = MV_LP;
   }
-  const inputs = groundInputs[f.kit];
   const rising = f.crouch || (f.groundTransition === "rise" && f.transitionTicks > 0);
   const enteringCrouch = d && !f.crouch && !wantGuard && !!inputs?.downForward.length;
   let contextual: number | undefined;
   if (atk >= MV_LP && atk <= MV_HK && inputs) {
     if (rising && !d && !u) contextual = inputs.rising[atk];
-    else if (enteringCrouch && f.inDir === 3 && f.crouchEntryFrames < CROUCH_ENTRY_FRAMES)
+    else if (enteringJump) contextual = inputs.upForward[atk];
+    else if (!rising && f.inDir === 6) contextual = inputs.forward[atk];
+    else if (enteringCrouch && f.inDir === 3 && f.crouchEntryFrames < DIAGONAL_ENTRY_FRAMES)
       contextual = inputs.downForward[atk];
   }
   if (atk >= 0 && startAttack(i, atk, d, false, f.bufAge, contextual)) return;
   if (enteringCrouch) {
     f.crouchEntryFrames += FIGHT_STEPS / steps;
-    if (f.crouchEntryFrames <= CROUCH_ENTRY_FRAMES) { setState(i, ST_IDLE); return; }
+    if (f.crouchEntryFrames <= DIAGONAL_ENTRY_FRAMES) { setState(i, ST_IDLE); return; }
   }
   f.crouchEntryFrames = 0;
+  if (enteringJump) {
+    f.jumpEntryFrames += FIGHT_STEPS / steps;
+    if (f.jumpEntryFrames <= DIAGONAL_ENTRY_FRAMES) { setState(i, ST_IDLE); return; }
+  }
   if (f.bufDash !== 0) {
     f.backward = f.bufDash < 0;
     f.vx = f.facing * f.dashSpeed * f.bufDash * (f.rage > 0 ? RAGE_SPEED : 1);
     f.bufDash = 0;
     setState(i, ST_DASH);
   } else if (u) {
-    setState(i, ST_JUMP);
-    f.onGround = false; f.airAttacked = false; f.vy = f.jumpVY;
-    f.vx = fwd ? f.facing * f.jumpVX : back ? -f.facing * f.jumpVX : 0;
+    jump(i, fwd ? 1 : back ? -1 : 0);
   } else if (wantGuard) {
     f.crouch = d;
     setState(i, ST_GUARD);
@@ -646,12 +676,19 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   } else setState(i, ST_IDLE);
 }
 
+function jump(i: number, direction: number): void {
+  const f = F[i];
+  setState(i, ST_JUMP);
+  f.onGround = false; f.airAttacked = false; f.vy = f.jumpVY;
+  f.vx = direction * f.facing * f.jumpVX;
+}
+
 function startAttack(i: number, atk: number, crouching: boolean, chained: boolean, bufferAge = F[i].bufAge, contextual?: number): boolean {
   const f = F[i];
   let mv: number;
   if (atk === MV_THROW) atk = MV_LP;
   if (atk === MV_OVH && crouching) atk = MV_HP;
-  if (contextual !== undefined) { mv = contextual; crouching = false; }
+  if (contextual !== undefined) { mv = contextual; crouching = false; f.bufDash = 0; }
   else if (atk === MV_OVH) { mv = f.moves[MV_OVH]; crouching = false; }
   else if (atk >= MV_SP1) {
     mv = f.moves[atk];
@@ -850,7 +887,7 @@ export function setState(i: number, st: number): void {
   if (f.state !== st || st === ST_ATTACK || st === ST_HIT || st === ST_DOWN || st === ST_THROW || st === ST_DASH) { f.stTick = 0; f.subframe = 0; }
   // Approved crouching attacks recover low. Skip the crouch entry if Down is held.
   if (st === ST_CROUCH && fromCrouchAttack) f.stTick = 2;
-  if (st !== ST_IDLE && st !== ST_WALK) { f.transitionTicks = 0; f.crouchEntryFrames = 0; }
+  if (st !== ST_IDLE && st !== ST_WALK) { f.transitionTicks = 0; f.crouchEntryFrames = 0; f.jumpEntryFrames = 0; }
   else if ((f.groundArt || groundInputs[f.kit]?.rising.length) &&
            (f.state === ST_CROUCH || (f.state === ST_GUARD && f.crouch) || fromCrouchAttack)) {
     f.groundTransition = "rise"; f.transitionTicks = 3;
@@ -1033,6 +1070,8 @@ export function strikes(i: number): {window?: StrikeWindow, boxes: Box[]}[] {
 }
 export const hitRects = (i: number) => strikes(i).flatMap(s => s.boxes);
 export function evades(i: number, level: number, strike?: StrikeWindow): boolean {
+  const f = F[i];
+  if (level === LV_LOW && !f.onGround && f.state === ST_ATTACK && profiles[f.kit]?.frames?.[moveKey(i)]?.hop) return true;
   if (level === LV_TOP) return F[i].onGround && F[i].crouch;
   if (level === LV_MID) return false;
   return !!strike && !!profile(i)?.evades[poseKey(i)]?.includes(strike.grade);
@@ -1179,6 +1218,11 @@ function groundSprite(i: number): number | undefined {
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_ATTACK: {
       const key = moveKey(i);
+      if (key === "uf4") {
+        const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
+        return pose("ground_uf4_" + cut);
+      }
+      if (key === "f4") return pose("ground_ws4_" + (inActive(i) ? 2 : inRecovery(i) ? 3 : 1));
       if (key === "ws1") return pose(inActive(i) ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : "ground_clp_0");
       if (key === "ws2" || key === "ws4" || key === "df1") {
         const peak = key === "df1" ? 1 : 2;
