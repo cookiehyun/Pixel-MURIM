@@ -63,10 +63,10 @@ def build(out):
     out = Path(out)
     anchors = []
 
-    def save(name, image, ax, left=False):
+    def save(name, image, ax, left=False, ay=None):
         name += "_L" if left else ""
         image.save(out / (name + ".png"))
-        anchors.append((name, ax, image.height - 1))
+        anchors.append((name, ax, image.height - 1 if ay is None else ay))
 
     def center(image):
         lo, hi = sole(image)
@@ -148,4 +148,14 @@ def build(out):
                     support = -2 if action == "lk" and k > 0 else 8
                     ax = front - sign * support
                 save(f"ground_{action}_{k}", pose, ax, side)
+    # Keep the belt on the same point of the flight arc as the body rotates.
+    # The physics foot stays 16px below the belt even when both boots swing upward.
+    belts = [
+        [(17, 23), (22, 20), (25, 14), (26, 15)],
+        [(15, 23), (17, 21), (18, 15), (17, 15)],
+    ]
+    for side, row in enumerate(figures(ART / "sd/src/255.webp", 4, 2, blue_gap=52)):
+        scale = STANDING / row[0].height
+        for cut, (image, (ax, belt_y)) in enumerate(zip(row, belts[side])):
+            save(f"launched_{cut}", scaled(image, scale), ax, side, ay=belt_y + 16)
     return anchors

@@ -21,8 +21,8 @@ import { RGB, clng, vint } from "./util";
 
 export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4, ST_GUARD = 5, ST_HIT = 6,
   ST_DOWN = 7, ST_THROW = 8, ST_THROWN = 9, ST_DASH = 10, ST_LAND = 11;
-// A launched opponent follows the down arc, with one hittable airborne pose.
-const DOWN_JUGGLE = 4;
+// A launcher permits one follow-up before landing. G6 keeps its falling pose after that hit.
+const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
 export const canAirFollow = (i: number) => F[i].state === ST_DOWN && F[i].downPhase === DOWN_JUGGLE;
 
 export const MV_LP = 0, MV_HP = 1, MV_LK = 2, MV_HK = 3, MV_CLP = 4, MV_CHP = 5, MV_CLK = 6, MV_CHK = 7, MV_JP = 8,
@@ -457,6 +457,7 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
     case ST_DOWN:
       switch (f.downPhase) {
         case DOWN_JUGGLE:
+        case DOWN_LAUNCHED_FALL:
         case 0: if (airStep(i, steps)) { f.downPhase = 1; f.stTick = 0; } break;
         case 1:
           if (f.health > 0) {
@@ -863,7 +864,8 @@ export function applyHit(i: number, hitstun: number, push: number, knockdown: bo
     const launchVY = launch && f.onGround ? -4.5 : -3.5;
     const falling = canAirFollow(i);
     setState(i, ST_DOWN);
-    f.downPhase = launch && !falling ? DOWN_JUGGLE : 0;
+    if (falling && f.groundArt) f.downPhase = DOWN_LAUNCHED_FALL;
+    else f.downPhase = launch && !falling ? DOWN_JUGGLE : 0;
     f.onGround = false;
     f.vy = falling ? Math.max(0, f.vy) : launchVY;
     f.vx = -f.facing * push * (f.downPhase === DOWN_JUGGLE ? 0.25 : 1);
@@ -888,9 +890,9 @@ function clampX(i: number): void {
   if (f.x < f.halfW) f.x = f.halfW;
   if (f.x > SCREEN_W - f.halfW) f.x = SCREEN_W - f.halfW;
   if (f.state === ST_DOWN) {
-    const id = currentSprite(i);
+    const {id, flip} = R.spriteView(currentSprite(i), f.facing < 0);
     let l: number, r: number;
-    if (f.facing < 0) { l = vint(f.x + 0.5) + D.SprAX[id] - (D.SprW[id] - 1); r = vint(f.x + 0.5) + D.SprAX[id]; }
+    if (flip) { l = vint(f.x + 0.5) + D.SprAX[id] - (D.SprW[id] - 1); r = vint(f.x + 0.5) + D.SprAX[id]; }
     else { l = vint(f.x + 0.5) - D.SprAX[id]; r = l + D.SprW[id] - 1; }
     if (l < 0) f.x -= l;
     if (r > SCREEN_W - 1) f.x -= r - (SCREEN_W - 1);
@@ -1008,9 +1010,9 @@ export function poseKey(i: number): string {
     default: return "state" + f.state;
   }
 }
-export function worldBox(i: number, [x,y,w,h]: LocalBox): Box {
+export function worldBox(i: number, [x,y,w,h]: LocalBox, flip = F[i].facing < 0): Box {
   const f = F[i];
-  return {x: vint(f.x + 0.5) + R.cellOffset(x, f.facing < 0, w), y: vint(f.footY + 0.5) + y, w, h};
+  return {x: vint(f.x + 0.5) + R.cellOffset(x, flip, w), y: vint(f.footY + 0.5) + y, w, h};
 }
 export function strikes(i: number): {window?: StrikeWindow, boxes: Box[]}[] {
   if (!inActive(i)) return [];
@@ -1051,7 +1053,10 @@ function airHitShape(sprite: number): LocalBox[] {
 export function hurtRects(i: number): Box[] {
   if (canAirFollow(i)) {
     const pose = currentSprite(i);
-    return airHitShape(rageShown(i) ? rageSprite(pose) : pose).map(box => worldBox(i, box));
+    const f = F[i];
+    const {id, flip} = R.spriteView(rageShown(i) ? rageSprite(pose) : pose, f.facing < 0);
+    const body = profiles[f.kit]?.spriteHurt?.[D.SprName[id]] ?? airHitShape(id);
+    return body.map(box => worldBox(i, box, flip));
   }
   const fallback = legacyHurtRect(i);
   if (!fallback) return [];
@@ -1256,7 +1261,14 @@ export function currentSprite(i: number): number {
     }
     case ST_DOWN:
       switch (f.downPhase) {
-        case DOWN_JUGGLE: return f.sHit1;
+        case DOWN_JUGGLE: {
+          if (!f.groundArt) return f.sHit1;
+          // Hitstop holds the impact cut. Afterward follow velocity, including
+          // airborne launches that start with a different vertical impulse.
+          const cut = t < 1 ? 0 : f.vy < -1 ? 1 : f.vy <= 1 ? 2 : 3;
+          return spriteId(f.prefix + ".launched_" + cut);
+        }
+        case DOWN_LAUNCHED_FALL: return spriteId(f.prefix + ".launched_3");
         case 0: return f.sDown0;
         case 1: return t < 3 && f.sDownB >= 0 ? f.sDownB : f.sDown1;      // bounce off the floor first
         case 3: {
