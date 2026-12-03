@@ -3,7 +3,7 @@ import { FIGHT_STEPS, advanceTicks } from "./combatTime";
 // Port of Fighter.bas: the fighter state machine, input decoding, boxes and drawing.
 import {
   D, profiles, groundInputs, type LocalBox, type StrikeWindow, animId, spriteId, moveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
-  MK_CROUCH, LV_TOP, LV_MID, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
+  MK_CROUCH, LV_LOW, LV_TOP, LV_MID, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
   MT_TELEPORT, MT_SUPER_TELE, MT_PROJ_BOOM, MT_SUPER_FIRE, MT_SUPER_QUAKE, MT_STANCE, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH, MT_COUNTER,
 } from "./data";
 import * as R from "./renderer";
@@ -24,6 +24,11 @@ export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4
 // A launcher permits one follow-up before landing. G6 keeps its falling pose after that hit.
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
 export const canAirFollow = (i: number) => F[i].state === ST_DOWN && F[i].downPhase === DOWN_JUGGLE;
+
+const IMPACT_TICKS = 2, PRONE_START_TICK = 4;
+function isProne(f: TFighter): boolean {
+  return f.groundArt && f.state === ST_DOWN && f.downPhase === 1 && f.stTick >= PRONE_START_TICK;
+}
 
 export const MV_LP = 0, MV_HP = 1, MV_LK = 2, MV_HK = 3, MV_CLP = 4, MV_CHP = 5, MV_CLK = 6, MV_CHK = 7, MV_JP = 8,
   MV_JK = 9, MV_THROW = 10, MV_SP1 = 11, MV_SP2 = 12, MV_SUPER = 13, MV_OVH = 14;
@@ -859,6 +864,9 @@ export function setState(i: number, st: number): void {
 export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false): void {
   const f = F[i];
   f.bufAtk = -1;
+  // A grounded low deals its normal damage and hitstop without restarting
+  // the victim's down timer or lifting their body back into the air.
+  if (isProne(f)) return;
   if (f.onGround) f.footY = GROUND_Y;
   if (launch || knockdown || !f.onGround) {
     const launchVY = launch && f.onGround ? -4.5 : -3.5;
@@ -1050,10 +1058,11 @@ function airHitShape(sprite: number): LocalBox[] {
   return spans;
 }
 
-export function hurtRects(i: number): Box[] {
-  if (canAirFollow(i)) {
+export function hurtRects(i: number, incomingLevel?: number): Box[] {
+  const f = F[i], prone = isProne(f);
+  if (prone && (f.health <= 0 || (incomingLevel !== undefined && incomingLevel !== LV_LOW))) return [];
+  if (canAirFollow(i) || prone) {
     const pose = currentSprite(i);
-    const f = F[i];
     const {id, flip} = R.spriteView(rageShown(i) ? rageSprite(pose) : pose, f.facing < 0);
     const body = profiles[f.kit]?.spriteHurt?.[D.SprName[id]] ?? airHitShape(id);
     return body.map(box => worldBox(i, box, flip));
@@ -1270,7 +1279,12 @@ export function currentSprite(i: number): number {
         }
         case DOWN_LAUNCHED_FALL: return spriteId(f.prefix + ".launched_3");
         case 0: return f.sDown0;
-        case 1: return t < 3 && f.sDownB >= 0 ? f.sDownB : f.sDown1;      // bounce off the floor first
+        case 1:
+          if (f.groundArt) {
+            const cut = t < IMPACT_TICKS ? "down_impact" : t < PRONE_START_TICK ? "down_bounce" : "down_prone";
+            return spriteId(f.prefix + "." + cut);
+          }
+          return t < 3 && f.sDownB >= 0 ? f.sDownB : f.sDown1;
         case 3: {
           const k = f.rollDir === f.facing ? Math.trunc(t / 2) % 4 : (4 - (Math.trunc(t / 2) % 4)) % 4;
           return [f.sRoll0, f.sRoll1, f.sRoll2, f.sRoll3][k];
@@ -1579,7 +1593,7 @@ function riftDash(i: number): void {
   f.cineX0 = f.x;
   const sweep = worldBox(i, [0, D.MvHbY[mv], D.MvP1[mv]+1, D.MvHbH[mv]]);
   f.specialBoxes.push(sweep);
-  const target = hurtRects(o).some(body => !profile(o) || intersection(sweep,body));
+  const target = hurtRects(o, D.MvLevel[mv]).some(body => !profile(o) || intersection(sweep,body));
   if (dist > 0 && dist <= D.MvP1[mv] && target) {
     const cx = vint(F[o].x + 0.5), cy = vint(F[o].footY) - 18;
     if (Combat.blocks(o, D.MvLevel[mv])) {
@@ -1764,7 +1778,7 @@ const SW = (n: string) => mCrashKit === "baekmujin" ? spriteId("baekmujin." + (S
 function crashHit(i: number, x: number, y: number, w: number, h: number, dmg: number, final: boolean): number {
   const o = 1 - i;
   F[i].specialBoxes.push({x,y,w,h});
-  const touches = hurtRects(o).some(hr => profiledFight() ? intersection({x,y,w,h}, hr) :
+  const touches = hurtRects(o, D.MvLevel[F[i].mv]).some(hr => profiledFight() ? intersection({x,y,w,h}, hr) :
     !(hr.x > x + w || hr.x + hr.w < x || hr.y > y + h || hr.y + hr.h < y));
   if (!touches) return 0;
   const cx = vint(F[o].x + 0.5), cy = vint(F[o].footY) - 18;
@@ -1816,7 +1830,7 @@ function crashStep(i: number, t: number): void {
       const dist = (fo.x - f.x) * f.facing;
       const sweep = worldBox(i,[0,-36,85,36]);
       f.specialBoxes.push(sweep);
-      const hr = hurtRects(o).find(body => !profile(o) || intersection(sweep,body));
+      const hr = hurtRects(o, D.MvLevel[f.mv]).find(body => !profile(o) || intersection(sweep,body));
       if (dist > 0 && dist <= 84 && hr) {
         f.x = fo.x - f.facing * (f.halfW + fo.halfW + 2);
         clampX(i);

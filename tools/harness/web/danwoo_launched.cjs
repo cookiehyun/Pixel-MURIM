@@ -11,41 +11,12 @@ const baselineHash = ['741f158f10337ac84ade1ca4fc19dedcd22d81eb0361192af02df7e50
 const framesToShow = [14, 21, 39, 53, 68];
 const digest = data => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 
+const {openTraining} = require('./danwoo_training.cjs');
+
 async function open(browser, base, errors) {
-  const page = await browser.newPage();
-  page.on('pageerror', err => errors.push(err.message));
-  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-  await page.addInitScript(() => {
-    let callback, now;
-    window.requestAnimationFrame = fn => { callback = fn; return 1; };
-    window.advance = frames => {
-      now ??= performance.now() + 1000;
-      for (let i = 0; i < frames; i++) callback(now += 1000 / 60);
-    };
-  });
-  await page.goto(base + '/?sb=http://127.0.0.1:9&sbkey=x');
-  await page.waitForFunction(() => window.__pm, null, {polling:50});
+  const page = await openTraining(browser, base, errors);
   await page.evaluate(() => {
-    const {D,F,G,MODE_TRAINING,combat,fighter,setDummy,startMatch} = __pm;
-    window.setup = ({defender,face,attacker='danwoo'}) => {
-      Object.assign(G,{GameMode:MODE_TRAINING, P1Char:defender, P2Char:attacker, HumanIndex:1, Multi:false, WatchMode:false});
-      startMatch(17);
-      setDummy(fighter.DUMMY_IDLE);
-      F[0].x = 96;
-      F[1].x = 96 + face * 16;
-      advance(36);
-      if (F[0].facing !== face || fighter.controlled() !== 1) throw Error('Wrong facing or control');
-    };
-    window.snapshot = () => {
-      const [d,a] = F;
-      const base = fighter.currentSprite(0);
-      const id = d.facing < 0 ? D.SprLeft[base] ?? base : base;
-      return {
-        pose:D.SprName[id], x:d.x, y:d.footY, vy:d.vy, hp:d.health,
-        ground:d.onGround, canFollow:fighter.canAirFollow(0), state:d.state,
-        hurts:fighter.hurtRects(0), contact:a.contact, combo:combat.comboCount(1),
-      };
-    };
+    const {D,F,fighter} = __pm;
     const tile = 282, height = 171, label = 24, header = 29;
     const strip = document.createElement('canvas');
     strip.width = tile * 5;
@@ -129,10 +100,12 @@ async function online(page, local, face) {
     startMatch(137);
     F[0].x=96; F[1].x=96+16*face;
     net.begin(local,2);
-    const hashes=[], poses=[];
+    const hashes=[], poses=[], downPoses=[];
+    let lowHit=false;
     const raw = (side,t) => {
       if (side!==1) return 0;
       if (t>=62 && t<66) return 8;
+      if (t===97) return 8 | 0x440; // ↓+Z after D1 lands
       return t===66 ? 0x220 : 0;
     };
     for(let t=0; t<130; t++) {
@@ -141,14 +114,16 @@ async function online(page, local, face) {
       tick();
       if (net.frame()!==t+1) throw Error('Lockstep stalled');
       hashes.push(fighter.stateHash());
-      if (fighter.canAirFollow(0)) {
-        const id = fighter.currentSprite(0);
-        const pose = D.SprName[face<0 ? D.SprLeft[id] ?? id : id];
-        if (pose!==poses.at(-1)) poses.push(pose);
+      const id = fighter.currentSprite(0);
+      const pose = D.SprName[face<0 ? D.SprLeft[id] ?? id : id];
+      if (fighter.canAirFollow(0) && pose!==poses.at(-1)) poses.push(pose);
+      if (F[0].downPhase===1 && F[0].state===fighter.ST_DOWN) {
+        if (pose!==downPoses.at(-1)) downPoses.push(pose);
+        if (F[0].health===880 && F[1].contact==='hit' && F[1].mv===__pm.moveId('danwoo.clk')) lowHit=true;
       }
     }
     net.finish();
-    return {hashes,poses};
+    return {hashes,poses,downPoses,lowHit};
   },{local,face});
 }
 
@@ -179,8 +154,10 @@ async function main() {
       assert.ok(trace[landing].pose.startsWith('danwoo.down_'));
       if (base) {
         const old=await flight(base,'danwoo',face);
-        assert.deepEqual(trace.slice(landing),old.slice(landing),'grounded down and wakeup');
-        const physics=t=>t.slice(13,landing).map(({x,y,vy,hp,ground,canFollow})=>[x,y,vy,hp,ground,canFollow]);
+        const wake=old.findIndex((f,i)=>i>landing && !f.pose.startsWith('danwoo.down_'));
+        assert.ok(wake>landing);
+        assert.deepEqual(trace.slice(wake),old.slice(wake),'wakeup');
+        const physics=t=>t.slice(13).map(({x,y,vy,hp,ground,canFollow})=>[x,y,vy,hp,ground,canFollow]);
         assert.deepEqual(physics(trace),physics(old));
       }
       const combo=await flight(page,'danwoo',face,{follow:true});
@@ -212,9 +189,11 @@ async function main() {
       const p1=await online(page,0,face);
       assert.deepEqual(await online(page,1,face),p1);
       assert.deepEqual(p1.poses,[0,1,2,3].map(cut=>'danwoo.launched_'+cut+(face<0?'_L':'')));
+      assert.deepEqual(p1.downPoses,['impact','bounce','prone'].map(cut=>'danwoo.down_'+cut+(face<0?'_L':'')));
+      assert.ok(p1.lowHit, 'grounded C3 after D1');
     }
     assert.deepEqual(errors,[]);
-    console.log('Both views matched in 130-frame lockstep; zero browser errors.');
+    console.log('D1 launch, landing and prone C3 matched in both views for 130 lockstep frames; zero browser errors.');
   } finally { await browser.close(); }
 }
 main().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1070,3 +1070,9 @@ danwoo.launched_0_L sd/danwoo_f/launched_0_L.png 15 39 fight
 danwoo.launched_1_L sd/danwoo_f/launched_1_L.png 17 37 fight
 danwoo.launched_2_L sd/danwoo_f/launched_2_L.png 18 31 fight
 danwoo.launched_3_L sd/danwoo_f/launched_3_L.png 17 31 fight
+danwoo.down_impact sd/danwoo_f/down_impact.png 26 19 fight
+danwoo.down_bounce sd/danwoo_f/down_bounce.png 27 20 fight
+danwoo.down_prone sd/danwoo_f/down_prone.png 26 15 fight
+danwoo.down_impact_L sd/danwoo_f/down_impact_L.png 17 20 fight
+danwoo.down_bounce_L sd/danwoo_f/down_bounce_L.png 18 18 fight
+danwoo.down_prone_L sd/danwoo_f/down_prone_L.png 19 15 fight

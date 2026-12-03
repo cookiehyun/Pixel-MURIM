@@ -158,4 +158,17 @@ def build(out):
         scale = STANDING / row[0].height
         for cut, (image, (ax, belt_y)) in enumerate(zip(row, belts[side])):
             save(f"launched_{cut}", scaled(image, scale), ax, side, ay=belt_y + 16)
+    # Match the exposed face in G6's falling cut. Keep one scale for all six
+    # poses, so extending the legs changes the silhouette, not the head size.
+    down_names = ("down_impact", "down_bounce", "down_prone")
+    down_belts = ((26, 27, 26), (17, 18, 19))
+    down_floor = ((19, 20, 15), (20, 18, 15))
+    for side, row in enumerate(figures(ART / "sd/src/256.webp", 3, 2)):
+        for cut, image in enumerate(row):
+            # Blue-gray cloth inside the ink outline can match the backdrop.
+            # Restore the original RGB there before nearest-neighbour sampling.
+            solid = ndimage.binary_fill_holes(np.array(image.getchannel("A")))
+            image.putalpha(Image.fromarray(solid.astype("uint8") * 255))
+            save(down_names[cut], scaled(image, 0.11), down_belts[side][cut],
+                 side, ay=down_floor[side][cut])
     return anchors

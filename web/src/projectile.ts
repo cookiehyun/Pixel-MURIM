@@ -101,7 +101,7 @@ function checkHit(k: number): void {
   const d = 1 - k;
   if (evades(d, D.MvLevel[mMv[k]])) return;
   const box = attackBox(k);
-  if (!hurtRects(d).some(u => intersection(box, u))) return;
+  if (!hurtRects(d, D.MvLevel[mMv[k]]).some(u => intersection(box, u))) return;
   mHits[k]--;
   const lastHit = mHits[k] <= 0;
   applyAttack(k, d, mMv[k], vint(mX[k]), vint(mY[k]), true, lastHit);

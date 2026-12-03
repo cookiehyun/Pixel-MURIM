@@ -81,8 +81,8 @@ function meleeContact(a: number) {
   const d = 1-a, f = F[a], defender = F[d];
   const windows = strikes(a);
   if (!windows.length) return;
-  const hurts = hurtRects(d);
   const level = D.MvLevel[f.mv];
+  const hurts = hurtRects(d, level);
   for (const {window, boxes} of windows) {
     if (window ? f.struckGroups.includes(window.group) : f.hasHit) continue;
     if (evades(d, level, window)) continue;

@@ -20,7 +20,7 @@ const OS_ACCOUNT = 11;
 const OS_OFF = 0, OS_LOBBY = 3, OS_FIGHT = 4, OS_RESULT = 5, OS_ERROR = 6, OS_CONNECT = 7, OS_ROOMWAIT = 8, OS_QUEUE = 9, OS_RANKING = 10;
 const ACT_QUICK = 1, ACT_ROOM = 2, ACT_JOINROOM = 3, ACT_TOP = 4, ACT_CASUAL = 5;
 const SRV_PROTO = "PW1";
-const GAME_BUILD = 20261204;              // bump whenever fighting code changes: both players must match
+const GAME_BUILD = 20261205;              // bump whenever fighting code changes: both players must match
 export const DEFAULT_SERVER = "wss://pixelmurim.duckdns.org/";
 const ROSTER_ON = 7, SILENT_LIMIT = 200;
 
