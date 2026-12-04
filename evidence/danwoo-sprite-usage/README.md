@@ -57,3 +57,5 @@ G3 도입 때에는 42ee1e8의 [피격 기준](../danwoo-hit/trace.json.gz)을 �
 H1 연결 후 같은 120장면에서 승인된 청풍장 양방향 8컷과 독립된 바람 효과의 실제 경로를 확인했다. 단우의 구형 청풍장 본체 6장은 호출 0회였다. [H1 사용처 추적](../danwoo-wind-palm/trace.json.gz) · [양방향 트레이닝 실측](../danwoo-wind-palm/training.json)
 
 H2의 120장면에서는 `ground_hook_0`~`ground_hook_3` 양방향 8장을 모두 그렸다. 구형 벽력권 6장의 그리기 호출은 0회였다. [H2 사용처 추적](../danwoo-wind-hook/trace.json.gz)
+
+G10 연결 후 다운된 2P의 방향을 기준으로 앞·뒤 구르기를 구분한다. 120장면에서 G10과 G9의 8개 방향별 ID를 각각 확인했다. [G10 사용처 추적](../danwoo-forward-roll/trace.json.gz)

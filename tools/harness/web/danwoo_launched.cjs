@@ -117,7 +117,7 @@ async function online(page, local, face, roll = 0) {
       const id = fighter.currentSprite(0);
       const pose = D.SprName[fighter.spriteFacing(0)<0 ? D.SprLeft[id] ?? id : id];
       const cut = pose.replace(/_L$/, "");
-      if (cut.startsWith("danwoo.ground_roll_") && cut!==rollPoses.at(-1)) rollPoses.push(cut);
+      if (/^danwoo\.ground_(?:forward_)?roll_/.test(cut) && cut!==rollPoses.at(-1)) rollPoses.push(cut);
       if (fighter.canAirFollow(0) && pose!==poses.at(-1)) poses.push(pose);
       if (pose.startsWith('danwoo.getup_') && pose!==wakePoses.at(-1)) wakePoses.push(pose);
       if (F[0].downPhase===1 && F[0].state===fighter.ST_DOWN) {
@@ -200,12 +200,14 @@ async function main() {
       for (const direction of [face,-face]) {
         const a=await online(page,0,face,direction);
         assert.deepEqual(await online(page,1,face,direction),a);
-        assert.deepEqual(a.rollPoses,[0,1,2,3].map(cut=>'danwoo.ground_roll_'+cut));
-        assert.deepEqual(a.wakePoses.map(p=>p.replace(/_L$/,'')),['danwoo.getup_stand']);
+        const forward=direction===face;
+        const prefix=forward?'danwoo.ground_forward_roll_':'danwoo.ground_roll_';
+        assert.deepEqual(a.rollPoses,[0,1,2,3].map(cut=>prefix+cut));
+        assert.deepEqual(a.wakePoses.map(p=>p.replace(/_L$/,'')),forward?['danwoo.getup_0','danwoo.getup_stand']:['danwoo.getup_stand']);
       }
     }
     assert.deepEqual(errors,[]);
-    console.log('D1 launch, landing, prone C3, G9 forward/back rolls and G8 wakeup matched in both views for 130 lockstep frames; zero browser errors.');
+    console.log('D1 launch, landing, prone C3, G10 forward/G9 back rolls and G8 wakeup matched in both views for 130 lockstep frames; zero browser errors.');
   } finally { await browser.close(); }
 }
 main().catch(err=>{console.error(err);process.exitCode=1;});

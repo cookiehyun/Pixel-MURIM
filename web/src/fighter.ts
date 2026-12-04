@@ -1118,11 +1118,27 @@ export function applyBlock(i: number, blockstun: number, push: number): void {
 
 export const atWall = (i: number) => F[i].x <= F[i].halfW + 0.5 || F[i].x >= SCREEN_W - F[i].halfW - 0.5;
 
-function spriteSpanX(i: number): [number, number] {
-  const {id, flip} = R.spriteView(currentSprite(i), spriteFacing(i) < 0);
+function spriteSpanX(i: number, sprite = currentSprite(i)): [number, number] {
+  const {id, flip} = R.spriteView(sprite, spriteFacing(i) < 0);
   const anchor = flip ? D.SprW[id] - 1 - D.SprAX[id] : D.SprAX[id];
   const left = vint(F[i].x + 0.5) - anchor;
   return [left, left + D.SprW[id] - 1];
+}
+
+function forwardGroundRoll(f: TFighter): boolean {
+  return f.groundArt && f.state === ST_DOWN && (f.downPhase === 3 || f.downPhase === 2) && f.rollDir === f.facing;
+}
+
+// Keep physical travel at the wall independent of the G8/G10 artwork.
+function rollWallPose(f: TFighter): number {
+  const cut = f.downPhase === 2 ? 3 : Math.trunc(f.stTick / 2) % 4;
+  return [f.sRoll0, f.sRoll1, f.sRoll2, f.sRoll3][cut];
+}
+
+function rollDrawOffset(i: number): number {
+  if (!forwardGroundRoll(F[i])) return 0;
+  const [left, right] = spriteSpanX(i);
+  return Math.max(0, -left) - Math.max(0, right - (SCREEN_W - 1));
 }
 
 function clampX(i: number): void {
@@ -1131,7 +1147,7 @@ function clampX(i: number): void {
   if (f.x > SCREEN_W - f.halfW) f.x = SCREEN_W - f.halfW;
   const standingFromRoll = f.groundArt && f.rollDir !== 0 && f.groundTransition === "wakeup" && f.transitionTicks > 0 && f.state === ST_IDLE;
   if (f.state === ST_DOWN || standingFromRoll) {
-    const [l, r] = spriteSpanX(i);
+    const [l, r] = spriteSpanX(i, forwardGroundRoll(f) ? rollWallPose(f) : currentSprite(i));
     if (l < 0) f.x -= l;
     if (r > SCREEN_W - 1) f.x -= r - (SCREEN_W - 1);
   }
@@ -1304,7 +1320,12 @@ export function hurtRects(i: number, incomingLevel?: number, includeInvulnerable
     const pose = currentSprite(i);
     const {id, flip} = R.spriteView(rageShown(i) ? rageSprite(pose) : pose, spriteFacing(i) < 0);
     const body = profiles[f.kit]?.spriteHurt?.[D.SprName[id]] ?? airHitShape(id);
-    return body.map(box => worldBox(i, box, flip));
+    const dx = rolling ? rollDrawOffset(i) : 0;
+    return body.map(box => {
+      const area = worldBox(i, box, flip);
+      area.x += dx;
+      return area;
+    });
   }
   const fallback = legacyHurtRect(i);
   if (!fallback) return [];
@@ -1576,10 +1597,12 @@ export function currentSprite(i: number): number {
           return t < 3 && f.sDownB >= 0 ? f.sDownB : f.sDown1;
         case 3: {
           const cut = Math.trunc(t / 2) % 4;
+          if (forwardGroundRoll(f)) return t === 0 ? f.sGetup0 : spriteId(f.prefix + ".ground_forward_roll_" + cut);
           const k = f.groundArt || f.rollDir === f.facing ? cut : (4 - cut) % 4;
           return [f.sRoll0, f.sRoll1, f.sRoll2, f.sRoll3][k];
         }
         default:                                                          // getting up: sit up, then one knee
+          if (forwardGroundRoll(f)) return spriteId(f.prefix + ".ground_forward_roll_3");
           if (f.groundArt && f.rollDir !== 0) return f.sRoll3;
           if (f.sGetup0 >= 0) return t < GETUP_KNEEL_TICK || f.sGetup1 < 0 ? f.sGetup0 : f.sGetup1;
           return f.sCrouch;
@@ -1588,7 +1611,7 @@ export function currentSprite(i: number): number {
   return animFrame(f.aIdle, t);
 }
 
-// Turn the landing artwork toward the opponent from G9 cut 3 or G8 cut 3.
+// Face the opponent from the landing cut of G9/G10 or the kneeling cut of G8.
 // Input facing still updates on wake.
 export function spriteFacing(i: number): number {
   const f = F[i];
@@ -1603,7 +1626,7 @@ function drawOne(i: number): void {
   if (vanished(i)) return;
   const f = F[i];
   const tint = f.flash > 0 ? RGB(255, 255, 255) : -1;
-  const x = vint(f.x + 0.5), y = vint(f.footY + 0.5), flip = spriteFacing(i) < 0;
+  const x = vint(f.x + 0.5) + rollDrawOffset(i), y = vint(f.footY + 0.5), flip = spriteFacing(i) < 0;
   if (rageShown(i)) {
     const id = rageSprite(currentSprite(i));
     if (f.prefix === "hyeolma") {

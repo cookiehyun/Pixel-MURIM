@@ -242,15 +242,21 @@ function training() {
       attack(move);
       step(205);
     }
-    for (const roll of [forward(), back()]) {
+    for (const direction of ['away', 'toward']) {
       setup(dir, 'danwoo');
-      begin('defence/roll-' + (roll === forward() ? 'toward' : 'away') + '/' + side);
+      begin('defence/roll-' + direction + '/' + side);
       attack('ws2');
       step(88);
       fighter.setControl(1);
-      tap(roll);
-      requireThat(F[1].downPhase === 3, 'no ground roll');
+      const toward = direction === 'toward';
+      const rollDir = toward ? F[1].facing : -F[1].facing;
+      tap(rollDir > 0 ? 39 : 37);
+      requireThat(F[1].downPhase === 3 && F[1].rollDir === rollDir, 'wrong ground roll');
       step(48);
+      const cuts = current.events.map(event => event[1].replace(/_L$/, ''))
+        .filter(name => /^danwoo\.ground_(?:forward_)?roll_/.test(name));
+      const prefix = toward ? 'danwoo.ground_forward_roll_' : 'danwoo.ground_roll_';
+      requireThat([...new Set(cuts)].join() === [0,1,2,3].map(i => prefix + i).join(), 'wrong roll art');
     }
   }
 }

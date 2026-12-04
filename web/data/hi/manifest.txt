@@ -1126,3 +1126,11 @@ ANIM danwoo.sp2_pre 2 ground_hook_0 ground_hook_1
 ANIM danwoo.sp2_rec 1 ground_hook_3
 ANIM sd_danwoo.sp2_pre 2 spin_0 spin_0 spin_0 spin_0
 ANIM sd_danwoo.sp2_rec 5 spin_1 spin_1 idle
+danwoo.ground_forward_roll_0 sd/danwoo_f/ground_forward_roll_0.png 20 23 fight
+danwoo.ground_forward_roll_1 sd/danwoo_f/ground_forward_roll_1.png 12 27 fight
+danwoo.ground_forward_roll_2 sd/danwoo_f/ground_forward_roll_2.png 10 27 fight
+danwoo.ground_forward_roll_3 sd/danwoo_f/ground_forward_roll_3.png 11 31 fight
+danwoo.ground_forward_roll_0_L sd/danwoo_f/ground_forward_roll_0_L.png 7 23 fight
+danwoo.ground_forward_roll_1_L sd/danwoo_f/ground_forward_roll_1_L.png 16 27 fight
+danwoo.ground_forward_roll_2_L sd/danwoo_f/ground_forward_roll_2_L.png 14 28 fight
+danwoo.ground_forward_roll_3_L sd/danwoo_f/ground_forward_roll_3_L.png 11 31 fight

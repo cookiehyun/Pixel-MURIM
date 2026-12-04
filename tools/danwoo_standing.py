@@ -257,7 +257,7 @@ def build(out):
             pose = scaled(image, scale)
             left = bool(start_left) if cut == 0 else not start_left
             save(f"ground_shoulder_{cut}", pose, center(pose), left)
-    # G9 rolls keep the row selected by the opponent, including on forward input.
+    # G9 back rolls keep the row selected by the opponent.
     # Register the compact cuts at the body's centre, then the planted boots.
     for side, row in enumerate(figures(ART / "sd/src/263.webp", 4, 2, backdrop_tolerance=32)):
         guard_scale = 32 / row[3].height
@@ -274,4 +274,11 @@ def build(out):
     for side, row in enumerate(figures(ART / "sd/src/265.webp", 4, 2, backdrop_tolerance=32)):
         for cut, image in enumerate(row):
             save(f"ground_hook_{cut}", scaled(image, STANDING / row[3].height), hook_pivots[side][cut], side)
+    # G10: register the near palm as the body rolls over the planted hands.
+    # The inverted figure is smaller on the source sheet; match its skull to idle.
+    forward_roll_pivots = ((20, 12, 10, 11), (7, 16, 14, 11))
+    for side, row in enumerate(figures(ART / "sd/src/266.webp", 4, 2, backdrop_tolerance=32)):
+        for cut, image in enumerate(row):
+            scale = 0.11 if cut == 1 else 32 / row[3].height
+            save(f"ground_forward_roll_{cut}", scaled(image, scale), forward_roll_pivots[side][cut], side)
     return anchors
