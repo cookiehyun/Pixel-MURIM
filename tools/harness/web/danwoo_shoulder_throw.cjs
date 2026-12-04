@@ -51,12 +51,12 @@ async function trial(page, defender, facing, gap, row, wall) {
   const frames=await page.evaluate(({row,gap,defender,facing})=>{
     const {F,moveId,fighter}=__pm, [v,a]=F, result=[];
     if(a.mv!==moveId('danwoo.throw2')) throw Error('S+X selected move '+a.mv);
-    for(let n=1;n<=51;n++) {
+    for(let n=1;n<=63;n++) {
       if(n>1) advance(1);
       const owner=readPose(1), victim=readPose(0);
       result.push({owner,victim,life:v.health,held:v.state===fighter.ST_THROWN,
         down:v.state===fighter.ST_DOWN && v.onGround, idle:a.state===fighter.ST_IDLE});
-      const col=gap===16?[1,4,14,24,28,47].indexOf(n):n===1?6:n===13?7:-1;
+      const col=gap===16?[1,4,26,36,40,59].indexOf(n):n===1?6:n===13?7:-1;
       if(row>=0 && col>=0) shot(row,col,'Danwoo '+(facing>0?'R':'L')+'  vs  '+defender+'    '+n+'F');
     }
     return result;
@@ -70,30 +70,30 @@ async function trial(page, defender, facing, gap, row, wall) {
       assert.equal(idle,n>=37);
       continue;
     }
-    const cut=n<4?-1:n<10?0:n<19?1:n<28?2:3;
-    const dir=n<10?facing:-facing;
+    const cut=n<4?-1:n<22?0:n<31?1:n<40?2:3;
+    const dir=n<22?facing:-facing;
     assert.equal(owner.facing,dir);
-    const pose=n>=49?'stance':cut===-1?'ground_throw_0':'ground_shoulder_'+cut;
+    const pose=n>=61?'stance':cut===-1?'ground_throw_0':'ground_shoulder_'+cut;
     assert.equal(owner.id,'danwoo.'+pose+suffix(dir));
-    assert.equal(held,n<28); assert.equal(down,n>=28);
-    assert.equal(life,n<28?max:max-110);
-    if(n>=10 && n<28) {
+    assert.equal(held,n<40); assert.equal(down,n>=40);
+    assert.equal(life,n<40?max:max-110);
+    if(n>=22 && n<40) {
       assert.equal(victim.facing,facing);
       assert.equal(victim.id,defender==='danwoo'?'danwoo.launched_2'+suffix(facing):'cheolsan.down_0');
     }
-    if(n<10 && defender==='danwoo') assert.equal(victim.id,'danwoo.react_high'+suffix(-facing));
-    if(n===28 && defender==='danwoo') assert.equal(victim.id,'danwoo.down_impact'+suffix(facing));
-    if(n>=28) assert.ok((victim.x-owner.x)*facing<0 && victim.facing===facing && victim.y===88);
+    if(n<22 && defender==='danwoo') assert.equal(victim.id,'danwoo.react_high'+suffix(-facing));
+    if(n===40 && defender==='danwoo') assert.equal(victim.id,'danwoo.down_impact'+suffix(facing));
+    if(n>=40) assert.ok((victim.x-owner.x)*facing<0 && victim.facing===facing && victim.y===88);
     if(wall) for(const sprite of [owner,victim]) assert.ok(sprite.x0>=0 && sprite.x1<192,
       JSON.stringify({wall,defender,facing,n,sprite}));
   }
   if(gap===16) {
-    const positions=frames.slice(9,28).map(f=>(f.victim.x-f.owner.x)*facing);
+    const positions=frames.slice(21,40).map(f=>(f.victim.x-f.owner.x)*facing);
     assert.ok(positions[0]>0 && positions.at(-1)<0);
     assert.ok(positions.every((p,i)=>!i || p<positions[i-1]));
-    assert.ok(frames[16].victim.y<frames[9].victim.y && frames[23].victim.y>frames[16].victim.y);
-    const end=frames[27];
-    console.log(defender,facing>0?'R':'L',wall||'center','landing 28F; owner/victim x',end.owner.x,end.victim.x,'damage',max-end.life);
+    assert.ok(frames[28].victim.y<frames[21].victim.y && frames[35].victim.y>frames[28].victim.y);
+    const end=frames[39];
+    console.log(defender,facing>0?'R':'L',wall||'center','landing 40F; owner/victim x',end.owner.x,end.victim.x,'damage',max-end.life);
   }
 }
 
@@ -141,8 +141,8 @@ async function online(page,local,facing) {
     await press(page);
     const ko=await page.evaluate(()=>{
       const {F,fighter}=__pm;
-      // Try the existing A+Z escape before the turn. F2 has no break yet.
-      F[0].bufAtk=fighter.MV_THROW; F[0].bufAge=0; advance(26);
+      // A buffered throw is not a fresh S break.
+      F[0].bufAtk=fighter.MV_THROW; F[0].bufAge=0; advance(38);
       const before=[F[0].health,F[0].state===fighter.ST_THROWN]; advance(1);
       return [...before,F[0].health,F[0].state===fighter.ST_DOWN,F[0].onGround];
     });

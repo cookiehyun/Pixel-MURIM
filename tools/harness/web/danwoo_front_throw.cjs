@@ -53,7 +53,7 @@ async function trial(page, attacker, defender, face, gap, row) {
     }
     const result=[];
     let landed=false;
-    for(let frame=1;frame<=70;frame++) {
+    for(let frame=1;frame<=82;frame++) {
       if(frame>1) advance(1);
       const base=fighter.currentSprite(1), pose=D.SprName[a.facing<0 ? D.SprLeft[base] ?? base : base];
       const s=snapshot();
@@ -61,7 +61,7 @@ async function trial(page, attacker, defender, face, gap, row) {
         down:d.state===fighter.ST_DOWN,ground:d.onGround,ax:a.x,dx:d.x,ay:a.footY,dy:d.footY,idle:a.state===fighter.ST_IDLE});
       if(row<0) continue;
       const hit=gap===reach;
-      let col=hit?[1,4,10,25].indexOf(frame):frame===1?5:frame===13?6:-1;
+      let col=hit?[1,4,22,37].indexOf(frame):frame===1?5:frame===13?6:-1;
       if(hit && !landed && d.state===fighter.ST_DOWN && d.onGround && d.downPhase===1) {col=4; landed=true;}
       if(col>=0) shot(row,col,(face<0?'R':'L')+'  Danwoo vs '+(defender==='danwoo'?'Danwoo':'Cheolsan'),frame);
     }
@@ -69,8 +69,8 @@ async function trial(page, attacker, defender, face, gap, row) {
   },{face,gap,row,attacker,defender});
   const f=n=>frames[n-1], suffix=face>0?'_L':'', victimSuffix=face<0?'_L':'';
   if(attacker==='cheolsan') {
-    for(const s of frames.slice(0,9)) assert.equal(s.defPose,'danwoo.react_high'+victimSuffix);
-    assert.ok(f(10).down && f(10).life===max-130);
+    for(const s of frames.slice(0,21)) assert.equal(s.defPose,'danwoo.react_high'+victimSuffix);
+    assert.ok(f(22).down && f(22).life===max-130);
     return;
   }
   if(gap>16) {
@@ -83,24 +83,24 @@ async function trial(page, attacker, defender, face, gap, row) {
   }
   for(const s of frames) {
     const n=s.frame;
-    const cut=n<4?0:n<10?1:n<25?2:3;
-    if(n<49) assert.equal(s.pose,'danwoo.ground_throw_'+cut+suffix);
-    assert.equal(s.thrown,n<25);
-    assert.equal(s.life,n<10?max:max-110);
-    assert.equal(s.contact,n<10?'pending':'hit');
-    if(n>=4 && n<25) {
+    const cut=n<4?0:n<22?1:n<37?2:3;
+    if(n<61) assert.equal(s.pose,'danwoo.ground_throw_'+cut+suffix);
+    assert.equal(s.thrown,n<37);
+    assert.equal(s.life,n<22?max:max-110);
+    assert.equal(s.contact,n<22?'pending':'hit');
+    if(n>=4 && n<37) {
       assert.deepEqual([s.dx,s.ax,s.dy,s.ay],[f(4).dx,f(4).ax,88,88]);
       assert.ok((s.ax-s.dx)*face>0);
     }
   }
   assert.equal(Math.abs(f(1).ax-f(1).dx),16);
-  assert.ok(f(25).down && !f(25).ground);
-  assert.ok((f(25).dx-f(40).dx)*face>0);
-  assert.equal(frames.find(s=>s.idle).frame,49);
+  assert.ok(f(37).down && !f(37).ground);
+  assert.ok((f(37).dx-f(52).dx)*face>0);
+  assert.equal(frames.find(s=>s.idle).frame,61);
   const landed=frames.find(s=>s.down && s.ground);
   assert.ok(landed);
   if(defender==='danwoo') assert.equal(landed.defPose,'danwoo.down_impact'+victimSuffix);
-  console.log(defender,face<0?'R':'L','reach/grip/knee/push/land',1,4,10,25,landed.frame,'damage',110);
+  console.log(defender,face<0?'R':'L','reach/grip/knee/push/land',1,4,22,37,landed.frame,'damage',110);
 }
 
 async function online(page,local,face) {
@@ -139,7 +139,7 @@ async function online(page,local,face) {
     await page.evaluate(()=>{setup({attacker:'danwoo',defender:'danwoo',face:1}); __pm.F[0].health=110;});
     await pressThrow(page);
     const ko=await page.evaluate(()=>{
-      advance(9); const hp=__pm.F[0].health, held=__pm.F[0].state===__pm.fighter.ST_THROWN;
+      advance(21); const hp=__pm.F[0].health, held=__pm.F[0].state===__pm.fighter.ST_THROWN;
       advance(15); return {hp,held,released:__pm.F[0].state===__pm.fighter.ST_DOWN};
     });
     assert.deepEqual(ko,{hp:0,held:true,released:true});

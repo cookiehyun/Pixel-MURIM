@@ -7,7 +7,7 @@ const {openTraining, danwooAttack} = require('./danwoo_training.cjs');
 
 const url = process.env.GAME_URL || 'http://localhost:4173';
 const step = (page,n) => page.evaluate(n=>advance(n),n);
-const cases = [{move:'ws2', wake:125, label:'D1 일어서며 어퍼'}, {move:'throw', wake:112, label:'일반 잡기'}];
+const cases = [{move:'ws2', wake:125, label:'D1 일어서며 어퍼'}, {move:'throw', wake:124, label:'일반 잡기'}];
 
 async function start(page, {move}, face, pad=0) {
   await page.evaluate(({face,pad})=>{setup({defender:'danwoo',face}); advance(pad);},{face,pad});
@@ -155,7 +155,7 @@ async function rollWake(page,face,rollDir) {
       const trace=await sequence(page,test,face,0,2*n+side);
       checkWake(trace,test,face);
       if(base) {
-        const before=await sequence(base,test.move==='throw'?{...test,wake:test.wake-3}:test,face);
+        const before=await sequence(base,test.move==='throw'?{...test,wake:test.wake-15}:test,face);
         const physics=t=>t.map(({body,state,onGround,x,y,hp,phase})=>[body,state,onGround,x,y,hp,phase]);
         assert.deepEqual(physics(trace),physics(before));
         assert.ok(before.slice(1,13).every(t=>t.pose==='danwoo.crouch'));

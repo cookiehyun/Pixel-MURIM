@@ -20,7 +20,7 @@ import * as Arcade from "./arcade";
 import { RGB, clng, vint } from "./util";
 
 export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4, ST_GUARD = 5, ST_HIT = 6,
-  ST_DOWN = 7, ST_THROW = 8, ST_THROWN = 9, ST_DASH = 10, ST_LAND = 11;
+  ST_DOWN = 7, ST_THROW = 8, ST_THROWN = 9, ST_DASH = 10, ST_LAND = 11, ST_THROW_BREAK = 12;
 // A launcher permits one follow-up before landing. G6 keeps its falling pose after that hit.
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
 // A standing knockdown with the usual -3.5 impulse rises just under 11px.
@@ -43,6 +43,8 @@ const GRAVITY = 0.5, BACK_WALK = 0.75, GUARD_RANGE = 60, DOWN_LIE_TICKS = 16, GE
 const ROLL_SPEED = 3.5, WAKE_THROW_INV = 6, DRAIN_NG = 400, DRAIN_FIRST = 4, DRAIN_EVERY = 5, DRAIN_PULSES = 4;
 const DRAIN_RELEASE = DRAIN_FIRST + DRAIN_EVERY * DRAIN_PULSES, DUMMY_INTERVAL = 30, BUF_TICKS = 5, MAX_CHAIN = 3, HIST_LEN = 32, MOTION_WINDOW = 12;
 const SUPER_WINDOW = 20, DASH_TICKS = 6, TECH_WINDOW = 3, SG_END = 46, SS_END = 40;
+// Six 50 ms ticks are 18 frames on the 60 Hz fight clock.
+const BREAK_WINDOW_TICKS = 6, BREAK_PUSH_TICKS = 2, BREAK_RECOVERY_TICKS = 6;
 const DIAGONAL_ENTRY_FRAMES = 2;
 const RAGE_SPEED = 1.35, RIFT_CUTS = 5, RIFT_BREAK = 26, RIFT_END = 40, FLURRY_KICKS = 7, FLURRY_END = 38;
 
@@ -50,13 +52,14 @@ export class TFighter {
   prefix = ""; kit = ""; armed = false;
   state = 0; stTick = 0; subframe = 0; x = 0; footY = 0; vx = 0; vy = 0; slide = 0;
   groundArt = false;
+  breakPress = 0; // first fresh button edge after capture
   hitByTop = false;  // visual reaction to the last grounded strike
   groundTransition: "turn" | "rise" | "wakeup" | null = null;
   transitionTicks = 0;
   crouchEntryFrames = 0;
   jumpEntryFrames = 0;
   onGround = true; crouch = false; backward = false; facing = 1;
-  contact: "pending" | "whiff" | "guard" | "hit" | "counter" | "air" | "parried" = "pending";
+  contact: "pending" | "whiff" | "guard" | "hit" | "counter" | "air" | "parried" | "escaped" = "pending";
   struckGroups: string[] = [];
   specialBoxes: Box[] = [];
   mv = 0; hasHit = false; chain = 0; airAttacked = false; stun = 0; stunTotal = 0;
@@ -211,7 +214,7 @@ function resetOne(i: number): void {
   f.x = f.startX; f.footY = GROUND_Y; f.vx = 0; f.vy = 0; f.slide = 0; f.onGround = true; f.crouch = false;
   f.facing = i === 0 ? 1 : -1;
   f.health = f.maxHealth; f.healthShown = f.maxHealth; f.redCap = f.maxHealth; f.trailDelay = 0;
-  f.rage = 0; f.cineSpr = -1;
+  f.rage = 0; f.cineSpr = -1; f.breakPress = 0;
   f.stun = 0; f.wakeInv = 0; f.rollDir = 0; f.flash = 0; f.bufAtk = -1; f.bufDash = 0; f.chain = 0; f.meter = 0;
   f.naegong = NAEGONG_MAX; f.ngFlash = 0; f.inDir = 5; f.inPress = 0; f.inHeld = 0;
   f.hist.fill(5);
@@ -265,6 +268,7 @@ export function stateHash(): number {
     h = hashMix(h, f.health); h = hashMix(h, f.state); h = hashMix(h, f.stTick);
     h = hashMix(h, f.meter); h = hashMix(h, f.naegong); h = hashMix(h, f.facing);
     h = hashMix(h, f.mv); h = hashMix(h, f.downPhase); h = hashMix(h, f.stun);
+    if (f.state === ST_THROWN && f.breakPress) h = hashMix(h, f.breakPress);
     if (groundInputs[f.kit]) {
       h = hashMix(h, f.crouchEntryFrames);
       h = hashMix(h, f.jumpEntryFrames);
@@ -317,6 +321,8 @@ export function feedDummy(i: number, pulse = true): void {
 export function feedInput(i: number, d: number, press: number, held: number): void {
   const f = F[i];
   f.inDir = d; f.inPress = press; f.inHeld = held;
+  if (f.state === ST_THROWN && press && !f.breakPress && F[1 - i].stTick < BREAK_WINDOW_TICKS && throwBreakButton(1 - i))
+    f.breakPress = press;
   const steps = fastFight() ? FIGHT_STEPS : 1;
   f.histPos = (f.histPos + 1) % f.hist.length;
   f.hist[f.histPos] = d;
@@ -407,8 +413,26 @@ export function update(steps = 1, pulse = true): void {
     if (K.isPressed(K.BTN_DBG_DOWN)) applyHit(1 - mControl, 0, 1.5, true);
   }
   for (let i = 0; i <= 1; i++) { F[i].specialBoxes = []; updateFighter(i, steps, pulse); }
+  updateThrowBreak(steps);
   resolvePush();
   for (let i = 0; i <= 1; i++) { updateFacing(i); if (pulse) updateGhosts(i); }
+}
+
+function updateThrowBreak(steps: number): void {
+  // Both input edges and both fighters have advanced. Start the shared recovery
+  // at age zero for both slots, including on the last eligible input frame.
+  for (let i = 0; i < 2; i++) {
+    const f = F[i];
+    if (f.state === ST_THROWN && f.breakPress && f.breakPress === throwBreakButton(1 - i))
+      escapeDanwooThrow(i);
+  }
+  if (F[0].state === ST_THROW_BREAK && F[1].state === ST_THROW_BREAK) {
+    const elapsed = F[0].stTick + F[0].subframe / steps;
+    const halfGap = 8 + 2 * Math.min(elapsed, BREAK_RECOVERY_TICKS - 1);
+    const middle = (F[0].x + F[1].x) / 2;
+    for (let i = 0; i < 2; i++) F[i].x = middle - F[i].facing * halfGap;
+    fitThrowPair(0);
+  }
 }
 
 function updateFighter(i: number, steps: number, pulse: boolean): void {
@@ -510,37 +534,41 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       }
       if (!beat) break;
       const mt = D.MvType[f.mv];
+      const t = throwPoseTime(i, f.stTick);
       const frontThrow = f.groundArt && mt === MT_THROW;
-      if (frontThrow && f.stTick === 1) holdInFront(i);
+      if (frontThrow && t === 1) holdInFront(i);
       if (mt === MT_SUPER_GRAB) superGrabStep(i);
       else if (mt === MT_SUPER_RIFT) riftStep(i);
       else if (mt === MT_SUPER_RUSH && f.prefix === "seolhwa" && f.mv === f.moves[MV_SUPER]) flurryStep(i);
       else if (mt === MT_SUPER_RUSH || mt === MT_SUPER_TELE) superSlashStep(i);
       else if (isDrain(i)) drainStep(i);
-      else if (f.stTick === D.MvStartup[f.mv]) {
+      else if (t === D.MvStartup[f.mv]) {
         Combat.dealDamage(1 - i, D.MvDamage[f.mv]);
         Combat.addMeter(i, 80);
         if (frontThrow) f.contact = "hit";
         else applyHit(1 - i, 0, 2.5, true);
         FX.spawn(vint(F[1 - i].x + 0.5), vint(F[1 - i].footY) - 18, FX.FX_HEAVY);
         Combat.C.HitStop = 4;
-      } else if (frontThrow && f.stTick === D.MvStartup[f.mv] + D.MvActive[f.mv]) {
+      } else if (frontThrow && t === D.MvStartup[f.mv] + D.MvActive[f.mv]) {
         applyHit(1 - i, 0, 2.5, true);
       }
-      if ((mt === MT_THROW || mt === MT_GRAB) && f.stTick >= moveTotal(f.mv)) setState(i, ST_IDLE);
+      if ((mt === MT_THROW || mt === MT_GRAB) && t >= moveTotal(f.mv)) setState(i, ST_IDLE);
       break;
     }
+    case ST_THROW_BREAK:
+      if (f.stTick >= BREAK_RECOVERY_TICKS) {
+        setState(i, ST_IDLE);
+        actionable(i, fwd, back, u, d, wantGuard, steps);
+      }
+      break;
     case ST_THROWN:
       if (F[1 - i].prefix === "hyeolma" && (F[1 - i].state !== ST_THROW || F[1 - i].health <= 0)) {
         applyHit(i, 4, 0, f.health <= 0);
         break;
       }
       f.vx = 0;
-      if (f.stTick <= TECH_WINDOW && f.bufAtk === MV_THROW && D.MvType[F[1 - i].mv] === MT_THROW) {
-        const owner = F[1 - i];
-        // Extending the hold through the knee must not add a post-damage escape.
-        if (!isShoulderThrow(owner) && (!owner.groundArt || owner.stTick < D.MvStartup[owner.mv])) techThrow(i);
-      }
+      if (f.stTick <= TECH_WINDOW && f.bufAtk === MV_THROW && D.MvType[F[1 - i].mv] === MT_THROW && !throwBreakButton(1 - i))
+        techThrow(i);
       break;
   }
   clampX(i);
@@ -773,6 +801,21 @@ function isShoulderThrow(f: TFighter): boolean {
   return f.groundArt && f.mv === f.moves[MV_OVH];
 }
 
+/** The original SD story kit and command/super grabs keep their existing rules. */
+export function throwBreakButton(owner: number): number {
+  const a = F[owner], d = F[1 - owner];
+  if (a.state !== ST_THROW || D.MvType[a.mv] !== MT_THROW || !(a.groundArt || d.groundArt)) return 0;
+  return isShoulderThrow(a) ? B_HP : B_LP;
+}
+
+function throwPoseTime(owner: number, elapsed: number): number {
+  if (!throwBreakButton(owner)) return elapsed;
+  // Hold the last grip pose, before the knee, turn or knockdown. The original
+  // choreography resumes on the first authored beat after the break window.
+  const grip = D.MvStartup[F[owner].mv] - 1;
+  return elapsed < grip ? elapsed : Math.max(grip, elapsed - Math.max(0, BREAK_WINDOW_TICKS - grip));
+}
+
 function fitThrowPair(i: number): void {
   // Translate the pair together, preserving the grip and the landing side at either wall.
   const owner = spriteSpanX(i), victim = spriteSpanX(1 - i);
@@ -783,10 +826,10 @@ function fitThrowPair(i: number): void {
 }
 
 function stepShoulderThrow(i: number, steps: number, beat: boolean): void {
-  const owner = F[i], victim = F[1 - i], tick = owner.stTick;
+  const owner = F[i], victim = F[1 - i];
+  const time = throwPoseTime(i, owner.stTick + owner.subframe / steps), tick = Math.floor(time);
   if (tick >= moveTotal(owner.mv)) { setState(i, ST_IDLE); return; }
   if (victim.state !== ST_THROWN || tick < SHOULDER_GRIP) return;
-  const time = tick + owner.subframe / steps;
   const grip = owner.halfW + victim.halfW - 2;
   const landingGap = grip + 9;
   if (tick < SHOULDER_TURN) {
@@ -925,11 +968,30 @@ function superSlashStep(i: number): void {
   if (t >= SS_END) setState(i, ST_IDLE);
 }
 
+function escapeDanwooThrow(victim: number): void {
+  const owner = 1 - victim;
+  // Release the captive first so interrupting the owner's throw cannot apply a hit.
+  for (const i of [victim, owner]) {
+    const f = F[i];
+    setState(i, ST_THROW_BREAK);
+    f.bufAtk = -1; f.bufDash = 0;
+    f.footY = GROUND_Y; f.onGround = true; f.crouch = false;
+    f.vx = f.vy = f.slide = 0;
+  }
+  F[victim].facing = -F[owner].facing;
+  F[owner].contact = "escaped";
+  showThrowEscape(victim);
+}
+
 function techThrow(i: number): void {
   const o = 1 - i;
   setState(i, ST_GUARD); F[i].stun = 6; F[i].vx = -F[i].facing * 2.5;
   setState(o, ST_GUARD); F[o].stun = 6; F[o].vx = -F[o].facing * 2.5;
   F[i].bufAtk = -1;
+  showThrowEscape(i);
+}
+
+function showThrowEscape(i: number): void {
   FX.spawn(vint((F[0].x + F[1].x) / 2), vint(F[i].footY) - 22, FX.FX_BLOCK);
   Combat.showText("ESCAPE", 20);
 }
@@ -987,9 +1049,10 @@ function airStep(i: number, steps: number): boolean {
 
 export function setState(i: number, st: number): void {
   const f = F[i];
+  if (st === ST_THROWN || f.state === ST_THROWN) f.breakPress = 0;
   const fromCrouchAttack = f.groundArt && f.state === ST_ATTACK && D.MvKind[f.mv] === MK_CROUCH;
   if (i < 2 && f.state === ST_THROW && st !== ST_THROW && F[1 - i].state === ST_THROWN) {
-    if (isDrain(i) || (f.groundArt && D.MvType[f.mv] === MT_THROW))
+    if (isDrain(i) || throwBreakButton(i))
       applyHit(1 - i, 4, 0, F[1 - i].health <= 0);
   }
   if (f.state !== st || st === ST_ATTACK || st === ST_HIT || st === ST_DOWN || st === ST_THROW || st === ST_DASH) { f.stTick = 0; f.subframe = 0; }
@@ -1339,7 +1402,8 @@ function groundSprite(i: number): number | undefined {
                                          : "ground_walk_" + (Math.floor(t / 3) % 3));
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
-    case ST_THROW:
+    case ST_THROW: {
+      const t = throwPoseTime(i, f.stTick);
       if (isShoulderThrow(f)) {
         if (t < SHOULDER_GRIP) return D.MvSprS[f.mv];
         const cut = t < SHOULDER_TURN ? 0 : t < SHOULDER_TOSS ? 1 : t < SHOULDER_LAND ? 2 : 3;
@@ -1351,6 +1415,7 @@ function groundSprite(i: number): number | undefined {
         return pose("ground_throw_" + cut);
       }
       return;
+    }
     case ST_ATTACK: {
       const key = moveKey(i);
       if (D.MvType[f.mv] === MT_THROW) return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
@@ -1398,6 +1463,9 @@ export function currentSprite(i: number): number {
     case ST_DASH:
       if (f.backward) return f.sBDash1 >= 0 && t >= 3 ? f.sBDash1 : f.sBDash;
       return f.sDash1 >= 0 && t >= 2 ? f.sDash1 : f.sDash;
+    case ST_THROW_BREAK:
+      if (t < BREAK_PUSH_TICKS) return f.groundArt ? spriteId("danwoo.ground_throw_3") : D.MvSprS[f.moves[MV_THROW]];
+      return f.groundArt ? spriteId("danwoo.guard_stand_recoil") : f.sGuard;
     case ST_ATTACK: case ST_THROW: {
       const mt = D.MvType[f.mv], mv = f.mv;
       if (f.state === ST_THROW && mt === MT_SUPER_GRAB) {
@@ -1414,6 +1482,7 @@ export function currentSprite(i: number): number {
         return t < 26 ? D.MvSprS[mv] : D.MvSprA[mv];
       }
       if (f.state === ST_THROW) {
+        const t = throwPoseTime(i, f.stTick);
         if (t >= D.MvStartup[mv] && D.MvSeqAct[mv] >= 0) return animFrameHold(D.MvSeqAct[mv], t - D.MvStartup[mv]);
         return t >= D.MvStartup[mv] ? D.MvSprA[mv] : D.MvSprS[mv];
       }
@@ -1440,7 +1509,7 @@ export function currentSprite(i: number): number {
       if (isDrain(1 - i)) { if (Math.trunc(t / 3) % 2 === 1) s = second; }
       else if (o.state === ST_THROW) {
         const omt = D.MvType[o.mv];
-        if (isShoulderThrow(o) && o.stTick >= SHOULDER_TURN)
+        if (isShoulderThrow(o) && throwPoseTime(1 - i, o.stTick) >= SHOULDER_TURN)
           return f.groundArt ? spriteId(f.prefix + ".launched_2") : f.sDown0;
         if (omt === MT_SUPER_GRAB) {
           if (o.stTick >= 22) {

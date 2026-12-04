@@ -8,7 +8,7 @@ const {openTraining, danwooAttack:attack} = require('./danwoo_training.cjs');
 const url = process.env.GAME_URL || 'http://localhost:4173';
 const cases = [
   {move:'ws2', label:'D1 일어서며 어퍼', damage:90, cuts:[77,83,89], wake:125},
-  {move:'throw', label:'일반 잡기', damage:110, cuts:[64,70,76], wake:112},
+  {move:'throw', label:'일반 잡기', damage:110, cuts:[76,82,88], wake:124},
   {move:'sp2', label:'벽력권', damage:80, cuts:[133,139,145], wake:181},
 ];
 const step = (page,n) => page.evaluate(n=>advance(n),n);
@@ -121,7 +121,7 @@ async function main() {
             // F1 holds through the knee. Align the two falls at first floor contact.
             const landed=t=>t.findIndex(f=>f.ground && f.hp===890 && f.state===7);
             const now=landed(trace), prior=landed(old);
-            assert.equal(now-prior,3);
+            assert.equal(now-prior,15);
             assert.deepEqual(physics(trace.slice(now,now+48)),physics(old.slice(prior,prior+48)));
           } else {
             // Ordinary knockdowns now use two G6 cuts in the old airborne slot.

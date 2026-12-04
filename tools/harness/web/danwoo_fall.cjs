@@ -121,7 +121,11 @@ async function main() {
         const old=await play(base,test,'danwoo',face);
         assert.deepEqual(distinct(old.filter(f=>f.down && !f.ground)),['danwoo.down_0'+suffix]);
         const normalize=seq=>seq.map(f=>f.down && !f.ground?{...f,pose:null}:f);
-        assert.deepEqual(normalize(frames),normalize(old),'fall physics, damage and landing vs 83c92c2');
+        // F3 adds 12 undamaged grip frames before the regular throw commits.
+        const aligned=test.move==='throw'
+          ? frames.filter(s=>s.frame<7 || s.frame>=19).map((s,i)=>({...s,frame:i+1}))
+          : frames;
+        assert.deepEqual(normalize(aligned),normalize(old),'fall physics, damage and landing vs 83c92c2');
       }
       console.log(test.label,face,'G6.1 / G6.4 / G7.1',air[0].frame,air[descent].frame,land.frame,
         'max height',(88-Math.min(...air.map(f=>f.y))).toFixed(2),'hp',land.hp);

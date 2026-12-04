@@ -178,6 +178,16 @@ function training() {
       attack(move);
       step(move === 'super' ? 190 : 140);
     }
+    for (const move of ['throw', 'throw2']) {
+      setup(dir, 'danwoo');
+      begin('training/break-' + move + '/' + side);
+      attack(move);
+      step(16);
+      fighter.setControl(1);
+      tap(move === 'throw' ? A : S);
+      requireThat(F.every((f, i) => i > 1 || f.state === fighter.ST_THROW_BREAK), 'both break');
+      step(60);
+    }
     setup(dir, 'cheolsan', MODE_TRAINING, 72);
     for (const [name, dirKey] of [
       ['walk', forward()],
