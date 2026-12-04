@@ -382,9 +382,9 @@ function decodeAttack(i: number): number {
   const isP = (press & (B_LP | B_HP)) !== 0, isK = (press & (B_LK | B_HK)) !== 0;
   for (let k = 0; k <= 2; k++) {
     const slot = f.spOrder[k], cmd = D.MvCmd[f.moves[slot]];
-    if (cmd.length < 2) continue;
+    if (cmd.length < 2 || cmd === "66S") continue; // Dash commands are checked above.
     const btn = cmd[cmd.length - 1];
-    if (!((btn === "P" && isP) || (btn === "K" && isK))) continue;
+    if (!((btn === "P" && isP) || (btn === "K" && isK) || (btn === "S" && (press & B_HP)))) continue;
     const motion = cmd.slice(0, -1);
     if (slot === MV_SUPER) {
       if (f.meter >= METER_MAX && matchMotion(i, motion, SUPER_WINDOW)) return slot;
@@ -1309,8 +1309,10 @@ export function hurtRects(i: number, incomingLevel?: number, includeInvulnerable
   const fallback = legacyHurtRect(i);
   if (!fallback) return [];
   const kit = profile(i);
-  if (kit?.spriteHurt) {
-    const boxes = kit.spriteHurt[D.SprName[currentSprite(i)]];
+  // Authored attack silhouettes also apply on the online clock.
+  const spriteHurt = kit?.spriteHurt ?? (f.groundArt && f.state === ST_ATTACK ? profiles[f.kit]?.spriteHurt : undefined);
+  if (spriteHurt) {
+    const boxes = spriteHurt[D.SprName[currentSprite(i)]];
     if (boxes) return boxes.map(box => worldBox(i, box));
   }
   const shape = kit?.poses[poseKey(i)];
@@ -1442,9 +1444,9 @@ function groundSprite(i: number): number | undefined {
     case ST_ATTACK: {
       const key = moveKey(i);
       if (D.MvType[f.mv] === MT_THROW) return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
-      if (key === "sp1") {
+      if (key === "sp1" || key === "sp2") {
         const elapsed = activeTime(i);
-        if (elapsed < 0) return D.MvSprS[f.mv];
+        if (elapsed < 0) return animFrameHold(D.MvSeqPre[f.mv], t);
         if (inActive(i)) return D.MvSprA[f.mv];
         return animFrameHold(D.MvSeqRec[f.mv], Math.floor(elapsed - activeDuration(i)));
       }
@@ -1770,17 +1772,20 @@ function drawWindPalm(i: number): void {
 }
 
 function drawSpinFist(i: number): void {
-  const f = F[i], t = f.stTick - D.MvStartup[f.mv];
-  if (t < -2 || t > D.MvActive[f.mv] + 2) return;
-  const cx = f.x + f.facing * 2, cy = f.footY - 24;
+  const f = F[i], t = activeTime(i);
+  if (f.groundArt ? !inActive(i) : t < -2 || t > D.MvActive[f.mv] + 2) return;
+  // The lightning follows the outside knuckles of the rising hook in cut ③.
+  const dx = f.groundArt ? 15 : 13, dy = f.groundArt ? -26 : -24;
+  const hx = clng(f.x) + f.facing * dx, hy = clng(f.footY) + dy;
+  const cx = f.x + f.facing * (dx - 11), cy = f.footY + dy;
   for (let k = 0; k <= 14; k++) {
     const th = 3.14159 * (1 - k / 14);
-    const px = clng(cx + f.facing * 13 * Math.cos(th)), py = clng(cy + 3 * Math.sin(th));
+    const px = clng(cx + f.facing * 13 * Math.cos(th));
+    const py = clng(cy + 3 * Math.sin(th) + (f.groundArt ? (14-k) / 2 : 0));
     const ink = k < 5 ? RGB(34, 80, 180) : k < 10 ? RGB(66, 140, 236) : RGB(150, 206, 255);
     if (t >= 0 || k < 8) R.fillRect(px, py, 2, 1, ink);
   }
   if (t < 0) return;
-  const hx = clng(f.x) + f.facing * 13, hy = clng(f.footY) - 24;
   R.fillRect(hx - 3, hy - 2, 7, 5, RGB(34, 80, 180));
   R.fillRect(hx - 2, hy - 3, 5, 7, RGB(34, 80, 180));
   R.fillRect(hx - 2, hy - 2, 5, 5, RGB(66, 140, 236));

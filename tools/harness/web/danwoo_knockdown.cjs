@@ -9,7 +9,7 @@ const url = process.env.GAME_URL || 'http://localhost:4173';
 const cases = [
   {move:'ws2', label:'D1 일어서며 어퍼', damage:90, cuts:[77,83,89], wake:125},
   {move:'throw', label:'일반 잡기', damage:110, cuts:[76,82,88], wake:124},
-  {move:'sp2', label:'벽력권', damage:80, cuts:[133,139,145], wake:181},
+  {move:'sp2', label:'벽력권', damage:80, cuts:[92,98,104], wake:140},
 ];
 const step = (page,n) => page.evaluate(n=>advance(n),n);
 
@@ -114,7 +114,7 @@ async function main() {
         }
         assert.equal(trace[test.wake-1].pose,'danwoo.getup_0'+(face<0?'_L':''));
         assert.equal(trace[test.wake+11].pose,'danwoo.getup_stand'+(face<0?'_L':''));
-        if(base) {
+        if(base && test.move!=='sp2') { // H2 now uses a higher launch than the G7 reference.
           const old=await sequence(base,test,face);
           const physics=t=>t.map(({x,y,vy,ground,hp,state})=>[x,y,vy,ground,hp,state]);
           if (test.move==='throw') {

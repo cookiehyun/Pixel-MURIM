@@ -270,4 +270,8 @@ def build(out):
     for side, row in enumerate(figures(ART / "sd/src/264.webp", 4, 2, backdrop_tolerance=32)):
         for cut, image in enumerate(row):
             save(f"ground_palm_{cut}", scaled(image, STANDING / row[3].height), palm_pivots[side][cut], side)
+    hook_pivots = ((15, 15, 13, 13), (15, 15, 16, 13))
+    for side, row in enumerate(figures(ART / "sd/src/265.webp", 4, 2, backdrop_tolerance=32)):
+        for cut, image in enumerate(row):
+            save(f"ground_hook_{cut}", scaled(image, STANDING / row[3].height), hook_pivots[side][cut], side)
     return anchors

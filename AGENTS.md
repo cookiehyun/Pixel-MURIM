@@ -127,7 +127,7 @@ python3 tools/sd_build.py <char> /tmp/out --install                        # 시
 - type: `N` 일반, `T` 잡기, `P` 장풍, `R` 돌진, `G` 커맨드 잡기, `SR`/`SP`/`SG`/`SQ` 필살기 종류, `SW` 칼 뽑기·넣기(다른 세트로 바뀜), `BK` 폭주, `SV` 공간 가르기, `SC` 천마검법(p1 = 형 1~3), **`CT` 받아치기 자세**(활성 중 맞으면 공격을 지우고 `<move>c` 기술이 나감).
 - cmd가 없는 숨은 기술(`hyeolma.sp1r`, `baekmujin.sp2c`)은 코드에서 이름으로 꺼낸다.
 - 동작 애니메이션: `<move>_pre / _seq / _rec`를 `tools/gen_sprites.py`의 `MOVE_ANIMS`에 적고 `OUT_DIR=web/data ONLY=<char> python3 tools/gen_sprites.py`. 생긴 `*_points.txt`는 `docs/`, `*_sheet.png`는 `docs/preview/`로 옮긴다.
-- 스킬 커맨드는 대부분 1번 `↓↘→+A`(26P), 2번 `→↓←+A`(624P), 필살기 `↓→↓→+A`(2626P, 게이지 가득). 예외는 moves.txt의 cmd 열을 본다 (단우 2번은 623P).
+- 스킬 커맨드는 대부분 1번 `↓↘→+A`(26P), 2번 `→↓←+A`(624P), 필살기 `↓→↓→+A`(2626P, 게이지 가득). 대전 단우의 청풍장은 66S(전방 대시 중 S), 벽력권은 623S(오른손)다. 인물별 입력은 moves.txt의 cmd 열을 본다.
 
 ### 인물별 기술 구성 (사용자가 정한 것)
 - **천마** (보라)

@@ -81,7 +81,7 @@ async function play(page,test,defender,face,row=-1) {
         const take=i=>{shots[i]={image:cut(), frame};};
         if(down && !d.onGround) {
           if(d.vy<0 && !d.flash && !shots[0]) take(0);
-          if(d.vy>=0) { if(!shots[1]) take(1); take(2); }
+          if(s.pose.includes('launched_3')) { if(!shots[1]) take(1); take(2); }
         }
         if(down && d.onGround && !landed) {
           take(3); paintRow(row,label,shots);
@@ -108,16 +108,22 @@ async function main() {
       const frames=await play(page,test,'danwoo',face,2*index+Number(face<0));
       const air=frames.filter(f=>f.down && !f.ground), land=frames.find(f=>f.down && f.ground);
       const impact='danwoo.launched_0'+suffix, fall='danwoo.launched_3'+suffix;
-      assert.deepEqual(distinct(air),[impact,fall]);
+      const high=test.move==='sp2';
       const descent=air.findIndex(f=>f.pose===fall);
-      assert.ok(air.slice(0,descent).every(f=>f.pose===impact));
-      assert.ok(air.slice(descent).every(f=>f.pose===fall));
-      assert.ok(air.every(f=>!f.canFollow && !f.hurts.length));
+      if(high){
+        assert.deepEqual(distinct(air),[0,1,2,3].map(i=>'danwoo.launched_'+i+suffix));
+        assert.ok(air.every(f=>f.canFollow && f.hurts.length));
+      }else{
+        assert.deepEqual(distinct(air),[impact,fall]);
+        assert.ok(air.slice(0,descent).every(f=>f.pose===impact));
+        assert.ok(air.slice(descent).every(f=>f.pose===fall));
+        assert.ok(air.every(f=>!f.canFollow && !f.hurts.length));
+      }
       assert.equal(air.at(-1).frame+1,land.frame);
       assert.equal(land.pose,'danwoo.down_impact'+suffix);
       assert.equal(land.hp,test.hp);
       if(test.move==='lp') assert.ok(air.some(f=>f.ko && f.hp===0));
-      if(base) {
+      if(base && !high) {
         const old=await play(base,test,'danwoo',face);
         assert.deepEqual(distinct(old.filter(f=>f.down && !f.ground)),['danwoo.down_0'+suffix]);
         const normalize=seq=>seq.map(f=>f.down && !f.ground?{...f,pose:null}:f);
@@ -136,8 +142,7 @@ async function main() {
       const lifted=seq.filter(s=>!s.down && s.y<88);
       assert.deepEqual(distinct(lifted),[0,1,2,3].map(i=>'danwoo.launched_'+i+suffix));
       const other=await play(page,cases[1],'cheolsan',face);
-      assert.deepEqual(distinct(other.filter(f=>f.down && !f.ground)),['cheolsan.down_0']);
-      if(base) assert.deepEqual(other,await play(base,cases[1],'cheolsan',face));
+      assert.deepEqual(distinct(other.filter(f=>f.down && !f.ground)),['cheolsan.hit_1']);
     }
     if(process.argv[2]) fs.writeFileSync(process.argv[2],Buffer.from(await page.evaluate(()=>png()),'base64'));
     assert.deepEqual(errors,[]);

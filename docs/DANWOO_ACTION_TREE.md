@@ -61,7 +61,7 @@ flowchart LR
 
 ### D. 단우 고유 무공과 연출
 
-- **무공** → H1 청풍장(→→+S, 대시 중 S, `sp1`) / 회전해 올려치는 벽력권(`sp2`) / 바닥 장법(`super`). 몸이 도달한 위치와 손에서 나간 효과의 끝을 나누어 기록한다.
+- **무공** → H1 청풍장(→→+S, 대시 중 S, `sp1`) / H2 벽력권(→↓↘+S, 상단 띄우기, `sp2`) / 바닥 장법(`super`). 몸이 도달한 위치와 손에서 나간 효과의 끝을 나누어 기록한다.
 - **라운드·태그** → 등장 / 승리 / 태그 교대 시 나가기·들어오기·착지. 입장과 승리는 기존 그림이 있다. 교대는 두 인물의 교대 장면이 추가 참고자료다.
 - **스토리 필드** → 대전 밖에서 걷기·앉기·아이를 안고 뛰기. 보유 자료를 여기 보관해 전투 대기의 어깨나 가드를 결정하는 데 섞이지 않게 한다. [필드 단우 그림](../web/data/hi/sd/danwoo)
 
@@ -80,7 +80,7 @@ flowchart LR
 | B · 공중·연속기 | 공중 손·발 삭제(철권식). 옛 원화 [143](art/sd/src/143.webp) · [138](art/sd/src/138.webp) | 서서 연속기는 136의 손 자세로 팔다리를 비교하고, 타와 타 사이의 연결은 진의 연속기 영상에서 고른다. |
 | G · 방어·피격 | [G1 양방향 선·앉은 가드와 경직](art/danwoo-guard-approved.png) · [G3 선 상단·몸통·앉은 피격과 회복](art/danwoo-hit-approved.png) · [G6 양방향 띄워짐](art/danwoo-launched-approved.png) · [G7 바닥 떨어짐·다운](art/danwoo-knockdown-approved.png) · [G8 기상](art/danwoo-wakeup-approved.png) · [139의 선 가드·앉은 가드·피격·다운](art/sd/src/139.webp) · [G9 앞·뒤 구르기 네 자세](art/danwoo-roll-approved.png) | [G1 가드 자세와 미러전 결과](FIGHTER_ACTION_LIST.md#단우의-가드-확정) · [G3 일반 지상 피격과 판정](FIGHTER_ACTION_LIST.md#단우의-피격-확정) · 띄워짐은 G6 ①~④, 낮은 넘어짐은 G6 ①·④를 쓴다. 착지하면 G7 충돌·튕김·눕기 → G8 손 짚기·웅크리기·대기로 이어진다. 앞·뒤 구르기는 모두 G9 ①→②→③→④ 뒤 G8 ④ 대기로 선다. [G9 이동·무적·훈련 화면](FIGHTER_ACTION_LIST.md#단우의-구르기-확정) · [G6 공중 실측](FIGHTER_ACTION_LIST.md#단우의-띄워짐-확정) · [G7 다운 피격](FIGHTER_ACTION_LIST.md#단우의-바닥-떨어짐다운-확정) · [G8 기상 시간·무적](FIGHTER_ACTION_LIST.md#단우의-기상-확정) |
 | F · 잡기 | [F1 앞 잡기](art/danwoo-throw-front-approved.png) · [F2 어깨 넘기기](art/danwoo-throw-shoulder-approved.png) | A+Z는 상대를 앞으로 밀친다. S+X는 ②에서 돌아서고 상대를 등 뒤에 내려놓는다. F3는 잡힌 뒤 18F 안에 F1은 A, F2는 S로 푼다. 두 사람은 풀린 뒤 18F에 동시에 움직인다. [F3 입력 경계·회복 실측](FIGHTER_ACTION_LIST.md#단우의-잡기-풀기-확정) · [F1 성공·헛침](FIGHTER_ACTION_LIST.md#단우의-앞-잡기-확정) · [F2 성공·헛침](FIGHTER_ACTION_LIST.md#단우의-어깨-넘기기-확정) |
-| D · 무공·연출 | [H1 청풍장 양방향 4컷](art/danwoo-cheongpung-palm-approved.png) · [단우 무공 141](art/sd/src/141.webp) · [139의 끝 두 자세인 등장·승리](art/sd/src/139.webp) | H1은 파고들기 → 가슴 높이 장 → 기 남기기 → 회수 순서다. [H1 명중·가드 실측](FIGHTER_ACTION_LIST.md#단우의-청풍장-확정) · 태그는 기존 교대 장면을 별도로 확인한다. [스토리용 단우 SD](art/sd/danwoo_ref.webp)는 필드의 얼굴·배색 참고용이다. |
+| D · 무공·연출 | [H1 청풍장 양방향 4컷](art/danwoo-cheongpung-palm-approved.png) · [H2 벽력권 양방향 4컷](art/danwoo-byeokryeok-approved.png) · [단우 무공 141](art/sd/src/141.webp) · [139의 끝 두 자세인 등장·승리](art/sd/src/139.webp) | H1은 파고들기 → 가슴 높이 장 → 기 남기기 → 회수 순서다. [H1 명중·가드 실측](FIGHTER_ACTION_LIST.md#단우의-청풍장-확정) · H2는 풍신 스텝 → 오른주먹 모으기 → 훅 올려치기 → 회수 순서다. [H2 가드·띄우기·추가타](FIGHTER_ACTION_LIST.md#단우의-벽력권-확정) · 태그는 기존 교대 장면을 별도로 확인한다. [스토리용 단우 SD](art/sd/danwoo_ref.webp)는 필드의 얼굴·배색 참고용이다. |
 
 **이전 도트 시트 14장의 위치.** 파일 하나에 여러 가지의 그림이 섞여 있다. 아래 숫자는 시트 번호이며 칸은 왼쪽부터 센다. [전체 그림 한눈에 보기](art/danwoo_old/all_sheets.png) · [칸별 원래 이름](art/danwoo_old/layout.json) · [원화와 게임 그림의 대응](../tools/sd_sheets.txt)
 

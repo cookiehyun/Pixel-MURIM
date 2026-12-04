@@ -429,8 +429,9 @@ function loadMoves(): void {
     const directional = p0[2] === "S" && /^[369][ASZX]$/.test(p0[20]);
     const rows = [p0];
     // Contextual normals and the side-switching shoulder throw are fight-kit actions.
-    // The story kit has its own palm and S+X overhead in moves.txt.
-    if (!rising && !directional && p0[1] !== "throw2" && !(p0[0] === "danwoo" && p0[1] === "sp1")) {
+    // The story kit has its own specials and S+X overhead in moves.txt.
+    const separateSpecial = p0[0] === "danwoo" && (p0[1] === "sp1" || p0[1] === "sp2");
+    if (!rising && !directional && p0[1] !== "throw2" && !separateSpecial) {
       for (const [sd, src] of Object.entries(SD_CLONES_MOVES)) {
         if (p0[0] === src && sprIdx.has(sd + ".idle")) rows.push([sd, ...p0.slice(1)]);
       }

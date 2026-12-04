@@ -1,0 +1,1252 @@
+[
+  {
+    "face": -1,
+    "input": "623+A",
+    "selectedH2": false,
+    "pose": "danwoo.ground_clp_0"
+  },
+  {
+    "defender": "danwoo",
+    "face": -1,
+    "move": "ws2",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_ws2_0"
+      },
+      {
+        "n": 4,
+        "name": "danwoo.ground_ws2_1"
+      },
+      {
+        "n": 14,
+        "name": "danwoo.ground_ws2_2"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_ws2_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "danwoo.launched_0_L",
+      "danwoo.launched_1_L",
+      "danwoo.launched_2_L",
+      "danwoo.launched_3_L"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 14,
+    "travel": 0,
+    "crouchedAtContact": false,
+    "firstHit": 14,
+    "apexFrame": 51,
+    "end": {
+      "n": 50,
+      "pose": "danwoo.stance"
+    },
+    "land": 77,
+    "landPose": "danwoo.down_impact_L"
+  },
+  {
+    "defender": "danwoo",
+    "face": -1,
+    "move": "uf4",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_uf4_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_uf4_1"
+      },
+      {
+        "n": 15,
+        "name": "danwoo.ground_uf4_2"
+      },
+      {
+        "n": 33,
+        "name": "danwoo.ground_uf4_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "danwoo.launched_0_L",
+      "danwoo.launched_1_L",
+      "danwoo.launched_2_L",
+      "danwoo.launched_3_L"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 15,
+    "travel": 5.143,
+    "crouchedAtContact": false,
+    "firstHit": 15,
+    "apexFrame": 52,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance"
+    },
+    "land": 78,
+    "landPose": "danwoo.down_impact_L"
+  },
+  {
+    "defender": "danwoo",
+    "face": -1,
+    "move": "sp2",
+    "posture": "hit",
+    "damage": 80,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "danwoo.launched_0_L",
+      "danwoo.launched_1_L",
+      "danwoo.launched_2_L",
+      "danwoo.launched_3_L"
+    ],
+    "followFrames": 81,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance"
+    },
+    "land": 92,
+    "landPose": "danwoo.down_impact_L"
+  },
+  {
+    "defender": "danwoo",
+    "face": -1,
+    "move": "sp2",
+    "posture": "follow",
+    "jabFrame": 77,
+    "damage": 110,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "danwoo.launched_0_L",
+      "danwoo.launched_1_L",
+      "danwoo.launched_2_L",
+      "danwoo.launched_3_L"
+    ],
+    "followFrames": 75,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance"
+    },
+    "followHit": {
+      "n": 86,
+      "damage": 110,
+      "contact": "air",
+      "combo": 2
+    },
+    "land": 101,
+    "landPose": "danwoo.down_impact_L"
+  },
+  {
+    "defender": "danwoo",
+    "face": -1,
+    "move": "sp2",
+    "posture": "guard",
+    "jabFrame": 0,
+    "damage": 20,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 26,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "guard",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance"
+    },
+    "defenderJump": 42,
+    "attackerJump": 52,
+    "adv": -10
+  },
+  {
+    "defender": "danwoo",
+    "face": -1,
+    "move": "sp2",
+    "posture": "crouch",
+    "jabFrame": 0,
+    "damage": 0,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 20,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "whiff",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": true,
+    "hitTip": 16,
+    "artTip": 16,
+    "end": {
+      "n": 45,
+      "pose": "danwoo.stance"
+    }
+  },
+  {
+    "defender": "cheolsan",
+    "face": -1,
+    "move": "ws2",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_ws2_0"
+      },
+      {
+        "n": 4,
+        "name": "danwoo.ground_ws2_1"
+      },
+      {
+        "n": 14,
+        "name": "danwoo.ground_ws2_2"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_ws2_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 14,
+    "travel": 0,
+    "crouchedAtContact": false,
+    "firstHit": 14,
+    "apexFrame": 51,
+    "end": {
+      "n": 50,
+      "pose": "danwoo.stance"
+    },
+    "land": 77,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": -1,
+    "move": "uf4",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_uf4_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_uf4_1"
+      },
+      {
+        "n": 15,
+        "name": "danwoo.ground_uf4_2"
+      },
+      {
+        "n": 33,
+        "name": "danwoo.ground_uf4_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 15,
+    "travel": 5.143,
+    "crouchedAtContact": false,
+    "firstHit": 15,
+    "apexFrame": 52,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance"
+    },
+    "land": 78,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": -1,
+    "move": "sp2",
+    "posture": "hit",
+    "damage": 80,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1"
+    ],
+    "followFrames": 81,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance"
+    },
+    "land": 92,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": -1,
+    "move": "sp2",
+    "posture": "follow",
+    "jabFrame": 77,
+    "damage": 110,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1",
+      "cheolsan.down_0"
+    ],
+    "followFrames": 75,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance"
+    },
+    "followHit": {
+      "n": 86,
+      "damage": 110,
+      "contact": "air",
+      "combo": 2
+    },
+    "land": 101,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": -1,
+    "move": "sp2",
+    "posture": "guard",
+    "jabFrame": 0,
+    "damage": 20,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 26,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "guard",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance"
+    },
+    "defenderJump": 42,
+    "attackerJump": 52,
+    "adv": -10
+  },
+  {
+    "defender": "cheolsan",
+    "face": -1,
+    "move": "sp2",
+    "posture": "crouch",
+    "jabFrame": 0,
+    "damage": 0,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2"
+      },
+      {
+        "n": 20,
+        "name": "danwoo.ground_hook_3"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "whiff",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": true,
+    "hitTip": 16,
+    "artTip": 16,
+    "end": {
+      "n": 45,
+      "pose": "danwoo.stance"
+    }
+  },
+  {
+    "face": 1,
+    "input": "623+A",
+    "selectedH2": false,
+    "pose": "danwoo.ground_clp_0_L"
+  },
+  {
+    "defender": "danwoo",
+    "face": 1,
+    "move": "ws2",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_ws2_0_L"
+      },
+      {
+        "n": 4,
+        "name": "danwoo.ground_ws2_1_L"
+      },
+      {
+        "n": 14,
+        "name": "danwoo.ground_ws2_2_L"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_ws2_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "danwoo.launched_0",
+      "danwoo.launched_1",
+      "danwoo.launched_2",
+      "danwoo.launched_3"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 14,
+    "travel": 0,
+    "crouchedAtContact": false,
+    "firstHit": 14,
+    "apexFrame": 51,
+    "end": {
+      "n": 50,
+      "pose": "danwoo.stance_L"
+    },
+    "land": 77,
+    "landPose": "danwoo.down_impact"
+  },
+  {
+    "defender": "danwoo",
+    "face": 1,
+    "move": "uf4",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_uf4_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_uf4_1_L"
+      },
+      {
+        "n": 15,
+        "name": "danwoo.ground_uf4_2_L"
+      },
+      {
+        "n": 33,
+        "name": "danwoo.ground_uf4_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "danwoo.launched_0",
+      "danwoo.launched_1",
+      "danwoo.launched_2",
+      "danwoo.launched_3"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 15,
+    "travel": 5.143,
+    "crouchedAtContact": false,
+    "firstHit": 15,
+    "apexFrame": 52,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance_L"
+    },
+    "land": 78,
+    "landPose": "danwoo.down_impact"
+  },
+  {
+    "defender": "danwoo",
+    "face": 1,
+    "move": "sp2",
+    "posture": "hit",
+    "damage": 80,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "danwoo.launched_0",
+      "danwoo.launched_1",
+      "danwoo.launched_2",
+      "danwoo.launched_3"
+    ],
+    "followFrames": 81,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance_L"
+    },
+    "land": 92,
+    "landPose": "danwoo.down_impact"
+  },
+  {
+    "defender": "danwoo",
+    "face": 1,
+    "move": "sp2",
+    "posture": "follow",
+    "jabFrame": 77,
+    "damage": 110,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "danwoo.launched_0",
+      "danwoo.launched_1",
+      "danwoo.launched_2",
+      "danwoo.launched_3"
+    ],
+    "followFrames": 77,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance_L"
+    },
+    "followHit": {
+      "n": 88,
+      "damage": 110,
+      "contact": "air",
+      "combo": 2
+    },
+    "land": 101,
+    "landPose": "danwoo.down_impact"
+  },
+  {
+    "defender": "danwoo",
+    "face": 1,
+    "move": "sp2",
+    "posture": "guard",
+    "jabFrame": 0,
+    "damage": 20,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 26,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "guard",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance_L"
+    },
+    "defenderJump": 42,
+    "attackerJump": 52,
+    "adv": -10
+  },
+  {
+    "defender": "danwoo",
+    "face": 1,
+    "move": "sp2",
+    "posture": "crouch",
+    "jabFrame": 0,
+    "damage": 0,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 20,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "whiff",
+    "firstActive": 11,
+    "travel": 6,
+    "crouchedAtContact": true,
+    "hitTip": 16,
+    "artTip": 16,
+    "end": {
+      "n": 45,
+      "pose": "danwoo.stance_L"
+    }
+  },
+  {
+    "defender": "cheolsan",
+    "face": 1,
+    "move": "ws2",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_ws2_0_L"
+      },
+      {
+        "n": 4,
+        "name": "danwoo.ground_ws2_1_L"
+      },
+      {
+        "n": 14,
+        "name": "danwoo.ground_ws2_2_L"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_ws2_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 14,
+    "travel": 0,
+    "crouchedAtContact": false,
+    "firstHit": 14,
+    "apexFrame": 51,
+    "end": {
+      "n": 50,
+      "pose": "danwoo.stance_L"
+    },
+    "land": 77,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": 1,
+    "move": "uf4",
+    "posture": "hit",
+    "damage": 90,
+    "resource": 1000,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_uf4_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_uf4_1_L"
+      },
+      {
+        "n": 15,
+        "name": "danwoo.ground_uf4_2_L"
+      },
+      {
+        "n": 33,
+        "name": "danwoo.ground_uf4_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1"
+    ],
+    "followFrames": 63,
+    "apex": 18.056,
+    "contact": "hit",
+    "firstActive": 15,
+    "travel": 5.143,
+    "crouchedAtContact": false,
+    "firstHit": 15,
+    "apexFrame": 52,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance_L"
+    },
+    "land": 78,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": 1,
+    "move": "sp2",
+    "posture": "hit",
+    "damage": 80,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1"
+    ],
+    "followFrames": 81,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance_L"
+    },
+    "land": 92,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": 1,
+    "move": "sp2",
+    "posture": "follow",
+    "jabFrame": 77,
+    "damage": 110,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 32,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [
+      "cheolsan.hit_1",
+      "cheolsan.down_0"
+    ],
+    "followFrames": 75,
+    "apex": 33.056,
+    "contact": "hit",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "apexFrame": 57,
+    "end": {
+      "n": 57,
+      "pose": "danwoo.stance_L"
+    },
+    "followHit": {
+      "n": 86,
+      "damage": 110,
+      "contact": "air",
+      "combo": 2
+    },
+    "land": 101,
+    "landPose": "cheolsan.down_1"
+  },
+  {
+    "defender": "cheolsan",
+    "face": 1,
+    "move": "sp2",
+    "posture": "guard",
+    "jabFrame": 0,
+    "damage": 20,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 26,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "guard",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": false,
+    "hitTip": 16,
+    "artTip": 16,
+    "firstHit": 11,
+    "end": {
+      "n": 51,
+      "pose": "danwoo.stance_L"
+    },
+    "defenderJump": 42,
+    "attackerJump": 52,
+    "adv": -10
+  },
+  {
+    "defender": "cheolsan",
+    "face": 1,
+    "move": "sp2",
+    "posture": "crouch",
+    "jabFrame": 0,
+    "damage": 0,
+    "resource": 500,
+    "poseFrames": [
+      {
+        "n": 1,
+        "name": "danwoo.ground_hook_0_L"
+      },
+      {
+        "n": 7,
+        "name": "danwoo.ground_hook_1_L"
+      },
+      {
+        "n": 11,
+        "name": "danwoo.ground_hook_2_L"
+      },
+      {
+        "n": 20,
+        "name": "danwoo.ground_hook_3_L"
+      }
+    ],
+    "hurtHeight": [
+      30,
+      31,
+      37,
+      36
+    ],
+    "flightPoses": [],
+    "followFrames": 0,
+    "apex": 0,
+    "contact": "whiff",
+    "firstActive": 11,
+    "travel": 5.333,
+    "crouchedAtContact": true,
+    "hitTip": 16,
+    "artTip": 16,
+    "end": {
+      "n": 45,
+      "pose": "danwoo.stance_L"
+    }
+  }
+]

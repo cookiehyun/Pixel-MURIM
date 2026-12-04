@@ -31,7 +31,7 @@
 
 ```sh
 CHECK_MISSING=1 CHROME_PATH=/usr/bin/chromium TRACE_CALLS=/tmp/danwoo-draws.jsonl.gz \
-  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-wind-palm/trace.json.gz
+  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-wind-hook/trace.json.gz
 npm --prefix web run build
 python3 tools/check_danwoo_size.py --warnings
 ```
@@ -55,3 +55,5 @@ G3 도입 때에는 42ee1e8의 [피격 기준](../danwoo-hit/trace.json.gz)을 �
 배포 빌드에서 `prologue_run.js`, `danwoo_launched.cjs`, `training_shots.js`도 실행했다. 서장 완료와 6개 개인 편 열림, 단우 띄우기·다운·기상의 양방향 130프레임 락스텝, 트레이닝 캡처를 확인했다. [추적 실행기](../../tools/harness/web/danwoo-trace/run.cjs) · [장면 및 입력](../../tools/harness/web/danwoo-trace/scenarios.js)
 
 H1 연결 후 같은 120장면에서 승인된 청풍장 양방향 8컷과 독립된 바람 효과의 실제 경로를 확인했다. 단우의 구형 청풍장 본체 6장은 호출 0회였다. [H1 사용처 추적](../danwoo-wind-palm/trace.json.gz) · [양방향 트레이닝 실측](../danwoo-wind-palm/training.json)
+
+H2의 120장면에서는 `ground_hook_0`~`ground_hook_3` 양방향 8장을 모두 그렸다. 구형 벽력권 6장의 그리기 호출은 0회였다. [H2 사용처 추적](../danwoo-wind-hook/trace.json.gz)

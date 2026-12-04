@@ -108,3 +108,11 @@ ground_palm_2 6 0
 ground_palm_2_L 7 0
 ground_palm_3 3 0
 ground_palm_3_L 6 0
+ground_hook_0 9 0
+ground_hook_0_L 5 0
+ground_hook_1 10 0
+ground_hook_1_L 4 0
+ground_hook_2 5 0
+ground_hook_2_L 8 0
+ground_hook_3 5 0
+ground_hook_3_L 4 0
