@@ -32,7 +32,9 @@ danwoo     throw S    3       1      8        110    0       0         H     1  
 danwoo  sp1  S  4  4  9  75  14  12  H  0  10  -30  12  14  palm_0  palm_1  R  4.0  0  26P  300
 danwoo  sp2  S  11  3  12  80  16  0  U  1  6  -30  16  12  spin_0  spin_1  R  1.5  0  623P  500
 danwoo  super  S  10  3  10  300  0  0  L  1  -48  -22  96  22  slam_0  slam_1  SQ  0  0  2626P
-danwoo  ovh  S  8  2  10  70  11  6  O  0  9  -29  7  11  ovh_0  ovh_1  N  1.0  0  -
+danwoo     throw2 S    3       1      8        110    0       0         H     1  0   -30 16  10  ground_throw_0 ground_shoulder_2   T    0    0  -
+# The SD story fighter retains its own overhead.
+sd_danwoo ovh  S  8  2  10  70  11  6  O  0  9  -29  7  11  ovh_0  ovh_1  N  1.0  0  -
 cheolsan   lp    S    3       2      4        40     6       4         H     0  11  -31 7   5   lp_0       lp_1      N    0    0  -
 cheolsan  hp  S  3  3  6  120  11  8  H  0  12  -30  8  6  hp_0  hp_1  N  1.4  0  -
 cheolsan   lk    S    4       2      6        50     7       5         H     0  13  -21 8   6   lk_0       lk_1      N    0    0  -

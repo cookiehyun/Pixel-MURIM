@@ -175,7 +175,7 @@ function loadKit(i: number, kit: string): void {
     f.sPunchA = f.sPunchB = f.sLift = f.sSlam = f.sSlashA = f.sSlashB = f.sSlashC = -1;
   }
   for (let k = 0; k < NAMES.length; k++) {
-    const name = p + "." + NAMES[k];
+    const name = p + "." + (f.groundArt && k === MV_OVH ? "throw2" : NAMES[k]);
     f.moves[k] = k === MV_JP || k === MV_JK ? optionalMoveId(name) : moveId(name);
   }
   f.spOrder = [MV_SUPER, MV_SP1, MV_SP2];
@@ -363,7 +363,7 @@ function decodeAttack(i: number): number {
   if (press === 0) return -1;
   if (f.state === ST_JUMP && f.moves[MV_JP] < 0 && f.moves[MV_JK] < 0) return -1;
   if ((f.inHeld & (B_LP | B_LK)) === (B_LP | B_LK) && (press & (B_LP | B_LK)) !== 0) return MV_THROW;
-  // overhead = both heavy buttons (S + X); walking forward with S stays a plain strong punch
+  // S + X selects the shoulder throw for standing Danwoo and the overhead for other kits.
   if ((f.inHeld & (B_HP | B_HK)) === (B_HP | B_HK) && (press & (B_HP | B_HK)) !== 0) return MV_OVH;
   const isP = (press & (B_LP | B_HP)) !== 0, isK = (press & (B_LK | B_HK)) !== 0;
   for (let k = 0; k <= 2; k++) {
@@ -504,6 +504,10 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       }
       break;
     case ST_THROW: {
+      if (isShoulderThrow(f)) {
+        stepShoulderThrow(i, steps, beat);
+        break;
+      }
       if (!beat) break;
       const mt = D.MvType[f.mv];
       const frontThrow = f.groundArt && mt === MT_THROW;
@@ -535,7 +539,7 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       if (f.stTick <= TECH_WINDOW && f.bufAtk === MV_THROW && D.MvType[F[1 - i].mv] === MT_THROW) {
         const owner = F[1 - i];
         // Extending the hold through the knee must not add a post-damage escape.
-        if (!owner.groundArt || owner.stTick < D.MvStartup[owner.mv]) techThrow(i);
+        if (!isShoulderThrow(owner) && (!owner.groundArt || owner.stTick < D.MvStartup[owner.mv])) techThrow(i);
       }
       break;
   }
@@ -663,10 +667,10 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
     return;
   }
   let atk = takeAttack(i);
-  if (atk === MV_THROW) {
-    if (tryThrow(i)) return;
+  if (atk === MV_THROW || (atk === MV_OVH && f.groundArt && !d)) {
+    if (tryGrab(i, f.moves[atk])) return;
     if (f.groundArt) {
-      startAttack(i, MV_THROW, false, false);
+      startAttack(i, atk, false, false);
       f.contact = "whiff";
       return;
     }
@@ -763,7 +767,63 @@ function canBeGrabbed(o: number): boolean {
   return false;
 }
 
-const tryThrow = (i: number) => tryGrab(i, F[i].moves[MV_THROW]);
+// Timing in authored 50 ms ticks. Carry positions interpolate on every combat frame.
+const SHOULDER_GRIP = 1, SHOULDER_TURN = 3, SHOULDER_TOSS = 6, SHOULDER_LAND = 9;
+function isShoulderThrow(f: TFighter): boolean {
+  return f.groundArt && f.mv === f.moves[MV_OVH];
+}
+
+function fitThrowPair(i: number): void {
+  // Translate the pair together, preserving the grip and the landing side at either wall.
+  const owner = spriteSpanX(i), victim = spriteSpanX(1 - i);
+  const shift = Math.max(0, -Math.min(owner[0], victim[0]))
+    - Math.max(0, Math.max(owner[1], victim[1]) - (SCREEN_W - 1));
+  F[i].x += shift;
+  F[1 - i].x += shift;
+}
+
+function stepShoulderThrow(i: number, steps: number, beat: boolean): void {
+  const owner = F[i], victim = F[1 - i], tick = owner.stTick;
+  if (tick >= moveTotal(owner.mv)) { setState(i, ST_IDLE); return; }
+  if (victim.state !== ST_THROWN || tick < SHOULDER_GRIP) return;
+  const time = tick + owner.subframe / steps;
+  const grip = owner.halfW + victim.halfW - 2;
+  const landingGap = grip + 9;
+  if (tick < SHOULDER_TURN) {
+    holdInFront(i);
+    victim.footY = GROUND_Y - 6 * (time - SHOULDER_GRIP) / (SHOULDER_TURN - SHOULDER_GRIP);
+  } else {
+    if (beat && tick === SHOULDER_TURN) {
+      owner.facing = -owner.facing;
+      victim.facing = -owner.facing;
+    }
+    const progress = (time - SHOULDER_TURN) / (SHOULDER_LAND - SHOULDER_TURN);
+    victim.x = owner.x + owner.facing * (-grip + (landingGap + grip) * progress);
+    // At the turn the victim lies across the shoulder. At the end of the arc
+    // register the visible bottom of that horizontal pose against the floor.
+    const {id} = R.spriteView(currentSprite(1 - i), victim.facing < 0);
+    const floorOffset = D.SprAY[id] - (D.SprH[id] - 1);
+    victim.footY = GROUND_Y + floorOffset * progress - 6 * (1 - progress)
+      - 15 * 4 * progress * (1 - progress);
+  }
+  victim.onGround = false;
+  if (tick === SHOULDER_LAND) {
+    // Landing is the single damage event and goes directly into the grounded
+    // knockdown sequence. Do not start a second ballistic fall from the floor.
+    Combat.dealDamage(1 - i, D.MvDamage[owner.mv]);
+    Combat.addMeter(i, 80);
+    owner.contact = "hit";
+    setState(1 - i, ST_DOWN);
+    victim.downPhase = 1;
+    victim.footY = GROUND_Y;
+    victim.vx = victim.vy = 0;
+    victim.onGround = true;
+    victim.bufAtk = -1;
+    Combat.C.HitStop = 4;
+  }
+  fitThrowPair(i);
+  if (tick === SHOULDER_LAND) FX.spawn(vint(victim.x + 0.5), GROUND_Y - 3, FX.FX_SLAM);
+}
 
 function holdInFront(i: number): void {
   const owner = F[i], victim = F[1 - i];
@@ -783,6 +843,7 @@ function tryGrab(i: number, mv: number): boolean {
     // At full reach the hands meet the victim in place. The grip draws them in.
     F[i].contact = "pending";
     F[i].slide = 0; F[o].slide = 0;
+    if (isShoulderThrow(F[i])) fitThrowPair(i);
   } else if (D.MvType[mv] !== MT_SUPER_GRAB && !isDrain(i)) holdInFront(i);
   if (D.MvType[mv] === MT_SUPER_GRAB) FX.spawn(vint(F[o].x + 0.5), vint(F[o].footY) - 20, FX.FX_HEAVY);
   return true;
@@ -978,15 +1039,19 @@ export function applyBlock(i: number, blockstun: number, push: number): void {
 
 export const atWall = (i: number) => F[i].x <= F[i].halfW + 0.5 || F[i].x >= SCREEN_W - F[i].halfW - 0.5;
 
+function spriteSpanX(i: number): [number, number] {
+  const {id, flip} = R.spriteView(currentSprite(i), spriteFacing(i) < 0);
+  const anchor = flip ? D.SprW[id] - 1 - D.SprAX[id] : D.SprAX[id];
+  const left = vint(F[i].x + 0.5) - anchor;
+  return [left, left + D.SprW[id] - 1];
+}
+
 function clampX(i: number): void {
   const f = F[i];
   if (f.x < f.halfW) f.x = f.halfW;
   if (f.x > SCREEN_W - f.halfW) f.x = SCREEN_W - f.halfW;
   if (f.state === ST_DOWN) {
-    const {id, flip} = R.spriteView(currentSprite(i), spriteFacing(i) < 0);
-    let l: number, r: number;
-    if (flip) { l = vint(f.x + 0.5) + D.SprAX[id] - (D.SprW[id] - 1); r = vint(f.x + 0.5) + D.SprAX[id]; }
-    else { l = vint(f.x + 0.5) - D.SprAX[id]; r = l + D.SprW[id] - 1; }
+    const [l, r] = spriteSpanX(i);
     if (l < 0) f.x -= l;
     if (r > SCREEN_W - 1) f.x -= r - (SCREEN_W - 1);
   }
@@ -1178,8 +1243,11 @@ export function advanceDrawClock(): void { mDraw++; }
 export function draw(): void {
   drawGhosts(1 - mControl);
   drawGhosts(mControl);
-  drawOne(1 - mControl);
-  drawOne(mControl);
+  // The held fighter passes behind the thrower's shoulder in both player slots.
+  const other = F[1 - mControl];
+  const front = other.state === ST_THROW && isShoulderThrow(other) && F[mControl].state === ST_THROWN ? 1 - mControl : mControl;
+  drawOne(1 - front);
+  drawOne(front);
   if (!fastFight()) mDraw++;
   for (let i = 0; i <= 1; i++) {
     if (F[i].state === ST_THROW && D.MvType[F[i].mv] === MT_SUPER_RIFT) drawRifts(i);
@@ -1272,6 +1340,11 @@ function groundSprite(i: number): number | undefined {
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_THROW:
+      if (isShoulderThrow(f)) {
+        if (t < SHOULDER_GRIP) return D.MvSprS[f.mv];
+        const cut = t < SHOULDER_TURN ? 0 : t < SHOULDER_TOSS ? 1 : t < SHOULDER_LAND ? 2 : 3;
+        return pose("ground_shoulder_" + cut);
+      }
       if (D.MvType[f.mv] === MT_THROW) {
         const knee = D.MvStartup[f.mv], push = knee + D.MvActive[f.mv];
         const cut = t === 0 ? 0 : t < knee ? 1 : t < push ? 2 : 3;
@@ -1280,7 +1353,7 @@ function groundSprite(i: number): number | undefined {
       return;
     case ST_ATTACK: {
       const key = moveKey(i);
-      if (key === "throw") return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
+      if (D.MvType[f.mv] === MT_THROW) return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
       if (key === "uf4") {
         const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
         return pose("ground_uf4_" + cut);
@@ -1367,6 +1440,8 @@ export function currentSprite(i: number): number {
       if (isDrain(1 - i)) { if (Math.trunc(t / 3) % 2 === 1) s = second; }
       else if (o.state === ST_THROW) {
         const omt = D.MvType[o.mv];
+        if (isShoulderThrow(o) && o.stTick >= SHOULDER_TURN)
+          return f.groundArt ? spriteId(f.prefix + ".launched_2") : f.sDown0;
         if (omt === MT_SUPER_GRAB) {
           if (o.stTick >= 22) {
             // The super grab carries its victim up, holds at the apex, then slams down.

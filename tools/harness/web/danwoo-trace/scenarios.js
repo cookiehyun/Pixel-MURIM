@@ -136,7 +136,7 @@ function attack(name) {
     requireThat(F[0].state === fighter.ST_JUMP && !F[0].airAttacked, name + ' stays a jump');
     return;
   } else if (name === 'throw') tap(A, Z);
-  else if (name === 'ovh') tap(S, X);
+  else if (name === 'throw2') tap(S, X);
   else if (name === 'df1') tap(down, forward(), A);
   else if (name === 'uf4') tap(up, forward(), X);
   else if (name === 'f4') tap(forward(), X);
@@ -168,7 +168,7 @@ function training() {
       'uf4',
       'f4',
       'throw',
-      'ovh',
+      'throw2',
       'sp1',
       'sp2',
       'super',

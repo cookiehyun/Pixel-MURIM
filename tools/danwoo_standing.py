@@ -249,4 +249,12 @@ def build(out):
         for cut, image in enumerate(row):
             pose = scaled(image, STANDING / image.height)
             save(f"ground_throw_{cut}", pose, throw_pivots[side][cut], side)
+    # The shoulder throw turns on the second cut. Each source row follows
+    # one uninterrupted throw; install each cut under its actual drawn facing.
+    for start_left, row in enumerate(figures(ART / "sd/src/262.webp", 4, 2, backdrop_tolerance=32)):
+        scale = STANDING / row[0].height
+        for cut, image in enumerate(row):
+            pose = scaled(image, scale)
+            left = bool(start_left) if cut == 0 else not start_left
+            save(f"ground_shoulder_{cut}", pose, center(pose), left)
     return anchors

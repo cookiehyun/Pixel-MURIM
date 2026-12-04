@@ -40,7 +40,7 @@ flowchart LR
 
 - **서서 시작**
   - 손 → 왼손 잽(1) / 오른손 스트레이트(2). 발 → 왼발(3) / 오른발(4). 지지발과 뻗는 팔다리, 반대 손이 남는 자리를 본다.
-  - 두 손 → 기존 양손 내려치기. 단우의 기존 동작으로 관리한다.
+  - 손과 발 동시 → A+Z는 F1 앞 잡기, S+X는 F2 어깨 넘기기.
   - 방향을 함께 입력 → E1은 아래앞+A로 반걸음 들어가 명치를 친다. E3는 앞+X로 지지발을 딛고 밀어차며, E4는 위앞+X로 도약해 상대를 띄운다. 서서 아래와 오른손을 함께 누르는 진의 고유기 `d+2`는 선택 후보. 달리며 쓰는 기술과 스텝 파생도 채택 후 개별 가지를 연다.
   - 앞 타에서 이어서 입력 → 연속기. 예시는 왼손 → 오른손(`1,2`). 첫 타에서 멈추는 회수와 다음 타로 이어지는 몸통 회전을 각각 확인한다.
 - **완전히 앉아 시작**
@@ -57,7 +57,7 @@ flowchart LR
 - **막는다** → 선 가드 / 앉은 가드 → 충격으로 밀린 자세 → 같은 높이의 가드로 복귀. 대기와 구분할 부분은 팔뚝이 얼굴·몸을 덮는 범위다.
 - **맞는다** → 서서 피격 / 앉아서 피격 → 자세 회복. 뜨거나 넘어질 때 → 공중 피격·낙하 → 바닥에 닿음 → 다운.
 - **바닥에 누워 있다** → 제자리 기상 / 앞으로 구른 뒤 기상 / 뒤로 구른 뒤 기상. 접지 순간의 낙법과 누워서 내는 기상 하단킥·중단킥은 채택 후보. 여기서 일어나는 그림은 B의 WS와 출발 자세가 다르다.
-- **서로 붙는다** → 잡기 시도 → 헛잡고 회수 / 성공해 상대를 넘기고 상대가 착지 / 잡힌 상대가 풀고 양쪽이 떨어짐. F1 앞 잡기(A+Z, 진 1+3 대응)를 연결했다. 2+4에 대응하는 잡기는 후속 검토 대상이다. 잡힌 단우도 그릴 수 있도록 두 사람의 손이 만나는 컷을 짝으로 본다.
+- **서로 붙는다** → 잡기 시도 → 헛잡고 회수 / 성공해 상대를 넘기고 상대가 착지 / 잡힌 상대가 풀고 양쪽이 떨어짐. F1 앞 잡기(A+Z, 진 1+3 대응)를 연결했다. F2 어깨 넘기기(S+X, 진 2+4 대응)는 상대를 등 뒤로 넘겨 자리를 바꾼다. 잡힌 단우도 그릴 수 있도록 두 사람의 손이 만나는 컷을 짝으로 본다.
 
 ### D. 단우 고유 무공과 연출
 
@@ -73,13 +73,13 @@ flowchart LR
 |---|---|---|
 | A · 지상 자세·이동 | [양방향 대기](art/danwoo-idle-approved.png) · [방향 전환](art/danwoo-turn-approved.png) · [앞걷기](art/danwoo-walk-forward-approved.png) · [뒤걷기](art/danwoo-walk-backward-shoulder.png) · [전방 대시](art/danwoo-dash-forward-approved.png) · [백대시](art/danwoo-backdash-shoulder.png) | 여섯 항목은 승인 기록이 있다. 뒤걷기와 백대시는 어깨를 수정한 링크가 최신이다. 이전 [뒤걷기](art/danwoo-walk-backward-approved.png)와 [백대시](art/danwoo-backdash-motion-approved.png), [종전 이동 원화 135](art/sd/src/135.webp)는 변경 이력·비교용이다. |
 | A · 높이·점프 | [앉기·유지·일어서기 양방향](art/danwoo-crouch-rise-height-v2.png) | 이 그림의 두 번째 자세는 앉은 공격, 세 번째는 WS의 출발점이다. [138](art/sd/src/138.webp)에 기존 점프가 있다. 새 양방향 이륙·착지는 추가 확인 대상이다. |
-| B · 서서 손·발 | 양방향 승인본. [B1 서서 왼손 잽 · 3컷](art/danwoo-jab-approved.png) · [B2 서서 오른손 스트레이트 · 3컷 · `1,2`의 2타 겸용](art/danwoo-straight-approved.png) · [B3 서서 왼발 차기 · 4컷](art/danwoo-lead-kick-approved.png) · [B4 서서 오른발 돌려차기 · 4컷](art/danwoo-rear-kick-approved.png) | [손 원화 136](art/sd/src/136.webp) · [발 원화 142](art/sd/src/142.webp) · [왼잽 비교용 스트립](art/sd/danwoo-lp.png) · [기존 강손 스트립](art/sd/standing/danwoo.png) · [현재 단우 기본기 비교 화면](../evidence/standing-normals/poses/danwoo.png)으로 뻗는 거리와 회수를 비교한다. 약손·강손 파일명만으로 해부학적 좌우를 정할 수 없다. 양손 내려치기는 [140](art/sd/src/140.webp)의 끝 두 자세다. |
+| B · 서서 손·발 | 양방향 승인본. [B1 서서 왼손 잽 · 3컷](art/danwoo-jab-approved.png) · [B2 서서 오른손 스트레이트 · 3컷 · `1,2`의 2타 겸용](art/danwoo-straight-approved.png) · [B3 서서 왼발 차기 · 4컷](art/danwoo-lead-kick-approved.png) · [B4 서서 오른발 돌려차기 · 4컷](art/danwoo-rear-kick-approved.png) | [손 원화 136](art/sd/src/136.webp) · [발 원화 142](art/sd/src/142.webp) · [왼잽 비교용 스트립](art/sd/danwoo-lp.png) · [기존 강손 스트립](art/sd/standing/danwoo.png) · [현재 단우 기본기 비교 화면](../evidence/standing-normals/poses/danwoo.png)으로 뻗는 거리와 회수를 비교한다. 약손·강손 파일명만으로 해부학적 좌우를 정할 수 없다. 옛 양손 내려치기 원화는 [140](art/sd/src/140.webp)의 끝 두 자세다. |
 | C · 앉아서 | [C1 앉은 왼손 잽](art/danwoo-crouch-jab-approved.png) · [C2 앉은 오른손 스트레이트](art/danwoo-crouch-straight-approved.png) · [C3 앉은 왼발 쓸어차기](art/danwoo-crouch-sweep-approved.png) · [C4 앉은 오른발 정강이 차기](art/danwoo-crouch-shin-kick-approved.png) · [종전 앉은 손발 138](art/sd/src/138.webp) | **C그룹 4종 완료.** 네 기술 모두 양방향 3컷으로 웹판에 연결했다. C3는 왼발을 낮게 쓸고, C4는 오른발로 정강이를 짧게 찬다. [C1 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-왼손-잽-확정) · [C2 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-오른손-스트레이트-확정) · [C3 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-왼발-쓸어차기-확정) · [C4 실측과 판정](FIGHTER_ACTION_LIST.md#단우의-앉은-오른발-정강이-차기-확정) |
 | D · 일어서며 | [D1 오른손 어퍼](art/danwoo-ws-uppercut-approved.png) · [D2 오른발 앞차기](art/danwoo-ws-kick-approved.png) · D3 왼손은 [C1 ①](art/danwoo-crouch-jab-approved.png)과 [E1 ②·③](art/danwoo-mid-punch-approved.png)을 공유 | ↓를 놓으며 S는 14F 띄우기, X는 11F 앞차기, A는 13F 왼손이다. [양방향 트레이닝 비교](art/danwoo-rising-mid-comparison.png) |
 | E · 방향 입력 | [E1 중단 왼주먹](art/danwoo-mid-punch-approved.png) · [E3 앞 밀어차기, D2 ②~④ 공유](art/danwoo-ws-kick-approved.png) · [E4 점프 앞차기](art/danwoo-hop-kick-approved.png) | 아래앞+A는 E1(13F), 완전히 앉으면 C1이다. 앞+X는 E3(16F 중단), 위앞+X는 E4(15F 중단 띄우기)다. [E1 리치·가드](FIGHTER_ACTION_LIST.md#일어서며방향-기본기) · [E3·E4 트레이닝 비교](art/danwoo-directional-kicks-training.png) |
 | B · 공중·연속기 | 공중 손·발 삭제(철권식). 옛 원화 [143](art/sd/src/143.webp) · [138](art/sd/src/138.webp) | 서서 연속기는 136의 손 자세로 팔다리를 비교하고, 타와 타 사이의 연결은 진의 연속기 영상에서 고른다. |
 | G · 방어·피격 | [G1 양방향 선·앉은 가드와 경직](art/danwoo-guard-approved.png) · [G3 선 상단·몸통·앉은 피격과 회복](art/danwoo-hit-approved.png) · [G6 양방향 띄워짐](art/danwoo-launched-approved.png) · [G7 바닥 떨어짐·다운](art/danwoo-knockdown-approved.png) · [G8 기상](art/danwoo-wakeup-approved.png) · [139의 선 가드·앉은 가드·피격·다운](art/sd/src/139.webp) · [140의 앞쪽 네 구르기 자세](art/sd/src/140.webp) | [G1 가드 자세와 미러전 결과](FIGHTER_ACTION_LIST.md#단우의-가드-확정) · [G3 일반 지상 피격과 판정](FIGHTER_ACTION_LIST.md#단우의-피격-확정) · 띄워짐은 G6 ①~④, 낮은 넘어짐은 G6 ①·④를 쓴다. 착지하면 G7 충돌·튕김·눕기 → G8 손 짚기·웅크리기·대기로 이어진다. 구르기를 선택해도 G8로 일어난다. [G6 공중 실측](FIGHTER_ACTION_LIST.md#단우의-띄워짐-확정) · [G7 다운 피격](FIGHTER_ACTION_LIST.md#단우의-바닥-떨어짐다운-확정) · [G8 기상 시간·무적](FIGHTER_ACTION_LIST.md#단우의-기상-확정) |
-| F · 잡기 | [F1 양방향 앞 잡기 · 4컷](art/danwoo-throw-front-approved.png) | A+Z → 두 손 뻗기 → 옷깃 잡기 → 오른무릎 → 밀쳐내기. 잡힌 단우는 G3 ①, 착지는 G7을 쓴다. F3 잡기 풀기는 후속 작업이다. [실전 프레임·성공과 헛침](FIGHTER_ACTION_LIST.md#단우의-앞-잡기-확정) |
+| F · 잡기 | [F1 앞 잡기](art/danwoo-throw-front-approved.png) · [F2 어깨 넘기기](art/danwoo-throw-shoulder-approved.png) | A+Z는 상대를 앞으로 밀친다. S+X는 ②에서 돌아서고 상대를 등 뒤에 내려놓는다. F3 잡기 풀기는 후속 작업이다. [F1 성공·헛침](FIGHTER_ACTION_LIST.md#단우의-앞-잡기-확정) · [F2 성공·헛침](FIGHTER_ACTION_LIST.md#단우의-어깨-넘기기-확정) |
 | D · 무공·연출 | [단우 무공 141](art/sd/src/141.webp) · [139의 끝 두 자세인 등장·승리](art/sd/src/139.webp) | 무공은 기존 단우 동작을 기준으로 삼는다. 태그는 기존 교대 장면을 별도로 확인한다. [스토리용 단우 SD](art/sd/danwoo_ref.webp)는 필드의 얼굴·배색 참고용이다. |
 
 **이전 도트 시트 14장의 위치.** 파일 하나에 여러 가지의 그림이 섞여 있다. 아래 숫자는 시트 번호이며 칸은 왼쪽부터 센다. [전체 그림 한눈에 보기](art/danwoo_old/all_sheets.png) · [칸별 원래 이름](art/danwoo_old/layout.json) · [원화와 게임 그림의 대응](../tools/sd_sheets.txt)

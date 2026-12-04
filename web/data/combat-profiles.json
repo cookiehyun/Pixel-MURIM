@@ -121,13 +121,6 @@
         "shin": [6, -8, 7, 2],
         "strikingLimb": [13, -8, 5, 1]
       },
-      "ovh": {
-        "head": [-6, -28, 10, 11],
-        "torso": [-5, -18, 8, 9],
-        "rearLeg": [-8, -9, 6, 9],
-        "frontLeg": [0, -9, 5, 9],
-        "strikingLimb": [4, -10, 5, 5]
-      },
       "empty": {},
       "chp": {
         "head": [-4, -27, 10, 11],
@@ -163,8 +156,6 @@
       "clk.ready": "crouch",
       "chk.active": "chk",
       "chk.ready": "crouch",
-      "ovh.active": "ovh",
-      "ovh.ready": "short",
       "crouchIn": "crouch"
     },
     "evades": {
@@ -246,17 +237,6 @@
           "grade": "low",
           "guard": "crouching",
           "boxes": "move"
-        }
-      ],
-      "ovh": [
-        {
-          "from": 0,
-          "group": "strike",
-          "grade": "mid",
-          "guard": "standing",
-          "boxes": [
-            [4, -10, 5, 5]
-          ]
         }
       ]
     },

@@ -255,8 +255,6 @@ danwoo.roll_0 sd/danwoo_f/roll_0.png 6 20 fight
 danwoo.roll_1 sd/danwoo_f/roll_1.png 16 21 fight
 danwoo.roll_2 sd/danwoo_f/roll_2.png 7 18 fight
 danwoo.roll_3 sd/danwoo_f/roll_3.png 15 21 fight
-danwoo.ovh_0 sd/danwoo_f/ovh_0.png 15 33 fight
-danwoo.ovh_1 sd/danwoo_f/ovh_1.png 16 29 fight
 danwoo.palm_0 sd/danwoo_f/palm_0.png 12 36 fight
 danwoo.palm_1 sd/danwoo_f/palm_1.png 16 34 fight
 danwoo.sp_0 sd/danwoo_f/sp_0.png 13 36 fight
@@ -1076,8 +1074,6 @@ danwoo.idle_0_L sd/danwoo_f/idle_0_L.png 10 40 fight
 danwoo.idle_1_L sd/danwoo_f/idle_1_L.png 9 40 fight
 danwoo.intro_L sd/danwoo_f/intro_L.png 9 38 fight
 danwoo.jump_L sd/danwoo_f/jump_L.png 10 37 fight
-danwoo.ovh_0_L sd/danwoo_f/ovh_0_L.png 5 33 fight
-danwoo.ovh_1_L sd/danwoo_f/ovh_1_L.png 9 29 fight
 danwoo.palm_0_L sd/danwoo_f/palm_0_L.png 8 36 fight
 danwoo.palm_1_L sd/danwoo_f/palm_1_L.png 13 34 fight
 danwoo.roll_0_L sd/danwoo_f/roll_0_L.png 15 20 fight
@@ -1111,3 +1107,11 @@ danwoo.ground_throw_0_L sd/danwoo_f/ground_throw_0_L.png 16 39 fight
 danwoo.ground_throw_1_L sd/danwoo_f/ground_throw_1_L.png 12 39 fight
 danwoo.ground_throw_2_L sd/danwoo_f/ground_throw_2_L.png 11 39 fight
 danwoo.ground_throw_3_L sd/danwoo_f/ground_throw_3_L.png 17 39 fight
+danwoo.ground_shoulder_0 sd/danwoo_f/ground_shoulder_0.png 10 39 fight
+danwoo.ground_shoulder_1 sd/danwoo_f/ground_shoulder_1.png 11 36 fight
+danwoo.ground_shoulder_2 sd/danwoo_f/ground_shoulder_2.png 13 33 fight
+danwoo.ground_shoulder_3 sd/danwoo_f/ground_shoulder_3.png 10 39 fight
+danwoo.ground_shoulder_0_L sd/danwoo_f/ground_shoulder_0_L.png 10 39 fight
+danwoo.ground_shoulder_1_L sd/danwoo_f/ground_shoulder_1_L.png 12 36 fight
+danwoo.ground_shoulder_2_L sd/danwoo_f/ground_shoulder_2_L.png 20 34 fight
+danwoo.ground_shoulder_3_L sd/danwoo_f/ground_shoulder_3_L.png 10 39 fight

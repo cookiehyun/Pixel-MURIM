@@ -425,8 +425,9 @@ function loadMoves(): void {
     const rising = p0[2] === "W";
     const directional = p0[2] === "S" && /^[369][ASZX]$/.test(p0[20]);
     const rows = [p0];
-    // Story clones inherit the original move set; contextual normals require their own art and input row.
-    if (!rising && !directional) {
+    // Contextual normals and the side-switching shoulder throw are fight-kit actions.
+    // The story kit has its own S+X overhead in moves.txt.
+    if (!rising && !directional && p0[1] !== "throw2") {
       for (const [sd, src] of Object.entries(SD_CLONES_MOVES)) {
         if (p0[0] === src && sprIdx.has(sd + ".idle")) rows.push([sd, ...p0.slice(1)]);
       }

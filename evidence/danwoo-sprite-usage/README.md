@@ -31,12 +31,14 @@
 
 ```sh
 CHECK_MISSING=1 CHROME_PATH=/usr/bin/chromium TRACE_CALLS=/tmp/danwoo-draws.jsonl.gz \
-  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-jump/trace.json.gz
+  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-shoulder-throw/trace.json.gz
 npm --prefix web run build
 python3 tools/check_danwoo_size.py --warnings
 ```
 
-현재 명령은 단우의 공중 손·발을 삭제한 기준과 대조한다. 기존 `jp`·`jk` 장면에서는 같은 점프에 같은 A·Z를 누른다. 양방향 모두 `jump`로 착지했고, 은퇴한 네 ID의 사용 횟수는 0이었다. 나머지 112장면의 그리기와 화면 표본, 공통 211개 ID의 픽셀과 발 원점은 직전 기록과 일치했다. [점프 추적](../danwoo-jump/trace.json.gz)
+현재 명령은 F2까지 연결한 116장면을 대조한다. 공중 공격 삭제판과 비교하면 양방향 S+X 두 장면이 바뀌었다. 새 F2 본체 8개 ID가 그려졌고, 구형 내려치기 본체 4개와 효과 1개 ID는 어느 장면에도 나오지 않았다. [F2 추적](../danwoo-shoulder-throw/trace.json.gz)
+
+공중 손·발 삭제 당시에는 F2 이전 입력을 검사했다. 기존 `jp`·`jk` 장면에서는 같은 점프에 같은 A·Z를 누른다. 양방향 모두 `jump`로 착지했고, 은퇴한 네 ID의 사용 횟수는 0이었다. 나머지 112장면의 그리기와 화면 표본, 공통 211개 ID의 픽셀과 발 원점은 직전 기록과 일치했다. [점프 추적](../danwoo-jump/trace.json.gz)
 
 일반 넘어짐에 G6을 연결할 때에는 F1판에서 구형 `down_0` 양방향을 그리던 6장면(잡기 다운·벽력권 다운·아케이드 패배)만 달라졌다. 두 구형 ID의 550회 호출이 사라졌고 공통 215개 ID의 픽셀과 발 원점은 일치했다. [일반 넘어짐 추적](../danwoo-fall/trace.json.gz) · [세 상황의 양방향 스크린샷](../../docs/art/danwoo-fall-training-arcade.png)
 
