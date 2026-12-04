@@ -249,7 +249,6 @@ danwoo.jump sd/danwoo_f/jump.png 10 37 fight
 danwoo.jk sd/danwoo_f/jk.png 12 37 fight
 danwoo.guard sd/danwoo_f/guard.png 12 37 fight
 danwoo.hit_0 sd/danwoo_f/hit_0.png 15 38 fight
-danwoo.down_0 sd/danwoo_f/down_0.png 27 28 fight
 danwoo.down_1 sd/danwoo_f/down_1.png 21 13 fight
 danwoo.intro sd/danwoo_f/intro.png 13 38 fight
 danwoo.win sd/danwoo_f/win.png 12 37 fight
@@ -1075,7 +1074,6 @@ danwoo.guard_stand_L sd/danwoo_f/guard_stand_L.png 9 39 fight
 danwoo.guard_stand_recoil_L sd/danwoo_f/guard_stand_recoil_L.png 9 39 fight
 danwoo.guard_low_L sd/danwoo_f/guard_low_L.png 10 31 fight
 danwoo.guard_low_recoil_L sd/danwoo_f/guard_low_recoil_L.png 10 31 fight
-danwoo.down_0_L sd/danwoo_f/down_0_L.png 7 28 fight
 danwoo.idle_0_L sd/danwoo_f/idle_0_L.png 10 40 fight
 danwoo.idle_1_L sd/danwoo_f/idle_1_L.png 9 40 fight
 danwoo.intro_L sd/danwoo_f/intro_L.png 9 38 fight

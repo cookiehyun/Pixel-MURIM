@@ -124,9 +124,11 @@ async function main() {
             assert.equal(now-prior,3);
             assert.deepEqual(physics(trace.slice(now,now+48)),physics(old.slice(prior,prior+48)));
           } else {
-            // The baseline mirrored down_0. The left view now has its own eye ink.
-            const preLanding=old.slice(0,test.cuts[0]-1).map(s=>
-              face<0 && s.pose==='danwoo.down_0'?{...s,pose:'danwoo.down_0_L'}:s);
+            // Ordinary knockdowns now use two G6 cuts in the old airborne slot.
+            const preLanding=old.slice(0,test.cuts[0]-1).map(s=>{
+              if(s.pose!=='danwoo.down_0' || s.ground) return s;
+              return {...s,pose:'danwoo.launched_'+(s.vy<0?0:3)+(face<0?'_L':'')};
+            });
             assert.deepEqual(trace.slice(0,test.cuts[0]-1),preLanding);
             assert.deepEqual(physics(trace),physics(old));
             assert.deepEqual(trace.slice(test.wake-1).map(f=>f.hurts),old.slice(test.wake-1).map(f=>f.hurts));

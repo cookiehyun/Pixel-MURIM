@@ -183,8 +183,9 @@ async function main() {
       await page.keyboard.up('x');
       await page.keyboard.up('ArrowDown');
       const knockdown=await page.evaluate(()=>Array.from({length:95},()=>{advance(1);return snapshot();}));
-      assert.ok(knockdown.some(f=>!f.ground && f.pose==='danwoo.down_0'+suffix));
-      assert.ok(knockdown.every(f=>!f.canFollow && !f.pose.includes('.launched_')));
+      const lowFall=knockdown.filter(f=>!f.ground);
+      assert.deepEqual([...new Set(lowFall.map(f=>f.pose))],[poses[0],poses[3]]);
+      assert.ok(lowFall.every(f=>!f.canFollow && !f.hurts.length));
     }
     if(process.argv[2]) fs.writeFileSync(process.argv[2],Buffer.from(await page.evaluate(()=>stripPng()),'base64'));
     for (const face of [1,-1]) {

@@ -31,12 +31,14 @@
 
 ```sh
 CHECK_MISSING=1 CHROME_PATH=/usr/bin/chromium TRACE_CALLS=/tmp/danwoo-draws.jsonl.gz \
-  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-front-throw/trace.json.gz
+  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-fall/trace.json.gz
 npm --prefix web run build
 python3 tools/check_danwoo_size.py --warnings
 ```
 
-현재 명령은 F1 앞 잡기 연결 후의 기준과 대조한다. G3판 대비 앞 잡기 8개 방향별 ID가 생겼고 구형 잡기 4개 ID는 어느 장면에도 나타나지 않았다. 116개 장면 중 두 방향의 입력 잡기·잡기 다운·CPU 미러전 6개에서 변화가 있었다. [F1 기록](../danwoo-front-throw/trace.json.gz)
+현재 명령은 단우의 일반 넘어짐을 G6에 연결한 기준과 대조한다. F1판에서 구형 `down_0` 양방향을 그리던 6장면(잡기 다운·벽력권 다운·아케이드 패배)만 달라졌다. 두 구형 ID의 550회 호출이 사라졌고 공통 215개 ID의 픽셀과 발 원점은 일치했다. [일반 넘어짐 추적](../danwoo-fall/trace.json.gz) · [세 상황의 양방향 스크린샷](../../docs/art/danwoo-fall-training-arcade.png)
+
+F1 앞 잡기 도입 때에는 G3판 대비 앞 잡기 8개 방향별 ID가 생겼고 구형 잡기 4개 ID는 어느 장면에도 나타나지 않았다. 116개 장면 중 두 방향의 입력 잡기·잡기 다운·CPU 미러전 6개에서 변화가 있었다. [F1 기록](../danwoo-front-throw/trace.json.gz)
 
 G3 도입 때에는 42ee1e8의 [피격 기준](../danwoo-hit/trace.json.gz)을 저장했다. 같은 116장면에서 G3 양방향 여섯 컷을 모두 그렸다. 그리기 23,112회 중 피격 ID 484회가 바뀌었고 모든 호출의 시점·방향·좌표·색 인자는 일치했다. 원래 분리 당시의 결과를 재현하려면 `c59d7e6`에서 이 문서의 `before.json.gz`와 `draws.jsonl.gz`를 사용한다. [G3 트레이닝 캡처](../../docs/art/danwoo-hit-training.png)
 

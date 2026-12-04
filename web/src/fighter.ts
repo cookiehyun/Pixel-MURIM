@@ -23,6 +23,8 @@ export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4
   ST_DOWN = 7, ST_THROW = 8, ST_THROWN = 9, ST_DASH = 10, ST_LAND = 11;
 // A launcher permits one follow-up before landing. G6 keeps its falling pose after that hit.
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
+// A standing knockdown with the usual -3.5 impulse rises just under 11px.
+const LOW_FALL_HEIGHT = 12;
 export const canAirFollow = (i: number) => F[i].state === ST_DOWN && F[i].downPhase === DOWN_JUGGLE;
 
 const IMPACT_TICKS = 2, PRONE_START_TICK = 4, GETUP_KNEEL_TICK = 2;
@@ -156,7 +158,7 @@ function loadKit(i: number, kit: string): void {
   f.aIdle = animId(p + ".idle"); f.aWalk = animId(p + ".walk");
   f.sCrouch = pose("crouch", "ground_squat_1"); f.sJump = spriteId(p + ".jump"); f.sGuard = pose("guard", "guard_stand");
   f.sCGuard = pose("cguard", "guard_low"); f.sHit0 = pose("hit_0", "react_high"); f.sHit1 = pose("hit_1", "react_high_recover");
-  f.sCHit = pose("chit", "react_crouch"); f.sDown0 = spriteId(p + ".down_0"); f.sDown1 = pose("down_1", "down_prone");
+  f.sCHit = pose("chit", "react_crouch"); f.sDown0 = pose("down_0", "launched_3"); f.sDown1 = pose("down_1", "down_prone");
   f.sRoll0 = spriteId(p + ".roll_0"); f.sRoll1 = spriteId(p + ".roll_1"); f.sRoll2 = spriteId(p + ".roll_2");
   f.sRoll3 = spriteId(p + ".roll_3"); f.sDash = pose("dash", "ground_dash_0"); f.sBDash = pose("bdash", "ground_backdash_0");
   const opt = (n: string) => (hasSprite(p + "." + n) ? spriteId(p + "." + n) : -1);
@@ -1360,8 +1362,13 @@ export function currentSprite(i: number): number {
       else if (o.state === ST_THROW) {
         const omt = D.MvType[o.mv];
         if (omt === MT_SUPER_GRAB) {
-          if (o.stTick >= 22) s = f.sDown0;
-          else if (Math.trunc(o.stTick / 4) % 2 === 1) s = second;
+          if (o.stTick >= 22) {
+            // The super grab carries its victim up, holds at the apex, then slams down.
+            if (!f.groundArt) return f.sDown0;
+            const cut = o.stTick === 22 ? 0 : o.stTick < 28 ? 1 : o.stTick < 30 ? 2 : 3;
+            return spriteId(f.prefix + ".launched_" + cut);
+          }
+          if (Math.trunc(o.stTick / 4) % 2 === 1) s = second;
         } else if (omt === MT_SUPER_RUSH || omt === MT_SUPER_TELE) {
           if (Math.trunc(o.stTick / 3) % 2 === 1) s = second;
         }
@@ -1370,15 +1377,16 @@ export function currentSprite(i: number): number {
     }
     case ST_DOWN:
       switch (f.downPhase) {
+        case 0:
         case DOWN_JUGGLE: {
-          if (!f.groundArt) return f.sHit1;
-          // Hitstop holds the impact cut. Afterward follow velocity, including
-          // airborne launches that start with a different vertical impulse.
+          if (!f.groundArt) return f.downPhase === 0 ? f.sDown0 : f.sHit1;
+          // Low knockdowns keep the impact cut through the rise, then fall.
+          if (f.downPhase === 0 && GROUND_Y - f.footY <= LOW_FALL_HEIGHT)
+            return f.vy < 0 ? spriteId(f.prefix + ".launched_0") : f.sDown0;
           const cut = t < 1 ? 0 : f.vy < -1 ? 1 : f.vy <= 1 ? 2 : 3;
           return spriteId(f.prefix + ".launched_" + cut);
         }
         case DOWN_LAUNCHED_FALL: return spriteId(f.prefix + ".launched_3");
-        case 0: return f.sDown0;
         case 1:
           if (f.groundArt) {
             const cut = t < IMPACT_TICKS ? "down_impact" : t < PRONE_START_TICK ? "down_bounce" : "down_prone";
@@ -1442,8 +1450,17 @@ function drawOne(i: number): void {
     if (demonAwake(i) && !mAwakeShown[i]) { mAwakeShown[i] = true; Combat.showText("CHEONMA SIMGONG", 40, i); }
   }
   const cur = currentSprite(i);
-  R.drawSprite(cur, x, y, flip, tint, f.skin || (i === 1 && F[0].prefix === F[1].prefix && !F[0].skin));
-  if (D.SprFx[cur] >= 0 && tint < 0) R.drawSprite(D.SprFx[cur], x, y, flip);   // SD art: the classic frame's effects on top
+  let drawY = y;
+  if (f.groundArt && f.state === ST_DOWN && f.downPhase === 0 && f.vy >= 0 && cur === f.sDown0) {
+    // G6's belt anchor leaves its lowest dot 5px (right) or 3px (left) above the
+    // floor at touchdown. Close that gap during descent into the grounded G7 pose.
+    const { id } = R.spriteView(cur, flip);
+    const gap = D.SprAY[id] - (D.SprH[id] - 1);
+    const progress = Math.max(0, 1 - (GROUND_Y - f.footY) / LOW_FALL_HEIGHT);
+    drawY += Math.round(progress * gap);
+  }
+  R.drawSprite(cur, x, drawY, flip, tint, f.skin || (i === 1 && F[0].prefix === F[1].prefix && !F[0].skin));
+  if (D.SprFx[cur] >= 0 && tint < 0) R.drawSprite(D.SprFx[cur], x, drawY, flip);   // SD art: the classic frame's effects on top
 }
 
 export function isDrain(i: number): boolean {
