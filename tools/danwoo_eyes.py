@@ -50,6 +50,8 @@ def paint_sd(out, anchors):
     for name, ax, ay in anchors:
         path = out / f"{name}.png"
         mark = marks["danwoo." + name]
+        if mark["source"] == "approved" and mark["x"] == mark["y"] == "":
+            continue  # The registered face is completely hidden in this approved cut.
         image = paint(Image.open(path), mark, brushes[name.endswith("_L")])
         image.save(path)
         if mark["source"] == "sd-mirror":

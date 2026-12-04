@@ -257,4 +257,12 @@ def build(out):
             pose = scaled(image, scale)
             left = bool(start_left) if cut == 0 else not start_left
             save(f"ground_shoulder_{cut}", pose, center(pose), left)
+    # G9 rolls keep the row selected by the opponent, including on forward input.
+    # Register the compact cuts at the body's centre, then the planted boots.
+    for side, row in enumerate(figures(ART / "sd/src/263.webp", 4, 2, backdrop_tolerance=32)):
+        guard_scale = 32 / row[3].height
+        for cut, (image, scale) in enumerate(zip(row, (0.10, 0.11, guard_scale, guard_scale))):
+            pose = scaled(image, scale)
+            pivot = (pose.width - 1) // 2 if cut < 2 else center(pose)
+            save(f"ground_roll_{cut}", pose, pivot, side)
     return anchors

@@ -162,8 +162,8 @@ function loadKit(i: number, kit: string): void {
   f.sCrouch = pose("crouch", "ground_squat_1"); f.sJump = spriteId(p + ".jump"); f.sGuard = pose("guard", "guard_stand");
   f.sCGuard = pose("cguard", "guard_low"); f.sHit0 = pose("hit_0", "react_high"); f.sHit1 = pose("hit_1", "react_high_recover");
   f.sCHit = pose("chit", "react_crouch"); f.sDown0 = pose("down_0", "launched_3"); f.sDown1 = pose("down_1", "down_prone");
-  f.sRoll0 = spriteId(p + ".roll_0"); f.sRoll1 = spriteId(p + ".roll_1"); f.sRoll2 = spriteId(p + ".roll_2");
-  f.sRoll3 = spriteId(p + ".roll_3"); f.sDash = pose("dash", "ground_dash_0"); f.sBDash = pose("bdash", "ground_backdash_0");
+  f.sRoll0 = pose("roll_0", "ground_roll_0"); f.sRoll1 = pose("roll_1", "ground_roll_1"); f.sRoll2 = pose("roll_2", "ground_roll_2");
+  f.sRoll3 = pose("roll_3", "ground_roll_3"); f.sDash = pose("dash", "ground_dash_0"); f.sBDash = pose("bdash", "ground_backdash_0");
   const opt = (n: string) => (hasSprite(p + "." + n) ? spriteId(p + "." + n) : -1);
   f.sCrouchIn = opt("crouch_in"); f.sJumpPrep = opt("jump_prep"); f.sJumpUp = opt("jump_up"); f.sJumpDown = opt("jump_down");
   f.sLand = opt("land"); f.sGetup0 = f.groundArt ? spriteId(p + ".getup_0") : opt("getup_0");
@@ -1049,6 +1049,7 @@ function airStep(i: number, steps: number): boolean {
 
 export function setState(i: number, st: number): void {
   const f = F[i];
+  if (f.groundArt && st === ST_DOWN) f.rollDir = 0;
   if (st === ST_THROWN || f.state === ST_THROWN) f.breakPress = 0;
   const fromCrouchAttack = f.groundArt && f.state === ST_ATTACK && D.MvKind[f.mv] === MK_CROUCH;
   if (i < 2 && f.state === ST_THROW && st !== ST_THROW && F[1 - i].state === ST_THROWN) {
@@ -1113,7 +1114,8 @@ function clampX(i: number): void {
   const f = F[i];
   if (f.x < f.halfW) f.x = f.halfW;
   if (f.x > SCREEN_W - f.halfW) f.x = SCREEN_W - f.halfW;
-  if (f.state === ST_DOWN) {
+  const standingFromRoll = f.groundArt && f.rollDir !== 0 && f.groundTransition === "wakeup" && f.transitionTicks > 0 && f.state === ST_IDLE;
+  if (f.state === ST_DOWN || standingFromRoll) {
     const [l, r] = spriteSpanX(i);
     if (l < 0) f.x -= l;
     if (r > SCREEN_W - 1) f.x -= r - (SCREEN_W - 1);
@@ -1274,12 +1276,18 @@ function airHitShape(sprite: number): LocalBox[] {
   return spans;
 }
 
-export function hurtRects(i: number, incomingLevel?: number): Box[] {
-  const f = F[i], prone = isProne(f);
+function compactRoll(f: TFighter): boolean {
+  return f.groundArt && f.state === ST_DOWN && f.downPhase === 3 && f.stTick >= 2 && f.stTick < 6;
+}
+
+// Training also displays the protected rolling silhouette. Attacks query only vulnerable areas.
+export function hurtRects(i: number, incomingLevel?: number, includeInvulnerable = false): Box[] {
+  const f = F[i], prone = isProne(f), rolling = compactRoll(f);
+  if (rolling && !includeInvulnerable) return [];
   if (prone && (f.health <= 0 || (incomingLevel !== undefined && incomingLevel !== LV_LOW))) return [];
-  if (canAirFollow(i) || prone) {
+  if (canAirFollow(i) || prone || rolling) {
     const pose = currentSprite(i);
-    const {id, flip} = R.spriteView(rageShown(i) ? rageSprite(pose) : pose, f.facing < 0);
+    const {id, flip} = R.spriteView(rageShown(i) ? rageSprite(pose) : pose, spriteFacing(i) < 0);
     const body = profiles[f.kit]?.spriteHurt?.[D.SprName[id]] ?? airHitShape(id);
     return body.map(box => worldBox(i, box, flip));
   }
@@ -1544,10 +1552,12 @@ export function currentSprite(i: number): number {
           }
           return t < 3 && f.sDownB >= 0 ? f.sDownB : f.sDown1;
         case 3: {
-          const k = f.rollDir === f.facing ? Math.trunc(t / 2) % 4 : (4 - (Math.trunc(t / 2) % 4)) % 4;
+          const cut = Math.trunc(t / 2) % 4;
+          const k = f.groundArt || f.rollDir === f.facing ? cut : (4 - cut) % 4;
           return [f.sRoll0, f.sRoll1, f.sRoll2, f.sRoll3][k];
         }
         default:                                                          // getting up: sit up, then one knee
+          if (f.groundArt && f.rollDir !== 0) return f.sRoll3;
           if (f.sGetup0 >= 0) return t < GETUP_KNEEL_TICK || f.sGetup1 < 0 ? f.sGetup0 : f.sGetup1;
           return f.sCrouch;
       }
@@ -1555,11 +1565,13 @@ export function currentSprite(i: number): number {
   return animFrame(f.aIdle, t);
 }
 
-// In G8 the seated cut continues the fall. On one knee Danwoo turns toward
-// the opponent even if they crossed over. His input facing still updates on wake.
+// Turn the landing artwork toward the opponent from G9 cut 3 or G8 cut 3.
+// Input facing still updates on wake.
 export function spriteFacing(i: number): number {
   const f = F[i];
-  if (i < 2 && f.groundArt && f.state === ST_DOWN && f.downPhase === 2 && f.stTick >= GETUP_KNEEL_TICK)
+  if (i < 2 && f.groundArt && f.state === ST_DOWN &&
+      ((f.downPhase === 2 && (f.rollDir !== 0 || f.stTick >= GETUP_KNEEL_TICK)) ||
+       (f.downPhase === 3 && f.stTick >= 4)))
     return Math.sign(F[1 - i].x - f.x) || f.facing;
   return f.facing;
 }
@@ -1794,7 +1806,8 @@ function drawBoxes(i: number): void {
   const f = F[i], x = vint(f.x+0.5), y = vint(f.footY+0.5);
   R.drawRectOutline(x-f.halfW,y-14,2*f.halfW,15,RGB(80,160,255));
   Font.drawText((poseKey(i)+" "+f.stTick+" "+f.contact).toUpperCase(), i ? 190 : 2, 27, RGB(255,245,210), 1, i ? 2 : 0);
-  for (const u of hurtRects(i)) R.drawRectOutline(u.x, u.y, u.w, u.h, RGB(60, 255, 120));
+  const hurtColor = compactRoll(f) ? RGB(90, 190, 245) : RGB(60, 255, 120);
+  for (const u of hurtRects(i, undefined, true)) R.drawRectOutline(u.x, u.y, u.w, u.h, hurtColor);
   for (const h of [...hitRects(i), ...f.specialBoxes]) R.drawRectOutline(h.x, h.y, h.w, h.h, RGB(255, 40, 40));
   R.fillRect(x-1,y,3,1,RGB(255,240,80)); R.fillRect(x,y-1,1,3,RGB(255,240,80));
 

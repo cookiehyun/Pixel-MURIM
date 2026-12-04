@@ -91,21 +91,21 @@ async function flight(page, defender, face, {follow=false, capture=false} = {}) 
   return trace;
 }
 
-async function online(page, local, face) {
+async function online(page, local, face, roll = 0) {
   await page.reload();
   await page.waitForFunction(()=>window.__pm,null,{polling:50});
-  return page.evaluate(({local,face}) => {
+  return page.evaluate(({local,face,roll}) => {
     const {D,G,F,fighter,lockstep:net,startMatch,tick} = __pm;
     Object.assign(G,{GameMode:4, Multi:true, P1Char:'danwoo', P2Char:'danwoo', P1Char2:'seolhwa', P2Char2:'cheolsan'});
     startMatch(137);
     F[0].x=96; F[1].x=96+16*face;
     net.begin(local,2);
-    const hashes=[], poses=[], downPoses=[], wakePoses=[];
+    const hashes=[], poses=[], downPoses=[], wakePoses=[], rollPoses=[];
     let lowHit=false;
     const raw = (side,t) => {
-      if (side!==1) return 0;
+      if (side===0) return roll && t===97 ? (roll>0?2:1) : 0;
       if (t>=62 && t<66) return 8;
-      if (t===97) return 8 | 0x440; // ↓+Z after D1 lands
+      if (!roll && t===97) return 8 | 0x440; // ↓+Z after D1 lands
       return t===66 ? 0x220 : 0;
     };
     for(let t=0; t<130; t++) {
@@ -115,7 +115,9 @@ async function online(page, local, face) {
       if (net.frame()!==t+1) throw Error('Lockstep stalled');
       hashes.push(fighter.stateHash());
       const id = fighter.currentSprite(0);
-      const pose = D.SprName[face<0 ? D.SprLeft[id] ?? id : id];
+      const pose = D.SprName[fighter.spriteFacing(0)<0 ? D.SprLeft[id] ?? id : id];
+      const cut = pose.replace(/_L$/, "");
+      if (cut.startsWith("danwoo.ground_roll_") && cut!==rollPoses.at(-1)) rollPoses.push(cut);
       if (fighter.canAirFollow(0) && pose!==poses.at(-1)) poses.push(pose);
       if (pose.startsWith('danwoo.getup_') && pose!==wakePoses.at(-1)) wakePoses.push(pose);
       if (F[0].downPhase===1 && F[0].state===fighter.ST_DOWN) {
@@ -124,8 +126,8 @@ async function online(page, local, face) {
       }
     }
     net.finish();
-    return {hashes,poses,downPoses,wakePoses,lowHit};
-  },{local,face});
+    return {hashes,poses,downPoses,wakePoses,rollPoses,lowHit};
+  },{local,face,roll});
 }
 
 async function main() {
@@ -195,9 +197,15 @@ async function main() {
       assert.deepEqual(p1.downPoses,['impact','bounce','prone'].map(cut=>'danwoo.down_'+cut+(face<0?'_L':'')));
       assert.deepEqual(p1.wakePoses,['0','1','stand'].map(cut=>'danwoo.getup_'+cut+(face<0?'_L':'')));
       assert.ok(p1.lowHit, 'grounded C3 after D1');
+      for (const direction of [face,-face]) {
+        const a=await online(page,0,face,direction);
+        assert.deepEqual(await online(page,1,face,direction),a);
+        assert.deepEqual(a.rollPoses,[0,1,2,3].map(cut=>'danwoo.ground_roll_'+cut));
+        assert.deepEqual(a.wakePoses.map(p=>p.replace(/_L$/,'')),['danwoo.getup_stand']);
+      }
     }
     assert.deepEqual(errors,[]);
-    console.log('D1 launch, landing, prone C3 and G8 wakeup matched in both views for 130 lockstep frames; zero browser errors.');
+    console.log('D1 launch, landing, prone C3, G9 forward/back rolls and G8 wakeup matched in both views for 130 lockstep frames; zero browser errors.');
   } finally { await browser.close(); }
 }
 main().catch(err=>{console.error(err);process.exitCode=1;});

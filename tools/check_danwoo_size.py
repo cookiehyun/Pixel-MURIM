@@ -22,7 +22,7 @@ SPANS = {"shoulder": "어깨폭≈", "belt": "보이는띠폭", "arm": "팔뚝�
          "shin_w": "정강이폭", "shin_h": "정강이높이≈", "palm": "편손두께"}
 GROUPS = ("A 대기", "A 전환", "A 전진", "A 후진", "A 대시", "A 백대시", "A 앉기",
           "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "D1", "D2", "D3",
-          "E1", "E3", "E4", "F1", "F2", "G1", "G3", "G6", "G7", "G8")
+          "E1", "E3", "E4", "F1", "F2", "G1", "G3", "G6", "G7", "G8", "G9")
 REUSE = {"D3": ("ground_clp_0", "ground_df1_1", "ground_df1_2"),
          "E3": ("ground_ws4_1", "ground_ws4_2", "ground_ws4_3")}
 A_LABELS = dict(zip(GROUPS[:7], ("idle", "turn", "walk", "retreat", "dash", "backdash", "squat")))
@@ -134,7 +134,15 @@ def check_eyes(frames):
         images[p[0]] = pixels
 
     marks = {}
+    occluded = set()
     for name, r in eye_marks().items():
+        if r["source"] == "approved":
+            frame = frames[name.split(".")[1]]
+            if frame["row"]["eye_status"] == "완전 가림":
+                if r["x"] or r["y"] or r["retouch"] or "eye" in frame["boxes"]:
+                    raise ValueError(f"{name}: 가려진 얼굴에 눈 표식이 있습니다")
+                occluded.add(name)
+                continue
         x, y = int(r["x"]), int(r["y"])
         if name not in retired:
             marks[name] = (x, y)
@@ -143,8 +151,8 @@ def check_eyes(frames):
                 raise ValueError(f"{name}: 머리 표식과 눈 좌표가 다릅니다")
         elif name + "_L" not in retired:
             marks[name + "_L"] = (images[name + "_L"].width-1-x, y)
-    if marks.keys() != images.keys():
-        raise ValueError(f"대전 프레임 눈 표식 누락 또는 잉여: {sorted(marks.keys() ^ images.keys())}")
+    if (marks.keys() | occluded) != images.keys():
+        raise ValueError(f"대전 프레임 눈 표식 누락 또는 잉여: {sorted((marks.keys() | occluded) ^ images.keys())}")
     brushes = idle_eyes()
     for name, (x, y) in marks.items():
         im = images[name]
@@ -161,7 +169,7 @@ def check_eyes(frames):
                 r, g, b, alpha = im.getpixel((i, j))
                 if alpha >= 128 and max(r, g, b) < 75:
                     raise ValueError(f"{name}: ({i}, {j})에서 눈과 주변 윤곽이 붙었습니다")
-    return len(images)
+    return len(marks), len(occluded)
 
 
 def sequence(frames):
@@ -308,7 +316,7 @@ def main():
     try:
         frames = load_frames()
         check_master_heads(frames)
-        eye_count = check_eyes(frames)
+        eye_count, hidden = check_eyes(frames)
     except ValueError as exc:
         parser.exit(1, f"검토 필요: {exc}\n")
     rows, differences = measured_tables(frames)
@@ -323,7 +331,7 @@ def main():
         write_csv(args.out / "frames.csv", rows)
         write_csv(args.out / "differences.csv", differences)
         comparison(frames, args.out / "danwoo-size-comparison.png")
-    print(f"{eye_count} fight views: all eyes match the facing idle 1x2 RGBA, 0 mismatches")
+    print(f"{eye_count} visible eyes match the facing idle 1x2 RGBA, 0 mismatches; {hidden} fully occluded views")
     counts = Counter(r["방향"] for r in rows)
     print(f'{counts["R"]} R + {counts["L"]} L, {len(differences)} differences >= 1 px, {len(head_warnings)} head flags > 1 px, {len(other_warnings)} other flags > 2 px')
 

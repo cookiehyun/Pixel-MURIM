@@ -138,10 +138,9 @@ async function rollWake(page,face,rollDir) {
   const poses=await page.evaluate(()=>Array.from({length:40},()=>{
     advance(1); return snapshot().pose.replace(/_L$/,'');
   }));
-  const sit=poses.indexOf('danwoo.getup_0');
-  assert.ok(sit>0);
-  assert.equal(poses.indexOf('danwoo.getup_1'),sit+6);
-  assert.equal(poses.indexOf('danwoo.getup_stand'),sit+12);
+  const changes=poses.filter((pose,i)=>!i || pose!==poses[i-1]);
+  assert.deepEqual(changes.slice(0,5),[0,1,2,3].map(cut=>'danwoo.ground_roll_'+cut).concat('danwoo.getup_stand'));
+  assert.ok(poses.indexOf('danwoo.getup_stand')-poses.indexOf('danwoo.ground_roll_3')>=12);
 }
 
 (async()=>{
