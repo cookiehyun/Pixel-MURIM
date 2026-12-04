@@ -338,7 +338,7 @@ archived = set()
 if char == "danwoo":
     from danwoo_standing import build as build_standing
     from danwoo_eyes import archived_views, paint_sd
-    anchors.extend(build_standing(out))
+    anchors = build_standing(out, anchors)
     anchors.extend(paint_sd(out, anchors))
     # Source cuts participate in the original shared colour quantization. Only live
     # views are emitted or installed. Left and right can have different consumers.

@@ -192,8 +192,6 @@ danwoo.roll_0,sd-mirror,18,10,19:11:f7c696
 danwoo.roll_1,sd-mirror,15,18,14:20:f8e6ce 15:17:d1a88d 16:17:ab6c50
 danwoo.roll_2,sd-mirror,7,11,6:10:f8e6ce 7:10:f7c696 8:10:f7c696
 danwoo.roll_3,sd-mirror,7,5,6:7:f7c696 7:4:f7c696 8:4:f8e6ce
-danwoo.slam_0,sd-mirror,15,11,14:10:f7c696 14:11:f7c696 15:3:f7c696 15:4:d49472 16:10:f7c696 16:11:f7c696 16:12:f7c696 16:13:f7c696
-danwoo.slam_1,sd-mirror,16,13,15:12:d49472 17:12:d49472 17:13:f7c696
 danwoo.sp_0,sd-mirror,13,12,
 danwoo.spin_0,sd-mirror,13,12,
 danwoo.spin_1,sd-mirror,16,13,
@@ -277,3 +275,7 @@ danwoo.ground_forward_roll_2,approved,18,11,
 danwoo.ground_forward_roll_2_L,approved,6,11,
 danwoo.ground_forward_roll_3,approved,16,11,
 danwoo.ground_forward_roll_3_L,approved,8,10,7:9:ffdfbe 8:9:ffdfbe 9:9:ffdfbe
+danwoo.slam_0,retained,15,11,
+danwoo.slam_0_L,retained,5,11,
+danwoo.slam_1,retained,17,12,
+danwoo.slam_1_L,retained,5,12,

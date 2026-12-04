@@ -116,3 +116,7 @@ ground_hook_2 5 0
 ground_hook_2_L 8 0
 ground_hook_3 5 0
 ground_hook_3_L 4 0
+slam_0 -
+slam_0_L -
+slam_1 4 1
+slam_1_L 1 1

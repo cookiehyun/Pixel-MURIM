@@ -85,9 +85,9 @@ def head_edits():
     return masters, edits
 
 
-def build(out):
+def build(out, native_anchors):
     out = Path(out)
-    anchors = []
+    anchors = {name: (ax, ay) for name, ax, ay in native_anchors}
     masters, edits = head_edits()
 
     def save(name, image, ax, left=False, ay=None):
@@ -100,7 +100,7 @@ def build(out):
             image.paste((0, 0, 0, 0), (0, 0, erase.width, erase.height), erase)
             image.alpha_composite(layer)
         image.save(out / (name + ".png"))
-        anchors.append((name, ax, image.height - 1 if ay is None else ay))
+        anchors[name] = (ax, image.height - 1 if ay is None else ay)
 
     def center(image):
         lo, hi = sole(image)
@@ -281,4 +281,12 @@ def build(out):
         for cut, image in enumerate(row):
             scale = 0.11 if cut == 1 else 32 / row[3].height
             save(f"ground_forward_roll_{cut}", scaled(image, scale), forward_roll_pivots[side][cut], side)
-    return anchors
+    # Keep both hands, sleeves and original floor pivots from sheet 141.
+    # Mirror the unedited pose first so each face gets its own registered head edit.
+    for name in ("slam_0", "slam_1"):
+        ax, ay = anchors[name]
+        with Image.open(out / (name + ".png")) as source:
+            body = source.convert("RGBA")
+        save(name, body, ax, ay=ay)
+        save(name, body.transpose(Image.Transpose.FLIP_LEFT_RIGHT), body.width-1-ax, True, ay)
+    return [(name, ax, ay) for name, (ax, ay) in anchors.items()]

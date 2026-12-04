@@ -138,7 +138,7 @@ def check_eyes(frames):
     marks = {}
     occluded = set()
     for name, r in eye_marks().items():
-        if r["source"] == "approved":
+        if r["source"] in ("approved", "retained"):
             frame = frames[name.split(".")[1]]
             if frame["row"]["eye_status"] == "완전 가림":
                 if r["x"] or r["y"] or r["retouch"] or "eye" in frame["boxes"]:
@@ -148,7 +148,7 @@ def check_eyes(frames):
         x, y = int(r["x"]), int(r["y"])
         if name not in retired:
             marks[name] = (x, y)
-        if r["source"] == "approved":
+        if r["source"] in ("approved", "retained"):
             if frames[name.split(".")[1]]["boxes"]["eye"] != (x, y, x, y+1):
                 raise ValueError(f"{name}: 머리 표식과 눈 좌표가 다릅니다")
         elif name + "_L" not in retired:
