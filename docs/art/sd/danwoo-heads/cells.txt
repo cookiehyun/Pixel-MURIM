@@ -68,3 +68,15 @@ guard_low 2 0
 guard_low_L 4 0
 guard_low_recoil -
 guard_low_recoil_L -
+react_high -
+react_high_L -
+react_high_recover -
+react_high_recover_L -
+react_body -
+react_body_L -
+react_body_recover -
+react_body_recover_L -
+react_crouch -
+react_crouch_L -
+react_crouch_recover 3 0
+react_crouch_recover_L 6 0

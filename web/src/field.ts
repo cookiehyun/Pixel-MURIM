@@ -991,7 +991,8 @@ function engPlayer(d: Duel, p: Ent, live: Foe[], L: boolean, Rt: boolean): void 
   d.pNg = Math.min(1000, d.pNg + 7);                     // NAEGONG_REGEN
   if (d.pHit > 0) {                                     // hit or blocking: stunned, sliding back
     d.pHit--; p.x += d.pVx; d.pVx *= 0.7;
-    showPose(p, d.pGuard > 0 ? frame(p, ["guard"]) : frame(p, ["hit_0", "hit"]));
+    const poses = d.pGuard > 0 ? ["guard"] : p.look[0] === "danwoo" ? ["react_high"] : ["hit_0", "hit"];
+    showPose(p, frame(p, poses));
     if (d.pGuard > 0) d.pGuard--;
     return;
   }

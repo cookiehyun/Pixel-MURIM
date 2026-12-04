@@ -55,6 +55,7 @@ async function danwooAttack(page, move, face) {
       await keys.down(down); await step(2);
       buttons=[forward,'s']; break;
     case 'lp': buttons=['a']; break;
+    case 'clp': buttons=[down,'a']; break;
     case 'clk': buttons=[down,'z']; break;
     case 'df1': buttons=[down,forward,'a']; break;
     default: throw Error('Unknown input '+move);

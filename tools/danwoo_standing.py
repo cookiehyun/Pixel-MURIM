@@ -27,11 +27,13 @@ SHIN_KICK_ANCHORS = {0: (11, 10), 2: (10, 11)}
 PEAK_COLUMNS = ("lp", "hp", "lk", "hk", "clp", "chp", "chk")
 
 
-def figures(path, columns, rows, blue_gap=35):
+def figures(path, columns, rows, blue_gap=35, backdrop_tolerance=None):
     rgb = np.array(Image.open(path).convert("RGB"))
     r, g, b = rgb.astype(int).transpose(2, 0, 1)
     # Blue-gray sheet backgrounds include lighter rectangular shoulder patches.
     background = (b > 47) & (b < 170) & (g >= r-2) & (b >= g-2) & (g-r < 22) & (b-g < blue_gap)
+    if backdrop_tolerance is not None:
+        background = np.max(np.abs(rgb.astype(int) - rgb[0, 0]), axis=2) <= backdrop_tolerance
     figures = []
     for band in np.array_split(np.arange(len(rgb)), rows):
         labels, _ = ndimage.label(~background[band])
@@ -43,6 +45,12 @@ def figures(path, columns, rows, blue_gap=35):
         for k, (ys, xs) in sorted(parts, key=lambda part: part[1][1].start):
             color = rgb[band[ys], xs]
             alpha = np.uint8(labels[ys, xs] == k) * 255
+            if backdrop_tolerance is not None:
+                # Bun and trouser highlights can be close to slate. Recover their
+                # enclosed colour without filling the open spaces between limbs.
+                enclosed = ndimage.binary_fill_holes(alpha)
+                ink = np.max(np.abs(color.astype(int) - rgb[0, 0]), axis=2) > 8
+                alpha[enclosed & ink] = 255
             row.append(Image.fromarray(np.dstack((color, alpha))))
         figures.append(row)
     return figures
@@ -223,5 +231,15 @@ def build(out):
             lo, hi = sole(pose)
             # Register the leading sole in both guard and recoil, as in the ground normals.
             lead = 9 if cut < 2 else 10
+            save(name, pose, lo + lead if side else hi - lead, side)
+    hit_names = ("react_high", "react_high_recover", "react_body", "react_body_recover",
+                 "react_crouch", "react_crouch_recover")
+    # G3 has a uniform slate backdrop. Its blue-gray sleeves must stay opaque.
+    for side, row in enumerate(figures(ART / "sd/src/260.webp", 6, 2, backdrop_tolerance=32)):
+        for cut, (name, image) in enumerate(zip(hit_names, row)):
+            height = 32 if cut >= 4 else STANDING
+            pose = scaled(image, height / image.height)
+            lo, hi = sole(pose)
+            lead = 10 if cut >= 4 else 9
             save(name, pose, lo + lead if side else hi - lead, side)
     return anchors

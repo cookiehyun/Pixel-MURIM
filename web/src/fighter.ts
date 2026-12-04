@@ -48,6 +48,7 @@ export class TFighter {
   prefix = ""; kit = ""; armed = false;
   state = 0; stTick = 0; subframe = 0; x = 0; footY = 0; vx = 0; vy = 0; slide = 0;
   groundArt = false;
+  hitByTop = false;  // visual reaction to the last grounded strike
   groundTransition: "turn" | "rise" | "wakeup" | null = null;
   transitionTicks = 0;
   crouchEntryFrames = 0;
@@ -154,8 +155,8 @@ function loadKit(i: number, kit: string): void {
   const pose = (common: string, approved: string) => spriteId(p + "." + (f.groundArt ? approved : common));
   f.aIdle = animId(p + ".idle"); f.aWalk = animId(p + ".walk");
   f.sCrouch = pose("crouch", "ground_squat_1"); f.sJump = spriteId(p + ".jump"); f.sGuard = pose("guard", "guard_stand");
-  f.sCGuard = pose("cguard", "guard_low"); f.sHit0 = spriteId(p + ".hit_0"); f.sHit1 = spriteId(p + ".hit_1");
-  f.sCHit = spriteId(p + ".chit"); f.sDown0 = spriteId(p + ".down_0"); f.sDown1 = pose("down_1", "down_prone");
+  f.sCGuard = pose("cguard", "guard_low"); f.sHit0 = pose("hit_0", "react_high"); f.sHit1 = pose("hit_1", "react_high_recover");
+  f.sCHit = pose("chit", "react_crouch"); f.sDown0 = spriteId(p + ".down_0"); f.sDown1 = pose("down_1", "down_prone");
   f.sRoll0 = spriteId(p + ".roll_0"); f.sRoll1 = spriteId(p + ".roll_1"); f.sRoll2 = spriteId(p + ".roll_2");
   f.sRoll3 = spriteId(p + ".roll_3"); f.sDash = pose("dash", "ground_dash_0"); f.sBDash = pose("bdash", "ground_backdash_0");
   const opt = (n: string) => (hasSprite(p + "." + n) ? spriteId(p + "." + n) : -1);
@@ -912,7 +913,7 @@ export function setState(i: number, st: number): void {
   if (st === ST_IDLE || st === ST_WALK || st === ST_JUMP || st === ST_DASH) f.crouch = false;
 }
 
-export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false): void {
+export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false, level = LV_MID): void {
   const f = F[i];
   f.bufAtk = -1;
   // A grounded low deals its normal damage and hitstop without restarting
@@ -930,6 +931,7 @@ export function applyHit(i: number, hitstun: number, push: number, knockdown: bo
     f.vx = -f.facing * push * (f.downPhase === DOWN_JUGGLE ? 0.25 : 1);
   } else {
     f.crouch = f.state === ST_CROUCH || ((f.state === ST_ATTACK || f.state === ST_GUARD || f.state === ST_HIT) && f.crouch);
+    f.hitByTop = level === LV_TOP;
     setState(i, ST_HIT);
     f.stun = hitstun; f.stunTotal = hitstun; f.vx = -f.facing * push;
   }
@@ -1225,6 +1227,10 @@ function groundSprite(i: number): number | undefined {
   }
   switch (f.state) {
     case ST_IDLE: return pose("stance");
+    case ST_HIT: {
+      const reaction = f.crouch ? "react_crouch" : f.hitByTop ? "react_high" : "react_body";
+      return pose(t < 1 ? reaction : reaction + "_recover");
+    }
     case ST_GUARD: {
       const guard = f.crouch ? "guard_low" : "guard_stand";
       return pose(f.stun > 0 ? guard + "_recoil" : guard);
@@ -1316,15 +1322,16 @@ export function currentSprite(i: number): number {
       return t < Math.trunc((f.stunTotal + 1) / 2) ? f.sHit0 : f.sHit1;
     case ST_THROWN: {
       let s = f.sHit0;
+      const second = f.groundArt ? f.sHit0 : f.sHit1;
       const o = F[1 - i];
-      if (isDrain(1 - i)) { if (Math.trunc(t / 3) % 2 === 1) s = f.sHit1; }
+      if (isDrain(1 - i)) { if (Math.trunc(t / 3) % 2 === 1) s = second; }
       else if (o.state === ST_THROW) {
         const omt = D.MvType[o.mv];
         if (omt === MT_SUPER_GRAB) {
           if (o.stTick >= 22) s = f.sDown0;
-          else if (Math.trunc(o.stTick / 4) % 2 === 1) s = f.sHit1;
+          else if (Math.trunc(o.stTick / 4) % 2 === 1) s = second;
         } else if (omt === MT_SUPER_RUSH || omt === MT_SUPER_TELE) {
-          if (Math.trunc(o.stTick / 3) % 2 === 1) s = f.sHit1;
+          if (Math.trunc(o.stTick / 3) % 2 === 1) s = second;
         }
       }
       return s;

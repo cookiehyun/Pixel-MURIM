@@ -249,8 +249,6 @@ danwoo.jump sd/danwoo_f/jump.png 10 37 fight
 danwoo.jk sd/danwoo_f/jk.png 12 37 fight
 danwoo.guard sd/danwoo_f/guard.png 12 37 fight
 danwoo.hit_0 sd/danwoo_f/hit_0.png 15 38 fight
-danwoo.hit_1 sd/danwoo_f/hit_1.png 17 39 fight
-danwoo.chit sd/danwoo_f/chit.png 12 32 fight
 danwoo.down_0 sd/danwoo_f/down_0.png 27 28 fight
 danwoo.down_1 sd/danwoo_f/down_1.png 21 13 fight
 danwoo.intro sd/danwoo_f/intro.png 13 38 fight
@@ -1079,10 +1077,7 @@ danwoo.guard_stand_L sd/danwoo_f/guard_stand_L.png 9 39 fight
 danwoo.guard_stand_recoil_L sd/danwoo_f/guard_stand_recoil_L.png 9 39 fight
 danwoo.guard_low_L sd/danwoo_f/guard_low_L.png 10 31 fight
 danwoo.guard_low_recoil_L sd/danwoo_f/guard_low_recoil_L.png 10 31 fight
-danwoo.chit_L sd/danwoo_f/chit_L.png 14 32 fight
 danwoo.down_0_L sd/danwoo_f/down_0_L.png 7 28 fight
-danwoo.hit_0_L sd/danwoo_f/hit_0_L.png 9 38 fight
-danwoo.hit_1_L sd/danwoo_f/hit_1_L.png 9 39 fight
 danwoo.idle_0_L sd/danwoo_f/idle_0_L.png 10 40 fight
 danwoo.idle_1_L sd/danwoo_f/idle_1_L.png 9 40 fight
 danwoo.intro_L sd/danwoo_f/intro_L.png 9 38 fight
@@ -1106,3 +1101,15 @@ danwoo.spin_t_L sd/danwoo_f/spin_t_L.png 9 35 fight
 danwoo.throw_0_L sd/danwoo_f/throw_0_L.png 10 33 fight
 danwoo.throw_1_L sd/danwoo_f/throw_1_L.png 6 32 fight
 danwoo.win_L sd/danwoo_f/win_L.png 16 37 fight
+danwoo.react_high sd/danwoo_f/react_high.png 16 39 fight
+danwoo.react_high_recover sd/danwoo_f/react_high_recover.png 15 39 fight
+danwoo.react_body sd/danwoo_f/react_body.png 13 39 fight
+danwoo.react_body_recover sd/danwoo_f/react_body_recover.png 12 39 fight
+danwoo.react_crouch sd/danwoo_f/react_crouch.png 17 31 fight
+danwoo.react_crouch_recover sd/danwoo_f/react_crouch_recover.png 14 31 fight
+danwoo.react_high_L sd/danwoo_f/react_high_L.png 9 39 fight
+danwoo.react_high_recover_L sd/danwoo_f/react_high_recover_L.png 9 39 fight
+danwoo.react_body_L sd/danwoo_f/react_body_L.png 11 39 fight
+danwoo.react_body_recover_L sd/danwoo_f/react_body_recover_L.png 10 39 fight
+danwoo.react_crouch_L sd/danwoo_f/react_crouch_L.png 12 31 fight
+danwoo.react_crouch_recover_L sd/danwoo_f/react_crouch_recover_L.png 10 31 fight

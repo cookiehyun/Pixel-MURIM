@@ -31,11 +31,12 @@
 
 ```sh
 CHECK_MISSING=1 CHROME_PATH=/usr/bin/chromium TRACE_CALLS=/tmp/danwoo-draws.jsonl.gz \
-  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-sprite-usage/before.json.gz
-cmp /tmp/danwoo-draws.jsonl.gz evidence/danwoo-sprite-usage/draws.jsonl.gz
+  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-hit/trace.json.gz
 npm --prefix web run build
 python3 tools/check_danwoo_size.py --warnings
 ```
+
+현재 명령은 G3 피격 도입 뒤의 기준과 대조한다. 같은 116장면에서 G3 양방향 여섯 컷을 모두 그렸다. 그리기 23,112회 중 피격 ID 484회가 바뀌었고 모든 호출의 시점·방향·좌표·색 인자는 일치했다. 원래 분리 당시의 결과를 재현하려면 `c59d7e6`에서 이 문서의 `before.json.gz`와 `draws.jsonl.gz`를 사용한다. [G3 트레이닝 캡처](../../docs/art/danwoo-hit-training.png)
 
 `CHECK_MISSING=1`은 별도 브라우저에서 승인된 약손 준비 양방향, 강손 첫 활성 왼쪽, 기상 오른쪽을 매니페스트에서 숨긴다. 누락한 쪽은 투명하고 해당 ID의 개발 경고가 한 번씩 나오며, 남은 강손 오른쪽과 철산의 약손은 정상이다. 보관한 52장은 이전 PNG와 바이트가 같고, 단우 시트를 다시 빌드한 210장의 픽셀과 발 원점도 설치본과 같았다.
 
