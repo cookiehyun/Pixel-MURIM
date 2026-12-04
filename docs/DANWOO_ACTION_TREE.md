@@ -57,7 +57,7 @@ flowchart LR
 - **막는다** → 선 가드 / 앉은 가드 → 충격으로 밀린 자세 → 같은 높이의 가드로 복귀. 대기와 구분할 부분은 팔뚝이 얼굴·몸을 덮는 범위다.
 - **맞는다** → 서서 피격 / 앉아서 피격 → 자세 회복. 뜨거나 넘어질 때 → 공중 피격·낙하 → 바닥에 닿음 → 다운.
 - **바닥에 누워 있다** → 제자리 기상 / 앞으로 구른 뒤 기상 / 뒤로 구른 뒤 기상. 접지 순간의 낙법과 누워서 내는 기상 하단킥·중단킥은 채택 후보. 여기서 일어나는 그림은 B의 WS와 출발 자세가 다르다.
-- **서로 붙는다** → 잡기 시도 → 헛잡고 회수 / 성공해 상대를 넘기고 상대가 착지 / 잡힌 상대가 풀고 양쪽이 떨어짐. 기존 일반 잡기를 먼저 연결한다. 진처럼 1+3과 2+4를 나눌지는 추후 결정한다. 잡힌 단우도 그릴 수 있도록 두 사람의 손이 만나는 컷을 짝으로 본다.
+- **서로 붙는다** → 잡기 시도 → 헛잡고 회수 / 성공해 상대를 넘기고 상대가 착지 / 잡힌 상대가 풀고 양쪽이 떨어짐. F1 앞 잡기(A+Z, 진 1+3 대응)를 연결했다. 2+4에 대응하는 잡기는 후속 검토 대상이다. 잡힌 단우도 그릴 수 있도록 두 사람의 손이 만나는 컷을 짝으로 본다.
 
 ### D. 단우 고유 무공과 연출
 
@@ -79,7 +79,7 @@ flowchart LR
 | E · 방향 입력 | [E1 중단 왼주먹](art/danwoo-mid-punch-approved.png) · [E3 앞 밀어차기, D2 ②~④ 공유](art/danwoo-ws-kick-approved.png) · [E4 점프 앞차기](art/danwoo-hop-kick-approved.png) | 아래앞+A는 E1(13F), 완전히 앉으면 C1이다. 앞+X는 E3(16F 중단), 위앞+X는 E4(15F 중단 띄우기)다. [E1 리치·가드](FIGHTER_ACTION_LIST.md#일어서며방향-기본기) · [E3·E4 트레이닝 비교](art/danwoo-directional-kicks-training.png) |
 | B · 공중·연속기 | [공중 손 143](art/sd/src/143.webp) · [공중 발 138](art/sd/src/138.webp) | 서서 연속기는 136의 손 자세로 팔다리를 비교하고, 타와 타 사이의 연결은 진의 연속기 영상에서 고른다. |
 | G · 방어·피격 | [G1 양방향 선·앉은 가드와 경직](art/danwoo-guard-approved.png) · [G3 선 상단·몸통·앉은 피격과 회복](art/danwoo-hit-approved.png) · [G6 양방향 띄워짐](art/danwoo-launched-approved.png) · [G7 바닥 떨어짐·다운](art/danwoo-knockdown-approved.png) · [G8 기상](art/danwoo-wakeup-approved.png) · [139의 선 가드·앉은 가드·피격·다운](art/sd/src/139.webp) · [140의 앞쪽 네 구르기 자세](art/sd/src/140.webp) | [G1 가드 자세와 미러전 결과](FIGHTER_ACTION_LIST.md#단우의-가드-확정) · [G3 일반 지상 피격과 판정](FIGHTER_ACTION_LIST.md#단우의-피격-확정) · G6 낙하 또는 일반 넘어뜨리기 → G7 충돌·튕김·눕기 → G8 손 짚기·웅크리기·대기. 구르기를 선택해도 G8로 일어난다. [G6 공중 실측](FIGHTER_ACTION_LIST.md#단우의-띄워짐-확정) · [G7 다운 피격](FIGHTER_ACTION_LIST.md#단우의-바닥-떨어짐다운-확정) · [G8 기상 시간·무적](FIGHTER_ACTION_LIST.md#단우의-기상-확정) |
-| C · 잡기·잡힘 | [140의 다섯째·여섯째 잡기 자세](art/sd/src/140.webp) | 단우 단독 그림이다. 양쪽 자리에 선 두 사람이 접촉할 때, 풀릴 때, 떨어질 때가 함께 보이는 장면이 필요하다. |
+| F · 잡기 | [F1 양방향 앞 잡기 · 4컷](art/danwoo-throw-front-approved.png) | A+Z → 두 손 뻗기 → 옷깃 잡기 → 오른무릎 → 밀쳐내기. 잡힌 단우는 G3 ①, 착지는 G7을 쓴다. F3 잡기 풀기는 후속 작업이다. [실전 프레임·성공과 헛침](FIGHTER_ACTION_LIST.md#단우의-앞-잡기-확정) |
 | D · 무공·연출 | [단우 무공 141](art/sd/src/141.webp) · [139의 끝 두 자세인 등장·승리](art/sd/src/139.webp) | 무공은 기존 단우 동작을 기준으로 삼는다. 태그는 기존 교대 장면을 별도로 확인한다. [스토리용 단우 SD](art/sd/danwoo_ref.webp)는 필드의 얼굴·배색 참고용이다. |
 
 **이전 도트 시트 14장의 위치.** 파일 하나에 여러 가지의 그림이 섞여 있다. 아래 숫자는 시트 번호이며 칸은 왼쪽부터 센다. [전체 그림 한눈에 보기](art/danwoo_old/all_sheets.png) · [칸별 원래 이름](art/danwoo_old/layout.json) · [원화와 게임 그림의 대응](../tools/sd_sheets.txt)

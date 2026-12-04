@@ -8,7 +8,7 @@ const {openTraining, danwooAttack:attack} = require('./danwoo_training.cjs');
 const url = process.env.GAME_URL || 'http://localhost:4173';
 const cases = [
   {move:'ws2', label:'D1 일어서며 어퍼', damage:90, cuts:[77,83,89], wake:125},
-  {move:'throw', label:'일반 잡기', damage:110, cuts:[61,67,73], wake:109},
+  {move:'throw', label:'일반 잡기', damage:110, cuts:[64,70,76], wake:112},
   {move:'sp2', label:'벽력권', damage:80, cuts:[133,139,145], wake:181},
 ];
 const step = (page,n) => page.evaluate(n=>advance(n),n);
@@ -116,10 +116,21 @@ async function main() {
         assert.equal(trace[test.wake+11].pose,'danwoo.getup_stand'+(face<0?'_L':''));
         if(base) {
           const old=await sequence(base,test,face);
-          assert.deepEqual(trace.slice(0,test.cuts[0]-1),old.slice(0,test.cuts[0]-1));
           const physics=t=>t.map(({x,y,vy,ground,hp,state})=>[x,y,vy,ground,hp,state]);
-          assert.deepEqual(physics(trace),physics(old));
-          assert.deepEqual(trace.slice(test.wake-1).map(f=>f.hurts),old.slice(test.wake-1).map(f=>f.hurts));
+          if (test.move==='throw') {
+            // F1 holds through the knee. Align the two falls at first floor contact.
+            const landed=t=>t.findIndex(f=>f.ground && f.hp===890 && f.state===7);
+            const now=landed(trace), prior=landed(old);
+            assert.equal(now-prior,3);
+            assert.deepEqual(physics(trace.slice(now,now+48)),physics(old.slice(prior,prior+48)));
+          } else {
+            // The baseline mirrored down_0. The left view now has its own eye ink.
+            const preLanding=old.slice(0,test.cuts[0]-1).map(s=>
+              face<0 && s.pose==='danwoo.down_0'?{...s,pose:'danwoo.down_0_L'}:s);
+            assert.deepEqual(trace.slice(0,test.cuts[0]-1),preLanding);
+            assert.deepEqual(physics(trace),physics(old));
+            assert.deepEqual(trace.slice(test.wake-1).map(f=>f.hurts),old.slice(test.wake-1).map(f=>f.hurts));
+          }
         }
         console.log(test.move,face,'cuts',test.cuts,'wake',test.wake);
       }

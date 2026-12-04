@@ -242,4 +242,11 @@ def build(out):
             lo, hi = sole(pose)
             lead = 10 if cut >= 4 else 9
             save(name, pose, lo + lead if side else hi - lead, side)
+    # F1 shows only the thrower. Register the reaching hands against the same
+    # 16px grab boundary, then keep the hip over the supporting boot.
+    throw_pivots = ((13, 11, 10, 12), (16, 12, 11, 17))
+    for side, row in enumerate(figures(ART / "sd/src/261.webp", 4, 2, backdrop_tolerance=32)):
+        for cut, image in enumerate(row):
+            pose = scaled(image, STANDING / image.height)
+            save(f"ground_throw_{cut}", pose, throw_pivots[side][cut], side)
     return anchors

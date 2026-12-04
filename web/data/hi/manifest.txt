@@ -257,8 +257,6 @@ danwoo.roll_0 sd/danwoo_f/roll_0.png 6 20 fight
 danwoo.roll_1 sd/danwoo_f/roll_1.png 16 21 fight
 danwoo.roll_2 sd/danwoo_f/roll_2.png 7 18 fight
 danwoo.roll_3 sd/danwoo_f/roll_3.png 15 21 fight
-danwoo.throw_0 sd/danwoo_f/throw_0.png 12 33 fight
-danwoo.throw_1 sd/danwoo_f/throw_1.png 15 32 fight
 danwoo.ovh_0 sd/danwoo_f/ovh_0.png 15 33 fight
 danwoo.ovh_1 sd/danwoo_f/ovh_1.png 16 29 fight
 danwoo.jp sd/danwoo_f/jp.png 9 37 fight
@@ -1098,8 +1096,6 @@ danwoo.sp_0_L sd/danwoo_f/sp_0_L.png 6 36 fight
 danwoo.spin_0_L sd/danwoo_f/spin_0_L.png 7 35 fight
 danwoo.spin_1_L sd/danwoo_f/spin_1_L.png 13 33 fight
 danwoo.spin_t_L sd/danwoo_f/spin_t_L.png 9 35 fight
-danwoo.throw_0_L sd/danwoo_f/throw_0_L.png 10 33 fight
-danwoo.throw_1_L sd/danwoo_f/throw_1_L.png 6 32 fight
 danwoo.win_L sd/danwoo_f/win_L.png 16 37 fight
 danwoo.react_high sd/danwoo_f/react_high.png 16 39 fight
 danwoo.react_high_recover sd/danwoo_f/react_high_recover.png 15 39 fight
@@ -1113,3 +1109,11 @@ danwoo.react_body_L sd/danwoo_f/react_body_L.png 11 39 fight
 danwoo.react_body_recover_L sd/danwoo_f/react_body_recover_L.png 10 39 fight
 danwoo.react_crouch_L sd/danwoo_f/react_crouch_L.png 12 31 fight
 danwoo.react_crouch_recover_L sd/danwoo_f/react_crouch_recover_L.png 10 31 fight
+danwoo.ground_throw_0 sd/danwoo_f/ground_throw_0.png 13 39 fight
+danwoo.ground_throw_1 sd/danwoo_f/ground_throw_1.png 11 39 fight
+danwoo.ground_throw_2 sd/danwoo_f/ground_throw_2.png 10 39 fight
+danwoo.ground_throw_3 sd/danwoo_f/ground_throw_3.png 12 39 fight
+danwoo.ground_throw_0_L sd/danwoo_f/ground_throw_0_L.png 16 39 fight
+danwoo.ground_throw_1_L sd/danwoo_f/ground_throw_1_L.png 12 39 fight
+danwoo.ground_throw_2_L sd/danwoo_f/ground_throw_2_L.png 11 39 fight
+danwoo.ground_throw_3_L sd/danwoo_f/ground_throw_3_L.png 17 39 fight

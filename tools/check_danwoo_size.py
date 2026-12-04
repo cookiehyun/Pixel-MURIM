@@ -22,7 +22,7 @@ SPANS = {"shoulder": "어깨폭≈", "belt": "보이는띠폭", "arm": "팔뚝�
          "shin_w": "정강이폭", "shin_h": "정강이높이≈", "palm": "편손두께"}
 GROUPS = ("A 대기", "A 전환", "A 전진", "A 후진", "A 대시", "A 백대시", "A 앉기",
           "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "D1", "D2", "D3",
-          "E1", "E3", "E4", "G1", "G3", "G6", "G7", "G8")
+          "E1", "E3", "E4", "F1", "G1", "G3", "G6", "G7", "G8")
 REUSE = {"D3": ("ground_clp_0", "ground_df1_1", "ground_df1_2"),
          "E3": ("ground_ws4_1", "ground_ws4_2", "ground_ws4_3")}
 A_LABELS = dict(zip(GROUPS[:7], ("idle", "turn", "walk", "retreat", "dash", "backdash", "squat")))

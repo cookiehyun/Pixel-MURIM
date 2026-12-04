@@ -499,6 +499,8 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
     case ST_THROW: {
       if (!beat) break;
       const mt = D.MvType[f.mv];
+      const frontThrow = f.groundArt && mt === MT_THROW;
+      if (frontThrow && f.stTick === 1) holdInFront(i);
       if (mt === MT_SUPER_GRAB) superGrabStep(i);
       else if (mt === MT_SUPER_RIFT) riftStep(i);
       else if (mt === MT_SUPER_RUSH && f.prefix === "seolhwa" && f.mv === f.moves[MV_SUPER]) flurryStep(i);
@@ -507,9 +509,12 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       else if (f.stTick === D.MvStartup[f.mv]) {
         Combat.dealDamage(1 - i, D.MvDamage[f.mv]);
         Combat.addMeter(i, 80);
-        applyHit(1 - i, 0, 2.5, true);
+        if (frontThrow) f.contact = "hit";
+        else applyHit(1 - i, 0, 2.5, true);
         FX.spawn(vint(F[1 - i].x + 0.5), vint(F[1 - i].footY) - 18, FX.FX_HEAVY);
         Combat.C.HitStop = 4;
+      } else if (frontThrow && f.stTick === D.MvStartup[f.mv] + D.MvActive[f.mv]) {
+        applyHit(1 - i, 0, 2.5, true);
       }
       if ((mt === MT_THROW || mt === MT_GRAB) && f.stTick >= moveTotal(f.mv)) setState(i, ST_IDLE);
       break;
@@ -520,7 +525,11 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
         break;
       }
       f.vx = 0;
-      if (f.stTick <= TECH_WINDOW && f.bufAtk === MV_THROW && D.MvType[F[1 - i].mv] === MT_THROW) techThrow(i);
+      if (f.stTick <= TECH_WINDOW && f.bufAtk === MV_THROW && D.MvType[F[1 - i].mv] === MT_THROW) {
+        const owner = F[1 - i];
+        // Extending the hold through the knee must not add a post-damage escape.
+        if (!owner.groundArt || owner.stTick < D.MvStartup[owner.mv]) techThrow(i);
+      }
       break;
   }
   clampX(i);
@@ -649,6 +658,11 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   let atk = takeAttack(i);
   if (atk === MV_THROW) {
     if (tryThrow(i)) return;
+    if (f.groundArt) {
+      startAttack(i, MV_THROW, false, false);
+      f.contact = "whiff";
+      return;
+    }
     atk = MV_LP;
   }
   const rising = f.crouch || (f.groundTransition === "rise" && f.transitionTicks > 0);
@@ -701,7 +715,7 @@ function jump(i: number, direction: number): void {
 function startAttack(i: number, atk: number, crouching: boolean, chained: boolean, bufferAge = F[i].bufAge, contextual?: number): boolean {
   const f = F[i];
   let mv: number;
-  if (atk === MV_THROW) atk = MV_LP;
+  if (atk === MV_THROW && !f.groundArt) atk = MV_LP;
   if (atk === MV_OVH && crouching) atk = MV_HP;
   if (contextual !== undefined) { mv = contextual; crouching = false; f.bufDash = 0; }
   else if (atk === MV_OVH) { mv = f.moves[MV_OVH]; crouching = false; }
@@ -743,6 +757,11 @@ function canBeGrabbed(o: number): boolean {
 
 const tryThrow = (i: number) => tryGrab(i, F[i].moves[MV_THROW]);
 
+function holdInFront(i: number): void {
+  const owner = F[i], victim = F[1 - i];
+  victim.x = owner.x + owner.facing * (owner.halfW + victim.halfW - 2);
+}
+
 function tryGrab(i: number, mv: number): boolean {
   const o = 1 - i;
   const reach = D.MvHbX[mv] + D.MvHbW[mv];
@@ -752,7 +771,11 @@ function tryGrab(i: number, mv: number): boolean {
   setState(i, ST_THROW);
   setState(o, ST_THROWN);
   F[o].crouch = false; F[o].bufAtk = -1;
-  if (D.MvType[mv] !== MT_SUPER_GRAB && !isDrain(i)) F[o].x = F[i].x + F[i].facing * (F[i].halfW + F[o].halfW - 2);
+  if (F[i].groundArt && D.MvType[mv] === MT_THROW) {
+    // At full reach the hands meet the victim in place. The grip draws them in.
+    F[i].contact = "pending";
+    F[i].slide = 0; F[o].slide = 0;
+  } else if (D.MvType[mv] !== MT_SUPER_GRAB && !isDrain(i)) holdInFront(i);
   if (D.MvType[mv] === MT_SUPER_GRAB) FX.spawn(vint(F[o].x + 0.5), vint(F[o].footY) - 20, FX.FX_HEAVY);
   return true;
 }
@@ -896,8 +919,9 @@ function airStep(i: number, steps: number): boolean {
 export function setState(i: number, st: number): void {
   const f = F[i];
   const fromCrouchAttack = f.groundArt && f.state === ST_ATTACK && D.MvKind[f.mv] === MK_CROUCH;
-  if (i < 2 && st !== ST_THROW && isDrain(i) && F[1 - i].state === ST_THROWN) {
-    applyHit(1 - i, 4, 0, F[1 - i].health <= 0);
+  if (i < 2 && f.state === ST_THROW && st !== ST_THROW && F[1 - i].state === ST_THROWN) {
+    if (isDrain(i) || (f.groundArt && D.MvType[f.mv] === MT_THROW))
+      applyHit(1 - i, 4, 0, F[1 - i].health <= 0);
   }
   if (f.state !== st || st === ST_ATTACK || st === ST_HIT || st === ST_DOWN || st === ST_THROW || st === ST_DASH) { f.stTick = 0; f.subframe = 0; }
   // Approved crouching attacks recover low. Skip the crouch entry if Down is held.
@@ -1239,8 +1263,16 @@ function groundSprite(i: number): number | undefined {
                                          : "ground_walk_" + (Math.floor(t / 3) % 3));
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
+    case ST_THROW:
+      if (D.MvType[f.mv] === MT_THROW) {
+        const knee = D.MvStartup[f.mv], push = knee + D.MvActive[f.mv];
+        const cut = t === 0 ? 0 : t < knee ? 1 : t < push ? 2 : 3;
+        return pose("ground_throw_" + cut);
+      }
+      return;
     case ST_ATTACK: {
       const key = moveKey(i);
+      if (key === "throw") return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
       if (key === "uf4") {
         const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
         return pose("ground_uf4_" + cut);

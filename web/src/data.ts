@@ -367,6 +367,7 @@ function sdFrame(sd: string, rest: string): number {
   // The map fighters keep their own punch, kick and crouch art when cloning
   // the stats of Danwoo's directional combat drawings.
   if (rest === "ground_squat_1") rest = "crouch";
+  if (rest.startsWith("ground_throw_")) rest = rest === "ground_throw_0" ? "throw_0" : "throw_1";
   const normal = /^ground_(lp|hp|lk|hk|clp|chp|clk|chk)_([012])$/.exec(rest);
   if (normal) {
     const [, move, cut] = normal;
