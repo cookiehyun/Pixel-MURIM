@@ -100,3 +100,11 @@ ground_roll_2 4 0
 ground_roll_2_L 3 0
 ground_roll_3 2 0
 ground_roll_3_L 4 0
+ground_palm_0 7 0
+ground_palm_0_L 7 0
+ground_palm_1 6 0
+ground_palm_1_L 7 0
+ground_palm_2 6 0
+ground_palm_2_L 7 0
+ground_palm_3 3 0
+ground_palm_3_L 6 0

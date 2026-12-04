@@ -1,7 +1,7 @@
 import * as Training from "./trainingFrames";
 import { advanceTicks } from "./combatTime";
 // Port of Combat.bas: hit resolution, guard, combo scaling, meter, hit stop, KO.
-import { D, LV_LOW, LV_OVERHEAD, LV_UNBLOCK, LV_TOP, LV_MID, MT_NORMAL, MT_RUSH, MT_SUPER_QUAKE, MT_SUPER_RUSH, MT_SUPER_TELE, MT_SUPER_RIFT } from "./data";
+import { D, mvKeyOf, profiles, LV_LOW, LV_OVERHEAD, LV_UNBLOCK, LV_TOP, LV_MID, MT_NORMAL, MT_RUSH, MT_SUPER_QUAKE, MT_SUPER_RUSH, MT_SUPER_TELE, MT_SUPER_RIFT } from "./data";
 import { profiledFight } from "./game";
 import * as FX from "./fx";
 import { F, canAirFollow, inStartup, strikes, hurtRects, intersection, evades, applyHit, applyBlock, startSuperSlash, atWall, parrying, counterStrike, demonAwake, raging, METER_MAX, ST_GUARD, ST_ATTACK, ST_HIT, ST_THROWN, ST_DOWN } from "./fighter";
@@ -156,7 +156,9 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (mCombo[a] >= 4) { stun = Math.max(2, stun - Math.floor((mCombo[a] - 3) * 1.5)); push *= 1 + 0.2 * (mCombo[a] - 3); }
     if (counter) stun += 4;
     const kd = (D.MvKD[mv] && lastHit) || ko;
-    applyHit(d, stun, push, kd, D.MvLaunch[mv] && lastHit && !ko, level);
+    const flight = !isProj && lastHit && D.MvLaunch[mv] ? profiles[F[a].kit]?.frames?.[mvKeyOf(mv).split(".").pop()!]?.launchVelocity : undefined;
+    applyHit(d, stun, push, kd, D.MvLaunch[mv] && lastHit && !ko, level,
+      flight && {vx: F[a].facing * flight.horizontal, vy: flight.vertical});
     F[d].flash = 2;
     addMeter(a, isProj ? 30 : 50);
     addMeter(d, 25);

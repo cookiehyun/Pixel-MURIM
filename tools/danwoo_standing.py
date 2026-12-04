@@ -265,4 +265,9 @@ def build(out):
             pose = scaled(image, scale)
             pivot = (pose.width - 1) // 2 if cut < 2 else center(pose)
             save(f"ground_roll_{cut}", pose, pivot, side)
+    # Register the hip below the belt. The palm is 16px forward in both views.
+    palm_pivots = ((15, 13, 13, 12), (15, 17, 17, 14))
+    for side, row in enumerate(figures(ART / "sd/src/264.webp", 4, 2, backdrop_tolerance=32)):
+        for cut, image in enumerate(row):
+            save(f"ground_palm_{cut}", scaled(image, STANDING / row[3].height), palm_pivots[side][cut], side)
     return anchors

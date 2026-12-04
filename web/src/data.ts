@@ -11,6 +11,8 @@ export interface StrikeWindow {
 // Counts of occupied 60 Hz frames. Input is frame 1, active starts at startup+1.
 export interface MoveFrames {
   startup: number; active: number; recovery: number;
+  rushInTicks?: number; // Move at the rush speed during startup instead of during contact.
+  launchVelocity?: { horizontal: number; vertical: number }; // World pixels per 50 ms tick.
   // First airborne frame (input = 1F), forward travel and peak height in world pixels.
   hop?: { takeoff: number; travel: number; height: number };
 }
@@ -368,6 +370,7 @@ const SD_NEAR: Record<string, string[]> = {
 function sdFrame(sd: string, rest: string): number {
   // The map fighters keep their own punch, kick and crouch art when cloning
   // the stats of Danwoo's directional combat drawings.
+  if (rest.startsWith("ground_palm_")) rest = rest === "ground_palm_0" ? "palm_0" : rest === "ground_palm_3" ? "sp_0" : "palm_1";
   if (rest === "ground_squat_1") rest = "crouch";
   if (rest.startsWith("ground_throw_")) rest = rest === "ground_throw_0" ? "throw_0" : "throw_1";
   const normal = /^ground_(lp|hp|lk|hk|clp|chp|clk|chk)_([012])$/.exec(rest);
@@ -426,8 +429,8 @@ function loadMoves(): void {
     const directional = p0[2] === "S" && /^[369][ASZX]$/.test(p0[20]);
     const rows = [p0];
     // Contextual normals and the side-switching shoulder throw are fight-kit actions.
-    // The story kit has its own S+X overhead in moves.txt.
-    if (!rising && !directional && p0[1] !== "throw2") {
+    // The story kit has its own palm and S+X overhead in moves.txt.
+    if (!rising && !directional && p0[1] !== "throw2" && !(p0[0] === "danwoo" && p0[1] === "sp1")) {
       for (const [sd, src] of Object.entries(SD_CLONES_MOVES)) {
         if (p0[0] === src && sprIdx.has(sd + ".idle")) rows.push([sd, ...p0.slice(1)]);
       }

@@ -337,11 +337,14 @@ export function feedInput(i: number, d: number, press: number, held: number): vo
 
 const histAt = (i: number, t: number) => F[i].hist[(F[i].histPos - t + F[i].hist.length) % F[i].hist.length];
 
-function tapped(i: number, d: number): boolean {
+function tapped(i: number, d: number, neutralGap = false): boolean {
   if (histAt(i, 0) !== d || histAt(i, 1) === d) return false;
+  if (neutralGap && histAt(i, 1) !== 5) return false;
   const steps = fastFight() ? FIGHT_STEPS : 1;
   for (let t = 2; t <= 6 * steps; t++) {
-    if (histAt(i, t) !== d) continue;
+    const dir = histAt(i, t);
+    if (neutralGap && dir !== d && dir !== 5) return false;
+    if (dir !== d) continue;
     // A prior tap could occupy all three samples of one old tick.
     for (let width = 1; width <= steps; width++) if (histAt(i, t + width) !== d) return true;
     return false;
@@ -371,6 +374,11 @@ function decodeAttack(i: number): number {
   if ((f.inHeld & (B_LP | B_LK)) === (B_LP | B_LK) && (press & (B_LP | B_LK)) !== 0) return MV_THROW;
   // S + X selects the shoulder throw for standing Danwoo and the overhead for other kits.
   if ((f.inHeld & (B_HP | B_HK)) === (B_HP | B_HK) && (press & (B_HP | B_HK)) !== 0) return MV_OVH;
+  if ((press & B_HP) && D.MvCmd[f.moves[MV_SP1]] === "66S" &&
+      ((f.state === ST_DASH && !f.backward) || tapped(i, 6, true))) {
+    if (canAfford(i, MV_SP1)) return MV_SP1;
+    f.ngFlash = 12;
+  }
   const isP = (press & (B_LP | B_HP)) !== 0, isK = (press & (B_LK | B_HK)) !== 0;
   for (let k = 0; k <= 2; k++) {
     const slot = f.spOrder[k], cmd = D.MvCmd[f.moves[slot]];
@@ -472,6 +480,8 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       else actionable(i, fwd, back, u, d, wantGuard, steps);
       break;
     case ST_DASH:
+      if (!f.backward && f.bufAtk === MV_SP1 && D.MvCmd[f.moves[MV_SP1]] === "66S" &&
+          startAttack(i, takeAttack(i), false, false)) break;
       f.x += f.vx / steps;
       if (u && !f.backward && f.stTick >= 2) {
         setState(i, ST_JUMP);
@@ -580,7 +590,8 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
   // authored pose boundary; repeats would spawn extra projectiles or damage.
   const nextTick = beat ? t : t + 1;
   const timing = frameTiming(i);
-  const hop = profiles[f.kit]?.frames?.[moveKey(i)]?.hop;
+  const spec = profiles[f.kit]?.frames?.[moveKey(i)];
+  const hop = spec?.hop;
   if (hop) {
     const frame = attackFrame(i), stride = FIGHT_STEPS / steps;
     const landing = 1 + (timing ? timing.startup + timing.active : (D.MvStartup[f.mv] + D.MvActive[f.mv]) * FIGHT_STEPS);
@@ -602,8 +613,11 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
     const advancing = timing ? attackFrame(i) <= timing.startup + 1 - FIGHT_STEPS : nextTick < D.MvStartup[f.mv];
     if (advancing) f.x += f.facing * D.MvP1[f.mv] / steps;
   }
-  if ((mt === MT_RUSH || mt === MT_SUPER_RUSH) && nextTick >= D.MvStartup[f.mv] && nextTick < D.MvStartup[f.mv] + D.MvActive[f.mv])
-    f.x += f.facing * D.MvP1[f.mv] / steps;
+  if (mt === MT_RUSH || mt === MT_SUPER_RUSH) {
+    const advancing = spec?.rushInTicks !== undefined ? attackFrame(i) <= 1 + spec.rushInTicks * FIGHT_STEPS
+      : nextTick >= D.MvStartup[f.mv] && nextTick < D.MvStartup[f.mv] + D.MvActive[f.mv];
+    if (advancing) f.x += f.facing * D.MvP1[f.mv] / steps;
+  }
   if (beat) switch (mt) {
     case MT_PROJ: case MT_SUPER_PROJ: case MT_PROJ_BOOM: case MT_SUPER_FIRE:
       if (t === D.MvStartup[f.mv]) {
@@ -769,6 +783,7 @@ function startAttack(i: number, atk: number, crouching: boolean, chained: boolea
       f.meter = 0;
       Combat.startSuper(i);
     }
+    if (D.MvCmd[mv] === "66S") f.bufDash = 0;
     f.naegong -= D.MvCost[mv];
     crouching = false;
   } else if (crouching) mv = f.moves[atk + 4];
@@ -1070,7 +1085,7 @@ export function setState(i: number, st: number): void {
   if (st === ST_IDLE || st === ST_WALK || st === ST_JUMP || st === ST_DASH) f.crouch = false;
 }
 
-export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false, level = LV_MID): void {
+export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false, level = LV_MID, velocity?: { vx: number; vy: number }): void {
   const f = F[i];
   f.bufAtk = -1;
   // A grounded low deals its normal damage and hitstop without restarting
@@ -1078,14 +1093,14 @@ export function applyHit(i: number, hitstun: number, push: number, knockdown: bo
   if (isProne(f)) return;
   if (f.onGround) f.footY = GROUND_Y;
   if (launch || knockdown || !f.onGround) {
-    const launchVY = launch && f.onGround ? -4.5 : -3.5;
+    const launchVY = velocity?.vy ?? (launch && f.onGround ? -4.5 : -3.5);
     const falling = canAirFollow(i);
     setState(i, ST_DOWN);
     if (falling && f.groundArt) f.downPhase = DOWN_LAUNCHED_FALL;
     else f.downPhase = launch && !falling ? DOWN_JUGGLE : 0;
     f.onGround = false;
     f.vy = falling ? Math.max(0, f.vy) : launchVY;
-    f.vx = -f.facing * push * (f.downPhase === DOWN_JUGGLE ? 0.25 : 1);
+    f.vx = velocity?.vx ?? -f.facing * push * (f.downPhase === DOWN_JUGGLE ? 0.25 : 1);
   } else {
     f.crouch = f.state === ST_CROUCH || ((f.state === ST_ATTACK || f.state === ST_GUARD || f.state === ST_HIT) && f.crouch);
     f.hitByTop = level === LV_TOP;
@@ -1427,6 +1442,12 @@ function groundSprite(i: number): number | undefined {
     case ST_ATTACK: {
       const key = moveKey(i);
       if (D.MvType[f.mv] === MT_THROW) return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
+      if (key === "sp1") {
+        const elapsed = activeTime(i);
+        if (elapsed < 0) return D.MvSprS[f.mv];
+        if (inActive(i)) return D.MvSprA[f.mv];
+        return animFrameHold(D.MvSeqRec[f.mv], Math.floor(elapsed - activeDuration(i)));
+      }
       if (key === "uf4") {
         const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
         return pose("ground_uf4_" + cut);
@@ -1739,9 +1760,13 @@ function toggleArms(i: number): void {
 }
 
 function drawWindPalm(i: number): void {
-  const t = F[i].stTick - D.MvStartup[F[i].mv];
-  if (t < 0 || t > D.MvActive[F[i].mv] + 1) return;
-  drawArt(i, SMALL_PALM, 10, -31, blueInk(t <= D.MvActive[F[i].mv]));
+  const f = F[i], t = activeTime(i);
+  if (t < 0 || t > activeDuration(i) + 1) return;
+  if (f.groundArt) {
+    const dx = 17, dy = -23; // The leading palm pixel is x=16 at chest height in both views.
+    drawArt(i, SMALL_PALM, dx, dy - 7, blueInk(t < activeDuration(i)));
+    R.drawSprite(spriteId("danwoo.palm_1__fx"), vint(f.x+0.5) + f.facing*dx, vint(f.footY+0.5) + dy, f.facing < 0);
+  } else drawArt(i, SMALL_PALM, 10, -31, blueInk(t <= D.MvActive[f.mv]));
 }
 
 function drawSpinFist(i: number): void {

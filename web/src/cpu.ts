@@ -76,6 +76,7 @@ function qMotion(i: number, motion: string, btn: number): void {
 function qSpecial(i: number, slot: number, heavy: boolean): boolean {
   const cmd = D.MvCmd[F[i].moves[slot]];
   if (cmd.length < 2) return false;
+  if (cmd === "66S") { qMotion(i, "656", B_HP); return true; }
   const btn = cmd.endsWith("K") ? (heavy ? B_HK : B_LK) : heavy ? B_HP : B_LP;
   qMotion(i, cmd.slice(0, -1), btn);
   return true;

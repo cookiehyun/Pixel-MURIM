@@ -22,7 +22,7 @@ SPANS = {"shoulder": "어깨폭≈", "belt": "보이는띠폭", "arm": "팔뚝�
          "shin_w": "정강이폭", "shin_h": "정강이높이≈", "palm": "편손두께"}
 GROUPS = ("A 대기", "A 전환", "A 전진", "A 후진", "A 대시", "A 백대시", "A 앉기",
           "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "D1", "D2", "D3",
-          "E1", "E3", "E4", "F1", "F2", "G1", "G3", "G6", "G7", "G8", "G9")
+          "E1", "E3", "E4", "F1", "F2", "G1", "G3", "G6", "G7", "G8", "G9", "H1")
 REUSE = {"D3": ("ground_clp_0", "ground_df1_1", "ground_df1_2"),
          "E3": ("ground_ws4_1", "ground_ws4_2", "ground_ws4_3")}
 A_LABELS = dict(zip(GROUPS[:7], ("idle", "turn", "walk", "retreat", "dash", "backdash", "squat")))
@@ -122,6 +122,8 @@ def check_eyes(frames):
         p = line.split()
         if len(p) != 5 or p[4] != "fight" or p[0].split(".")[0] not in ("danwoo", "danwoo_chp"):
             continue
+        if p[0].endswith("__fx"):
+            continue  # Detached wind overlay, never a body or face.
         if p[0] in retired:
             raise ValueError(f"{p[0]}: 보관 그림이 대전 매니페스트에 등록되어 있습니다")
         page, x, y, w, h = atlas[p[1]]

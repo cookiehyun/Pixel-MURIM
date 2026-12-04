@@ -1,6 +1,7 @@
 {
   "danwoo": {
     "frames": {
+      "sp1": { "startup": 14, "active": 12, "recovery": 33, "rushInTicks": 4, "launchVelocity": { "horizontal": 4, "vertical": -3 } },
       "lp":  { "startup": 9,  "active": 6, "recovery": 10 },
       "hp":  { "startup": 9,  "active": 6, "recovery": 13 },
       "lk":  { "startup": 13, "active": 6, "recovery": 16 },

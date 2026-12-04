@@ -1,0 +1,458 @@
+[
+  {
+    "defender": "danwoo",
+    "facing": "left",
+    "posture": "hit",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "danwoo.down_impact"
+    },
+    "prone": 69,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [
+      "danwoo.launched_0",
+      "danwoo.launched_1",
+      "danwoo.launched_2",
+      "danwoo.launched_3",
+      "danwoo.down_impact",
+      "danwoo.down_bounce",
+      "danwoo.down_prone",
+      "danwoo.getup_0",
+      "danwoo.getup_1"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "danwoo",
+    "facing": "left",
+    "posture": "guard",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 18,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [],
+    "contact": "guard",
+    "attackerJump": 66,
+    "defenderJump": 58,
+    "adv": -8
+  },
+  {
+    "defender": "danwoo",
+    "facing": "left",
+    "posture": "whiff",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 0,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [],
+    "contact": "whiff"
+  },
+  {
+    "defender": "danwoo",
+    "facing": "left",
+    "posture": "crouch",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "danwoo.down_impact"
+    },
+    "prone": 69,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [
+      "danwoo.launched_0",
+      "danwoo.launched_1",
+      "danwoo.launched_2",
+      "danwoo.launched_3",
+      "danwoo.down_impact",
+      "danwoo.down_bounce",
+      "danwoo.down_prone",
+      "danwoo.getup_0",
+      "danwoo.getup_1"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "left",
+    "posture": "hit",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "cheolsan.down_1"
+    },
+    "prone": 57,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [
+      "cheolsan.hit_1",
+      "cheolsan.down_1",
+      "cheolsan.crouch"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "left",
+    "posture": "guard",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 18,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [],
+    "contact": "guard",
+    "attackerJump": 66,
+    "defenderJump": 58,
+    "adv": -8
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "left",
+    "posture": "whiff",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 0,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [],
+    "contact": "whiff"
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "left",
+    "posture": "crouch",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "cheolsan.down_1"
+    },
+    "prone": 57,
+    "poses": [
+      "danwoo.ground_palm_0_L",
+      "danwoo.ground_palm_1_L",
+      "danwoo.ground_palm_2_L",
+      "danwoo.ground_palm_3_L"
+    ],
+    "victim": [
+      "cheolsan.hit_1",
+      "cheolsan.down_1",
+      "cheolsan.crouch"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "danwoo",
+    "facing": "right",
+    "posture": "hit",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "danwoo.down_impact_L"
+    },
+    "prone": 69,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [
+      "danwoo.launched_0_L",
+      "danwoo.launched_1_L",
+      "danwoo.launched_2_L",
+      "danwoo.launched_3_L",
+      "danwoo.down_impact_L",
+      "danwoo.down_bounce_L",
+      "danwoo.down_prone_L",
+      "danwoo.getup_0_L",
+      "danwoo.getup_1_L"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "danwoo",
+    "facing": "right",
+    "posture": "guard",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 18,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [],
+    "contact": "guard",
+    "attackerJump": 66,
+    "defenderJump": 58,
+    "adv": -8
+  },
+  {
+    "defender": "danwoo",
+    "facing": "right",
+    "posture": "whiff",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 0,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [],
+    "contact": "whiff"
+  },
+  {
+    "defender": "danwoo",
+    "facing": "right",
+    "posture": "crouch",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "danwoo.down_impact_L"
+    },
+    "prone": 69,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [
+      "danwoo.launched_0_L",
+      "danwoo.launched_1_L",
+      "danwoo.launched_2_L",
+      "danwoo.launched_3_L",
+      "danwoo.down_impact_L",
+      "danwoo.down_bounce_L",
+      "danwoo.down_prone_L",
+      "danwoo.getup_0_L",
+      "danwoo.getup_1_L"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "right",
+    "posture": "hit",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "cheolsan.down_1"
+    },
+    "prone": 57,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [
+      "cheolsan.hit_1",
+      "cheolsan.down_1",
+      "cheolsan.crouch"
+    ],
+    "contact": "hit"
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "right",
+    "posture": "guard",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 18,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [],
+    "contact": "guard",
+    "attackerJump": 66,
+    "defenderJump": 58,
+    "adv": -8
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "right",
+    "posture": "whiff",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 0,
+    "ng": 700,
+    "travel": 16,
+    "apex": 0,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [],
+    "contact": "whiff"
+  },
+  {
+    "defender": "cheolsan",
+    "facing": "right",
+    "posture": "crouch",
+    "active": 15,
+    "tip": 16,
+    "edge": 16,
+    "damage": 75,
+    "damageAt": 15,
+    "ng": 700,
+    "travel": 16,
+    "apex": 7.556,
+    "apexFrame": 40,
+    "land": {
+      "n": 57,
+      "dx": 44,
+      "pose": "cheolsan.down_1"
+    },
+    "prone": 57,
+    "poses": [
+      "danwoo.ground_palm_0",
+      "danwoo.ground_palm_1",
+      "danwoo.ground_palm_2",
+      "danwoo.ground_palm_3"
+    ],
+    "victim": [
+      "cheolsan.hit_1",
+      "cheolsan.down_1",
+      "cheolsan.crouch"
+    ],
+    "contact": "hit"
+  }
+]

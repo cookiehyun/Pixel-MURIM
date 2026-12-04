@@ -142,7 +142,7 @@ function attack(name) {
   else if (name === 'f4') tap(forward(), X);
   else {
     const motions = {
-      sp1: [[down], [forward()]],
+      sp1: [[forward()], [], [forward()]],
       sp2: [[forward()], [down], [down, forward()]],
       super: [[down], [forward()], [down], [forward()]],
     };
