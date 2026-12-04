@@ -1,5 +1,5 @@
 // CHROME_PATH=/usr/bin/chromium node tools/harness/web/danwoo_directional_kicks.cjs [comparison.png]
-// BASE_URL optionally compares Cheolsan and the ordinary jump kick to the pre-E4 build.
+// BASE_URL optionally compares ordinary jumps and Cheolsan air attacks to a previous build.
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -37,7 +37,8 @@ async function inputChecks(page, dir) {
   for (const delay of [0,1,2]) {
     await reset(page,dir); await page.keyboard.down(key); await page.keyboard.down('ArrowUp');
     await step(page,delay); await chord(page,['x']); await step(page,1);
-    await selected(page,delay<2?'uf4':'jk');
+    if(delay<2) await selected(page,'uf4');
+    else assert.ok(await page.evaluate(()=>__pm.F[1].state===__pm.fighter.ST_JUMP && !__pm.F[1].airAttacked));
     await page.keyboard.up('ArrowUp'); await page.keyboard.up(key);
   }
   for (const held of [1,6]) {
@@ -56,23 +57,89 @@ async function inputChecks(page, dir) {
   await page.keyboard.up(key);
 }
 
-// Compare the actual movement, animation and kick during an ordinary jump.
-async function ordinary(page, dir, char, before=false) {
+// Sample the real input loop from takeoff through the first actionable frame after landing.
+async function jumpTrace(page, dir, travel, char, button, pressFrame=9) {
   await reset(page,dir,{attacker:char});
-  await chord(page,[forward(dir),'x']); await selected(page,char==='danwoo' && !before?'f4':'hk');
-  await reset(page,dir,{attacker:char});
-  await page.keyboard.down('ArrowUp'); await page.keyboard.down(forward(dir));
-  for (let i=0; i<3; i++) {
-    await step(page,1);
-    if (await page.evaluate(()=>__pm.F[1].state===__pm.fighter.ST_JUMP)) break;
+  const held=['ArrowUp'];
+  if(travel) held.push(forward(dir*travel));
+  for(const key of held) await page.keyboard.down(key);
+  const frames=[];
+  const sample=async n=>frames.push(...await page.evaluate(n=>Array.from({length:n},()=>{
+    advance(1);
+    const {F,D,fighter}=__pm, a=F[1], base=fighter.currentSprite(1);
+    const id=a.facing<0?(D.SprLeft[base]??base):base;
+    return {x:a.x,y:a.footY,vx:a.vx,vy:a.vy,ground:a.onGround,state:a.state,
+      pose:D.SprName[id],press:a.inPress,attacked:a.airAttacked,hits:fighter.hitRects(1),hp:F[0].health};
+  }),n));
+  await sample(6); // Includes the two-frame up-forward grace period.
+  for(const key of held) await page.keyboard.up(key);
+  await sample(pressFrame-7);
+  if(button) await page.keyboard.down(button);
+  await sample(1);
+  if(button) await page.keyboard.up(button);
+  await sample(72-pressFrame);
+  if(button) assert.equal(frames[pressFrame-1].press,1<<'aszx'.indexOf(button),'button sampled on '+pressFrame+'F');
+  return frames.map(({press,...frame})=>frame);
+}
+
+async function ordinaryJumps(page,base,dir) {
+  const keys=['a','s','z','x'];
+  for(const travel of [0,1,-1]) {
+    const plain=await jumpTrace(page,dir,travel,'danwoo');
+    const air=plain.filter(f=>!f.ground);
+    assert.ok(air.length>30 && air.every(f=>!f.attacked && !f.hits.length && f.pose.startsWith('danwoo.jump')));
+    assert.equal(Math.sign(air.at(-1).x-air[0].x),dir*travel || 0);
+    const land=plain.findIndex((f,i)=>i>0 && f.ground && !plain[i-1].ground)+1;
+    assert.ok(land>30 && land<72);
+    if(base) {
+      // Older builds can enter a forward jump immediately. Compare trajectories from takeoff.
+      const old=(await jumpTrace(base,dir,travel,'danwoo')).filter(f=>!f.ground);
+      assert.deepEqual(air,old);
+    }
+    for(const key of keys) {
+      for(const frame of [9,land]) { // Rising and airborne at the start of the landing frame.
+        assert.deepEqual(await jumpTrace(page,dir,travel,'danwoo',key,frame),plain,
+          'jump changed: '+[dir,travel,key,frame]);
+      }
+    }
+    console.log('Danwoo jump',dir,travel,'landing',land+'F','A/S/Z/X matched the no-button trajectory');
   }
-  await page.keyboard.up('ArrowUp'); await page.keyboard.up(forward(dir));
-  await step(page,4); await chord(page,['x']); await selected(page,'jk');
-  return page.evaluate(()=>Array.from({length:85},()=>{
-    const {F,fighter,D}=__pm,a=F[1];
-    const value=[a.state,a.x,a.footY,a.vx,a.vy,D.SprName[fighter.currentSprite(1)],F[0].health];
-    advance(1); return value;
-  }));
+  await reset(page,dir,{attacker:'cheolsan'});
+  await chord(page,[forward(dir),'x']); await selected(page,'hk');
+  for(const key of keys) {
+    const seq=await jumpTrace(page,dir,1,'cheolsan',key);
+    const cut='cheolsan.'+('as'.includes(key)?'jp':'jk');
+    assert.ok(seq.some(f=>!f.ground && f.attacked && f.pose===cut && f.hits.length));
+    if(base) assert.deepEqual(seq,await jumpTrace(base,dir,1,'cheolsan',key),'Cheolsan '+key);
+  }
+}
+
+async function arcadeJump(page,dir) {
+  const result=await page.evaluate(dir=>{
+    const {F,G,fighter,startMatch,setDummy}=__pm;
+    Object.assign(G,{GameMode:3,P1Char:'cheolsan',P2Char:'danwoo',HumanIndex:0,
+      Multi:false,WatchMode:false,StoryFight:false,CpuLevel:2});
+    for(const seed of [17,67,137,19,23]) {
+      startMatch(seed); setDummy(fighter.DUMMY_CPU);
+      F[1].x=96-dir*24; F[0].x=96+dir*24;
+      let jump=0, near=0, landing=0;
+      for(let t=1;t<=1800;t++) {
+        const a=F[1], wasJump=a.state===fighter.ST_JUMP;
+        const couldKick=wasJump && a.vy>0 && Math.abs(a.x-F[0].x)<26;
+        advance(1);
+        if(wasJump && (a.inPress || a.state===fighter.ST_ATTACK || a.airAttacked))
+          throw Error('CPU attacked during an ordinary jump');
+        if(!wasJump && a.state===fighter.ST_JUMP && !landing) { jump=t; near=0; }
+        if(couldKick && !landing) near=t;
+        if(wasJump && a.onGround && near && !landing) landing=t;
+        if(landing && a.state===fighter.ST_ATTACK && a.onGround)
+          return {seed,jump,near,landing,nextAttack:t};
+      }
+    }
+    throw Error('CPU did not finish a close jump and resume fighting');
+  },dir);
+  assert.ok(result.jump<result.near && result.near<=result.landing && result.landing<result.nextAttack);
+  console.log('Arcade CPU',dir,result);
 }
 
 async function makeStrip(page) {
@@ -205,18 +272,26 @@ async function juggle(page,dir,row) {
   console.log('mirror',dir,'jab input 63F, contact',63+at,'landing',63+second.findIndex((s,i)=>i>at&&s.ground));
 }
 
-async function lockstep(page, local) {
+async function lockstep(page, local, dir) {
   await page.reload(); await page.waitForFunction(()=>window.__pm,null,{polling:50});
-  return page.evaluate(local=>{
+  return page.evaluate(({local,dir})=>{
     const {D,G,F,lockstep:net,startMatch,tick,fighter,moveId}=__pm;
     Object.assign(G,{GameMode:4,Multi:true,P1Char:'danwoo',P2Char:'danwoo',P1Char2:'cheolsan',P2Char2:'seolhwa'});
-    startMatch(137); F[0].x=88; F[1].x=106; net.begin(local,2);
-    const hashes=[], moves=[]; let launch=false,air=false;
-    const raw=(side,t)=>side===0 && t===66?0x886:side===0 && t===102?0x882:0;
+    startMatch(137); F[0].x=96-dir*9; F[1].x=96+dir*9; net.begin(local,2);
+    const hashes=[], moves=[], ignored=[]; let launch=false,air=false;
+    const fwd=dir>0?2:1;
+    // Ground E4, a plain vertical jump with four separate buttons, then ground E3.
+    const packets=new Map([[66,0x884|fwd],[88,4],[91,0x110],[94,0x220],[97,0x440],[100,0x880],[110,0x880|fwd]]);
+    const raw=(side,t)=>side===0?(packets.get(t)??0):0;
     for(let t=0;t<130;t++){
+      const jumping=F[0].state===fighter.ST_JUMP;
       net.captureLocal(raw(local,t)); net.receive('I '+(t+2)+' 0 '+raw(1-local,t).toString(16)); tick();
       if(net.frame()!==t+1)throw Error('Lockstep stalled');
       hashes.push(fighter.stateHash());
+      if(jumping && F[0].inPress) {
+        if(F[0].state!==fighter.ST_JUMP || F[0].airAttacked) throw Error('Online air attack');
+        ignored.push(F[0].inPress);
+      }
       if(F[0].state===fighter.ST_ATTACK){
         const key=['uf4','f4'].find(k=>F[0].mv===moveId('danwoo.'+k));
         if(key!==moves.at(-1))moves.push(key);
@@ -224,8 +299,8 @@ async function lockstep(page, local) {
       }
       if(fighter.canAirFollow(1) && D.SprName[fighter.currentSprite(1)].includes('launched_'))launch=true;
     }
-    net.finish(); return {hashes,moves,air,launch};
-  },local);
+    net.finish(); return {hashes,moves,air,launch,ignored};
+  },{local,dir});
 }
 
 (async()=>{
@@ -233,19 +308,11 @@ async function lockstep(page, local) {
   try{
     const page=await openTraining(browser,url,errors);
     const base=process.env.BASE_URL?await openTraining(browser,process.env.BASE_URL,errors):null;
-    const baseline=new Map();
-    if(base) {
-      for(const dir of [1,-1]) for(const char of ['cheolsan','danwoo'])
-        baseline.set(dir+char,await ordinary(base,dir,char,true));
-      await base.close();
-    }
     await makeStrip(page);
     for(const [side,dir] of [1,-1].entries()){
       await inputChecks(page,dir);
-      for(const char of ['cheolsan','danwoo']){
-        const trace=await ordinary(page,dir,char);
-        if(base)assert.deepEqual(trace,baseline.get(dir+char),char+' ordinary jump/kick');
-      }
+      await ordinaryJumps(page,base,dir);
+      await arcadeJump(page,dir);
       for(const [k,hop] of [true,false].entries()){
         const row=2*side+k;
         await poses(page,dir,hop,row); await guardAndReach(page,dir,hop,row);
@@ -254,8 +321,12 @@ async function lockstep(page, local) {
       for(const slot of ['clk','chk']) for(const at of [6,7,15]) await lowTrial(page,dir,slot,at);
     }
     if(process.argv[2]) fs.writeFileSync(process.argv[2],Buffer.from(await page.evaluate(()=>kickPNG()),'base64'));
-    const peer=await lockstep(page,0); assert.deepEqual(peer,await lockstep(page,1));
-    assert.deepEqual(peer.moves,['uf4','f4']); assert.ok(peer.air && peer.launch); assert.deepEqual(errors,[]);
+    for(const dir of [1,-1]) {
+      const peer=await lockstep(page,0,dir); assert.deepEqual(peer,await lockstep(page,1,dir));
+      assert.deepEqual(peer.moves,['uf4','f4']); assert.ok(peer.air && peer.launch);
+      assert.deepEqual(peer.ignored,[1,2,4,8]);
+    }
+    assert.deepEqual(errors,[]);
     console.log('Both peer hashes matched for 130 frames; all input, combat and facing checks passed.');
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

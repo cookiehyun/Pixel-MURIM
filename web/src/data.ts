@@ -242,9 +242,11 @@ export function hasSprite(nm: string): boolean { return sprIdx.has(nm); }
 /** "char.move" of a move id. */
 export const mvKeyOf = (id: number): string => mvKey[id] ?? "";
 
+export const optionalMoveId = (nm: string): number => moveIdx.get(nm) ?? -1;
+
 export function moveId(nm: string): number {
-  const v = moveIdx.get(nm);
-  if (v === undefined) throw new Error("Move not found: " + nm + " (data/moves.txt)");
+  const v = optionalMoveId(nm);
+  if (v < 0) throw new Error("Move not found: " + nm + " (data/moves.txt)");
   return v;
 }
 // These combat poses require authored views in both directions. A missing view

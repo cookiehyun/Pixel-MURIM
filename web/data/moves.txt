@@ -28,8 +28,6 @@ danwoo     clp   C    3       2      3        25     6       4         H     0  
 danwoo     chp   C    3       3      8        80     10      7         H     0  6  -15 10   3   ground_chp_0  ground_chp_1     N    0    0  -
 danwoo     clk   C    5       2      4        30     8       4         L     0  8  -5  13   2   ground_clk_0  ground_clk_1       N    0    0  -
 danwoo     chk   C    4       3      10       90     12      8         L     0  7  -8  13   1   ground_chk_0  ground_chk_1       N    0    0  -
-danwoo     jp    A    3       4      0        60     8       6         O     0  6   -19 7   6   jump       jp        N    0    0  -
-danwoo     jk    A    4       5      0        80     9       7         O     0  9   -11 8   6   jump       jk        N    0    0  -
 danwoo     throw S    3       1      8        110    0       0         H     1  0   -30 16  10  ground_throw_0 ground_throw_2   T    0    0  -
 danwoo  sp1  S  4  4  9  75  14  12  H  0  10  -30  12  14  palm_0  palm_1  R  4.0  0  26P  300
 danwoo  sp2  S  11  3  12  80  16  0  U  1  6  -30  16  12  spin_0  spin_1  R  1.5  0  623P  500

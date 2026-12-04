@@ -1,7 +1,7 @@
 // Port of CpuAI.bas: the CPU opponent produces the same inputs a player would.
 import { D, LV_LOW, LV_OVERHEAD, LV_MID, MT_PROJ, MT_PROJ_BOOM, MT_RISE, MT_RUSH, MT_GRAB, MT_TELEPORT, MT_SUPER_FIRE, MT_SUPER_TELE, MT_SUPER_RUSH, MT_SUPER_PROJ, MT_NORMAL, MT_SUPER_GRAB, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH } from "./data";
 import {
-  F, feedInput, threatened, inRecovery, canAfford, B_LP, B_HP, B_LK, B_HK, METER_MAX, MV_SP1, MV_SP2, MV_SUPER,
+  F, feedInput, threatened, inRecovery, canAfford, B_LP, B_HP, B_LK, B_HK, METER_MAX, MV_JK, MV_SP1, MV_SP2, MV_SUPER,
   ST_ATTACK, ST_JUMP, ST_DOWN, ST_HIT, ST_LAND, ST_IDLE, ST_WALK, ST_CROUCH, ST_GUARD, ST_THROWN,
 } from "./fighter";
 import * as Proj from "./projectile";
@@ -142,7 +142,7 @@ export function think(i: number): void {
       if (f.crouch) d = 2;
       break;
     case ST_JUMP:
-      if (f.vy > 0 && dist < 26 && !mAirDecided[i]) {
+      if (f.moves[MV_JK] >= 0 && f.vy > 0 && dist < 26 && !mAirDecided[i]) {
         mAirDecided[i] = true;
         if (rnd() > pMistake) { feedInput(i, 5, B_HK, B_HK); return; }
       }

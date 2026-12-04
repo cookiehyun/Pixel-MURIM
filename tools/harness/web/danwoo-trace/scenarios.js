@@ -128,11 +128,13 @@ function attack(name) {
     }
     tap(button);
     release();
-  } else if (name === 'jk' || name === 'jp') {
+  } else if (name === 'jump-A' || name === 'jump-Z') {
     key(up, true);
     step(5);
     release();
-    tap(name === 'jk' ? Z : A);
+    tap(name === 'jump-Z' ? Z : A);
+    requireThat(F[0].state === fighter.ST_JUMP && !F[0].airAttacked, name + ' stays a jump');
+    return;
   } else if (name === 'throw') tap(A, Z);
   else if (name === 'ovh') tap(S, X);
   else if (name === 'df1') tap(down, forward(), A);
@@ -160,8 +162,8 @@ function training() {
     const side = dir > 0 ? 'R' : 'L';
     for (const move of [
       ...Object.keys(normals),
-      'jp',
-      'jk',
+      'jump-A',
+      'jump-Z',
       'df1',
       'uf4',
       'f4',

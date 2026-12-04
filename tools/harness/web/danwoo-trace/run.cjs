@@ -99,7 +99,7 @@ async function main() {
           return Object.fromEntries(
             ['sd_danwoo', 'sd_heuksa', 'cheolsan'].map((name) => {
               fighter.init(name, name, 0);
-              const moves = F[0].moves.map((m) => [
+              const moves = F[0].moves.map((m) => m < 0 ? null : [
                 D.SprName[D.MvSprS[m]],
                 D.SprName[D.MvSprA[m]],
                 ...[D.MvSeqPre[m], D.MvSeqAct[m], D.MvSeqRec[m]].map((a) =>

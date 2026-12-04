@@ -121,18 +121,6 @@
         "shin": [6, -8, 7, 2],
         "strikingLimb": [13, -8, 5, 1]
       },
-      "jp": {
-        "head": [-4, -32, 10, 10],
-        "torso": [-5, -22, 11, 10],
-        "legs": [-5, -12, 12, 5],
-        "strikingLimb": [8, -20, 7, 5]
-      },
-      "jk": {
-        "head": [-4, -32, 10, 10],
-        "torso": [-5, -22, 11, 10],
-        "legs": [-5, -12, 12, 5],
-        "strikingLimb": [8, -13, 7, 5]
-      },
       "ovh": {
         "head": [-6, -28, 10, 11],
         "torso": [-5, -18, 8, 9],
@@ -175,10 +163,6 @@
       "clk.ready": "crouch",
       "chk.active": "chk",
       "chk.ready": "crouch",
-      "jp.active": "jp",
-      "jp.ready": "air",
-      "jk.active": "jk",
-      "jk.ready": "air",
       "ovh.active": "ovh",
       "ovh.ready": "short",
       "crouchIn": "crouch"
@@ -262,28 +246,6 @@
           "grade": "low",
           "guard": "crouching",
           "boxes": "move"
-        }
-      ],
-      "jp": [
-        {
-          "from": 0,
-          "group": "strike",
-          "grade": "mid",
-          "guard": "standing",
-          "boxes": [
-            [8, -20, 7, 5]
-          ]
-        }
-      ],
-      "jk": [
-        {
-          "from": 0,
-          "group": "strike",
-          "grade": "mid",
-          "guard": "standing",
-          "boxes": [
-            [8, -13, 7, 5]
-          ]
         }
       ],
       "ovh": [

@@ -2,7 +2,7 @@ import * as Training from "./trainingFrames";
 import { FIGHT_STEPS, advanceTicks } from "./combatTime";
 // Port of Fighter.bas: the fighter state machine, input decoding, boxes and drawing.
 import {
-  D, profiles, groundInputs, type LocalBox, type StrikeWindow, animId, spriteId, moveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
+  D, profiles, groundInputs, type LocalBox, type StrikeWindow, animId, spriteId, moveId, optionalMoveId, mvKeyOf, hasSprite, hasAnim, animFrame, animFrameHold,
   MK_CROUCH, LV_LOW, LV_TOP, LV_MID, MT_NORMAL, MT_THROW, MT_PROJ, MT_RISE, MT_RUSH, MT_GRAB, MT_SUPER_PROJ, MT_SUPER_GRAB, MT_SUPER_RUSH,
   MT_TELEPORT, MT_SUPER_TELE, MT_PROJ_BOOM, MT_SUPER_FIRE, MT_SUPER_QUAKE, MT_STANCE, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH, MT_COUNTER,
 } from "./data";
@@ -174,7 +174,10 @@ function loadKit(i: number, kit: string): void {
   } else {
     f.sPunchA = f.sPunchB = f.sLift = f.sSlam = f.sSlashA = f.sSlashB = f.sSlashC = -1;
   }
-  for (let k = 0; k <= 14; k++) f.moves[k] = moveId(p + "." + NAMES[k]);
+  for (let k = 0; k < NAMES.length; k++) {
+    const name = p + "." + NAMES[k];
+    f.moves[k] = k === MV_JP || k === MV_JK ? optionalMoveId(name) : moveId(name);
+  }
   f.spOrder = [MV_SUPER, MV_SP1, MV_SP2];
   for (let a = 0; a <= 1; a++)
     for (let b = a + 1; b <= 2; b++)
@@ -358,6 +361,7 @@ function matchMotion(i: number, dirs: string, window: number): boolean {
 function decodeAttack(i: number): number {
   const f = F[i], press = f.inPress;
   if (press === 0) return -1;
+  if (f.state === ST_JUMP && f.moves[MV_JP] < 0 && f.moves[MV_JK] < 0) return -1;
   if ((f.inHeld & (B_LP | B_LK)) === (B_LP | B_LK) && (press & (B_LP | B_LK)) !== 0) return MV_THROW;
   // overhead = both heavy buttons (S + X); walking forward with S stays a plain strong punch
   if ((f.inHeld & (B_HP | B_HK)) === (B_HP | B_HK) && (press & (B_HP | B_HK)) !== 0) return MV_OVH;
@@ -453,9 +457,10 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       break;
     case ST_JUMP: {
       const atk = takeAttack(i);
-      if (atk >= 0 && !f.airAttacked) {
+      const mv = f.moves[atk === MV_LK || atk === MV_HK ? MV_JK : MV_JP];
+      if (atk >= 0 && mv >= 0 && !f.airAttacked) {
         f.airAttacked = true;
-        f.mv = atk === MV_LK || atk === MV_HK ? f.moves[MV_JK] : f.moves[MV_JP];
+        f.mv = mv;
         f.contact = "pending"; f.struckGroups = []; f.hitCount = 0; f.hasHit = false;
         setState(i, ST_ATTACK);
       }
@@ -653,7 +658,7 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   const enteringJump = f.inDir === 9 && !f.crouch && !!inputs?.upForward.length;
   const otherJumpAttack = f.bufAtk >= 0 && inputs?.upForward[f.bufAtk] === undefined;
   if (f.jumpEntryFrames && (!enteringJump || f.jumpEntryFrames >= DIAGONAL_ENTRY_FRAMES || otherJumpAttack)) {
-    // A short diagonal tap still commits its jump. A later buffered kick belongs to ST_JUMP.
+    // A short diagonal tap still commits its jump. ST_JUMP consumes any late button.
     jump(i, 1);
     return;
   }
@@ -736,6 +741,7 @@ function startAttack(i: number, atk: number, crouching: boolean, chained: boolea
     crouching = false;
   } else if (crouching) mv = f.moves[atk + 4];
   else mv = f.moves[atk];
+  if (mv < 0) return false;
   f.contact = "pending"; f.struckGroups = [];
   f.mv = mv; f.crouch = crouching; f.vx = 0; f.hasHit = false; f.hitCount = 0;
   if (!chained) f.chain = 0;

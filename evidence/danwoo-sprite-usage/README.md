@@ -15,7 +15,7 @@
 |---|---|
 | [분리 전 기준 기록](before.json.gz) | 장면별 인물, 렌더 ID별 최초·마지막 프레임과 횟수, 그리기 호출·화면 표본의 해시. ID별 원본 경로·크기·발 원점·픽셀 해시 |
 | [그리기 호출 원본](draws.jsonl.gz) | 장면마다 한 줄. 각 호출은 장면 프레임, 방향 선택 후 ID, 추가 반전 여부, 원래 그리기 함수의 위치·방향·색 등 인자 순. 분리 후 기록과 바이트 단위 일치 |
-| [공용 기술 그림](shared-kits.json) | 철산, 스토리 단우, 흑사의 15개 기술이 참조하는 준비·활성 그림과 준비·활성·회수 애니메이션의 분리 전 ID |
+| [공용 기술 그림](shared-kits.json) | 철산·스토리 단우·흑사의 15개 슬롯이 참조하는 그림과 애니메이션 ID. 단우 기술을 상속하는 스토리 대전용 `sd_danwoo`의 공중 손·발 두 슬롯은 삭제 후 `null`이다. |
 | [파일별 전체 분류](inventory.csv) | 262개 PNG 각각의 실제 경로, 직접 그린 장면, 제작 참조와 후속 작화 작업 |
 
 분리 전·후 결과의 SHA-256은 다음과 같다. 재실행 시 `run.cjs`는 압축 해제한 기준 JSON의 내용까지 대조한다.
@@ -31,12 +31,14 @@
 
 ```sh
 CHECK_MISSING=1 CHROME_PATH=/usr/bin/chromium TRACE_CALLS=/tmp/danwoo-draws.jsonl.gz \
-  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-fall/trace.json.gz
+  node tools/harness/web/danwoo-trace/run.cjs /tmp/danwoo-trace.json evidence/danwoo-jump/trace.json.gz
 npm --prefix web run build
 python3 tools/check_danwoo_size.py --warnings
 ```
 
-현재 명령은 단우의 일반 넘어짐을 G6에 연결한 기준과 대조한다. F1판에서 구형 `down_0` 양방향을 그리던 6장면(잡기 다운·벽력권 다운·아케이드 패배)만 달라졌다. 두 구형 ID의 550회 호출이 사라졌고 공통 215개 ID의 픽셀과 발 원점은 일치했다. [일반 넘어짐 추적](../danwoo-fall/trace.json.gz) · [세 상황의 양방향 스크린샷](../../docs/art/danwoo-fall-training-arcade.png)
+현재 명령은 단우의 공중 손·발을 삭제한 기준과 대조한다. 기존 `jp`·`jk` 장면에서는 같은 점프에 같은 A·Z를 누른다. 양방향 모두 `jump`로 착지했고, 은퇴한 네 ID의 사용 횟수는 0이었다. 나머지 112장면의 그리기와 화면 표본, 공통 211개 ID의 픽셀과 발 원점은 직전 기록과 일치했다. [점프 추적](../danwoo-jump/trace.json.gz)
+
+일반 넘어짐에 G6을 연결할 때에는 F1판에서 구형 `down_0` 양방향을 그리던 6장면(잡기 다운·벽력권 다운·아케이드 패배)만 달라졌다. 두 구형 ID의 550회 호출이 사라졌고 공통 215개 ID의 픽셀과 발 원점은 일치했다. [일반 넘어짐 추적](../danwoo-fall/trace.json.gz) · [세 상황의 양방향 스크린샷](../../docs/art/danwoo-fall-training-arcade.png)
 
 F1 앞 잡기 도입 때에는 G3판 대비 앞 잡기 8개 방향별 ID가 생겼고 구형 잡기 4개 ID는 어느 장면에도 나타나지 않았다. 116개 장면 중 두 방향의 입력 잡기·잡기 다운·CPU 미러전 6개에서 변화가 있었다. [F1 기록](../danwoo-front-throw/trace.json.gz)
 
