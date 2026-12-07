@@ -1424,6 +1424,8 @@ function drawGhosts(i: number): void {
   for (let k = 1; k <= GHOSTS - 1; k += 2) if (k < mGN[i]) R.drawSprite(mGId[i][k], mGX[i][k], mGY[i][k], mGFlip[i][k], c);
 }
 
+const IDLE_BREATH_TICKS = 6;                         // the classic idle animation's ticks per frame (ANIM idle 6)
+
 // These views have independent limbs on each side. Dedicated names keep borrowed
 // classic frames in specials, crouching attacks and story sequences intact.
 function groundSprite(i: number): number | undefined {
@@ -1435,7 +1437,7 @@ function groundSprite(i: number): number | undefined {
     if (f.groundTransition === "wakeup" && f.state === ST_IDLE) return pose("getup_stand");
   }
   switch (f.state) {
-    case ST_IDLE: return pose("stance");
+    case ST_IDLE: return pose(Math.trunc(t / IDLE_BREATH_TICKS) % 2 ? "stance_b" : "stance");   // two-frame breathing, like the classic idle
     case ST_HIT: {
       const reaction = f.crouch ? "react_crouch" : f.hitByTop ? "react_high" : "react_body";
       return pose(t < 1 ? reaction : reaction + "_recover");
