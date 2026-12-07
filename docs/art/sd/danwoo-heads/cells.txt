@@ -120,5 +120,3 @@ slam_0 -
 slam_0_L -
 slam_1 4 1
 slam_1_L 1 1
-stance_b 0 0
-stance_b_L 5 0

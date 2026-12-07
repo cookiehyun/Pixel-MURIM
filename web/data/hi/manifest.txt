@@ -914,10 +914,8 @@ sd_gangsi.rise_4a sd/gangsi/rise_4a.png 11 36
 sd_gangsi.rise_4b sd/gangsi/rise_4b.png 11 35
 sd_gangsi.well_hand sd/gangsi/well_hand.png 0 21
 sd_blood_acolyte.walk_1 sd/blood_acolyte/walk_1.png 12 41
-danwoo.stance sd/danwoo_f/stance.png 11 39 fight
-danwoo.stance_L sd/danwoo_f/stance_L.png 12 39 fight
-danwoo.stance_b sd/danwoo_f/stance_b.png 11 39 fight
-danwoo.stance_b_L sd/danwoo_f/stance_b_L.png 10 39 fight
+danwoo.stance sd/danwoo_f/stance.png 10 39 fight
+danwoo.stance_L sd/danwoo_f/stance_L.png 10 39 fight
 danwoo.turn_mid sd/danwoo_f/turn_mid.png 9 39 fight
 danwoo.turn_end sd/danwoo_f/turn_end.png 10 39 fight
 danwoo.turn_mid_L sd/danwoo_f/turn_mid_L.png 8 39 fight

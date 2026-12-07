@@ -1437,7 +1437,7 @@ function groundSprite(i: number): number | undefined {
     if (f.groundTransition === "wakeup" && f.state === ST_IDLE) return pose("getup_stand");
   }
   switch (f.state) {
-    case ST_IDLE: return pose(Math.trunc(t / IDLE_BREATH_TICKS) % 2 ? "stance_b" : "stance");   // two-frame breathing, like the classic idle
+    case ST_IDLE: return pose(Math.trunc(t / IDLE_BREATH_TICKS) % 2 ? "idle_1" : "idle_0");   // the classic two-frame idle the player prefers
     case ST_HIT: {
       const reaction = f.crouch ? "react_crouch" : f.hitByTop ? "react_high" : "react_body";
       return pose(t < 1 ? reaction : reaction + "_recover");

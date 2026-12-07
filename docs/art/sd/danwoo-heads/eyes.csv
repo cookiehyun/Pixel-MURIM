@@ -1,8 +1,6 @@
 sprite,source,x,y,retouch
 danwoo.stance,approved,13,11,
-danwoo.stance_L,approved,11,11,
-danwoo.stance_b,approved,13,11,
-danwoo.stance_b_L,approved,9,11,
+danwoo.stance_L,approved,8,11,
 danwoo.turn_mid,approved,13,11,
 danwoo.turn_mid_L,approved,5,11,
 danwoo.turn_end,approved,13,11,

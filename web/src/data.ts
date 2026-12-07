@@ -253,7 +253,7 @@ export function moveId(nm: string): number {
 }
 // These combat poses require authored views in both directions. A missing view
 // stays visibly empty and names its asset once in dev, without changing the fight.
-const approvedDanwoo = /^danwoo\.(?:react_|ground_|stance(?:_b)?(?:_L)?$|turn_|launched_|getup_|guard_(?:stand|low)|down_(?:impact|bounce|prone))/;
+const approvedDanwoo = /^danwoo\.(?:react_|ground_|stance(?:_L)?$|turn_|launched_|getup_|guard_(?:stand|low)|down_(?:impact|bounce|prone))/;
 function missingDanwooFrame(name: string): number {
   if (import.meta.env.DEV) console.warn("Missing Danwoo fight sprite: " + name);
   const id = sprIdx.get(name) ?? D.SprCount++;
