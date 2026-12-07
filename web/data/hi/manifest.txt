@@ -916,6 +916,10 @@ sd_gangsi.well_hand sd/gangsi/well_hand.png 0 21
 sd_blood_acolyte.walk_1 sd/blood_acolyte/walk_1.png 12 41
 danwoo.stance sd/danwoo_f/stance.png 10 39 fight
 danwoo.stance_L sd/danwoo_f/stance_L.png 10 39 fight
+danwoo.ready_0 sd/danwoo_f/ready_0.png 10 40 fight
+danwoo.ready_1 sd/danwoo_f/ready_1.png 10 40 fight
+danwoo.ready_0_L sd/danwoo_f/ready_0_L.png 10 40 fight
+danwoo.ready_1_L sd/danwoo_f/ready_1_L.png 10 40 fight
 danwoo.turn_mid sd/danwoo_f/turn_mid.png 9 39 fight
 danwoo.turn_end sd/danwoo_f/turn_end.png 10 39 fight
 danwoo.turn_mid_L sd/danwoo_f/turn_mid_L.png 8 39 fight
