@@ -947,13 +947,13 @@ danwoo.ground_retreat_1_L sd/danwoo_f/ground_retreat_1_L.png 9 39 fight
 danwoo.ground_retreat_2_L sd/danwoo_f/ground_retreat_2_L.png 14 39 fight
 danwoo.ground_retreat_3_L sd/danwoo_f/ground_retreat_3_L.png 12 39 fight
 danwoo.ground_dash_0 sd/danwoo_f/ground_dash_0.png 11 39 fight
-danwoo.ground_dash_1 sd/danwoo_f/ground_dash_1.png 14 36 fight
+danwoo.ground_dash_1 sd/danwoo_f/ground_dash_1.png 16 36 fight
 danwoo.ground_dash_2 sd/danwoo_f/ground_dash_2.png 12 39 fight
 danwoo.ground_dash_0_L sd/danwoo_f/ground_dash_0_L.png 11 39 fight
 danwoo.ground_dash_1_L sd/danwoo_f/ground_dash_1_L.png 14 37 fight
 danwoo.ground_dash_2_L sd/danwoo_f/ground_dash_2_L.png 11 39 fight
 danwoo.ground_backdash_0 sd/danwoo_f/ground_backdash_0.png 11 39 fight
-danwoo.ground_backdash_1 sd/danwoo_f/ground_backdash_1.png 17 37 fight
+danwoo.ground_backdash_1 sd/danwoo_f/ground_backdash_1.png 16 36 fight
 danwoo.ground_backdash_2 sd/danwoo_f/ground_backdash_2.png 12 39 fight
 danwoo.ground_backdash_0_L sd/danwoo_f/ground_backdash_0_L.png 13 39 fight
 danwoo.ground_backdash_1_L sd/danwoo_f/ground_backdash_1_L.png 14 37 fight

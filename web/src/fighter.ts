@@ -1451,7 +1451,11 @@ function groundSprite(i: number): number | undefined {
       if (f.backward) return pose("fwalk_" + (3 - Math.floor(t / 4) % 4));  // 4 ticks: steps match the slower back walk
       // Four-step forward walk: src 268 facing right, src 269 drawn facing left (not a mirror).
       return pose("fwalk_" + (Math.floor(t / 3) % 4));
-    case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
+    case ST_DASH: {
+      // Dash and backdash: one drawn key pose (src 270) between two idle frames.
+      const k = Math.min(2, Math.floor(t / 2));
+      return pose(k === 1 ? "ground_" + (f.backward ? "backdash_1" : "dash_1") : "ready_0");
+    }
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_THROW: {
       const t = throwPoseTime(i, f.stTick);
