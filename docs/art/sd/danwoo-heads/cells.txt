@@ -19,13 +19,13 @@ ground_retreat_3_L 5 0
 ground_dash_0 2 0
 ground_dash_0_L 5 0
 ground_dash_1 -
-ground_dash_1_L 3 0
+ground_dash_1_L -
 ground_dash_2 2 0
 ground_dash_2_L 4 0
 ground_backdash_0 2 0
 ground_backdash_0_L 6 0
 ground_backdash_1 -
-ground_backdash_1_L 13 0
+ground_backdash_1_L -
 ground_backdash_2 2 0
 ground_backdash_2_L 5 0
 ground_squat_0 2 0
