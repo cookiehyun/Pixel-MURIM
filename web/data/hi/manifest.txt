@@ -958,12 +958,12 @@ danwoo.ground_backdash_2 sd/danwoo_f/ground_backdash_2.png 12 39 fight
 danwoo.ground_backdash_0_L sd/danwoo_f/ground_backdash_0_L.png 13 39 fight
 danwoo.ground_backdash_1_L sd/danwoo_f/ground_backdash_1_L.png 15 39 fight
 danwoo.ground_backdash_2_L sd/danwoo_f/ground_backdash_2_L.png 12 39 fight
-danwoo.ground_squat_0 sd/danwoo_f/ground_squat_0.png 11 38 fight
-danwoo.ground_squat_1 sd/danwoo_f/ground_squat_1.png 9 31 fight
+danwoo.ground_squat_0 sd/danwoo_f/ground_squat_0.png 9 38 fight
+danwoo.ground_squat_1 sd/danwoo_f/ground_squat_1.png 9 32 fight
 danwoo.ground_squat_2 sd/danwoo_f/ground_squat_2.png 10 36 fight
 danwoo.ground_squat_3 sd/danwoo_f/ground_squat_3.png 11 39 fight
-danwoo.ground_squat_0_L sd/danwoo_f/ground_squat_0_L.png 11 38 fight
-danwoo.ground_squat_1_L sd/danwoo_f/ground_squat_1_L.png 11 31 fight
+danwoo.ground_squat_0_L sd/danwoo_f/ground_squat_0_L.png 10 38 fight
+danwoo.ground_squat_1_L sd/danwoo_f/ground_squat_1_L.png 10 32 fight
 danwoo.ground_squat_2_L sd/danwoo_f/ground_squat_2_L.png 12 36 fight
 danwoo.ground_squat_3_L sd/danwoo_f/ground_squat_3_L.png 11 39 fight
 danwoo.ground_lp_0 sd/danwoo_f/ground_lp_0.png 11 39 fight

@@ -28,10 +28,10 @@ ground_backdash_1 -
 ground_backdash_1_L -
 ground_backdash_2 2 0
 ground_backdash_2_L 5 0
-ground_squat_0 2 0
-ground_squat_0_L 4 0
-ground_squat_1 4 0
-ground_squat_1_L 3 0
+ground_squat_0 -
+ground_squat_0_L -
+ground_squat_1 -
+ground_squat_1_L -
 ground_squat_2 3 0
 ground_squat_2_L 3 0
 ground_squat_3 2 0

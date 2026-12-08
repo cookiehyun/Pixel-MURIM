@@ -1434,7 +1434,8 @@ function groundSprite(i: number): number | undefined {
   const pose = (name: string) => spriteId(f.prefix + "." + name);
   if ((f.state === ST_IDLE || f.state === ST_WALK) && f.transitionTicks > 0) {
     if (f.groundTransition === "turn") return pose(f.transitionTicks > 1 ? "turn_mid" : "turn_end");
-    if (f.groundTransition === "rise") return pose(f.transitionTicks > 1 ? "ground_squat_2" : "ground_squat_3");
+    // Rising from a crouch: the half crouch (src 272), then idle.
+    if (f.groundTransition === "rise") return pose(f.transitionTicks > 1 ? "ground_squat_0" : "ready_0");
     if (f.groundTransition === "wakeup" && f.state === ST_IDLE) return pose("getup_stand");
   }
   switch (f.state) {
