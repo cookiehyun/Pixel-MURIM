@@ -42,7 +42,7 @@ export const DUMMY_CPU = 0, DUMMY_IDLE = 1, DUMMY_GUARD = 2, DUMMY_ATTACK = 3, D
 const GRAVITY = 0.5, BACK_WALK = 0.75, GUARD_RANGE = 60, DOWN_LIE_TICKS = 16, GETUP_TICKS = 4, ROLL_TICKS = 8;
 const ROLL_SPEED = 3.5, WAKE_THROW_INV = 6, DRAIN_NG = 400, DRAIN_FIRST = 4, DRAIN_EVERY = 5, DRAIN_PULSES = 4;
 const DRAIN_RELEASE = DRAIN_FIRST + DRAIN_EVERY * DRAIN_PULSES, DUMMY_INTERVAL = 30, BUF_TICKS = 5, MAX_CHAIN = 3, HIST_LEN = 32, MOTION_WINDOW = 12;
-const SUPER_WINDOW = 20, DASH_TICKS = 6, TECH_WINDOW = 3, SG_END = 46, SS_END = 40;
+const SUPER_WINDOW = 20, DASH_TICKS = 6, DASH_GAP_TICKS = 5, TECH_WINDOW = 3, SG_END = 46, SS_END = 40;
 // Six 50 ms ticks are 18 frames on the 60 Hz fight clock.
 const BREAK_WINDOW_TICKS = 6, BREAK_PUSH_TICKS = 2, BREAK_RECOVERY_TICKS = 6;
 const DIAGONAL_ENTRY_FRAMES = 2;
@@ -63,7 +63,7 @@ export class TFighter {
   struckGroups: string[] = [];
   specialBoxes: Box[] = [];
   mv = 0; hasHit = false; chain = 0; airAttacked = false; stun = 0; stunTotal = 0;
-  downPhase = 0; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0;
+  downPhase = 0; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
   health = 0; maxHealth = 0; healthShown = 0; redCap = 0; trailDelay = 0; meter = 0; naegong = 0; ngFlash = 0;
   inDir = 5; inPress = 0; inHeld = 0; hist: number[] = new Array(HIST_LEN * FIGHT_STEPS).fill(5); histPos = 0;
   walkSpeed = 0; dashSpeed = 0; jumpVY = 0; jumpVX = 0; halfW = 0; hurtH = 0; hurtHC = 0; startX = 0;
@@ -215,7 +215,7 @@ function resetOne(i: number): void {
   f.facing = i === 0 ? 1 : -1;
   f.health = f.maxHealth; f.healthShown = f.maxHealth; f.redCap = f.maxHealth; f.trailDelay = 0;
   f.rage = 0; f.cineSpr = -1; f.breakPress = 0;
-  f.stun = 0; f.wakeInv = 0; f.rollDir = 0; f.flash = 0; f.bufAtk = -1; f.bufDash = 0; f.chain = 0; f.meter = 0;
+  f.stun = 0; f.wakeInv = 0; f.rollDir = 0; f.flash = 0; f.bufAtk = -1; f.bufDash = 0; f.dashAge = 999; f.chain = 0; f.meter = 0;
   f.naegong = NAEGONG_MAX; f.ngFlash = 0; f.inDir = 5; f.inPress = 0; f.inHeld = 0;
   f.hist.fill(5);
   f.groundTransition = null; f.transitionTicks = 0; f.crouchEntryFrames = 0; f.jumpEntryFrames = 0;
@@ -330,8 +330,11 @@ export function feedInput(i: number, d: number, press: number, held: number): vo
   const a = decodeAttack(i);
   if (a >= 0) { f.bufAtk = a; f.bufAge = 0; }
   else if (f.bufAtk >= 0) { f.bufAge++; if (f.bufAge > BUF_TICKS * steps) f.bufAtk = -1; }
-  if (tapped(i, 6)) f.bufDash = 1;
-  if (tapped(i, 4)) f.bufDash = -1;
+  if (f.dashAge < 999) f.dashAge++;
+  // After a dash, both taps of the next one must come after the dash and a forced pause.
+  const fresh = f.dashAge - (DASH_TICKS + DASH_GAP_TICKS) * steps;
+  if (tapped(i, 6, false, fresh)) f.bufDash = 1;
+  if (tapped(i, 4, false, fresh)) f.bufDash = -1;
   if (d !== 6 && d !== 4) f.bufDash = 0;
 }
 
@@ -340,7 +343,7 @@ const histAt = (i: number, t: number) => F[i].hist[(F[i].histPos - t + F[i].hist
 // A double tap: d now, a short gap without d, and before it one short press of d.
 // Each part may last up to TAP_TICKS (250 ms), so a normal human tap is read at both simulation rates.
 const TAP_TICKS = 5;
-function tapped(i: number, d: number, neutralGap = false): boolean {
+function tapped(i: number, d: number, neutralGap = false, within = 999): boolean {
   if (histAt(i, 0) !== d || histAt(i, 1) === d) return false;
   if (neutralGap && histAt(i, 1) !== 5) return false;
   const steps = fastFight() ? FIGHT_STEPS : 1, limit = TAP_TICKS * steps;
@@ -350,7 +353,7 @@ function tapped(i: number, d: number, neutralGap = false): boolean {
   }
   const start = t;
   for (; histAt(i, t) === d; t++) if (t - start >= limit) return false;
-  return true;
+  return t <= within;
 }
 
 const dirMatches = (want: number, got: number) => (want === 2 ? got >= 1 && got <= 3 : want === got);
@@ -742,7 +745,7 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   if (f.bufDash !== 0) {
     f.backward = f.bufDash < 0;
     f.vx = f.facing * f.dashSpeed * f.bufDash * (f.rage > 0 ? RAGE_SPEED : 1);
-    f.bufDash = 0;
+    f.bufDash = 0; f.dashAge = 0;
     setState(i, ST_DASH);
   } else if (u) {
     jump(i, fwd ? 1 : back ? -1 : 0);
