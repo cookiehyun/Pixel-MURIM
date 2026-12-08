@@ -921,13 +921,13 @@ danwoo.ready_1 sd/danwoo_f/ready_1.png 10 40 fight
 danwoo.ready_0_L sd/danwoo_f/ready_0_L.png 10 40 fight
 danwoo.ready_1_L sd/danwoo_f/ready_1_L.png 10 40 fight
 danwoo.fwalk_0 sd/danwoo_f/fwalk_0.png 11 39 fight
-danwoo.fwalk_0_L sd/danwoo_f/fwalk_0_L.png 12 39 fight
+danwoo.fwalk_0_L sd/danwoo_f/fwalk_0_L.png 11 40 fight
 danwoo.fwalk_1 sd/danwoo_f/fwalk_1.png 13 40 fight
 danwoo.fwalk_1_L sd/danwoo_f/fwalk_1_L.png 12 40 fight
 danwoo.fwalk_2 sd/danwoo_f/fwalk_2.png 12 40 fight
-danwoo.fwalk_2_L sd/danwoo_f/fwalk_2_L.png 12 40 fight
+danwoo.fwalk_2_L sd/danwoo_f/fwalk_2_L.png 10 39 fight
 danwoo.fwalk_3 sd/danwoo_f/fwalk_3.png 11 39 fight
-danwoo.fwalk_3_L sd/danwoo_f/fwalk_3_L.png 12 39 fight
+danwoo.fwalk_3_L sd/danwoo_f/fwalk_3_L.png 10 40 fight
 danwoo.turn_mid sd/danwoo_f/turn_mid.png 9 39 fight
 danwoo.turn_end sd/danwoo_f/turn_end.png 10 39 fight
 danwoo.turn_mid_L sd/danwoo_f/turn_mid_L.png 8 39 fight
