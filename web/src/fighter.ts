@@ -1448,7 +1448,7 @@ function groundSprite(i: number): number | undefined {
     }
     case ST_WALK:
       // Walking back plays the forward walk in reverse order.
-      if (f.backward) return pose("fwalk_" + (3 - Math.floor(t / 3) % 4));
+      if (f.backward) return pose("fwalk_" + (3 - Math.floor(t / 4) % 4));  // 4 ticks: steps match the slower back walk
       // Four-step forward walk: src 268 facing right, src 269 drawn facing left (not a mirror).
       return pose("fwalk_" + (Math.floor(t / 3) % 4));
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
