@@ -27,6 +27,8 @@ danwoo 139.webp 7.57 guard,cguard,hit_0,hit_1,chit,down_0,down_1,intro,win legs
 danwoo 140.webp 9.78 roll_0,roll_1,roll_2,roll_3,throw_0,throw_1,ovh_0,ovh_1 legs
 danwoo 142.webp 10 lk_0,lk_1,hk_p,hk_0,hk_1,hk_2,hk_3 fit
 danwoo 143.webp 30 jp fit
+# 268.webp: forward walk redraw (A1 look, Cheolsan 127 motion), 12-08
+danwoo 268.webp 14.9 wk_stand,wk_0,wk_1,wk_2,wk_3
 danwoo 141.webp 10.04 palm_0,palm_1,sp_0,spin_0,spin_t,spin_1,slam_0,slam_1 legs
 # 137.webp (kicks, first try) came out off the arcade poses: replaced by 142
 # Muyeong (height 40): scale = head length (hair top above the face to the chin) / 10.24 (the standing sheet's

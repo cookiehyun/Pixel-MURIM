@@ -1446,8 +1446,11 @@ function groundSprite(i: number): number | undefined {
       const guard = f.crouch ? "guard_low" : "guard_stand";
       return pose(f.stun > 0 ? guard + "_recoil" : guard);
     }
-    case ST_WALK: return pose(f.backward ? "ground_retreat_" + (Math.floor(t / 3) % 4)
-                                         : "ground_walk_" + (Math.floor(t / 3) % 3));
+    case ST_WALK:
+      if (f.backward) return pose("ground_retreat_" + (Math.floor(t / 3) % 4));
+      // The four-step forward walk (src 268) is drawn facing right; facing left keeps the older
+      // drawn left view until its own sheet arrives, because a mirror puts the wrong arm forward.
+      return pose(f.facing > 0 ? "fwalk_" + (Math.floor(t / 3) % 4) : "ground_walk_" + (Math.floor(t / 3) % 3));
     case ST_DASH: return pose("ground_" + (f.backward ? "backdash_" : "dash_") + Math.min(2, Math.floor(t / 2)));
     case ST_CROUCH: return pose(t < 2 ? "ground_squat_0" : "ground_squat_1");
     case ST_THROW: {
