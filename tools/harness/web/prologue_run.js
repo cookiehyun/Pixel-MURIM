@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   p.on('console', msg => { if (msg.type() === 'error') errs.push(msg.text()); });
   await p.goto('http://localhost:4173/?sb=http://127.0.0.1:9&sbkey=x'); await p.waitForFunction(() => window.__pm);
+  await p.evaluate(() => window.__pm.pictures); // the story pictures download after the fight data
   const r = await p.evaluate(() => {
     const pm = window.__pm, log = [];
     const press = (c) => { window.dispatchEvent(new KeyboardEvent('keydown', { keyCode: c })); pm.tick(); window.dispatchEvent(new KeyboardEvent('keyup', { keyCode: c })); pm.tick(); };

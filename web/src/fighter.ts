@@ -337,19 +337,20 @@ export function feedInput(i: number, d: number, press: number, held: number): vo
 
 const histAt = (i: number, t: number) => F[i].hist[(F[i].histPos - t + F[i].hist.length) % F[i].hist.length];
 
+// A double tap: d now, a short gap without d, and before it one short press of d.
+// Each part may last up to TAP_TICKS (250 ms), so a normal human tap is read at both simulation rates.
+const TAP_TICKS = 5;
 function tapped(i: number, d: number, neutralGap = false): boolean {
   if (histAt(i, 0) !== d || histAt(i, 1) === d) return false;
   if (neutralGap && histAt(i, 1) !== 5) return false;
-  const steps = fastFight() ? FIGHT_STEPS : 1;
-  for (let t = 2; t <= 6 * steps; t++) {
-    const dir = histAt(i, t);
-    if (neutralGap && dir !== d && dir !== 5) return false;
-    if (dir !== d) continue;
-    // A prior tap could occupy all three samples of one old tick.
-    for (let width = 1; width <= steps; width++) if (histAt(i, t + width) !== d) return true;
-    return false;
+  const steps = fastFight() ? FIGHT_STEPS : 1, limit = TAP_TICKS * steps;
+  let t = 1;
+  for (; histAt(i, t) !== d; t++) {
+    if (t > limit || (neutralGap && histAt(i, t) !== 5)) return false;
   }
-  return false;
+  const start = t;
+  for (; histAt(i, t) === d; t++) if (t - start >= limit) return false;
+  return true;
 }
 
 const dirMatches = (want: number, got: number) => (want === 2 ? got >= 1 && got <= 3 : want === got);

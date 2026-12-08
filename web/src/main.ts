@@ -25,14 +25,17 @@ function debugTick(): void {
 
 async function main(): Promise<void> {
   const canvas = document.getElementById("screen") as HTMLCanvasElement;
-  // the big story pictures load in the background; the story waits for them only when it needs them
-  FM.preload();
-  await Promise.all([loadAll(), KF.load(), Story.load(), Account.init()]);
+  // A slow account server must not hold the title screen: the profile fills in when it answers.
+  const account = Account.init();
+  await Promise.all([loadAll(), KF.load(), Story.load(), Promise.race([account, new Promise((r) => setTimeout(r, 1500))])]);
+  // The big story pictures load in the background only after the fight data, so they do not split
+  // the download with it. The story waits for them only when it needs them.
+  const pictures = FM.preload();
   K.init();
   R.init(canvas);
   gameInit();
   setupTouch();
-  (window as unknown as Record<string, unknown>).__pm = { G, F: Fighter.F, C: combat.C, fighter: Fighter, combat, tag, arcade, lockstep, projectile, startMatch, MODE_TRAINING, debugStart: Fighter.debugStart, tick: debugTick, render: gameRender, setDummy: Fighter.setDummy, story: Story, D, moveId };
+  (window as unknown as Record<string, unknown>).__pm = { G, F: Fighter.F, C: combat.C, fighter: Fighter, combat, tag, arcade, lockstep, projectile, startMatch, MODE_TRAINING, debugStart: Fighter.debugStart, tick: debugTick, render: gameRender, setDummy: Fighter.setDummy, story: Story, D, moveId, pictures };
   document.getElementById("loading")?.remove();
   let acc = 0, last = performance.now();
   const frame = (now: number) => {
