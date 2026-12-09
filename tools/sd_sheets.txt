@@ -184,3 +184,5 @@ baekmujin 241u.webp 9.75 bs_0,bs_1,bs_2,bs_3,bs_4
 @strip muyeong standing/muyeong.png lp_0,lp_1,hp_0,hp_a,hp_1,hp_2,hp_3,lk_0,lk_1,hk_p,hk_0,hk_1,hk_2,hk_3
 @strip baekmujin standing/baekmujin.png lk_0,lk_1,hk_p,hk_0,hk_1,hk_2,hk_3
 @strip hongryeon standing/hongryeon.png hp_k
+# 273.webp: right straight drawn facing right (A1 look, torso turn), 12-09
+danwoo 273.webp 17.4 st_stand,st_1,st_2
