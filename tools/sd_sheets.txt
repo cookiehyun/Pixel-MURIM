@@ -190,3 +190,6 @@ danwoo 273.webp 17.4 st_stand,st_1,st_2
 danwoo 274.webp 15.5 kk_stand,kk_1,kk_2,kk_3
 danwoo 275.webp 16.2 kkl_stand,kkl_1,kkl_2,kkl_3
 danwoo 276.webp 27.6 kkl2b
+# 277/278.webp: rear (right) roundhouse kick at head height, R and L drawn separately (A1 look), 12-09
+danwoo 277.webp 15.5 rk_stand,rk_1,rk_2,rk_3
+danwoo 278.webp 16.2 rkl_stand,rkl_1,rkl_2,rkl_3

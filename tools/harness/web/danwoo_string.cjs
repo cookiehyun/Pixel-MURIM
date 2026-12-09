@@ -1,4 +1,4 @@
-// Tekken 8 Jin 1 / 2 / 3 / 1,2 frame advantage and the 1,2 string window. Run against vite preview.
+// Tekken 8 Jin 1 / 2 / 3 / 4 / 1,2 frame advantage and the 1,2 string window. Run against vite preview.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const out = {};
@@ -42,12 +42,15 @@ await trial('1,1',{1:'a',4:'a'},20,'DUMMY_IDLE');
 await trial('1,kick',{1:'a',4:'z'},20,'DUMMY_IDLE');
 await trial('kick hit',{1:'z'},20,'DUMMY_IDLE');
 await trial('kick block',{1:'z'},20,'DUMMY_GUARD');
+await trial('rear kick hit',{1:'x'},20,'DUMMY_IDLE');
+await trial('rear kick block',{1:'x'},20,'DUMMY_GUARD');
 assert.deepEqual(errors,[]);
-for (const [k,v] of Object.entries({'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7})) assert.equal(out[k].adv,v,k);
+for (const [k,v] of Object.entries({'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9})) assert.equal(out[k].adv,v,k);
 assert.match(out['1,2 whiff'].seq,/12:lp2 20:lp2\* 22:lp2 41:-/);
 assert.match(out['whiff delay f16'].seq,/16:lp2 24:lp2\*/);
 assert.ok(!out['whiff late f17'].seq.includes('lp2'));
 assert.equal(out['1,2 early hit'].hits,'10(-28),29(-67)');
 assert.equal(out['kick hit'].hits,'14(-94)');
+assert.equal(out['rear kick hit'].hits,'13(-83)');
 assert.ok(!out['1,1'].seq.includes('lp2') && out['1,1'].hits==='10(-28)');
-console.log('Tekken 8 1 / 2 / 3 / 1,2 frame data passed');await b.close();})();
+console.log('Tekken 8 1 / 2 / 3 / 4 / 1,2 frame data passed');await b.close();})();

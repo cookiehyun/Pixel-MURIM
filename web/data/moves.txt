@@ -28,7 +28,8 @@ danwoo  hp  S  3  1  6  50  9.3333  6.3333  T  0  6  -23  10  2  ground_hp_0  gr
 danwoo  lp2  S  3  1  7  67  9  6  T  0  6  -23  10  2  ground_hp_0  ground_hp_1  N  1.2  0  -
 # 단우 3(왼발 차기) = 진 3: i14, 17dmg(÷180×1000=94), 가드 -7, 히트 +4, 리치 18(그린 발끝)
 danwoo  lk  S  4  1  8  94  10  6.3333  T  0  12  -23  6  6  ground_lk_0  ground_lk_2  N  0  0  -  0  5,-20,8,4
-danwoo  hk  S  4  3  6  100  11  8  T  0  17  -24  7  2  ground_hk_0  ground_hk_2  N  1.2  0  -  0  14,-23,7,2  12,-21,5,2
+# 단우 4(오른발 돌려차기) = 진 4: i13, 15dmg(÷180×1000=83), 가드 -9, 히트 +10, 리치 20(그린 발끝)
+danwoo  hk  S  4  1  10  83  14.3333  8  T  0  14  -26  6  6  ground_hk_0  ground_hk_2  N  0  0  -  0  7,-22,8,4
 danwoo     clp   C    3       2      3        25     6       4         H     0  6  -15 9   3   ground_clp_0  ground_clp_1       N    0    0  -
 danwoo     chp   C    3       3      8        80     10      7         H     0  6  -15 10   3   ground_chp_0  ground_chp_1     N    0    0  -
 danwoo     clk   C    5       2      4        30     8       4         L     0  8  -5  13   2   ground_clk_0  ground_clk_1       N    0    0  -
