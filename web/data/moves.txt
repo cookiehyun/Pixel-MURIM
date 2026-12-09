@@ -26,7 +26,8 @@ danwoo  lp  S  3  1  6  28  9  6.6667  T  0  6  -23  8  2  ground_lp_0  ground_l
 danwoo  hp  S  3  1  6  50  9.3333  6.3333  T  0  6  -23  10  2  ground_hp_0  ground_hp_1  N  1.2  0  -
 # lp2 = second hit of the 1,2 string (Tekken 8 Jin: 5,12 dmg; i10 after hit 1; -3 / +6). Entered from lp via combat-profiles strings.
 danwoo  lp2  S  3  1  7  67  9  6  T  0  6  -23  10  2  ground_hp_0  ground_hp_1  N  1.2  0  -
-danwoo  lk  S  5  2  5  40  7  5  T  0  16  -27  6  2  ground_lk_0  ground_lk_2  N  0  0  -  0  12,-25,6,2  9,-23,7,1  8,-22,6,2
+# 단우 3(왼발 차기) = 진 3: i14, 17dmg(÷180×1000=94), 가드 -7, 히트 +4, 리치 18(그린 발끝)
+danwoo  lk  S  4  1  8  94  10  6.3333  T  0  12  -23  6  6  ground_lk_0  ground_lk_2  N  0  0  -  0  5,-20,8,4
 danwoo  hk  S  4  3  6  100  11  8  T  0  17  -24  7  2  ground_hk_0  ground_hk_2  N  1.2  0  -  0  14,-23,7,2  12,-21,5,2
 danwoo     clp   C    3       2      3        25     6       4         H     0  6  -15 9   3   ground_clp_0  ground_clp_1       N    0    0  -
 danwoo     chp   C    3       3      8        80     10      7         H     0  6  -15 10   3   ground_chp_0  ground_chp_1     N    0    0  -

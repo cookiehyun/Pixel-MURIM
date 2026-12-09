@@ -186,3 +186,7 @@ baekmujin 241u.webp 9.75 bs_0,bs_1,bs_2,bs_3,bs_4
 @strip hongryeon standing/hongryeon.png hp_k
 # 273.webp: right straight drawn facing right (A1 look, torso turn), 12-09
 danwoo 273.webp 17.4 st_stand,st_1,st_2
+# 274/275.webp: lead (left) kick at chest-neck height, R and L drawn separately (A1 look), 12-09
+danwoo 274.webp 15.5 kk_stand,kk_1,kk_2,kk_3
+danwoo 275.webp 16.2 kkl_stand,kkl_1,kkl_2,kkl_3
+danwoo 276.webp 27.6 kkl2b

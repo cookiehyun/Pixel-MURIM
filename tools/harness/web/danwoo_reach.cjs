@@ -6,7 +6,7 @@ const moves = [
   // rightEdge is the last standing Cheolsan hit with Danwoo facing right.
   {name:'lp',  first:10, tip:13, damage:28,  rightEdge:23},
   {name:'hp',  first:10, tip:15, damage:50,  rightEdge:27},
-  {name:'lk',  first:14, tip:21, damage:40,  rightEdge:31},
+  {name:'lk',  first:14, tip:17, damage:94,  rightEdge:27},
   {name:'hk',  first:13, tip:23, damage:100, rightEdge:37},
   {name:'clp', first:10, tip:14, damage:25,  rightEdge:24},
   {name:'chp', first:11, tip:15, damage:80,  rightEdge:25},
