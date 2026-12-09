@@ -219,3 +219,7 @@ danwoo 291.webp 16.1 w2l_stand,w2l_1,w2l_2,w2l_3
 danwoo 292.webp 14.1 u4_stand,u4_1,u4_2,u4_3
 # 293.webp: uf+4 hopping rising kick facing L (guard, take-off, air kick, landing), 12-10
 danwoo 293.webp 14.8 u4l_stand,u4l_1,u4l_2,u4l_3
+# 294.webp: block impact facing R (guard, standing block, crouching block), 12-10
+danwoo 294.webp 16.7 gb_stand,gb_1,gb_2
+# 295.webp: block impact facing L (guard, standing block, crouching block), 12-10
+danwoo 295.webp 16.7 gbl_stand,gbl_1,gbl_2
