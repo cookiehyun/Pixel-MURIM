@@ -1544,7 +1544,7 @@ function groundSprite(i: number): number | undefined {
       }
       const peakShown = inActive(i) || holdsPeak(i);
       if (key === "f4") return pose("ground_f4_" + (peakShown ? 2 : inRecovery(i) ? 3 : t >= 1 ? 1 : 0));
-      if (key === "ws1") return pose(peakShown ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : "ground_clp_0");
+      if (key === "ws1") return pose(peakShown ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : t >= 2 ? "ground_squat_0" : "ground_squat_1");  // rise out of the crouch into the df+1 body punch
       if (key === "ws2" || key === "ws4" || key === "df1") {
         const peak = key === "df1" ? 1 : 2;
         const cut = peakShown ? peak : inRecovery(i) ? peak+1 : peak === 2 && t >= 1 ? 1 : 0;
