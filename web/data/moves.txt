@@ -231,7 +231,7 @@ sd_heuksa  ovh    S  8  2  10  75   11  6   O  0  9   -29  7   11  atk_0   atk_1
 
 # Danwoo: while rising and down-forward normals. Additional boxes belong to the same hit.
 danwoo ws2 W 4 1 7 78 10 3 M J 8 -36 5 8 ground_ws2_0 ground_ws2_2 N 0 0 S 0 5,-28,8,8
-danwoo ws4 W 3 2 5 70 8 5 M 0 6 -17 12 4 ground_ws4_0 ground_ws4_2 N 0 0 X
+danwoo ws4 W 4 1 7 72 10 6.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 0 0 X
 danwoo df1 S 4 1 7 56 8.3333 6 M 0 9 -21 5 4 ground_df1_0 ground_df1_1 N 1 0 3A
 danwoo ws1 W 4 1 8 39 10 6.3333 M 0 9 -21 5 4 ground_clp_0 ground_df1_1 N 1 0 A
 danwoo f4  S 5 1 11 117 12.3333 8.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 1 0 6X
