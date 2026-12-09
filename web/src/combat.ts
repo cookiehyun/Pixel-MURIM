@@ -145,7 +145,9 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     mCombo[a]++;
     let dmg = D.MvDamage[mv] / hits;
     // combo scaling: from the 3rd hit each hit is worth 12% less, down to 30%
-    if (mCombo[a] >= 3) dmg *= Math.max(0.3, 1 - 0.12 * (mCombo[a] - 2));
+    // Tekken-profile fighters scale gently (5% per hit, floor 50%) so juggles land near Jin's combo damage
+    const tekken = !isProj && !!profiles[F[a].kit];
+    if (mCombo[a] >= 3) dmg *= tekken ? Math.max(0.5, 1 - 0.05 * (mCombo[a] - 2)) : Math.max(0.3, 1 - 0.12 * (mCombo[a] - 2));
     if (counter) dmg *= 1.25;
     if (awake) dmg *= 1.15;
     if (raging(a)) dmg *= 1.25;
