@@ -21,8 +21,12 @@ import { RGB, clng, vint } from "./util";
 
 export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4, ST_GUARD = 5, ST_HIT = 6,
   ST_DOWN = 7, ST_THROW = 8, ST_THROWN = 9, ST_DASH = 10, ST_LAND = 11, ST_THROW_BREAK = 12;
-// A launcher permits one follow-up before landing. G6 keeps its falling pose after that hit.
+// Tekken-style juggle: a launcher puts the victim in DOWN_JUGGLE. Each further air hit lifts them again,
+// a little less every time (JUGGLE_LIFT - JUGGLE_DECAY per hit), until the lift drops under JUGGLE_MIN_LIFT
+// and they fall (DOWN_LAUNCHED_FALL, no longer hittable). One tornado move per juggle lifts them high again
+// and gives back TORNADO_REFUND hits. A knockdown move in the air ends the juggle.
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
+export const JUGGLE_LIFT = 3.0, JUGGLE_DECAY = 0.4, JUGGLE_MIN_LIFT = 1.8, TORNADO_LIFT = 4.2, TORNADO_REFUND = 2, JUGGLE_PUSH = 0.1;
 // A standing knockdown with the usual -3.5 impulse rises just under 11px.
 const LOW_FALL_HEIGHT = 12;
 export const canAirFollow = (i: number) => F[i].state === ST_DOWN && F[i].downPhase === DOWN_JUGGLE;
@@ -63,7 +67,7 @@ export class TFighter {
   struckGroups: string[] = [];
   specialBoxes: Box[] = [];
   mv = 0; hasHit = false; chain = 0; airAttacked = false; stun = 0; stunTotal = 0;
-  downPhase = 0; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
+  downPhase = 0; juggleHits = 0; tornadoUsed = false; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
   health = 0; maxHealth = 0; healthShown = 0; redCap = 0; trailDelay = 0; meter = 0; naegong = 0; ngFlash = 0;
   inDir = 5; inPress = 0; inHeld = 0; hist: number[] = new Array(HIST_LEN * FIGHT_STEPS).fill(5); histPos = 0;
   walkSpeed = 0; dashSpeed = 0; jumpVY = 0; jumpVX = 0; halfW = 0; hurtH = 0; hurtHC = 0; startX = 0;
@@ -268,6 +272,7 @@ export function stateHash(): number {
     h = hashMix(h, f.health); h = hashMix(h, f.state); h = hashMix(h, f.stTick);
     h = hashMix(h, f.meter); h = hashMix(h, f.naegong); h = hashMix(h, f.facing);
     h = hashMix(h, f.mv); h = hashMix(h, f.downPhase); h = hashMix(h, f.stun);
+    h = hashMix(h, f.juggleHits + (f.tornadoUsed ? 64 : 0));
     if (f.state === ST_THROWN && f.breakPress) h = hashMix(h, f.breakPress);
     if (groundInputs[f.kit]) {
       h = hashMix(h, f.crouchEntryFrames);
@@ -1113,22 +1118,36 @@ export function setState(i: number, st: number): void {
   if (st === ST_IDLE || st === ST_WALK || st === ST_JUMP || st === ST_DASH) f.crouch = false;
 }
 
-export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false, level = LV_MID, velocity?: { vx: number; vy: number }): void {
+export function applyHit(i: number, hitstun: number, push: number, knockdown: boolean, launch = false, level = LV_MID, velocity?: { vx: number; vy: number }, tornado = false, juggle = false): void {
   const f = F[i];
   f.bufAtk = -1;
   // A grounded low deals its normal damage and hitstop without restarting
   // the victim's down timer or lifting their body back into the air.
   if (isProne(f)) return;
   if (f.onGround) f.footY = GROUND_Y;
+  if (juggle && canAirFollow(i) && !knockdown) {
+    // Juggle hit: lift again, less each time, until the lift runs out.
+    f.juggleHits++;
+    let lift = JUGGLE_LIFT - JUGGLE_DECAY * (f.juggleHits - 1);
+    if (tornado && !f.tornadoUsed) { f.tornadoUsed = true; lift = TORNADO_LIFT; f.juggleHits = Math.max(0, f.juggleHits - TORNADO_REFUND); }
+    setState(i, ST_DOWN);
+    f.onGround = false;
+    if (lift >= JUGGLE_MIN_LIFT) { f.downPhase = DOWN_JUGGLE; f.vy = Math.min(f.vy, -lift); }
+    else { f.downPhase = f.groundArt ? DOWN_LAUNCHED_FALL : 0; f.vy = Math.max(0, f.vy); }
+    f.vx = -f.facing * push * JUGGLE_PUSH;
+    clampX(i);
+    return;
+  }
   if (launch || knockdown || !f.onGround) {
     const launchVY = velocity?.vy ?? (launch && f.onGround ? -4.5 : -3.5);
     const falling = canAirFollow(i);
+    if (!falling) { f.juggleHits = 0; f.tornadoUsed = false; }
     setState(i, ST_DOWN);
     if (falling && f.groundArt) f.downPhase = DOWN_LAUNCHED_FALL;
     else f.downPhase = launch && !falling ? DOWN_JUGGLE : 0;
     f.onGround = false;
     f.vy = falling ? Math.max(0, f.vy) : launchVY;
-    f.vx = velocity?.vx ?? -f.facing * push * (f.downPhase === DOWN_JUGGLE ? 0.25 : 1);
+    f.vx = velocity?.vx ?? -f.facing * push * (f.downPhase === DOWN_JUGGLE ? (juggle ? JUGGLE_PUSH : 0.25) : 1);
   } else {
     f.crouch = f.state === ST_CROUCH || ((f.state === ST_ATTACK || f.state === ST_GUARD || f.state === ST_HIT) && f.crouch);
     f.hitByTop = level === LV_TOP;

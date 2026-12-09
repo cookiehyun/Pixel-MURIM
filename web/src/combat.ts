@@ -158,7 +158,7 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     const kd = (D.MvKD[mv] && lastHit) || ko;
     const flight = !isProj && lastHit && D.MvLaunch[mv] ? profiles[F[a].kit]?.frames?.[mvKeyOf(mv).split(".").pop()!]?.launchVelocity : undefined;
     applyHit(d, stun, push, kd, D.MvLaunch[mv] && lastHit && !ko, level,
-      flight && {vx: F[a].facing * flight.horizontal, vy: flight.vertical});
+      flight && {vx: F[a].facing * flight.horizontal, vy: flight.vertical}, D.MvTornado[mv] && lastHit, !isProj && !!profiles[F[a].kit]);
     F[d].flash = 2;
     addMeter(a, isProj ? 30 : 50);
     addMeter(d, 25);

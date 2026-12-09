@@ -50,7 +50,7 @@ export const D = {
   MvCount: 0,
   MvKind: [] as number[], MvStartup: [] as number[], MvActive: [] as number[], MvRecovery: [] as number[],
   MvDamage: [] as number[], MvHitstun: [] as number[], MvBlockstun: [] as number[], MvLevel: [] as number[], MvKD: [] as boolean[],
-  MvLaunch: [] as boolean[],
+  MvLaunch: [] as boolean[], MvTornado: [] as boolean[],
   MvHbX: [] as number[], MvHbY: [] as number[], MvHbW: [] as number[], MvHbH: [] as number[],
   MvExtraBoxes: [] as LocalBox[][],
   MvSprS: [] as number[], MvSprA: [] as number[],
@@ -447,7 +447,9 @@ function loadMoves(): void {
     D.MvDamage[id] = +p[6]; D.MvHitstun[id] = +p[7]; D.MvBlockstun[id] = +p[8];
     D.MvLevel[id] = ({ L: LV_LOW, O: LV_OVERHEAD, U: LV_UNBLOCK, T: LV_TOP, M: LV_MID } as Record<string, number>)[p[9]] ?? LV_HIGH;
     D.MvKD[id] = p[10] === "1";
-    D.MvLaunch[id] = p[10] === "J";
+    // J launches (one juggle); T launches too and is the combo's tornado: once per juggle it lifts the airborne victim again
+    D.MvLaunch[id] = p[10] === "J" || p[10] === "T";
+    D.MvTornado[id] = p[10] === "T";
     D.MvHbX[id] = +p[11]; D.MvHbY[id] = +p[12]; D.MvHbW[id] = +p[13]; D.MvHbH[id] = +p[14];
     D.MvExtraBoxes[id] = p.slice(22).map(spec => {
       const box = spec.split(",").map(Number);

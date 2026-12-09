@@ -40,7 +40,7 @@ danwoo     clk   C    5       2      4        30     8       4         L     0  
 danwoo     chk   C    4       3      10       90     12      8         L     0  7  -8  13   1   ground_chk_0  ground_chk_1       N    0    0  -
 danwoo     throw S    3       1      8        110    0       0         H     1  0   -30 16  10  ground_throw_0 ground_throw_2   T    0    0  -
 danwoo  sp1  S  5  4  11  75  14  12  M  J  1  -22  13  3  ground_palm_0  ground_palm_1  R  4.0  0  66S  300  13,-26,4,8
-danwoo  sp2  S  3  3  9  80  16  8  T  J  1  -22  8  3  ground_hook_0  ground_hook_2  R  2.0  0  623S  500  8,-25,6,5  13,-28,4,5
+danwoo  sp2  S  3  3  9  80  16  8  T  T  1  -22  8  3  ground_hook_0  ground_hook_2  R  2.0  0  623S  500  8,-25,6,5  13,-28,4,5
 danwoo  super  S  10  3  10  300  0  0  L  1  -48  -22  96  22  slam_0  slam_1  SQ  0  0  2626P
 danwoo     throw2 S    3       1      8        110    0       0         H     1  0   -30 16  10  ground_throw_0 ground_shoulder_2   T    0    0  -
 # The SD story fighter retains its own specials and overhead.
