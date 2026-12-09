@@ -16,7 +16,7 @@
       "chk": { "startup": 15, "active": 2, "recovery": 30 },
       "ws2": { "startup": 13, "active": 6, "recovery": 19 },
       "ws4": { "startup": 10, "active": 6, "recovery": 16 },
-      "df1": { "startup": 12, "active": 6, "recovery": 13, "ch": { "hit": 6 } },
+      "df1": { "startup": 12, "active": 2, "recovery": 20, "ch": { "hit": 6 } },
       "ws1": { "startup": 12, "active": 6, "recovery": 13 },
       "f4":  { "startup": 15, "active": 6, "recovery": 16, "ch": { "launch": true } },
       "uf4": { "startup": 14, "active": 6, "recovery": 19, "hop": { "takeoff": 7, "travel": 8, "height": 8 } }
