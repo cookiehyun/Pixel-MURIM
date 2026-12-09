@@ -6,7 +6,8 @@ const arg = process.argv[2] || path.join(__dirname, 'danwoo_combos.json');
 const spec = JSON.parse(fs.existsSync(arg) ? fs.readFileSync(arg, 'utf8') : arg);
 delete spec._doc;
 const expected = {}, timelines = {};
-for (const [k, v] of Object.entries(spec)) { timelines[k] = Array.isArray(v) || !v.seq ? v : v.seq; if (v.hits) expected[k] = v.hits; }
+const counters = new Set();
+for (const [k, v] of Object.entries(spec)) { timelines[k] = Array.isArray(v) || !v.seq ? v : v.seq; if (v.hits) expected[k] = v.hits; if (v.counter) counters.add(k); }
 (async () => {
   const b = await chromium.launch({executablePath: process.env.CHROME_PATH});
   const page = await b.newPage();
@@ -21,7 +22,8 @@ for (const [k, v] of Object.entries(spec)) { timelines[k] = Array.isArray(v) || 
   const out = {};
   for (let [label, tl] of Object.entries(timelines)) {
     await page.evaluate(() => { const {F, fighter, startMatch, setDummy} = __pm; startMatch(17); setDummy(fighter.DUMMY_IDLE);
-      F[0].x = 96; F[1].x = 96 + 20; advance(32); });
+      F[0].x = 96; F[1].x = 96 + 20; advance(32); window.__chDone = false; });
+    const counter = counters.has(label);
     const held = new Set(); const hits = []; const trace = []; let last = await page.evaluate(() => __pm.F[1].health);
     // A sequence ["keys@delay", ...]: each step waits until Danwoo can act again (idle), then delay frames,
     // then taps keys (joined by +). A step starting with "," is a string follow-up: pressed delay frames after the previous tap.
@@ -46,8 +48,11 @@ for (const [k, v] of Object.entries(spec)) { timelines[k] = Array.isArray(v) || 
         if (k.startsWith('-')) { await page.keyboard.up(k.slice(1)); held.delete(k.slice(1)); }
         else { await page.keyboard.down(k); held.add(k); }
       }
-      const r = await page.evaluate(() => { advance(1); const {F, D} = __pm; const [a, d] = F;
-        return {hp: d.health, mv: (window.__names ??= Object.fromEntries(['lp','hp','lk','hk','lp2','lk2','hp2','ws1','ws2','ws4','df1','f4','uf4','sp1','sp2','clp','chp','clk','chk'].map(n => [__pm.moveId('danwoo.' + n), n])))[a.mv] ?? a.mv, st: a.state, h: Math.round(88 - d.footY), dx: Math.round(d.x - a.x), dph: d.downPhase, jh: d.juggleHits}; });
+      const r = await page.evaluate((counter) => { const hp0 = __pm.F[1].health;
+        // "counter": hold the defender in the startup of Cheolsan's 4 until the first hit lands (Tekken counter hit).
+        if (counter && !window.__chDone) { const {F, fighter, moveId} = __pm; fighter.setState(1, fighter.ST_ATTACK); Object.assign(F[1], {mv: moveId('cheolsan.hk'), stTick: 0, subframe: 0, hasHit: false, crouch: false}); }
+        advance(1); if (__pm.F[1].health < hp0) window.__chDone = true; const {F, D} = __pm; const [a, d] = F;
+        return {hp: d.health, mv: (window.__names ??= Object.fromEntries(['lp','hp','lk','hk','lp2','lk2','hp2','ws1','ws2','ws4','df1','f4','uf4','sp1','sp2','clp','chp','clk','chk'].map(n => [__pm.moveId('danwoo.' + n), n])))[a.mv] ?? a.mv, st: a.state, h: Math.round(88 - d.footY), dx: Math.round(d.x - a.x), dph: d.downPhase, jh: d.juggleHits}; }, counter);
       if (process.env.TRACE && f % 4 === 0 && hits.length) trace.push(`${f}:${r.mv}/${r.st} h${r.h} dx${r.dx} p${r.dph}`);
       if (r.hp < last) hits.push(`${f}:${r.mv}(-${last - r.hp}) h${r.h} dx${r.dx} ph${r.dph}`);
       last = r.hp;

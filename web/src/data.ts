@@ -15,6 +15,9 @@ export interface MoveFrames {
   launchVelocity?: { horizontal: number; vertical: number }; // World pixels per 50 ms tick.
   // First airborne frame (input = 1F), forward travel and peak height in world pixels.
   hop?: { takeoff: number; travel: number; height: number };
+  // Tekken counter hit: `hit` = frame advantage on CH (60 Hz), `launch` = CH launches,
+  // `tornado` = that launch already uses the combo's one tornado. Absent = same as a normal hit.
+  ch?: { hit?: number; launch?: boolean; tornado?: boolean };
 }
 export interface CombatProfile {
   fight60Only?: boolean;

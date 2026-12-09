@@ -1141,7 +1141,7 @@ export function applyHit(i: number, hitstun: number, push: number, knockdown: bo
   if (launch || knockdown || !f.onGround) {
     const launchVY = velocity?.vy ?? (launch && f.onGround ? -4.5 : -3.5);
     const falling = canAirFollow(i);
-    if (!falling) { f.juggleHits = 0; f.tornadoUsed = false; }
+    if (!falling) { f.juggleHits = 0; f.tornadoUsed = tornado && launch; }
     setState(i, ST_DOWN);
     if (falling && f.groundArt) f.downPhase = DOWN_LAUNCHED_FALL;
     else f.downPhase = launch && !falling ? DOWN_JUGGLE : 0;

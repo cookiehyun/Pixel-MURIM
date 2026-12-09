@@ -1,7 +1,65 @@
 {
-  "_doc": "Danwoo juggle routes modelled on Tekken 8 Jin combos. seq: steps tapped when Danwoo can act again; '@n' waits n more frames; a leading ',' is a string follow-up n frames after the previous tap; 'Key#n' holds n frames. hits = expected number of connecting hits. Run: node danwoo_combo_probe.cjs danwoo_combos.json",
-  "uf4 > 1 > 1 > sp2 T! > 1 > 2,4": {"jin": "uf4, cd2, b3F>u1 T!, 31F>13 (65)", "hits": 7, "seq": ["ArrowUp+ArrowRight+x","a","a","ArrowRight",",ArrowDown@2",",ArrowDown+ArrowRight+s@2","a","s",",x@12"]},
-  "ws2 > 1 > sp2 T! > 1 > 3,1": {"jin": "ws2, cd2, b3F>1, bf23F>u1 T!, dash, b31 (70)", "hits": 6, "seq": ["ArrowDown#20",",s@22","a","ArrowRight",",ArrowDown@2",",ArrowDown+ArrowRight+s@2","a","z",",a@16"]},
-  "uf4 > 1 > 2,4": {"jin": "(short) launcher, filler, 2,4 ender", "hits": 4, "seq": ["ArrowUp+ArrowRight+x","a","s",",x@12"]},
-  "uf4 > 3,1": {"jin": "(short) launcher, 3,1 ender", "hits": 3, "seq": ["ArrowUp+ArrowRight+x","z",",a@16"]}
+  "_doc": "Danwoo juggle routes modelled on Tekken 8 Jin combos. seq: steps tapped when Danwoo can act again; '@n' waits n more frames; a leading ',' is a string follow-up n frames after the previous tap; 'Key#n' holds n frames. hits = expected number of connecting hits. Run: node danwoo_combo_probe.cjs danwoo_combos.json counter = the defender is held in an attack's startup until the first hit (Tekken counter hit).",
+  "uf4 > 1 > 1 > sp2 T! > 1 > 2,4": {
+    "jin": "uf4, cd2, b3F>u1 T!, 31F>13 (65)",
+    "hits": 7,
+    "seq": [
+      "ArrowUp+ArrowRight+x",
+      "a",
+      "a",
+      "ArrowRight",
+      ",ArrowDown@2",
+      ",ArrowDown+ArrowRight+s@2",
+      "a",
+      "s",
+      ",x@12"
+    ]
+  },
+  "ws2 > 1 > sp2 T! > 1 > 3,1": {
+    "jin": "ws2, cd2, b3F>1, bf23F>u1 T!, dash, b31 (70)",
+    "hits": 6,
+    "seq": [
+      "ArrowDown#20",
+      ",s@22",
+      "a",
+      "ArrowRight",
+      ",ArrowDown@2",
+      ",ArrowDown+ArrowRight+s@2",
+      "a",
+      "z",
+      ",a@16"
+    ]
+  },
+  "uf4 > 1 > 2,4": {
+    "jin": "(short) launcher, filler, 2,4 ender",
+    "hits": 4,
+    "seq": [
+      "ArrowUp+ArrowRight+x",
+      "a",
+      "s",
+      ",x@12"
+    ]
+  },
+  "uf4 > 3,1": {
+    "jin": "(short) launcher, 3,1 ender",
+    "hits": 3,
+    "seq": [
+      "ArrowUp+ArrowRight+x",
+      "z",
+      ",a@16"
+    ]
+  },
+  "CH d+2 T! > 1 > 2 > 2,4": {
+    "jin": "CH d2 T!, cd2, b3F>1, b3F>1,2 (71)",
+    "counter": true,
+    "hits": 5,
+    "seq": [
+      "ArrowDown#30",
+      ",ArrowDown+s@12",
+      "a",
+      "s",
+      "s",
+      ",x@12"
+    ]
+  }
 }
