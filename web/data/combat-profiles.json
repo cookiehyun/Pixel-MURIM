@@ -6,6 +6,8 @@
       "lp":  { "startup": 9,  "active": 2, "recovery": 18 },
       "hp":  { "startup": 9,  "active": 2, "recovery": 18 },
       "lp2": { "startup": 8,  "active": 2, "recovery": 20 },
+      "lk2": { "startup": 12, "active": 2, "recovery": 18 },
+      "hp2": { "startup": 12, "active": 2, "recovery": 32 },
       "lk":  { "startup": 13, "active": 2, "recovery": 25 },
       "hk":  { "startup": 12, "active": 2, "recovery": 32 },
       "clp": { "startup": 9,  "active": 6, "recovery": 10 },
@@ -153,6 +155,10 @@
       "hp.ready": "short",
       "lp2.active": "hp",
       "lp2.ready": "short",
+      "lk2.active": "lp",
+      "lk2.ready": "short",
+      "hp2.active": "hk",
+      "hp2.ready": "kick",
       "lk.active": "lk",
       "lk.ready": "kick",
       "hk.active": "hk",
@@ -195,6 +201,24 @@
         }
       ],
       "lp2": [
+        {
+          "from": 0,
+          "group": "strike",
+          "grade": "high",
+          "guard": "standing",
+          "boxes": "move"
+        }
+      ],
+      "lk2": [
+        {
+          "from": 0,
+          "group": "strike",
+          "grade": "high",
+          "guard": "standing",
+          "boxes": "move"
+        }
+      ],
+      "hp2": [
         {
           "from": 0,
           "group": "strike",
@@ -265,7 +289,9 @@
       ]
     },
     "strings": {
-      "lp": [{ "button": "hp", "move": "lp2", "from": 12, "until": 16 }]
+      "lp": [{ "button": "hp", "move": "lp2", "from": 12, "until": 16 }],
+      "lk": [{ "button": "lp", "move": "lk2", "from": 22, "until": 26 }],
+      "hp": [{ "button": "hk", "move": "hp2", "from": 22, "until": 25 }]
     }
   },
   "muyeong": {
