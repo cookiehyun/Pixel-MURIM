@@ -139,14 +139,14 @@ danwoo.down_bounce,approved,14,4,14:3:ea785c 15:5:b7957f
 danwoo.down_bounce_L,approved,30,4,31:3:fca490 31:4:ffd6b8
 danwoo.down_prone,approved,14,4,14:3:f75549 15:5:a08170
 danwoo.down_prone_L,approved,31,4,32:3:fdcead 32:4:fcd6ba
-danwoo.ground_uf4_0,approved,16,10,
-danwoo.ground_uf4_0_L,approved,6,11,
-danwoo.ground_uf4_1,approved,14,10,
-danwoo.ground_uf4_1_L,approved,4,11,3:13:fcd3a7
-danwoo.ground_uf4_2,approved,13,10,
-danwoo.ground_uf4_2_L,approved,13,10,
-danwoo.ground_uf4_3,approved,16,10,
-danwoo.ground_uf4_3_L,approved,7,11,
+danwoo.ground_uf4_0,approved,15,12,
+danwoo.ground_uf4_0_L,approved,8,12,
+danwoo.ground_uf4_1,approved,14,11,
+danwoo.ground_uf4_1_L,approved,15,11,
+danwoo.ground_uf4_2,approved,14,11,
+danwoo.ground_uf4_2_L,approved,15,11,
+danwoo.ground_uf4_3,approved,15,12,
+danwoo.ground_uf4_3_L,approved,8,12,
 danwoo.getup_0,approved,15,10,15:9:fbc99e
 danwoo.getup_0_L,approved,18,10,
 danwoo.getup_1,approved,16,11,

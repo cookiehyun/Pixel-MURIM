@@ -235,4 +235,4 @@ danwoo ws4 W 4 1 7 72 10 6.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 0 0 X
 danwoo df1 S 4 1 7 56 8.3333 6 M 0 9 -21 5 4 ground_df1_0 ground_df1_1 N 1 0 3A
 danwoo ws1 W 4 1 8 39 10 6.3333 M 0 9 -21 5 4 ground_clp_0 ground_df1_1 N 1 0 A
 danwoo f4  S 5 1 11 117 12.3333 8.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 1 0 6X
-danwoo uf4 S 5 2 6 90 10 7 M J 14 -17 5 2 ground_uf4_0 ground_uf4_2 N 0 0 9X 0 16,-19,2,2 11,-15,6,1 8,-14,6,2 5,-12,7,2 4,-10,6,1
+danwoo uf4 S 5 1 10 72 10 6 M J 11 -20 5 9 ground_uf4_0 ground_uf4_2 N 0 0 9X 0 5,-13,7,5

@@ -22,7 +22,7 @@ async function trial(label,keys,dist,dummy,crouch=false){
   }
   if(crouch) await page.keyboard.up('ArrowDown');
   // summarize
-  const ids=await page.evaluate(()=>({lp:__pm.moveId('danwoo.lp'),hp:__pm.moveId('danwoo.hp'),lp2:__pm.moveId('danwoo.lp2'),lk2:__pm.moveId('danwoo.lk2'),hp2:__pm.moveId('danwoo.hp2'),lk:__pm.moveId('danwoo.lk'),hk:__pm.moveId('danwoo.hk'),clp:__pm.moveId('danwoo.clp'),chp:__pm.moveId('danwoo.chp'),clk:__pm.moveId('danwoo.clk'),chk:__pm.moveId('danwoo.chk'),df1:__pm.moveId('danwoo.df1'),ws1:__pm.moveId('danwoo.ws1'),ws2:__pm.moveId('danwoo.ws2'),ws4:__pm.moveId('danwoo.ws4'),f4:__pm.moveId('danwoo.f4')}));
+  const ids=await page.evaluate(()=>({lp:__pm.moveId('danwoo.lp'),hp:__pm.moveId('danwoo.hp'),lp2:__pm.moveId('danwoo.lp2'),lk2:__pm.moveId('danwoo.lk2'),hp2:__pm.moveId('danwoo.hp2'),lk:__pm.moveId('danwoo.lk'),hk:__pm.moveId('danwoo.hk'),clp:__pm.moveId('danwoo.clp'),chp:__pm.moveId('danwoo.chp'),clk:__pm.moveId('danwoo.clk'),chk:__pm.moveId('danwoo.chk'),df1:__pm.moveId('danwoo.df1'),ws1:__pm.moveId('danwoo.ws1'),ws2:__pm.moveId('danwoo.ws2'),ws4:__pm.moveId('danwoo.ws4'),uf4:__pm.moveId('danwoo.uf4'),f4:__pm.moveId('danwoo.f4')}));
   const name=Object.fromEntries(Object.entries(ids).map(([k,v])=>[v,k]));
   let s=[],prev=null;log.forEach((r,i)=>{const t=(name[r.mv]??r.mv)+(r.act?'*':'');if(t!==prev){s.push((i+1)+':'+t);prev=t}});
   const dmg=log.map(r=>r.hp);const hits=[];for(let i=1;i<dmg.length;i++)if(dmg[i]<dmg[i-1])hits.push((i+1)+'(-'+(dmg[i-1]-dmg[i])+')');
@@ -72,17 +72,19 @@ await trial('ws2 block',{1:'s'},18,'DUMMY_GUARD','ws');
 await trial('ws2 hit',{1:'s'},18,'DUMMY_IDLE','ws');
 await trial('ws4 hit',{1:'x'},20,'DUMMY_IDLE','ws');
 await trial('ws4 block',{1:'x'},20,'DUMMY_GUARD','ws');
+await trial('uf+4 block',{1:'ArrowUp+ArrowRight+x'},20,'DUMMY_GUARD');
+await trial('uf+4 hit',{1:'ArrowUp+ArrowRight+x'},20,'DUMMY_IDLE');
 await trial('f+4 hit',{1:'ArrowRight+x'},20,'DUMMY_IDLE');
 await trial('f+4 block',{1:'ArrowRight+x'},20,'DUMMY_GUARD');
 assert.deepEqual(errors,[]);
-for (const [k,v] of Object.entries({'ws2 block':-12,'ws4 hit':8,'ws4 block':-3,'ws1 hit':5,'ws1 block':-6,'df+1 hit':4,'df+1 block':-3,'f+4 hit':4,'f+4 block':-8,'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9,'3,1 hit':7,'3,1 block':-1,'2,4 hit':7,'2,4 block':-13,'FC.1 hit':6,'FC.1 block':-5,'d+2 hit':4,'d+2 block':-14,'d+3 hit':-3,'d+3 block':-14,'d+4 hit':-1,'d+4 block':-12})) assert.equal(out[k].adv,v,k);
+for (const [k,v] of Object.entries({'ws2 block':-12,'uf+4 block':-13,'ws4 hit':8,'ws4 block':-3,'ws1 hit':5,'ws1 block':-6,'df+1 hit':4,'df+1 block':-3,'f+4 hit':4,'f+4 block':-8,'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9,'3,1 hit':7,'3,1 block':-1,'2,4 hit':7,'2,4 block':-13,'FC.1 hit':6,'FC.1 block':-5,'d+2 hit':4,'d+2 block':-14,'d+3 hit':-3,'d+3 block':-14,'d+4 hit':-1,'d+4 block':-12})) assert.equal(out[k].adv,v,k);
 assert.match(out['1,2 whiff'].seq,/12:lp2 20:lp2\* 22:lp2 41:-/);
 assert.match(out['whiff delay f16'].seq,/16:lp2 24:lp2\*/);
 assert.ok(!out['whiff late f17'].seq.includes('lp2'));
 assert.equal(out['1,2 early hit'].hits,'10(-28),29(-67)');
 assert.equal(out['kick hit'].hits,'14(-94)');
 assert.equal(out['rear kick hit'].hits,'13(-83)');
-assert.equal(out['df+1 hit'].hits,'13(-56)'); assert.equal(out['ws1 hit'].seq.split(' ').find(x=>x.endsWith('*')).split(':')[0],'13','ws1 i13'); assert.match(out['ws1 hit'].hits,/\(-39\)$/); assert.match(out['ws1 crouch block'].hits,/\(-39\)/,'ws1 is a mid'); assert.equal(out['f+4 hit'].hits,'16(-117)'); assert.equal(out['ws2 block'].seq.split(' ').find(x=>x.endsWith('*')).split(':')[0],'14','ws2 i14'); assert.match(out['ws2 hit'].hits,/^14\(-78\)/); assert.equal(out['ws4 hit'].hits,'11(-72)'); assert.equal(out['df+1 crouch block'].hits,'13(-56)','df+1 is a mid');
+assert.equal(out['df+1 hit'].hits,'13(-56)'); assert.equal(out['ws1 hit'].seq.split(' ').find(x=>x.endsWith('*')).split(':')[0],'13','ws1 i13'); assert.match(out['ws1 hit'].hits,/\(-39\)$/); assert.match(out['ws1 crouch block'].hits,/\(-39\)/,'ws1 is a mid'); assert.equal(out['f+4 hit'].hits,'16(-117)'); assert.equal(out['ws2 block'].seq.split(' ').find(x=>x.endsWith('*')).split(':')[0],'14','ws2 i14'); assert.match(out['ws2 hit'].hits,/^14\(-78\)/); assert.equal(out['ws4 hit'].hits,'11(-72)'); assert.equal(out['uf+4 block'].seq.split(' ').find(x=>x.endsWith('*')).split(':')[0],'15','uf+4 i15'); assert.match(out['uf+4 hit'].hits,/^15\(-72\)/); assert.equal(out['df+1 crouch block'].hits,'13(-56)','df+1 is a mid');
 for (const [k,v] of Object.entries({'FC.1 hit':'10(-28)','d+2 hit':'22(-122)','d+3 hit':'15(-39)','d+4 hit':'16(-61)'})) assert.equal(out[k].hits,v,k);
 assert.equal(out['3,1 hit'].hits,'14(-94),46(-39)');
 assert.equal(out['2,4 hit'].hits,'10(-50),43(-111)');

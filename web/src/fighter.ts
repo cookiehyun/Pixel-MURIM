@@ -1539,6 +1539,7 @@ function groundSprite(i: number): number | undefined {
         return animFrameHold(D.MvSeqRec[f.mv], Math.floor(elapsed - activeDuration(i)));
       }
       if (key === "uf4") {
+        if (f.onGround && inRecovery(i) && !holdsPeak(i)) return pose("ground_f4_0");  // landing crouch only briefly, then the idle guard
         const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
         return pose("ground_uf4_" + cut);
       }

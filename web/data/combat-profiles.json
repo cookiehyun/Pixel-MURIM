@@ -19,7 +19,7 @@
       "df1": { "startup": 12, "active": 2, "recovery": 20, "ch": { "hit": 6 } },
       "ws1": {"startup": 12, "active": 2, "recovery": 24},
       "f4":  { "startup": 15, "active": 2, "recovery": 32, "ch": { "launch": true } },
-      "uf4": { "startup": 14, "active": 6, "recovery": 19, "hop": { "takeoff": 7, "travel": 8, "height": 8 } }
+      "uf4": { "startup": 14, "active": 3, "recovery": 29, "hop": { "takeoff": 10, "travel": 3, "height": 14 } }
     },
     "spriteHurt": {
       "danwoo.ground_hook_0": [[0,-30,10,12],[-6,-20,13,10],[7,-18,8,7],[-13,-11,9,11],[4,-10,10,10]],
