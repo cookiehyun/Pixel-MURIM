@@ -10,10 +10,10 @@
       "hp2": { "startup": 12, "active": 2, "recovery": 32 },
       "lk":  { "startup": 13, "active": 2, "recovery": 25 },
       "hk":  { "startup": 12, "active": 2, "recovery": 32 },
-      "clp": { "startup": 9,  "active": 6, "recovery": 10 },
-      "chp": { "startup": 10, "active": 9, "recovery": 25 },
-      "clk": { "startup": 15, "active": 6, "recovery": 13 },
-      "chk": { "startup": 11, "active": 9, "recovery": 31 },
+      "clp": { "startup": 9,  "active": 2, "recovery": 23 },
+      "chp": { "startup": 21, "active": 2, "recovery": 32 },
+      "clk": { "startup": 14, "active": 2, "recovery": 32 },
+      "chk": { "startup": 15, "active": 2, "recovery": 30 },
       "ws2": { "startup": 13, "active": 6, "recovery": 19 },
       "ws4": { "startup": 10, "active": 6, "recovery": 16 },
       "df1": { "startup": 12, "active": 6, "recovery": 13 },
@@ -112,7 +112,7 @@
         "torso": [-6, -17, 11, 9],
         "legs": [-7, -8, 13, 8],
         "arm": [3, -15, 5, 5],
-        "strikingLimb": [6, -18, 5, 5]
+        "strikingLimb": [10, -16, 4, 5]
       },
       "clk": {
         "head": [-4, -27, 10, 11],
@@ -120,7 +120,7 @@
         "legs": [-7, -8, 13, 8],
         "arm": [3, -15, 5, 5],
         "shin": [6, -5, 10, 3],
-        "strikingLimb": [16, -5, 5, 2]
+        "strikingLimb": [13, -7, 5, 6]
       },
       "chk": {
         "head": [-4, -27, 10, 11],
@@ -128,7 +128,7 @@
         "legs": [-7, -8, 13, 8],
         "arm": [3, -15, 5, 5],
         "shin": [6, -8, 7, 2],
-        "strikingLimb": [13, -8, 5, 1]
+        "strikingLimb": [15, -5, 5, 5]
       },
       "empty": {},
       "chp": {
@@ -137,7 +137,7 @@
         "legs": [-7, -8, 13, 8],
         "arm": [3, -15, 5, 5],
         "forearm": [7, -15, 8, 4],
-        "strikingLimb": [15, -15, 4, 3]
+        "strikingLimb": [12, -6, 4, 5]
       }
     },
     "poses": {
@@ -249,7 +249,7 @@
         {
           "from": 0,
           "group": "strike",
-          "grade": "mid",
+          "grade": "low",
           "guard": "either",
           "boxes": "move"
         }
@@ -258,8 +258,8 @@
         {
           "from": 0,
           "group": "strike",
-          "grade": "mid",
-          "guard": "either",
+          "grade": "low",
+          "guard": "crouching",
           "boxes": "move"
         }
       ],

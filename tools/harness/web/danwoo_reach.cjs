@@ -8,10 +8,10 @@ const moves = [
   {name:'hp',  first:10, tip:15, damage:50,  rightEdge:27},
   {name:'lk',  first:14, tip:17, damage:94,  rightEdge:27},
   {name:'hk',  first:13, tip:19, damage:83,  rightEdge:29},
-  {name:'clp', first:10, tip:14, damage:25,  rightEdge:24},
-  {name:'chp', first:11, tip:15, damage:80,  rightEdge:25},
-  {name:'clk', first:16, tip:20, damage:30,  rightEdge:30},
-  {name:'chk', first:12, tip:19, damage:90,  rightEdge:29},
+  {name:'clp', first:10, tip:13, damage:28,  rightEdge:23},
+  {name:'chp', first:22, tip:15, damage:122, rightEdge:25},
+  {name:'clk', first:15, tip:17, damage:39,  rightEdge:27},
+  {name:'chk', first:16, tip:19, damage:61,  rightEdge:29},
 ];
 
 async function main() {
@@ -87,7 +87,7 @@ async function main() {
           await trial(slot, face, dist, 'stand', dist <= edge ? 'hit' : 'whiff');
           await trial(slot, face, dist, 'crouch', slot >= 4 && dist <= edge ? 'hit' : 'whiff');
         }
-        await trial(slot, face, 18, 'guard', slot >= 6 ? 'hit' : 'guard');
+        await trial(slot, face, 18, 'guard', slot >= 5 ? 'hit' : 'guard');
         await trial(slot, face, 18, 'lowGuard', slot < 4 ? 'whiff' : 'guard');
       }
       console.log(name, 'both directions, 14–50px and both guards passed');

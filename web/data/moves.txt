@@ -34,10 +34,10 @@ danwoo  hp2  S  4  1  10  111  13.3333  6.6667  T  0  14  -26  6  6  ground_hk_0
 danwoo  lk  S  4  1  8  94  10  6.3333  T  0  12  -23  6  6  ground_lk_0  ground_lk_2  N  0  0  -  0  5,-20,8,4
 # 단우 4(오른발 돌려차기) = 진 4: i13, 15dmg(÷180×1000=83), 가드 -9, 히트 +10, 리치 20(그린 발끝)
 danwoo  hk  S  4  1  10  83  14.3333  8  T  0  14  -26  6  6  ground_hk_0  ground_hk_2  N  0  0  -  0  7,-22,8,4
-danwoo     clp   C    3       2      3        25     6       4         H     0  6  -15 9   3   ground_clp_0  ground_clp_1       N    0    0  -
-danwoo     chp   C    3       3      8        80     10      7         H     0  6  -15 10   3   ground_chp_0  ground_chp_1     N    0    0  -
-danwoo     clk   C    5       2      4        30     8       4         L     0  8  -5  13   2   ground_clk_0  ground_clk_1       N    0    0  -
-danwoo     chk   C    4       3      10       90     12      8         L     0  7  -8  13   1   ground_chk_0  ground_chk_1       N    0    0  -
+danwoo     clp   C    3       1      8        28     10      6.3333    H     0  10 -16 4   5   ground_clp_0  ground_clp_1       N    0    0  -
+danwoo     chp   C    7       1      11       122    12.3333 6.3333    L     0  12 -6  4   5   ground_chp_0  ground_chp_1     N    0    0  -
+danwoo     clk   C    5       1      11       39     10      6.3333    L     0  13 -7  5   6   ground_clk_0  ground_clk_1       N    0    0  -
+danwoo     chk   C    5       1      10       61     10      6.3333    L     0  15 -5  5   5   ground_chk_0  ground_chk_1       N    0    0  -
 danwoo     throw S    3       1      8        110    0       0         H     1  0   -30 16  10  ground_throw_0 ground_throw_2   T    0    0  -
 danwoo  sp1  S  5  4  11  75  14  12  M  J  1  -22  13  3  ground_palm_0  ground_palm_1  R  4.0  0  66S  300  13,-26,4,8
 danwoo  sp2  S  3  3  9  80  16  8  T  T  1  -22  8  3  ground_hook_0  ground_hook_2  R  2.0  0  623S  500  8,-25,6,5  13,-28,4,5
