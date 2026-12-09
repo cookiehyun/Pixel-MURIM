@@ -45,15 +45,14 @@ export const G = {
 };
 
 export function profiledFight(): boolean {
-  return !G.Multi && !G.StoryFight && !G.WatchMode && !Lockstep.active() &&
-    [MODE_TRAINING, MODE_ARCADE, MODE_TAG, MODE_VSCPU].includes(G.GameMode);
+  return [MODE_TRAINING, MODE_ARCADE, MODE_TAG, MODE_VSCPU].includes(G.GameMode);
 }
 
 let mPaused = false, mPauseSel = 0;
 
 // Keep the source move tables in 50 ms units. The fight simulation samples
 // controls and resolves collisions three times per source tick.
-export const fastFight = () => G.GameState === GS_FIGHT && !mPaused && G.GameMode !== MODE_VSCPU && profiledFight();
+export const fastFight = () => G.GameState === GS_FIGHT && !mPaused && profiledFight();
 export const stepMs = () => LEGACY_MS / (fastFight() ? FIGHT_STEPS : 1);
 let framePhase = 0;
 
@@ -98,7 +97,8 @@ export const paused = () => mPaused;
 export function gameTick(deadline = Infinity): void {
   const steps = fastFight() ? FIGHT_STEPS : 1;
   K.poll(steps > 1, deadline);
-  if (Online.active()) Online.pump();
+  // Online timers count 20 Hz ticks.
+  if (Online.active() && (steps === 1 || framePhase === 0)) Online.pump();
   if (G.GameState === GS_ONLINE) { Online.lobbyTick(); return; }
   if (G.GameState === GS_STORY) { Story.tick(); return; }
   const netFight = Lockstep.active() && G.GameState === GS_FIGHT;
@@ -106,9 +106,13 @@ export function gameTick(deadline = Infinity): void {
     // online: no pause; run this tick only when both players' inputs for it are known
     K.consumeFocusLost();
     if (K.isPressed(K.BTN_QUIT)) { Online.leave(); return; }
-    Lockstep.captureLocal(Fighter.rawLocal(0));
-    Online.sendFightPackets();
-    if (!Lockstep.ready()) { Lockstep.noteStall(); return; }
+    // One lockstep tick (20 Hz input) runs as FIGHT_STEPS 60 Hz steps. Presses in
+    // the later steps travel with the next tick, so the traffic stays the same.
+    if (framePhase === 0) {
+      Lockstep.captureLocal(Fighter.rawLocal(0));
+      Online.sendFightPackets();
+      if (!Lockstep.ready()) { Lockstep.noteStall(); return; }
+    } else Lockstep.holdLocal(Fighter.rawLocal(0));
   } else if (G.GameState === GS_FIGHT) {
     if (K.isPressed(K.BTN_QUIT)) { mPaused = !mPaused; mPauseSel = 0; return; }
     if (K.consumeFocusLost() && !mPaused) { mPaused = true; mPauseSel = 0; return; }
@@ -124,11 +128,12 @@ export function gameTick(deadline = Infinity): void {
 
   const training = steps > 1 && G.GameMode === MODE_TRAINING;
   if (training) Training.tick();
+  const firstStep = framePhase === 0;
   framePhase = (framePhase + 1) % steps;
   const pulse = framePhase === 0;
   for (let i = 0; i <= 1; i++) {
     if (!Match.inputAllowed()) Fighter.feedInput(i, 5, 0, 0);
-    else if (netFight) { if (i === 0) Lockstep.feedFrame(); }
+    else if (netFight) { if (i === 0) Lockstep.feedFrame(firstStep); }
     else if (G.Multi) Fighter.feedHuman(i, 1 + i);
     else if (isCpu(i)) { if (pulse) { Cpu.observe(i); Cpu.think(i); }
       else Fighter.feedInput(i, Fighter.F[i].inDir, 0, Fighter.F[i].inHeld); }
@@ -155,7 +160,7 @@ export function gameTick(deadline = Infinity): void {
     FX.update(); Hud.update();
   }
   Match.tick(C.SuperFreeze > 0 || C.HitStop > 0, steps, pulse);
-  if (netFight) { Lockstep.endFrame(); Online.afterFrame(); }
+  if (netFight && pulse) { Lockstep.endFrame(); Online.afterFrame(); }
 }
 
 export function gameRender(): void {

@@ -473,7 +473,7 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
   }
   if (f.slide !== 0) {
     f.x += f.slide * decayDistance(0.6, steps);
-    f.slide *= 0.6 ** (1 / steps);
+    f.slide *= stepDecay(0.6, steps);
     if (Math.abs(f.slide) < 0.1) f.slide = 0;
   }
   switch (f.state) {
@@ -1062,12 +1062,21 @@ export function threatened(i: number): boolean {
 // displacement after three substeps, including the first gravity impulse.
 function advanceHitstun(f: TFighter, steps: number): void {
   f.x += f.vx * decayDistance(0.7, steps);
-  f.vx *= 0.7 ** (1 / steps);
+  f.vx *= stepDecay(0.7, steps);
   f.stun = advanceTicks(f.stun, steps, -1);
 }
 
 function decayDistance(drag: number, steps: number): number {
-  return (1 - drag ** (1 / steps)) / (1 - drag);
+  return (1 - stepDecay(drag, steps)) / (1 - drag);
+}
+
+// Online peers may run different browsers. Literal roots keep every peer's
+// 60 Hz physics bit-identical instead of trusting each engine's pow().
+const CUBE_ROOT: Record<number, number> = { 0.6: 0.8434326653017492, 0.7: 0.8879040017426006 };
+function stepDecay(drag: number, steps: number): number {
+  if (steps === 1) return drag;
+  if (steps === FIGHT_STEPS && CUBE_ROOT[drag] !== undefined) return CUBE_ROOT[drag];
+  return drag ** (1 / steps);
 }
 
 function airStep(i: number, steps: number): boolean {

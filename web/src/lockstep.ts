@@ -55,10 +55,15 @@ export const ready = () => mOn && known(0, mFrame) && known(1, mFrame);
 export function noteStall(): void { mStalls++; }
 export function tickHeard(): void { mLastHeard++; }
 
-export function feedFrame(): void {
-  feedRaw(0, mIn[0][mFrame % BUF]);
-  feedRaw(1, mIn[1][mFrame % BUF]);
+/** Presses count once, on the first 60 Hz step of the tick; held keys and directions stay. */
+export function feedFrame(firstStep = true): void {
+  const keep = firstStep ? 0xffff : ~0x10f0;
+  feedRaw(0, mIn[0][mFrame % BUF] & keep);
+  feedRaw(1, mIn[1][mFrame % BUF] & keep);
 }
+
+/** A press between ticks waits for the next captured tick. */
+export function holdLocal(raw: number): void { if (mOn) mPendPress |= raw & 0x10f0; }
 
 export const currentRaw = (side: number) => mIn[side][mFrame % BUF];
 
