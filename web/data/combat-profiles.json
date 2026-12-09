@@ -3,8 +3,9 @@
     "frames": {
       "sp2": { "startup": 10, "active": 9, "recovery": 26, "rushInTicks": 3, "launchVelocity": { "horizontal": 0.4, "vertical": -6 } },
       "sp1": { "startup": 14, "active": 12, "recovery": 33, "rushInTicks": 4, "launchVelocity": { "horizontal": 4, "vertical": -3 } },
-      "lp":  { "startup": 9,  "active": 6, "recovery": 10 },
-      "hp":  { "startup": 9,  "active": 6, "recovery": 13 },
+      "lp":  { "startup": 9,  "active": 2, "recovery": 18 },
+      "hp":  { "startup": 9,  "active": 2, "recovery": 18 },
+      "lp2": { "startup": 8,  "active": 2, "recovery": 20 },
       "lk":  { "startup": 13, "active": 6, "recovery": 16 },
       "hk":  { "startup": 12, "active": 9, "recovery": 19 },
       "clp": { "startup": 9,  "active": 6, "recovery": 10 },
@@ -150,6 +151,8 @@
       "lp.ready": "short",
       "hp.active": "hp",
       "hp.ready": "short",
+      "lp2.active": "hp",
+      "lp2.ready": "short",
       "lk.active": "lk",
       "lk.ready": "kick",
       "hk.active": "hk",
@@ -183,6 +186,15 @@
         }
       ],
       "hp": [
+        {
+          "from": 0,
+          "group": "strike",
+          "grade": "high",
+          "guard": "standing",
+          "boxes": "move"
+        }
+      ],
+      "lp2": [
         {
           "from": 0,
           "group": "strike",
@@ -251,6 +263,9 @@
         "hit",
         "guard"
       ]
+    },
+    "strings": {
+      "lp": [{ "button": "hp", "move": "lp2", "from": 12, "until": 16 }]
     }
   },
   "muyeong": {

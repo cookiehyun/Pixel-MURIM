@@ -20,6 +20,10 @@ export interface CombatProfile {
   fight60Only?: boolean;
   frames?: Record<string, MoveFrames>;
   cancelOn?: Record<string, ("guard" | "hit")[]>;
+  // Tekken-style strings: pressing `button` during this move's frames [from, until]
+  // (input = frame 1, both inclusive) starts `move`, on hit, block or whiff.
+  // A kit with strings links normals only through them.
+  strings?: Record<string, { button: "lp" | "hp" | "lk" | "hk"; move: string; from: number; until: number }[]>;
   spriteHurt?: Record<string, LocalBox[]>; // SD silhouette with weapon pixels removed, relative to the foot
   shapes: Record<string, Record<string,LocalBox>>; poses: Record<string, string>;
   moves: Record<string, StrikeWindow[]>; evades: Record<string, Grade[]>;

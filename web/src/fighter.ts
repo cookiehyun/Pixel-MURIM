@@ -679,6 +679,20 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
     }
     return;
   }
+  const strings = profile(i)?.strings;
+  if (strings && f.bufAtk >= 0) {
+    const frame = attackFrame(i);
+    const pending = strings[moveKey(i)]?.find(s => f.bufAtk === STRING_BUTTONS[s.button] && frame <= s.until);
+    // An early press waits for the string's window, however long hitstop lasts.
+    if (pending && frame < pending.from) f.bufAge = 0;
+    const next = pending && frame >= pending.from ? pending : undefined;
+    if (next) {
+      const atk = takeAttack(i);
+      f.chain++;
+      startAttack(i, atk, false, true, f.bufAge, moveId(mvKeyOf(f.mv).split(".")[0] + "." + next.move));
+      return;
+    }
+  }
   const cancelOn = profile(i)?.cancelOn?.[moveKey(i)];
   const confirmed = f.contact === "hit" || f.contact === "air" || f.contact === "counter";
   const canChain = !cancelOn || (f.contact === "guard" && cancelOn.includes("guard")) || (confirmed && cancelOn.includes("hit"));
@@ -686,7 +700,7 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
     if (f.bufAtk >= MV_SP1 && f.bufAtk <= MV_SUPER && canCancelIntoSpecial(i, f.bufAtk)) {
       startAttack(i, takeAttack(i), d, true);
       return;
-    } else if (f.bufAtk < MV_SP1 && f.chain < chainMax(i) && (isLight(f.mv) || flowChain(i))) {
+    } else if (f.bufAtk < MV_SP1 && !strings && f.chain < chainMax(i) && (isLight(f.mv) || flowChain(i))) {
       const atk = takeAttack(i);
       f.chain++;
       startAttack(i, atk, d, true);
@@ -1017,6 +1031,7 @@ function showThrowEscape(i: number): void {
 
 const flowChain = (i: number) => F[i].prefix === "seolhwa" && D.MvType[F[i].mv] === MT_NORMAL && F[i].onGround;
 const chainMax = (_i: number) => MAX_CHAIN;
+const STRING_BUTTONS = { lp: MV_LP, hp: MV_HP, lk: MV_LK, hk: MV_HK };
 
 function isLight(mv: number): boolean {
   for (let k = 0; k <= 1; k++) {
