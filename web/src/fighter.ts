@@ -1543,7 +1543,7 @@ function groundSprite(i: number): number | undefined {
         return pose("ground_uf4_" + cut);
       }
       const peakShown = inActive(i) || holdsPeak(i);
-      if (key === "f4") return pose("ground_ws4_" + (peakShown ? 2 : inRecovery(i) ? 3 : 1));
+      if (key === "f4") return pose("ground_f4_" + (peakShown ? 2 : inRecovery(i) ? 3 : t >= 1 ? 1 : 0));
       if (key === "ws1") return pose(peakShown ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : "ground_clp_0");
       if (key === "ws2" || key === "ws4" || key === "df1") {
         const peak = key === "df1" ? 1 : 2;

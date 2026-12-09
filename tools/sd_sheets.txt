@@ -207,3 +207,7 @@ danwoo 285.webp 19.7 c4l_guard,c4l_d4
 danwoo 286.webp 16.7 d1_stand,d1_1,d1_2
 # 287.webp: df+1 mid punch facing L (guard, punch, guard), 12-10
 danwoo 287.webp 19.6 d1l_stand,d1l_1,d1l_2
+# 288.webp: f+4 front thrust kick facing R (guard, chamber, kick, retract), 12-10
+danwoo 288.webp 15.55 f4_stand,f4_1,f4_2,f4_3
+# 289.webp: f+4 front thrust kick facing L (guard, chamber, kick, retract), 12-10
+danwoo 289.webp 16.1 f4l_stand,f4l_1,f4l_2,f4l_3
