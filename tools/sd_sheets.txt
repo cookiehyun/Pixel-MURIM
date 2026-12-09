@@ -193,3 +193,7 @@ danwoo 276.webp 27.6 kkl2b
 # 277/278.webp: rear (right) roundhouse kick at head height, R and L drawn separately (A1 look), 12-09
 danwoo 277.webp 15.5 rk_stand,rk_1,rk_2,rk_3
 danwoo 278.webp 16.2 rkl_stand,rkl_1,rkl_2,rkl_3
+# 281.webp: crouch attacks facing R, pose 5 redrawn as a floor sweep (guard, FC.1, d+2, d+3, d+4), 12-10
+danwoo 281.webp 11.8 ca_guard,ca_fc1,ca_d2,ca_d3,ca_d4
+# 282.webp: idle L with the back / left shoulder toward the viewer (stance, breath out, crouch), 12-10
+danwoo 282.webp 16.8 il_0,il_1,il_cr
