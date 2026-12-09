@@ -199,3 +199,7 @@ danwoo 281.webp 11.8 ca_guard,ca_fc1,ca_d2,ca_d3,ca_d4
 danwoo 282.webp 16.8 il_0,il_1,il_cr
 # 283.webp: crouch attacks facing L, back / left shoulder toward the viewer (guard, FC.1, d+2, d+3, d+4), 12-10
 danwoo 283.webp 15.4 cal_guard,cal_fc1,cal_d2,cal_d3,cal_d4
+# 284.webp: crouch rear-leg sweep d+4 facing R, redrawn with hip turn (guard, sweep), 12-10
+danwoo 284.webp 18.8 c4_guard,c4_d4
+# 285.webp: crouch rear-leg sweep d+4 facing L, back toward viewer (guard, sweep), 12-10
+danwoo 285.webp 19.7 c4l_guard,c4l_d4
