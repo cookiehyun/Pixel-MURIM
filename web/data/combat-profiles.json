@@ -14,7 +14,7 @@
       "chp": { "startup": 21, "active": 2, "recovery": 32, "ch": { "launch": true, "tornado": true } },
       "clk": { "startup": 14, "active": 2, "recovery": 32 },
       "chk": { "startup": 15, "active": 2, "recovery": 30 },
-      "ws2": { "startup": 13, "active": 6, "recovery": 19 },
+      "ws2": {"startup": 13, "active": 2, "recovery": 20},
       "ws4": { "startup": 10, "active": 6, "recovery": 16 },
       "df1": { "startup": 12, "active": 2, "recovery": 20, "ch": { "hit": 6 } },
       "ws1": {"startup": 12, "active": 2, "recovery": 24},

@@ -211,3 +211,7 @@ danwoo 287.webp 19.6 d1l_stand,d1l_1,d1l_2
 danwoo 288.webp 15.55 f4_stand,f4_1,f4_2,f4_3
 # 289.webp: f+4 front thrust kick facing L (guard, chamber, kick, retract), 12-10
 danwoo 289.webp 16.1 f4l_stand,f4l_1,f4l_2,f4l_3
+# 290.webp: ws2 rising uppercut facing R (guard, rising, uppercut, recover), 12-10
+danwoo 290.webp 15.9 w2_stand,w2_1,w2_2,w2_3
+# 291.webp: ws2 rising uppercut facing L (guard, rising, uppercut, recover), 12-10
+danwoo 291.webp 16.1 w2l_stand,w2l_1,w2l_2,w2l_3
