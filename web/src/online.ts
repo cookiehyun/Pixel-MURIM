@@ -21,6 +21,7 @@ const OS_OFF = 0, OS_LOBBY = 3, OS_FIGHT = 4, OS_RESULT = 5, OS_ERROR = 6, OS_CO
 const ACT_QUICK = 1, ACT_ROOM = 2, ACT_JOINROOM = 3, ACT_TOP = 4, ACT_CASUAL = 5;
 const SRV_PROTO = "PW1";
 const GAME_BUILD = 20261207;              // bump whenever fighting code changes: both players must match
+declare const __BUILD__: string;          // build time (vite.config.ts): every deploy counts as a new version
 export const DEFAULT_SERVER = "wss://pixelmurim.duckdns.org/";
 const ROSTER_ON = 7, SILENT_LIMIT = 200;
 
@@ -131,6 +132,10 @@ function send(msg: string): void {
 /** Build number plus a checksum of the move data: different copies refuse to start instead of desyncing. */
 export function buildTag(): string {
   let h = GAME_BUILD;
+  // Fighting code changes without anyone bumping GAME_BUILD, and a page opened before a deploy keeps
+  // the old code: mixing two deploys passed this check and then broke with SYNC ERROR mid-fight.
+  const stamp = typeof __BUILD__ === "string" ? __BUILD__ : "";
+  for (let k = 0; k < stamp.length; k++) h = hashMix(h, stamp.charCodeAt(k));
   for (let k = 0; k < D.MvCount; k++) {
     h = hashMix(h, D.MvStartup[k] + 37 * D.MvActive[k] + 1009 * D.MvRecovery[k]);
     h = hashMix(h, D.MvDamage[k] + 31 * D.MvHitstun[k] + 997 * D.MvBlockstun[k]);
