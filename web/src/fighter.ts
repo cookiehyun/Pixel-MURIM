@@ -1264,6 +1264,16 @@ export function inRecovery(i: number): boolean {
   return activeTime(i, timing) >= activeDuration(i, timing);
 }
 
+// Tekken shows the extended limb for a while after the hit frames end: the hitbox stays
+// as it is, but the peak pose is held for the first part of the recovery (about a third,
+// 6 to 10 frames at 60 Hz) so a whiffed strike is visible.
+export function holdsPeak(i: number): boolean {
+  const timing = frameTiming(i);
+  if (!timing || !inRecovery(i) || F[i].state !== ST_ATTACK) return false;
+  const since = (activeTime(i, timing) - activeDuration(i, timing)) * FIGHT_STEPS;
+  return since < Math.min(10, Math.max(6, Math.round(timing.recovery * 0.35)));
+}
+
 export interface Box { x: number; y: number; w: number; h: number }
 
 function moveHitBoxes(i: number): Box[] {
@@ -1532,18 +1542,19 @@ function groundSprite(i: number): number | undefined {
         const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
         return pose("ground_uf4_" + cut);
       }
-      if (key === "f4") return pose("ground_ws4_" + (inActive(i) ? 2 : inRecovery(i) ? 3 : 1));
-      if (key === "ws1") return pose(inActive(i) ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : "ground_clp_0");
+      const peakShown = inActive(i) || holdsPeak(i);
+      if (key === "f4") return pose("ground_ws4_" + (peakShown ? 2 : inRecovery(i) ? 3 : 1));
+      if (key === "ws1") return pose(peakShown ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : "ground_clp_0");
       if (key === "ws2" || key === "ws4" || key === "df1") {
         const peak = key === "df1" ? 1 : 2;
-        const cut = inActive(i) ? peak : inRecovery(i) ? peak+1 : peak === 2 && t >= 1 ? 1 : 0;
+        const cut = peakShown ? peak : inRecovery(i) ? peak+1 : peak === 2 && t >= 1 ? 1 : 0;
         return pose("ground_" + key + "_" + cut);
       }
       const slot = f.moves.indexOf(f.mv);
       if (slot < MV_LP || slot > MV_CHK) return;
       const kick = slot === MV_LK || slot === MV_HK;
       let cut = kick && t >= 1 ? 1 : 0;
-      if (inActive(i)) cut = kick ? 2 : 1;
+      if (peakShown) cut = kick ? 2 : 1;
       else if (inRecovery(i)) cut = kick ? 3 : 2;
       return pose("ground_" + NAMES[slot] + "_" + cut);
     }
@@ -1604,7 +1615,7 @@ export function currentSprite(i: number): number {
       if (activeTick >= 0 && D.MvSeqAct[mv] >= 0 && (inActive(i) || !f.onGround)) return animFrameHold(D.MvSeqAct[mv], activeTick);
       if (inRecovery(i) && D.MvSeqRec[mv] >= 0) return animFrameHold(D.MvSeqRec[mv], Math.floor(activeTime(i) - activeDuration(i)));
       if (mt === MT_RISE && !f.onGround) return D.MvSprA[mv];
-      if (inActive(i)) return D.MvSprA[mv];
+      if (inActive(i) || (f.groundArt && holdsPeak(i))) return D.MvSprA[mv];
       return D.MvSprS[mv];
     }
     case ST_GUARD: return f.crouch ? f.sCGuard : f.sGuard;
