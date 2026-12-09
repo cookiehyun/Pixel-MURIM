@@ -17,6 +17,15 @@ function blockZoom(): void {
   document.addEventListener("dblclick", (e) => e.preventDefault());
 }
 
+/** Safari's 100vh counts the area under its toolbars: size the page to the height actually visible. */
+function fitViewport(): void {
+  const fit = () => document.documentElement.style.setProperty("--app-h", window.innerHeight + "px");
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", () => { fit(); setTimeout(fit, 300); });
+  window.visualViewport?.addEventListener("resize", fit);
+}
+
 /** Eight-way stick: the knob follows the finger; outside the dead zone the angle picks one of 8 directions. */
 function setupStick(stick: HTMLElement): void {
   const knob = stick.querySelector<HTMLElement>(".knob")!;
@@ -54,6 +63,7 @@ function setupStick(stick: HTMLElement): void {
 
 export function setupTouch(): void {
   blockZoom();
+  fitViewport();
   const pad = document.getElementById("touch");
   if (!pad) return;
   const stick = document.getElementById("stick");
