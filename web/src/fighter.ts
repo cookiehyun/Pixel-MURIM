@@ -1654,7 +1654,7 @@ export function currentSprite(i: number): number {
           if (o.stTick >= 22) {
             // The super grab carries its victim up, holds at the apex, then slams down.
             if (!f.groundArt) return f.sDown0;
-            const cut = o.stTick === 22 ? 0 : o.stTick < 28 ? 1 : o.stTick < 30 ? 2 : 3;
+            const cut = o.stTick < 28 ? 1 : o.stTick < 30 ? 2 : 3;
             return spriteId(f.prefix + ".launched_" + cut);
           }
           if (Math.trunc(o.stTick / 4) % 2 === 1) s = second;
@@ -1669,10 +1669,12 @@ export function currentSprite(i: number): number {
         case 0:
         case DOWN_JUGGLE: {
           if (!f.groundArt) return f.downPhase === 0 ? f.sDown0 : f.sHit1;
-          // Low knockdowns keep the impact cut through the rise, then fall.
+          // Low knockdowns rise in the first airborne cut, then fall.
           if (f.downPhase === 0 && GROUND_Y - f.footY <= LOW_FALL_HEIGHT)
-            return f.vy < 0 ? spriteId(f.prefix + ".launched_0") : f.sDown0;
-          const cut = t < 1 ? 0 : f.vy < -1 ? 1 : f.vy <= 1 ? 2 : 3;
+            return f.vy < 0 ? spriteId(f.prefix + ".launched_1") : f.sDown0;
+          // Airborne from the hit frame on: rising body, apex, then the fall. The standing
+          // hit pose (launched_0) is no longer part of the flight.
+          const cut = t < 1 || f.vy < -1 ? 1 : f.vy <= 1 ? 2 : 3;
           return spriteId(f.prefix + ".launched_" + cut);
         }
         case DOWN_LAUNCHED_FALL: return spriteId(f.prefix + ".launched_3");
