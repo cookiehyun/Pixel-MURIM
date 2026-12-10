@@ -627,6 +627,11 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
       : nextTick >= D.MvStartup[f.mv] && nextTick < D.MvStartup[f.mv] + D.MvActive[f.mv];
     if (advancing) f.x += f.facing * D.MvP1[f.mv] / steps;
   }
+  if (mt === MT_THROW && timing && f.contact === "pending") {
+    const frame = attackFrame(i);
+    if (frame > timing.startup + timing.active) f.contact = "whiff";
+    else if (frame > timing.startup && tryGrab(i, f.mv, true)) return;
+  }
   if (beat) switch (mt) {
     case MT_PROJ: case MT_SUPER_PROJ: case MT_PROJ_BOOM: case MT_SUPER_FIRE:
       if (t === D.MvStartup[f.mv]) {
@@ -733,6 +738,11 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   }
   let atk = takeAttack(i);
   if (atk === MV_THROW || (atk === MV_OVH && f.groundArt && !d)) {
+    if (f.groundArt && delayedThrow(i, f.moves[atk])) {
+      // Tekken-style throw: a 12-frame reach, checked at its first active frame.
+      startAttack(i, atk, false, false);
+      return;
+    }
     if (tryGrab(i, f.moves[atk])) return;
     if (f.groundArt) {
       startAttack(i, atk, false, false);
@@ -911,11 +921,18 @@ function holdInFront(i: number): void {
   victim.x = owner.x + owner.facing * (owner.halfW + victim.halfW - 2);
 }
 
-function tryGrab(i: number, mv: number): boolean {
+/** Profiled (Tekken-style) kits give their ground throws startup frames instead of grabbing on the press. */
+export function delayedThrow(i: number, mv: number): boolean {
+  return fastFight() && D.MvType[mv] === MT_THROW && !!profiles[F[i].kit]?.frames?.[mvKeyOf(mv).split(".").pop()!];
+}
+
+function tryGrab(i: number, mv: number, high = false): boolean {
   const o = 1 - i;
   const reach = D.MvHbX[mv] + D.MvHbW[mv];
   if (Math.abs(F[o].x - F[i].x) > reach) return false;
   if (!canBeGrabbed(o)) return false;
+  // A Tekken throw is high: it passes over a crouching opponent.
+  if (high && (F[o].crouch || F[o].state === ST_CROUCH)) return false;
   F[i].mv = mv; F[i].vx = 0;
   setState(i, ST_THROW);
   setState(o, ST_THROWN);

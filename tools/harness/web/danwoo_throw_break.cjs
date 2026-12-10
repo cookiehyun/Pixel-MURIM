@@ -43,6 +43,9 @@ async function training(page) {
       const correct=['first','last'].includes(spec), when=spec==='first'?2:spec==='late'?20:19;
       const input=spec==='wrong'||spec==='wrong-correct'?[other]:spec==='both'?[A,S]:[hand];
       tap(move==='F1'?[A,Z]:[S,X]);
+      // Profiled throws (Danwoo = Jin 1+3 / 2+4) reach on frame 12, not on the press.
+      let reach=1; while(d.state!==f.ST_THROWN && reach<14) {advance(1);reach++;}
+      if(attacker==='danwoo') check(reach===12,'danwoo throw i12, got '+reach);
       const tag=[attacker,defender,move,owner,dir,spec,jumpSlot].join('/');
       check(a.mv===moveId(attacker+'.'+(move==='F1'?'throw':'throw2')) && d.state===f.ST_THROWN,tag+' capture');
       f.setControl(victim);
@@ -74,7 +77,7 @@ async function training(page) {
         check(jump===when+18 && Math.abs(gap-36)<0.001,tag+' action/gap '+jump+'/'+gap);
         check(!damage && a.meter===meter && d.health===initHP,tag+' damage or meter');
       } else {
-        check(damage===(move==='F2'?40:22) && initHP-d.health===(attacker==='danwoo'?110:130),tag+' damage '+damage);
+        check(damage===(move==='F2'?40:22) && initHP-d.health===(attacker==='danwoo'?194:130),tag+' damage '+damage+' / '+(initHP-d.health));
       }
       return {attacker,defender,move,owner,dir,input:spec,wall,escape,damageFrame:damage,damage:initHP-d.health,jumpSlot,jump,gap};
     }
@@ -116,7 +119,7 @@ async function training(page) {
         setupFight('danwoo',role==='owner'?'danwoo':'cheolsan',owner,1,3,seed);
         f.setControl(1);setDummy(f.DUMMY_CPU);
         if(role==='victim') tap(move==='F1'?[A,Z]:[S,X]);
-        else if(move==='F2') key(40,true);
+        // Danwoo's 2+4 is a high throw now: the CPU picks it against a standing opponent.
         let grab=0,escaped=0,resumed=false;
         for(let n=1;n<=260;n++) {
           let reply;
@@ -168,10 +171,11 @@ async function online(page,local,move,delay,owner) {
     const page=await openTraining(browser,process.env.GAME_URL||'http://localhost:4173',errors);
     const {data,cpu,png}=await training(page);
     const peers=[];
-    for(const move of ['F1','F2']) for(const owner of [0,1]) for(const delay of [6,7]) {
+    for(const move of ['F1','F2']) for(const owner of [0,1]) for(const delay of [9,10]) {
+      // Delay counts from the press; the i12 throw grips three 20 Hz input ticks later.
       const a=await online(page,0,move,delay,owner);
       assert.deepEqual(await online(page,1,move,delay,owner),a);
-      assert.equal(a.broke,delay===6);assert.equal(a.damage,delay===6?0:110);
+      assert.equal(a.broke,delay===9);assert.equal(a.damage,delay===9?0:194);
       if(a.broke) {assert.equal(a.jumps.length,2);assert.equal(a.jumps[0],a.jumps[1]);}
       peers.push({move,owner,delay,broke:a.broke,damage:a.damage,jumps:a.jumps,frames:a.hashes.length});
     }

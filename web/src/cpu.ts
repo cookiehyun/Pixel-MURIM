@@ -1,7 +1,7 @@
 // Port of CpuAI.bas: the CPU opponent produces the same inputs a player would.
 import { D, LV_LOW, LV_OVERHEAD, LV_MID, MT_PROJ, MT_PROJ_BOOM, MT_RISE, MT_RUSH, MT_GRAB, MT_TELEPORT, MT_SUPER_FIRE, MT_SUPER_TELE, MT_SUPER_RUSH, MT_SUPER_PROJ, MT_NORMAL, MT_SUPER_GRAB, MT_RAGE, MT_SUPER_RIFT, MT_SUPER_CRASH } from "./data";
 import {
-  F, feedInput, throwBreakButton, threatened, inRecovery, canAfford, B_LP, B_HP, B_LK, B_HK, METER_MAX, MV_JK, MV_SP1, MV_SP2, MV_SUPER,
+  F, feedInput, throwBreakButton, threatened, inRecovery, canAfford, B_LP, B_HP, B_LK, B_HK, METER_MAX, MV_JK, MV_SP1, MV_SP2, MV_SUPER, MV_OVH, delayedThrow,
   ST_ATTACK, ST_JUMP, ST_DOWN, ST_HIT, ST_LAND, ST_IDLE, ST_WALK, ST_CROUCH, ST_GUARD, ST_THROWN,
 } from "./fighter";
 import * as Proj from "./projectile";
@@ -219,7 +219,9 @@ function neutral(i: number, o: number, v: number, dist: number): number {
   } else mPunishDecided[i] = false;
 
   const fo = F[o];
-  if (fo.crouch && fo.onGround && dist < 30 && (fo.state === ST_CROUCH || fo.state === ST_GUARD) && rnd() < 0.05 * (1 + pAggr)) {
+  // Tekken-style kits: HP+HK is a high throw that whiffs on a crouching opponent.
+  const highThrows = F[i].groundArt && delayedThrow(i, F[i].moves[MV_OVH]);
+  if (!highThrows && fo.crouch && fo.onGround && dist < 30 && (fo.state === ST_CROUCH || fo.state === ST_GUARD) && rnd() < 0.05 * (1 + pAggr)) {
     qAdd(i, 5, B_HP | B_HK);
     return 5;
   }
@@ -266,7 +268,7 @@ function neutral(i: number, o: number, v: number, dist: number): number {
     if (r < 0.3 * pAggr + 0.1) qAdd(i, 5, B_LP);
     else if (r < 0.45 * pAggr + 0.2) {
       if (s >= 0 && rnd() < pSpecial) qSpecial(i, s, false);
-      else qAdd(i, 5, B_LP | B_LK);
+      else qAdd(i, 5, highThrows && rnd() < 0.5 ? B_HP | B_HK : B_LP | B_LK);
     } else if (r < 0.55 + 0.1 * pAggr) qAdd(i, 2, B_LK);
     else if (r < 0.75) plan(i, 4, 3 + ri(4));
     else if (r < 0.85) { qAdd(i, 4); qAdd(i, 5); qAdd(i, 4); }
