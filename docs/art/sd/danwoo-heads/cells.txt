@@ -96,9 +96,9 @@ ground_shoulder_2 16 0
 ground_shoulder_2_L 3 0
 ground_shoulder_3 1 0
 ground_shoulder_3_L 3 0
-ground_roll_2 4 0
+ground_roll_2 -
 ground_roll_2_L 3 0
-ground_roll_3 2 0
+ground_roll_3 -
 ground_roll_3_L 4 0
 ground_palm_0 7 0
 ground_palm_0_L 7 0
