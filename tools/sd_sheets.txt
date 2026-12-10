@@ -223,3 +223,7 @@ danwoo 293.webp 14.8 u4l_stand,u4l_1,u4l_2,u4l_3
 danwoo 294.webp 16.7 gb_stand,gb_1,gb_2
 # 295.webp: block impact facing L (guard, standing block, crouching block), 12-10
 danwoo 295.webp 16.7 gbl_stand,gbl_1,gbl_2
+# 296.webp: hit reactions facing R (guard, high hit, body hit, crouching hit), 12-10
+danwoo 296.webp 15.9 ht_stand,ht_1,ht_2,ht_3
+# 297.webp: hit reactions facing L (guard, high hit, body hit, crouching hit), 12-10
+danwoo 297.webp 14.9 htl_stand,htl_1,htl_2,htl_3

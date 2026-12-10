@@ -71,9 +71,15 @@ async function main() {
         const base = 'danwoo.react_'+group;
         const secondCut = hits.find(f=>f.tick>=1);
         for (const f of hits) {
-          if (!baseline) assert.equal(f.pose, base+(f.tick>=1?'_recover':'')+suffix);
+          if (!baseline) assert.ok(f.pose===base+suffix || f.pose===base+'_recover'+suffix, f.pose);
           assert.equal(f.hurts.length,1);
           assert.equal(f.hurts[0].w,16); assert.equal(f.hurts[0].h,crouch?21:30);
+        }
+        if (!baseline) {  // hit pose holds for the first half of hitstun, then the idle/crouch picture, switching once
+          const poses = hits.map(f=>f.pose);
+          assert.equal(poses[0], base+suffix);
+          assert.equal(poses[poses.length-1], base+'_recover'+suffix);
+          assert.equal(poses.filter((p,k)=>k>0&&p!==poses[k-1]).length, 1);
         }
         // Compare every simulated frame, including world-space hurtboxes, to the pre-G3 build.
         const simulation = createHash('sha256').update(JSON.stringify(frames.map(({pose,...state})=>state))).digest('hex');

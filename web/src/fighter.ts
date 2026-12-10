@@ -1498,7 +1498,7 @@ function groundSprite(i: number): number | undefined {
     case ST_IDLE: return pose(Math.trunc(t / IDLE_BREATH_TICKS) % 2 ? "ready_1" : "ready_0");  // fight stance with legacy proportions, two-frame breathing
     case ST_HIT: {
       const reaction = f.crouch ? "react_crouch" : f.hitByTop ? "react_high" : "react_body";
-      return pose(t < 1 ? reaction : reaction + "_recover");
+      return pose(t < Math.max(1, Math.trunc((f.stunTotal + 1) / 2)) ? reaction : reaction + "_recover");  // hit pose for the first half of hitstun, then the idle/crouch picture
     }
     case ST_GUARD: {
       const guard = f.crouch ? "guard_low" : "guard_stand";

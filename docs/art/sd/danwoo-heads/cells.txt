@@ -78,8 +78,8 @@ react_body_recover -
 react_body_recover_L -
 react_crouch -
 react_crouch_L -
-react_crouch_recover 3 0
-react_crouch_recover_L 6 0
+react_crouch_recover -
+react_crouch_recover_L -
 ground_throw_0 3 0
 ground_throw_0_L 7 0
 ground_throw_1 1 0
