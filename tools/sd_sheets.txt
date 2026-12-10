@@ -227,3 +227,15 @@ danwoo 295.webp 16.7 gbl_stand,gbl_1,gbl_2
 danwoo 296.webp 15.9 ht_stand,ht_1,ht_2,ht_3
 # 297.webp: hit reactions facing L (guard, high hit, body hit, crouching hit), 12-10
 danwoo 297.webp 14.9 htl_stand,htl_1,htl_2,htl_3
+# 298.webp: launched (juggle) facing R (guard, launch, tilt, flat, legs up), 12-10
+danwoo 298.webp 12.15 la_stand,la_1,la_2,la_3,la_4
+# 299.webp: floor facing R (guard, impact, bounce, prone, getup sit, getup rise), 12-10
+danwoo 299.webp 9.9 fl_stand,fl_1,fl_2,fl_3,fl_4,fl_5
+# 300.webp: launched (juggle) facing L, 12-10
+danwoo 300.webp 12.48 lal_stand,lal_1,lal_2,lal_3,lal_4
+# 301.webp: floor facing L (guard, impact, bounce, prone, getup sit, getup rise), 12-10
+danwoo 301.webp 12.0 fll_stand,fll_1,fll_2,fll_3,fll_4,fll_5
+# 298/300/301 again at 1.2x size: lying/airborne cells looked too small at idle scale (user, 12-11)
+danwoo 298.webp 10.12 lab_stand,lab_1,lab_2,lab_3,lab_4
+danwoo 300.webp 10.4 lalb_stand,lalb_1,lalb_2,lalb_3,lalb_4
+danwoo 301.webp 8.8 fllb_stand,fllb_1,fllb_2,fllb_3,fllb_4,fllb_5

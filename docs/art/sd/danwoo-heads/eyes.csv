@@ -125,18 +125,18 @@ danwoo.ground_df1_1,approved,15,10,
 danwoo.ground_df1_1_L,approved,10,10,
 danwoo.ground_df1_2,approved,12,11,
 danwoo.ground_df1_2_L,approved,8,11,
-danwoo.launched_0,approved,16,9,15:10:fcdec3 17:9:fed2b2
-danwoo.launched_0_L,approved,15,8,14:8:fdd2ae 16:9:fbdcc0
-danwoo.launched_1,approved,16,8,15:9:fadfc7 17:8:ffd3b0
-danwoo.launched_1_L,approved,22,7,21:7:fed8b9 23:8:fff2db
-danwoo.launched_2,approved,16,5,15:4:fbab98 16:4:fed9bb 17:6:ffe3c1
-danwoo.launched_2_L,approved,26,7,27:6:fddec5 27:7:f9d6ba
-danwoo.launched_3,approved,14,10,14:9:bda59f 15:11:fee7cc
-danwoo.launched_3_L,approved,31,10,32:9:f7e1c8 32:10:ffdfc0
+danwoo.launched_0,approved,14,7,
+danwoo.launched_0_L,approved,15,8,
+danwoo.launched_1,approved,17,8,
+danwoo.launched_1_L,approved,21,7,
+danwoo.launched_2,approved,17,7,
+danwoo.launched_2_L,approved,27,6,
+danwoo.launched_3,approved,17,11,
+danwoo.launched_3_L,approved,29,10,
 danwoo.down_impact,approved,15,6,15:5:fed0af 16:5:fecfad 16:7:fecfad
-danwoo.down_impact_L,approved,28,7,27:6:fed4b6 28:6:fed2b2 29:6:fed4b6 29:7:fed2b2
+danwoo.down_impact_L,approved,27,8,
 danwoo.down_bounce,approved,14,4,14:3:ea785c 15:5:b7957f
-danwoo.down_bounce_L,approved,30,4,31:3:fca490 31:4:ffd6b8
+danwoo.down_bounce_L,approved,26,7,
 danwoo.down_prone,approved,14,4,14:3:f75549 15:5:a08170
 danwoo.down_prone_L,approved,31,4,32:3:fdcead 32:4:fcd6ba
 danwoo.ground_uf4_0,approved,15,12,
@@ -149,10 +149,10 @@ danwoo.ground_uf4_3,approved,15,12,
 danwoo.ground_uf4_3_L,approved,8,12,
 danwoo.getup_0,approved,15,10,15:9:fbc99e
 danwoo.getup_0_L,approved,18,10,
-danwoo.getup_1,approved,16,11,
-danwoo.getup_1_L,approved,7,11,
-danwoo.getup_stand,approved,15,11,
-danwoo.getup_stand_L,approved,8,12,8:11:fdcca1
+danwoo.getup_1,approved,11,12,
+danwoo.getup_1_L,approved,8,12,
+danwoo.getup_stand,approved,12,11,
+danwoo.getup_stand_L,approved,8,11,
 danwoo.guard_stand,approved,12,11,
 danwoo.guard_stand_L,approved,8,11,
 danwoo.guard_stand_recoil,approved,17,11,
