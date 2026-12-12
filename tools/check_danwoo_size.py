@@ -137,7 +137,12 @@ def check_eyes(frames):
 
     marks = {}
     occluded = set()
-    for name, r in eye_marks().items():
+    allmarks = eye_marks()
+    for name, r in allmarks.items():
+        if r["source"] == "mirror-L":
+            # A hand-edited left view of an sd-mirror pose whose eye no longer sits at the mirrored spot.
+            marks[name] = (int(r["x"]), int(r["y"]))
+            continue
         if r["source"] in ("approved", "retained"):
             frame = frames[name.split(".")[1]]
             if frame["row"]["eye_status"] == "완전 가림":
@@ -151,7 +156,7 @@ def check_eyes(frames):
         if r["source"] in ("approved", "retained"):
             if frames[name.split(".")[1]]["boxes"]["eye"] != (x, y, x, y+1):
                 raise ValueError(f"{name}: 머리 표식과 눈 좌표가 다릅니다")
-        elif name + "_L" not in retired:
+        elif name + "_L" not in retired and name + "_L" not in allmarks:
             marks[name + "_L"] = (images[name + "_L"].width-1-x, y)
     if (marks.keys() | occluded) != images.keys():
         raise ValueError(f"대전 프레임 눈 표식 누락 또는 잉여: {sorted((marks.keys() | occluded) ^ images.keys())}")

@@ -191,9 +191,10 @@ danwoo.idle_1,sd-mirror,13,11,
 danwoo.intro,sd-mirror,14,12,15:11:f7c696
 danwoo.jk,sd-mirror,14,11,13:10:f7c696
 danwoo.jp,sd-mirror,12,11,11:10:f7c696 12:10:f7c696
-danwoo.jump,sd-mirror,11,9,
+danwoo.jump,sd-mirror,11,10,
 danwoo.jump_up,sd-mirror,11,9,
-danwoo.jump_down,sd-mirror,12,9,
+danwoo.jump_down,sd-mirror,11,9,
+danwoo.jump_down_L,mirror-L,9,10,
 danwoo.lk_0,sd-mirror,13,12,
 danwoo.lk_1,sd-mirror,13,11,
 danwoo.lp_0,sd-mirror,14,13,
