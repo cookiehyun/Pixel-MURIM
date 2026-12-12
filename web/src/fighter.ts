@@ -1555,6 +1555,9 @@ function groundSprite(i: number): number | undefined {
       if (D.MvType[f.mv] === MT_THROW) return inRecovery(i) ? pose("stance") : D.MvSprS[f.mv];
       if (key === "sp1" || key === "sp2") {
         const elapsed = activeTime(i);
+        // The f,F+2 palm dashes in first: show the dash body while it travels, not a sliding guard.
+        const rush = profile(i)?.frames?.[key]?.rushInTicks;
+        if (key === "sp1" && rush !== undefined && elapsed < 0 && attackFrame(i) <= 1 + rush * FIGHT_STEPS) return pose("ground_dash_1");
         if (elapsed < 0) return animFrameHold(D.MvSeqPre[f.mv], t);
         if (inActive(i)) return D.MvSprA[f.mv];
         return animFrameHold(D.MvSeqRec[f.mv], Math.floor(elapsed - activeDuration(i)));
