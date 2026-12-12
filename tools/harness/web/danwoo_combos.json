@@ -11,6 +11,35 @@
       ",x@12"
     ]
   },
+  "EWHF > 1 > 1,2,1 T! > 2,4": {
+    "jin": "best route: EWHF launch, jab, 1,2,1 tornado, 2,4 ender",
+    "hits": 7,
+    "seq": [
+      "ArrowRight",
+      ",ArrowDown@2",
+      ",ArrowDown+ArrowRight+s@2",
+      "a",
+      "a",
+      ",s@3",
+      ",a@26",
+      "s",
+      ",x@22"
+    ]
+  },
+  "ws2 > 1 > 1,2,1 T! > 2,4": {
+    "jin": "ws2 route with the 1,2,1 tornado (Jin ws2 route 70)",
+    "hits": 6,
+    "seq": [
+      "ArrowDown#20",
+      ",s@22",
+      "a",
+      "a",
+      ",s@3",
+      ",a@26",
+      "s",
+      ",x@22"
+    ]
+  },
   "ws2 > b+3,2 > 1": {
     "jin": "ws2, b3,2 (no ZEN cancel: b3F is a ZEN entry, excluded)",
     "hits": 4,
