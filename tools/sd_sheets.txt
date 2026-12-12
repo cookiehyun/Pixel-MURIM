@@ -239,3 +239,4 @@ danwoo 301.webp 12.0 fll_stand,fll_1,fll_2,fll_3,fll_4,fll_5
 danwoo 298.webp 10.12 lab_stand,lab_1,lab_2,lab_3,lab_4
 danwoo 300.webp 10.4 lalb_stand,lalb_1,lalb_2,lalb_3,lalb_4
 danwoo 301.webp 8.8 fllb_stand,fllb_1,fllb_2,fllb_3,fllb_4,fllb_5
+danwoo 302.webp 13.75 jp_stand,jp_up,jp_top,jp_down
