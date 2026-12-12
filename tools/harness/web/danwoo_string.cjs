@@ -76,8 +76,10 @@ await trial('uf+4 block',{1:'ArrowUp+ArrowRight+x'},20,'DUMMY_GUARD');
 await trial('uf+4 hit',{1:'ArrowUp+ArrowRight+x'},20,'DUMMY_IDLE');
 await trial('f+4 hit',{1:'ArrowRight+x'},20,'DUMMY_IDLE');
 await trial('f+4 block',{1:'ArrowRight+x'},20,'DUMMY_GUARD');
+// f,F+2 Demon's Paw (sp1, 66S): dashes in from range, i14 after the button, -8 on block.
+await trial('f,F+2 block',{1:'ArrowRight',4:'ArrowRight',6:'s'},40,'DUMMY_GUARD');
 assert.deepEqual(errors,[]);
-for (const [k,v] of Object.entries({'ws2 block':-12,'uf+4 block':-13,'ws4 hit':8,'ws4 block':-3,'ws1 hit':5,'ws1 block':-6,'df+1 hit':4,'df+1 block':-3,'f+4 hit':4,'f+4 block':-8,'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9,'3,1 hit':7,'3,1 block':-1,'2,4 hit':7,'2,4 block':-13,'FC.1 hit':6,'FC.1 block':-5,'d+2 hit':4,'d+2 block':-14,'d+3 hit':-3,'d+3 block':-14,'d+4 hit':-1,'d+4 block':-12})) assert.equal(out[k].adv,v,k);
+for (const [k,v] of Object.entries({'ws2 block':-12,'uf+4 block':-13,'ws4 hit':8,'ws4 block':-3,'ws1 hit':5,'ws1 block':-6,'df+1 hit':4,'df+1 block':-3,'f+4 hit':4,'f+4 block':-8,'f,F+2 block':-8,'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9,'3,1 hit':7,'3,1 block':-1,'2,4 hit':7,'2,4 block':-13,'FC.1 hit':6,'FC.1 block':-5,'d+2 hit':4,'d+2 block':-14,'d+3 hit':-3,'d+3 block':-14,'d+4 hit':-1,'d+4 block':-12})) assert.equal(out[k].adv,v,k);
 assert.match(out['1,2 whiff'].seq,/12:lp2 20:lp2\* 22:lp2 41:-/);
 assert.match(out['whiff delay f16'].seq,/16:lp2 24:lp2\*/);
 assert.ok(!out['whiff late f17'].seq.includes('lp2'));

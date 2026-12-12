@@ -4,7 +4,7 @@
       "throw": { "startup": 11, "active": 2, "recovery": 23 },
       "throw2": { "startup": 11, "active": 2, "recovery": 23 },
       "sp2": { "startup": 10, "active": 9, "recovery": 26, "rushInTicks": 3, "launchVelocity": { "horizontal": 0.4, "vertical": -6 } },
-      "sp1": { "startup": 14, "active": 12, "recovery": 33, "rushInTicks": 4, "launchVelocity": { "horizontal": 4, "vertical": -3 } },
+      "sp1": { "startup": 13, "active": 2, "recovery": 29, "rushInTicks": 4, "launchVelocity": { "horizontal": 4, "vertical": -3 } },
       "lp":  { "startup": 9,  "active": 2, "recovery": 18 },
       "hp":  { "startup": 9,  "active": 2, "recovery": 18 },
       "lp2": { "startup": 8,  "active": 2, "recovery": 20 },
