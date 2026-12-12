@@ -133,12 +133,12 @@ danwoo.launched_2,approved,19,8,
 danwoo.launched_2_L,approved,22,8,
 danwoo.launched_3,approved,17,10,
 danwoo.launched_3_L,approved,25,10,
-danwoo.down_impact,approved,15,6,
+danwoo.down_impact,approved,14,6,
 danwoo.down_impact_L,approved,26,6,
-danwoo.down_bounce,approved,14,4,
-danwoo.down_bounce_L,approved,31,4,
+danwoo.down_bounce,approved,14,5,
+danwoo.down_bounce_L,approved,31,5,
 danwoo.down_prone,approved,14,4,14:3:f75549 15:5:a08170
-danwoo.down_prone_L,approved,31,4,32:3:fdcead 32:4:fcd6ba
+danwoo.down_prone_L,approved,30,4,32:3:fdcead 32:4:fcd6ba
 danwoo.ground_uf4_0,approved,15,12,
 danwoo.ground_uf4_0_L,approved,8,12,
 danwoo.ground_uf4_1,approved,14,11,
