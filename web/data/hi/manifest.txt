@@ -1186,3 +1186,5 @@ danwoo.ground_flip_2 sd/danwoo_f/ground_flip_2.png 17 33 fight
 danwoo.ground_flip_2_L sd/danwoo_f/ground_flip_2_L.png 15 32 fight
 danwoo.ground_flip_3 sd/danwoo_f/ground_flip_3.png 17 31 fight
 danwoo.ground_flip_3_L sd/danwoo_f/ground_flip_3_L.png 15 31 fight
+danwoo.ground_kneeup_0 sd/danwoo_f/ground_kneeup_0.png 13 40 fight
+danwoo.ground_kneeup_0_L sd/danwoo_f/ground_kneeup_0_L.png 12 40 fight

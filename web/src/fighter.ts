@@ -1600,16 +1600,17 @@ function groundSprite(i: number): number | undefined {
         return pose("ready_0");
       }
       if (key === "lp2lp") {
-        // 1,2,1: crouch, the uppercut leaps up, a full backflip in the air (45/135/225/315 degrees), one-foot landing, half crouch.
+        // 1,2,1: crouch, the uppercut, a knee-up leap, a full backflip in the air (45/135/225/315 degrees), one-foot landing, half crouch.
         const af = attackFrame(i);
         if (af <= 2) return pose("ready_0");
         if (af <= 8) return pose("ground_hook_0");
-        if (af < 18) return pose("ground_ws2_2");
-        if (af < 22) return pose("ground_flip_1");
-        if (af < 27) return pose("ground_flip_0");
-        if (af < 32) return pose("ground_flip_2");
-        if (af < 37) return pose("ground_flip_3");
-        if (af < 45) return pose("ground_f4_1");
+        if (af < 20) return pose("ground_ws2_2");          // the uppercut lands on the ground
+        if (af < 25) return pose("ground_kneeup_0");       // then a knee comes up, the fist still high, and he leaves the ground
+        if (af < 29) return pose("ground_flip_1");
+        if (af < 33) return pose("ground_flip_0");
+        if (af < 37) return pose("ground_flip_2");
+        if (af < 41) return pose("ground_flip_3");
+        if (af < 47) return pose("ground_f4_1");
         return pose("ground_squat_0");
       }
       if (key === "uf4") {
