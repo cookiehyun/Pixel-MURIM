@@ -1174,3 +1174,7 @@ danwoo.jump_up sd/danwoo_f/jump_up.png 9 40 fight
 danwoo.jump_up_L sd/danwoo_f/jump_up_L.png 11 40 fight
 danwoo.jump_down sd/danwoo_f/jump_down.png 10 37 fight
 danwoo.jump_down_L sd/danwoo_f/jump_down_L.png 10 37 fight
+danwoo.bk_0__fx sd/danwoo_fx/bk_0__fx.png 10 25 fight
+danwoo.bk_1__fx sd/danwoo_fx/bk_1__fx.png -10 29 fight
+danwoo.bk_2__fx sd/danwoo_fx/bk_2__fx.png -13 32 fight
+danwoo.bk_3__fx sd/danwoo_fx/bk_3__fx.png -14 30 fight

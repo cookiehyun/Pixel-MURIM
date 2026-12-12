@@ -1968,22 +1968,11 @@ function drawSpinFist(i: number): void {
 }
 
 function drawThunderFist(i: number): void {
-  const f = F[i];
-  if (!inActive(i) && !holdsPeak(i)) return;
-  const t = Math.floor(activeTime(i) * FIGHT_STEPS);
-  const hx = clng(f.x) + f.facing * 15, hy = clng(f.footY) - 24;   // the fist of ground_bk_2
-  const dark = RGB(34, 80, 180), mid = RGB(66, 140, 236), light = RGB(236, 248, 255);
-  R.fillRect(hx - 2, hy - 2, 5, 5, dark);
-  R.fillRect(hx - 1, hy - 1, 3, 3, inActive(i) ? light : mid);
-  // three short zigzag bolts off the knuckles, re-drawn every 2 frames
-  for (let k = 0; k < 3; k++) {
-    let x = hx, y = hy - 1 + k;
-    const len = 4 + ((t >> 1) + k * 2) % 4;
-    for (let s = 0; s < len; s++) {
-      x += f.facing; y += ((s + k + (t >> 1)) % 2 === 0) ? -1 : 1;
-      R.putPixel(x, y, s < 2 ? light : mid);
-    }
-  }
+  // 회전 벽력권 lightning (src 308): charge spark, burst at the fist, spinning arc, scattered sparks.
+  const f = F[i], af = attackFrame(i);
+  const cut = af < 7 ? -1 : af < 20 ? 0 : af < 25 ? 1 : af < 31 ? 2 : af < 38 ? 3 : -1;
+  if (cut < 0) return;
+  R.drawSprite(spriteId("danwoo.bk_" + cut + "__fx"), vint(f.x+0.5), vint(f.footY+0.5), f.facing < 0);
 }
 
 function drawQuake(i: number): void {
