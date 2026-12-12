@@ -36,7 +36,7 @@ export interface CombatProfile {
 }
 export let profiles: Record<string, CombatProfile> = {};
 // Optional ground normals indexed by the physical button (A/S/Z/X).
-interface GroundInputs { rising: number[]; downForward: number[]; forward: number[]; upForward: number[] }
+interface GroundInputs { rising: number[]; downForward: number[]; forward: number[]; upForward: number[]; back: number[] }
 export const groundInputs: Record<string, GroundInputs> = {};
 
 export const D = {
@@ -436,7 +436,7 @@ function loadMoves(): void {
     const p0 = ln.split(" ");
     if (p0.length < 21) throw new Error("moves.txt line " + (i + 1) + ": expected 21 columns");
     const rising = p0[2] === "W";
-    const directional = p0[2] === "S" && /^[369][ASZX]$/.test(p0[20]);
+    const directional = p0[2] === "S" && /^[3469][ASZX]$/.test(p0[20]);
     const rows = [p0];
     // Contextual normals and the side-switching shoulder throw are fight-kit actions.
     // The story kit has its own specials and S+X overhead in moves.txt.
@@ -474,11 +474,11 @@ function loadMoves(): void {
     D.MvP2[id] = parseFloat(p[19]) || 0;
     D.MvCmd[id] = p[20] === "-" ? "" : p[20];
     if (rising || directional) {
-      const inputs = groundInputs[p[0]] ??= {rising: [], downForward: [], forward: [], upForward: []};
+      const inputs = groundInputs[p[0]] ??= {rising: [], downForward: [], forward: [], upForward: [], back: []};
       const key = rising ? p[20] : p[20][1];
       if (!/^[ASZX]$/.test(key)) throw new Error("moves.txt line " + (i + 1) + ": expected one rising attack button");
       const button = "ASZX".indexOf(key);
-      const binding = rising ? "rising" : p[20][0] === "3" ? "downForward" : p[20][0] === "6" ? "forward" : "upForward";
+      const binding = rising ? "rising" : p[20][0] === "3" ? "downForward" : p[20][0] === "6" ? "forward" : p[20][0] === "4" ? "back" : "upForward";
       inputs[binding][button] = id;
     }
     D.MvCost[id] = p.length >= 22 ? +p[21] : 0;

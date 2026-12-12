@@ -773,6 +773,7 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
     if (rising && !d && !u) contextual = inputs.rising[atk];
     else if (enteringJump) contextual = inputs.upForward[atk];
     else if (!rising && f.inDir === 6) contextual = inputs.forward[atk];
+    else if (!rising && f.inDir === 4 && inputs.back[atk] !== undefined) contextual = inputs.back[atk];
     else if (enteringCrouch && f.inDir === 3 && f.crouchEntryFrames < DIAGONAL_ENTRY_FRAMES)
       contextual = inputs.downForward[atk];
   }
@@ -1619,6 +1620,8 @@ function groundSprite(i: number): number | undefined {
         return pose("ground_uf4_" + cut);
       }
       const peakShown = inActive(i) || holdsPeak(i);
+      if (key === "b3") return pose(inRecovery(i) && !peakShown ? "ready_0" : peakShown || t >= 1 ? "ground_f4_1" : "ready_0");   // b+3 knee: the raised-knee cut
+      if (key === "b3hp") return pose("ground_hp_" + (peakShown ? 1 : inRecovery(i) ? 2 : 0));                                  // b+3,2: the straight
       if (key === "f4") return pose("ground_f4_" + (peakShown ? 2 : inRecovery(i) ? 3 : t >= 1 ? 1 : 0));
       if (key === "ws1") return pose(peakShown ? "ground_df1_1" : inRecovery(i) ? "ground_df1_2" : t >= 2 ? "ground_squat_0" : "ground_squat_1");  // rise out of the crouch into the df+1 body punch
       if (key === "ws4") return pose(peakShown ? "ground_f4_2" : inRecovery(i) ? "ground_f4_0" : t >= 1 ? "ground_f4_1" : "ground_squat_1");  // rise out of the crouch into the f+4 front kick

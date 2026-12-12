@@ -11,6 +11,17 @@
       ",x@12"
     ]
   },
+  "ws2 > b+3,2 > 1": {
+    "jin": "ws2, b3,2 (no ZEN cancel: b3F is a ZEN entry, excluded)",
+    "hits": 4,
+    "seq": [
+      "ArrowDown#20",
+      ",s@22",
+      "ArrowLeft+z",
+      ",s@23",
+      "a"
+    ]
+  },
   "ws2 > 1,2,1 T! > 2,4": {
     "jin": "1,2,1 = Jin's tornado string; ws2 juggle (Jin ws2 route 70 → 389)",
     "hits": 5,
