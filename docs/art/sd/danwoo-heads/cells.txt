@@ -80,22 +80,22 @@ react_crouch -
 react_crouch_L -
 react_crouch_recover -
 react_crouch_recover_L -
-ground_throw_0 3 0
-ground_throw_0_L 7 0
-ground_throw_1 1 0
-ground_throw_1_L 3 0
-ground_throw_2 0 0
-ground_throw_2_L 4 0
-ground_throw_3 2 0
-ground_throw_3_L 9 0
-ground_shoulder_0 1 0
-ground_shoulder_0_L 3 0
-ground_shoulder_1 6 0
-ground_shoulder_1_L 0 0
-ground_shoulder_2 16 0
-ground_shoulder_2_L 3 0
-ground_shoulder_3 1 0
-ground_shoulder_3_L 3 0
+ground_throw_0 -
+ground_throw_0_L -
+ground_throw_1 -
+ground_throw_1_L -
+ground_throw_2 -
+ground_throw_2_L -
+ground_throw_3 -
+ground_throw_3_L -
+ground_shoulder_0 -
+ground_shoulder_0_L -
+ground_shoulder_1 -
+ground_shoulder_1_L -
+ground_shoulder_2 -
+ground_shoulder_2_L -
+ground_shoulder_3 -
+ground_shoulder_3_L -
 ground_roll_2 -
 ground_roll_2_L 3 0
 ground_roll_3 -
