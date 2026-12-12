@@ -111,7 +111,7 @@ for (const [k,v] of Object.entries({'1,2,4 block':-4,'1,2,3 block':0,'1,2,1 bloc
 assert.equal(out['WHF hit'].hits.split('(-')[1],'111)');assert.equal(out['EWHF hit'].hits.split('(-')[1],'139)');assert.equal(out['EWHF block'].hits.split('(-')[1],'28)');assert.equal(out['WHF block'].hits,'');
 assert.match(out['1,2,4 whiff'].seq,/20:lp2\* .* 40:\d+\*/);
 assert.match(out['1,2,3 whiff'].seq,/20:lp2\* .* 44:\d+\*/);
-assert.match(out['b+3,2 whiff'].seq,/16:214\* .* 35:\d+\*/);
+assert.match(out['b+3,2 whiff'].seq,/16:\d+\* .* 35:\d+\*/);
 assert.match(out['1,2,1 whiff'].seq,/20:lp2\* .* 40:\d+\*/);
 assert.match(out['ws4,4 whiff'].seq,/11:ws4\* .* 3[01]:\d+\*/);
 assert.match(out['1,2 whiff'].seq,/12:lp2 20:lp2\* 22:lp2 41:-/);

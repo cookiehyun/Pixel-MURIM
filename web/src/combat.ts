@@ -166,7 +166,7 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (mCombo[a] >= 4) { stun = Math.max(2, stun - Math.floor((mCombo[a] - 3) * 1.5)); push *= 1 + 0.2 * (mCombo[a] - 3); }
     if (counter && !tekken) stun += 4;
     if (ch?.hit !== undefined && spec) stun = (ch.hit + spec.active + spec.recovery - 1) / 3;
-    const kd = (D.MvKD[mv] && lastHit) || ko;
+    const kd = ((D.MvKD[mv] || !!ch?.knockdown) && lastHit) || ko;
     const launch = (D.MvLaunch[mv] || !!ch?.launch) && lastHit && !ko;
     const flight = !isProj && lastHit && D.MvLaunch[mv] ? spec?.launchVelocity : undefined;
     applyHit(d, stun, push, kd, launch, level,
@@ -177,7 +177,7 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     FX.spawnHit(cx, cy, heavy || counter, F[a].prefix);
     if (F[a].ewhf && moveKeyNow === "sp2") { FX.spawn(cx, cy, FX.FX_SLASH); showText("ELECTRIC", 20, a); }
     stop = heavy || counter ? 4 : 3;
-    if (heavy && !isProj && F[a].prefix === "cheolsan") stop += 2;
+    if (heavy && !isProj && F[a].prefix === "cheolsan" && !tekken) stop += 2;
     if (counter) showText("COUNTER", 20, a);
     if (mCombo[a] >= 2) { mComboShown[a] = mCombo[a]; mComboShow[a] = 40; }
     if (D.MvLevel[mv] === LV_UNBLOCK) { stop = 8; C.ImpactDark = 8; C.SlowMo = 24; }

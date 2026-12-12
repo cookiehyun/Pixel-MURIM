@@ -54,6 +54,10 @@ const BREAK_WINDOW_TICKS = 6, BREAK_PUSH_TICKS = 2, BREAK_RECOVERY_TICKS = 6;
 const DIAGONAL_ENTRY_FRAMES = 2;
 const RAGE_SPEED = 1.35, RIFT_CUTS = 5, RIFT_BREAK = 26, RIFT_END = 40, FLURRY_KICKS = 7, FLURRY_END = 38;
 
+/** Tekken-ported kits: Tekken throws (A+Z / S+X with startup frames), counter hits, strings. Danwoo also has the ground art set. */
+export const TEKKEN_KITS = new Set(["danwoo", "cheolsan"]);
+export const tekkenKit = (f: TFighter) => f.groundArt || TEKKEN_KITS.has(f.kit);
+
 export class TFighter {
   prefix = ""; kit = ""; armed = false;
   state = 0; stTick = 0; subframe = 0; x = 0; footY = 0; vx = 0; vy = 0; slide = 0;
@@ -113,7 +117,7 @@ export function toggleBoxes(): void { mShowBoxes = !mShowBoxes; }
 
 function setupCharacter(i: number, prefix: string, x: number): void {
   switch (prefix) {
-    case "cheolsan": setup(i, prefix, x, 1.4, 2.6, -4, 1.4, 8, 1080, 34, 25); break;
+    case "cheolsan": setup(i, prefix, x, 1.4, 2.6, -4, 1.4, 8, 1000, 34, 25); break;
     case "muyeong": setup(i, prefix, x, 2, 3, -4.4, 1.7, 6, 930, 30, 21); break;
     case "seolhwa": setup(i, prefix, x, 1.85, 3.0, -4.8, 2, 5, 880, 29, 20); break;
     case "heukrim": setup(i, prefix, x, 2.1, 3.3, -4.4, 1.7, 6, 1000, 31, 22); break;
@@ -186,7 +190,7 @@ function loadKit(i: number, kit: string): void {
     f.sPunchA = f.sPunchB = f.sLift = f.sSlam = f.sSlashA = f.sSlashB = f.sSlashC = -1;
   }
   for (let k = 0; k < NAMES.length; k++) {
-    const name = p + "." + (f.groundArt && k === MV_OVH ? "throw2" : NAMES[k]);
+    const name = p + "." + (tekkenKit(f) && k === MV_OVH ? "throw2" : NAMES[k]);
     f.moves[k] = k === MV_JP || k === MV_JK ? optionalMoveId(name) : moveId(name);
   }
   f.spOrder = [MV_SUPER, MV_SP1, MV_SP2];
@@ -567,7 +571,7 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
       if (!beat) break;
       const mt = D.MvType[f.mv];
       const t = throwPoseTime(i, f.stTick);
-      const frontThrow = f.groundArt && mt === MT_THROW;
+      const frontThrow = tekkenKit(f) && mt === MT_THROW;
       if (frontThrow && t === 1) holdInFront(i);
       if (mt === MT_SUPER_GRAB) superGrabStep(i);
       else if (mt === MT_SUPER_RIFT) riftStep(i);
@@ -751,14 +755,14 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   }
   const ctx = f.bufCtx;
   let atk = takeAttack(i);
-  if (atk === MV_THROW || (atk === MV_OVH && f.groundArt && !d)) {
-    if (f.groundArt && delayedThrow(i, f.moves[atk])) {
+  if (atk === MV_THROW || (atk === MV_OVH && tekkenKit(f) && !d)) {
+    if (tekkenKit(f) && delayedThrow(i, f.moves[atk])) {
       // Tekken-style throw: a 12-frame reach, checked at its first active frame.
       startAttack(i, atk, false, false);
       return;
     }
     if (tryGrab(i, f.moves[atk])) return;
-    if (f.groundArt) {
+    if (tekkenKit(f)) {
       startAttack(i, atk, false, false);
       f.contact = "whiff";
       return;
@@ -817,7 +821,7 @@ function jump(i: number, direction: number): void {
 function startAttack(i: number, atk: number, crouching: boolean, chained: boolean, bufferAge = F[i].bufAge, contextual?: number): boolean {
   const f = F[i];
   let mv: number;
-  if (atk === MV_THROW && !f.groundArt) atk = MV_LP;
+  if (atk === MV_THROW && !tekkenKit(f)) atk = MV_LP;
   if (atk === MV_OVH && crouching) atk = MV_HP;
   if (contextual !== undefined) {
     mv = contextual; crouching = false; f.bufDash = 0;
@@ -872,7 +876,7 @@ function isShoulderThrow(f: TFighter): boolean {
 /** The original SD story kit and command/super grabs keep their existing rules. */
 export function throwBreakButton(owner: number): number {
   const a = F[owner], d = F[1 - owner];
-  if (a.state !== ST_THROW || D.MvType[a.mv] !== MT_THROW || !(a.groundArt || d.groundArt)) return 0;
+  if (a.state !== ST_THROW || D.MvType[a.mv] !== MT_THROW || !(tekkenKit(a) || tekkenKit(d))) return 0;
   return isShoulderThrow(a) ? B_HP : B_LP;
 }
 
@@ -957,7 +961,7 @@ function tryGrab(i: number, mv: number, high = false): boolean {
   setState(i, ST_THROW);
   setState(o, ST_THROWN);
   F[o].crouch = false; F[o].bufAtk = -1;
-  if (F[i].groundArt && D.MvType[mv] === MT_THROW) {
+  if (tekkenKit(F[i]) && D.MvType[mv] === MT_THROW) {
     // At full reach the hands meet the victim in place. The grip draws them in.
     F[i].contact = "pending";
     F[i].slide = 0; F[o].slide = 0;

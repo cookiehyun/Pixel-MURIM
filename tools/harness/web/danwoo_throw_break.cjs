@@ -77,7 +77,7 @@ async function training(page) {
         check(jump===when+18 && Math.abs(gap-36)<0.001,tag+' action/gap '+jump+'/'+gap);
         check(!damage && a.meter===meter && d.health===initHP,tag+' damage or meter');
       } else {
-        check(damage===(move==='F2'?40:22) && initHP-d.health===(attacker==='danwoo'?194:130),tag+' damage '+damage+' / '+(initHP-d.health));
+        check(damage===(move==='F2'?40:22) && initHP-d.health===194,tag+' damage '+damage+' / '+(initHP-d.health));
       }
       return {attacker,defender,move,owner,dir,input:spec,wall,escape,damageFrame:damage,damage:initHP-d.health,jumpSlot,jump,gap};
     }
@@ -93,14 +93,14 @@ async function training(page) {
       for(const spec of ['both','wrong-correct','last'])
         data.push(trial('danwoo','danwoo',move,0,dir,spec,1,true));
     }
-    // A held hand from before capture is not a break. Non-Danwoo pairs retain
-    // the original A+Z tech. Use the same real keyboard through the training controller.
-    for(const [defender,reply,expect] of [['danwoo','held',false],['muyeong','hand',false],['muyeong','chord',true]]) {
+    // A held hand from before capture is not a break. Cheolsan (King) now uses
+    // Tekken breaks: A breaks A+Z. Use the same real keyboard through the training controller.
+    for(const [defender,reply,expect] of [['danwoo','held',false],['muyeong','hand',true],['muyeong','chord',true]]) {
       setupFight('cheolsan',defender,1,1);
       key(A,true);key(Z,true); advance(1);key(Z,false);f.setControl(0);
       if(reply==='held') {advance(24);key(A,false);}
       else {key(A,false);advance(1);tap(reply==='chord'?[A,Z]:[A]);advance(22);}
-      check((F[0].health===F[0].maxHealth)===expect,'held/legacy '+reply);
+      advance(30); check((F[0].health===F[0].maxHealth)===expect,'held/legacy '+reply+' hp '+F[0].health+' st '+F[0].state+'/'+F[1].state);
     }
     // A projectile can interrupt the longer grip. Release the victim even
     // when the thrower uses the other character's kit.

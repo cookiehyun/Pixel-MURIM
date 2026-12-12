@@ -18,7 +18,7 @@ export interface MoveFrames {
   hop?: { takeoff: number; travel: number; height: number; landing?: number };   // landing: attack frame the hop ends (default: end of active)
   // Tekken counter hit: `hit` = frame advantage on CH (60 Hz), `launch` = CH launches,
   // `tornado` = that launch already uses the combo's one tornado. Absent = same as a normal hit.
-  ch?: { hit?: number; launch?: boolean; tornado?: boolean };
+  ch?: { hit?: number; launch?: boolean; tornado?: boolean; knockdown?: boolean };
   // Overrides for a variant (Jin's EWHF `sp2e`): damage, guard advantage (60 Hz) and chip on block.
   damage?: number; block?: number; chip?: number;
 }
