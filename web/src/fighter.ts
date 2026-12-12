@@ -1569,6 +1569,12 @@ function groundSprite(i: number): number | undefined {
         if (inActive(i) || (key === "sp2" && holdsPeak(i))) return D.MvSprA[f.mv];  // the 2-frame hook stays readable a few frames
         return animFrameHold(D.MvSeqRec[f.mv], Math.floor(elapsed - activeDuration(i)));
       }
+      if (key === "super" && hasSprite(f.prefix + ".ground_super_1")) {
+        // 청풍진천 (src 306): raise the fist, sink into the palm crouch, then kneel and strike the ground.
+        const e = activeTime(i);
+        if (e < 0) return e < -5 ? pose("ground_super_1") : pose("ground_super_2");
+        return e < activeDuration(i) + 6 ? pose("ground_super_3") : pose("ground_super_2");
+      }
       if (key === "uf4") {
         if (f.onGround && inRecovery(i) && !holdsPeak(i)) return pose("ground_f4_0");  // landing crouch only briefly, then the idle guard
         const cut = f.onGround ? (inRecovery(i) ? 3 : 0) : (inActive(i) ? 2 : 1);
@@ -1908,7 +1914,7 @@ function drawShoulderFlame(i: number): void {
   const cut = t < -3 ? -1 : t < 0 ? 0 : t < 5 ? 1 : t < 10 ? 2 : t < 15 ? 3 : -1;
   if (cut < 0) return;
   const dx = 4, dy = -20;   // the elbow of the palm arm in ground_palm_1 (and its _L) relative to the feet anchor
-  R.drawSprite(spriteId("danwoo.palm_sh_" + cut), vint(f.x+0.5) + f.facing*dx, vint(f.footY+0.5) + dy, f.facing < 0);
+  R.drawSprite(spriteId("danwoo.palm_sh_" + cut + "__fx"), vint(f.x+0.5) + f.facing*dx, vint(f.footY+0.5) + dy, f.facing < 0);
 }
 
 function drawSpinFist(i: number): void {

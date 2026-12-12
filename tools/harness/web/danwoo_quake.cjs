@@ -75,7 +75,7 @@ async function strip(page,runs,path) {
     for(const face of [1,-1]) for(const hand of ['a','s']) {
       const run=await quake(page,face,hand);
       const names=run.sequence.map(([,id])=>id);
-      for(const cut of [0,1]) assert.ok(names.includes('danwoo.slam_'+cut+(face<0?'_L':'')),JSON.stringify(names));
+      for(const cut of [1,2,3]) assert.ok(names.includes('danwoo.ground_super_'+cut+(face<0?'_L':'')),JSON.stringify(names));
       assert.equal(run.damage,300);
       assert.ok(run.down,'knockdown');
       if(base) {

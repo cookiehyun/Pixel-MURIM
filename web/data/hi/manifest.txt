@@ -257,6 +257,12 @@ danwoo.ground_roll_2 sd/danwoo_f/ground_roll_2.png 10 27 fight
 danwoo.ground_roll_3 sd/danwoo_f/ground_roll_3.png 11 31 fight
 danwoo.slam_0 sd/danwoo_f/slam_0.png 15 36 fight
 danwoo.slam_1 sd/danwoo_f/slam_1.png 13 28 fight
+danwoo.ground_super_1 sd/danwoo_f/ground_super_1.png 13 40 fight
+danwoo.ground_super_1_L sd/danwoo_f/ground_super_1_L.png 14 40 fight
+danwoo.ground_super_2 sd/danwoo_f/ground_super_2.png 14 37 fight
+danwoo.ground_super_2_L sd/danwoo_f/ground_super_2_L.png 13 37 fight
+danwoo.ground_super_3 sd/danwoo_f/ground_super_3.png 13 34 fight
+danwoo.ground_super_3_L sd/danwoo_f/ground_super_3_L.png 12 34 fight
 # cheolsan: SD fighter art (tools/sd_build.py), drawn at the classic size
 cheolsan.idle_0 sd/cheolsan_f/idle_0.png 13 42 fight
 cheolsan.idle_1 sd/cheolsan_f/idle_1.png 11 41 fight
@@ -1132,10 +1138,10 @@ danwoo.ground_palm_1_L sd/danwoo_f/ground_palm_1_L.png 17 39 fight
 danwoo.ground_palm_2_L sd/danwoo_f/ground_palm_2_L.png 17 39 fight
 danwoo.ground_palm_3_L sd/danwoo_f/ground_palm_3_L.png 14 39 fight
 danwoo.palm_1__fx sd/danwoo_fx/palm_1__fx.png 0 4 fight
-danwoo.palm_sh_0 sd/danwoo_fx/palm_sh_0.png 6 3 fight
-danwoo.palm_sh_1 sd/danwoo_fx/palm_sh_1.png 17 8 fight
-danwoo.palm_sh_2 sd/danwoo_fx/palm_sh_2.png 15 8 fight
-danwoo.palm_sh_3 sd/danwoo_fx/palm_sh_3.png 11 4 fight
+danwoo.palm_sh_0__fx sd/danwoo_fx/palm_sh_0__fx.png 6 3 fight
+danwoo.palm_sh_1__fx sd/danwoo_fx/palm_sh_1__fx.png 17 8 fight
+danwoo.palm_sh_2__fx sd/danwoo_fx/palm_sh_2__fx.png 15 8 fight
+danwoo.palm_sh_3__fx sd/danwoo_fx/palm_sh_3__fx.png 11 4 fight
 ANIM danwoo.sp1_pre 2 ground_palm_0
 ANIM danwoo.sp1_rec 4 ground_palm_2 ground_palm_3
 danwoo.ground_hook_0 sd/danwoo_f/ground_hook_0.png 13 35 fight
