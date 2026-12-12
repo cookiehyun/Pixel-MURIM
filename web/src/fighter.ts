@@ -26,6 +26,7 @@ export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4
 // and they fall (DOWN_LAUNCHED_FALL, no longer hittable). One tornado move per juggle lifts them high again
 // and gives back TORNADO_REFUND hits. A knockdown move in the air ends the juggle.
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
+export const TEKKEN_LAUNCH_VX = 0.18;
 export const JUGGLE_LIFT = 3.0, JUGGLE_DECAY = 0.4, JUGGLE_MIN_LIFT = 1.8, TORNADO_LIFT = 4.2, TORNADO_REFUND = 2, JUGGLE_PUSH = 0.1;
 // A standing knockdown with the usual -3.5 impulse rises just under 11px.
 const LOW_FALL_HEIGHT = 12;
@@ -1164,7 +1165,10 @@ export function applyHit(i: number, hitstun: number, push: number, knockdown: bo
     else f.downPhase = launch && !falling ? DOWN_JUGGLE : 0;
     f.onGround = false;
     f.vy = falling ? Math.max(0, f.vy) : launchVY;
-    f.vx = velocity?.vx ?? -f.facing * push * (f.downPhase === DOWN_JUGGLE ? (juggle ? JUGGLE_PUSH : 0.25) : 1);
+    // Tekken-style launch from the ground carries the opponent back about a quarter of a
+    // body width (~3 px over the flight; 0.2+ makes ws2 > 1 whiff), so short follow-ups need the right spacing.
+    f.vx = velocity?.vx ?? (juggle && f.downPhase === DOWN_JUGGLE && !falling ? -f.facing * TEKKEN_LAUNCH_VX
+      : -f.facing * push * (f.downPhase === DOWN_JUGGLE ? (juggle ? JUGGLE_PUSH : 0.25) : 1));
   } else {
     f.crouch = f.state === ST_CROUCH || ((f.state === ST_ATTACK || f.state === ST_GUARD || f.state === ST_HIT) && f.crouch);
     f.hitByTop = level === LV_TOP;
