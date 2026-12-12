@@ -27,6 +27,7 @@ export const ST_IDLE = 0, ST_WALK = 1, ST_CROUCH = 2, ST_JUMP = 3, ST_ATTACK = 4
 // and gives back TORNADO_REFUND hits. A knockdown move in the air ends the juggle.
 const DOWN_JUGGLE = 4, DOWN_LAUNCHED_FALL = 5;
 export const TEKKEN_LAUNCH_VX = 0.18;
+const STRING_KICK_ART: Record<string, string> = { lp2hk: "hk", ws4hk: "hk", lp2lk: "lk" };
 export const JUGGLE_LIFT = 3.0, JUGGLE_DECAY = 0.4, JUGGLE_MIN_LIFT = 1.8, TORNADO_LIFT = 4.2, TORNADO_REFUND = 2, JUGGLE_PUSH = 0.1;
 // A standing knockdown with the usual -3.5 impulse rises just under 11px.
 const LOW_FALL_HEIGHT = 12;
@@ -1581,6 +1582,9 @@ function groundSprite(i: number): number | undefined {
         const cut = peakShown ? peak : inRecovery(i) ? peak+1 : peak === 2 && t >= 1 ? 1 : 0;
         return pose("ground_" + key + "_" + cut);
       }
+      // String follow-ups that reuse a normal's four kick cuts (1,2,4 / ws4,4 = rear kick, 1,2,3 = lead kick).
+      const reuse = STRING_KICK_ART[key];
+      if (reuse) return pose("ground_" + reuse + "_" + (peakShown ? 2 : inRecovery(i) ? 3 : t >= 1 ? 1 : 0));
       const slot = f.moves.indexOf(f.mv);
       if (slot < MV_LP || slot > MV_CHK) return;
       const kick = slot === MV_LK || slot === MV_HK;

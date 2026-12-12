@@ -30,6 +30,10 @@ danwoo  lp2  S  3  1  7  67  9  6  T  0  6  -23  10  2  ground_hp_0  ground_hp_1
 danwoo  lk2  S  4  1  6  39  8.6667  6  T  0  6  -23  8  2  ground_lp_0  ground_lp_1  N  1.2  0  -
 # hp2 = second hit of 2,4 (Jin: 9,20 dmg; 2nd hit 24F after hit 1; -13 / +7). Entered from hp via combat-profiles strings.
 danwoo  hp2  S  4  1  10  111  13.3333  6.6667  T  0  14  -26  6  6  ground_hk_0  ground_hk_2  N  1.2  0  -  0  7,-22,8,4
+# lp2hk = third hit of 1,2,4 (Jin: Spinning Hook Kick, high 26dmg→144, 20F after hit 2, -4, launches +23a). Art: rear kick.
+danwoo  lp2hk  S  4  1  8  144  14  7.3333  T  J  14  -26  6  6  ground_hk_0  ground_hk_2  N  1.2  0  -  0  7,-22,8,4
+# lp2lk = third hit of 1,2,3 (Jin: Axe Kick, mid 20dmg→111, 24F after hit 2, +0, knockdown +31d). Art: lead kick.
+danwoo  lp2lk  S  5  1  7  111  14  7.3333  M  1  12  -23  6  6  ground_lk_0  ground_lk_2  N  1.2  0  -  0  5,-20,8,4
 # 단우 3(왼발 차기) = 진 3: i14, 17dmg(÷180×1000=94), 가드 -7, 히트 +4, 리치 18(그린 발끝)
 danwoo  lk  S  4  1  8  94  10  6.3333  T  0  12  -23  6  6  ground_lk_0  ground_lk_2  N  0  0  -  0  5,-20,8,4
 # 단우 sp2(623S) = 진 CD.df+2 윈드 훅: i11, 상단, 20dmg(→111), 가드 -10, 띄움(토네이도 아님). 정확히 df와 같은 프레임에 S = EWHF(combat-profiles sp2e: 25dmg→139, 가드 +5, 깎기 5→28)
@@ -234,6 +238,8 @@ sd_heuksa  ovh    S  8  2  10  75   11  6   O  0  9   -29  7   11  atk_0   atk_1
 # Danwoo: while rising and down-forward normals. Additional boxes belong to the same hit.
 danwoo ws2 W 4 1 7 78 10 3 M J 8 -36 5 8 ground_ws2_0 ground_ws2_2 N 0 0 S 0 5,-28,8,8
 danwoo ws4 W 4 1 7 72 10 6.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 0 0 X
+# ws4hk = second hit of ws4,4 (Jin: Double Cross Kicks, high 15dmg→83, 19F after hit 1, -7 / +4). Art: rear kick.
+danwoo ws4hk S 4 1 10 83 11.6667 8 T 0 14 -26 6 6 ground_hk_0 ground_hk_2 N 1.2 0 - 0 7,-22,8,4
 danwoo df1 S 4 1 7 56 8.3333 6 M 0 9 -21 5 4 ground_df1_0 ground_df1_1 N 1 0 3A
 danwoo ws1 W 4 1 8 39 10 6.3333 M 0 9 -21 5 4 ground_clp_0 ground_df1_1 N 1 0 A
 danwoo f4  S 5 1 11 117 12.3333 8.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 1 0 6X
