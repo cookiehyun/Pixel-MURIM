@@ -32,6 +32,8 @@ danwoo  lk2  S  4  1  6  39  8.6667  6  T  0  6  -23  8  2  ground_lp_0  ground_
 danwoo  hp2  S  4  1  10  111  13.3333  6.6667  T  0  14  -26  6  6  ground_hk_0  ground_hk_2  N  1.2  0  -  0  7,-22,8,4
 # lp2hk = third hit of 1,2,4 (Jin: Spinning Hook Kick, high 26dmg→144, 20F after hit 2, -4, launches +23a). Art: rear kick.
 danwoo  lp2hk  S  4  1  8  144  14  7.3333  T  J  14  -26  6  6  ground_hk_0  ground_hk_2  N  1.2  0  -  0  7,-22,8,4
+# lp2lp = third hit of 1,2,1 (Jin: mid 20dmg→111, 20F after hit 2, -16, launches with tornado). Art: uppercut, backflip, one-foot landing.
+danwoo  lp2lp  S  4  1  13  111  14  7.3333  M  T  8  -36  5  8  ground_ws2_0  ground_ws2_2  N  1.2  0  -  0  5,-28,8,8
 # lp2lk = third hit of 1,2,3 (Jin: Axe Kick, mid 20dmg→111, 24F after hit 2, +0, knockdown +31d). Art: lead kick.
 danwoo  lp2lk  S  5  1  7  111  14  7.3333  M  1  12  -23  6  6  ground_lk_0  ground_lk_2  N  1.2  0  -  0  5,-20,8,4
 # 단우 3(왼발 차기) = 진 3: i14, 17dmg(÷180×1000=94), 가드 -7, 히트 +4, 리치 18(그린 발끝)

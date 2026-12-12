@@ -1178,3 +1178,5 @@ danwoo.bk_0__fx sd/danwoo_fx/bk_0__fx.png 10 25 fight
 danwoo.bk_1__fx sd/danwoo_fx/bk_1__fx.png -10 29 fight
 danwoo.bk_2__fx sd/danwoo_fx/bk_2__fx.png -13 32 fight
 danwoo.bk_3__fx sd/danwoo_fx/bk_3__fx.png -14 30 fight
+danwoo.ground_flip_0 sd/danwoo_f/ground_flip_0.png 17 32 fight
+danwoo.ground_flip_0_L sd/danwoo_f/ground_flip_0_L.png 16 30 fight

@@ -79,6 +79,10 @@ await trial('1,2,3 block',{1:'a',4:'s',30:'z'},20,'DUMMY_GUARD');
 await trial('1,2,3 hit',{1:'a',4:'s',30:'z'},20,'DUMMY_IDLE');
 await trial('1,2,4 whiff',{1:'a',4:'s',14:'x'},45,'DUMMY_IDLE');
 await trial('1,2,3 whiff',{1:'a',4:'s',14:'z'},45,'DUMMY_IDLE');
+// Jin 1,2,1 (3rd hit 20F after the 2nd, mid, -16, launches with tornado)
+await trial('1,2,1 hit',{1:'a',4:'s',30:'a'},20,'DUMMY_IDLE');
+await trial('1,2,1 block',{1:'a',4:'s',30:'a'},20,'DUMMY_GUARD');
+await trial('1,2,1 whiff',{1:'a',4:'s',14:'a'},45,'DUMMY_IDLE');
 await trial('ws4,4 whiff',{1:'x',10:'x'},45,'DUMMY_IDLE','ws');
 await trial('ws4,4 hit',{1:'x',10:'x'},20,'DUMMY_IDLE','ws');
 await trial('ws4,4 block',{1:'x',10:'x'},20,'DUMMY_GUARD','ws');
@@ -97,10 +101,11 @@ await trial('EWHF block',{1:'ArrowRight',3:'ArrowDown',5:'ArrowDown+ArrowRight+s
 await trial('WHF hit',{1:'ArrowRight',3:'ArrowDown',5:'ArrowDown+ArrowRight',6:'ArrowDown+ArrowRight+s'},16,'DUMMY_IDLE');
 await trial('EWHF hit',{1:'ArrowRight',3:'ArrowDown',5:'ArrowDown+ArrowRight+s'},16,'DUMMY_IDLE');
 assert.deepEqual(errors,[]);
-for (const [k,v] of Object.entries({'1,2,4 block':-4,'1,2,3 block':0,'ws4,4 block':-7,'ws4,4 hit':4,'WHF block':-10,'EWHF block':5,'ws2 block':-12,'uf+4 block':-13,'ws4 hit':8,'ws4 block':-3,'ws1 hit':5,'ws1 block':-6,'df+1 hit':4,'df+1 block':-3,'f+4 hit':4,'f+4 block':-8,'f,F+2 block':-8,'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9,'3,1 hit':7,'3,1 block':-1,'2,4 hit':7,'2,4 block':-13,'FC.1 hit':6,'FC.1 block':-5,'d+2 hit':4,'d+2 block':-14,'d+3 hit':-3,'d+3 block':-14,'d+4 hit':-1,'d+4 block':-12})) assert.equal(out[k].adv,v,k);
+for (const [k,v] of Object.entries({'1,2,4 block':-4,'1,2,3 block':0,'1,2,1 block':-16,'ws4,4 block':-7,'ws4,4 hit':4,'WHF block':-10,'EWHF block':5,'ws2 block':-12,'uf+4 block':-13,'ws4 hit':8,'ws4 block':-3,'ws1 hit':5,'ws1 block':-6,'df+1 hit':4,'df+1 block':-3,'f+4 hit':4,'f+4 block':-8,'f,F+2 block':-8,'jab hit':8,'jab block':1,'str hit':9,'str block':0,'1,2 early hit':6,'1,2 early block':-3,'kick hit':4,'kick block':-7,'rear kick hit':10,'rear kick block':-9,'3,1 hit':7,'3,1 block':-1,'2,4 hit':7,'2,4 block':-13,'FC.1 hit':6,'FC.1 block':-5,'d+2 hit':4,'d+2 block':-14,'d+3 hit':-3,'d+3 block':-14,'d+4 hit':-1,'d+4 block':-12})) assert.equal(out[k].adv,v,k);
 assert.equal(out['WHF hit'].hits.split('(-')[1],'111)');assert.equal(out['EWHF hit'].hits.split('(-')[1],'139)');assert.equal(out['EWHF block'].hits.split('(-')[1],'28)');assert.equal(out['WHF block'].hits,'');
 assert.match(out['1,2,4 whiff'].seq,/20:lp2\* .* 40:\d+\*/);
 assert.match(out['1,2,3 whiff'].seq,/20:lp2\* .* 44:\d+\*/);
+assert.match(out['1,2,1 whiff'].seq,/20:lp2\* .* 40:\d+\*/);
 assert.match(out['ws4,4 whiff'].seq,/11:ws4\* .* 3[01]:\d+\*/);
 assert.match(out['1,2 whiff'].seq,/12:lp2 20:lp2\* 22:lp2 41:-/);
 assert.match(out['whiff delay f16'].seq,/16:lp2 24:lp2\*/);

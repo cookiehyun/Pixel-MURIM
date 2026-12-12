@@ -13,6 +13,7 @@
       "hp2": { "startup": 12, "active": 2, "recovery": 32 },
       "bk": { "startup": 19, "active": 3, "recovery": 30, "damage": 150, "block": -12, "evadeHigh": [4, 16] },
       "lp2hk": { "startup": 12, "active": 2, "recovery": 25 },
+      "lp2lp": { "startup": 12, "active": 2, "recovery": 37, "hop": { "takeoff": 27, "landing": 41, "travel": -3, "height": 14 } },
       "lp2lk": { "startup": 14, "active": 2, "recovery": 21 },
       "ws4hk": { "startup": 12, "active": 2, "recovery": 30 },
       "lk":  { "startup": 13, "active": 2, "recovery": 25 },
@@ -299,7 +300,7 @@
       "lp": [{ "button": "hp", "move": "lp2", "from": 12, "until": 16 }],
       "lk": [{ "button": "lp", "move": "lk2", "from": 22, "until": 26 }],
       "hp": [{ "button": "hk", "move": "hp2", "from": 22, "until": 25 }],
-      "lp2": [{ "button": "hk", "move": "lp2hk", "from": 17, "until": 21 }, { "button": "lk", "move": "lp2lk", "from": 19, "until": 23 }],
+      "lp2": [{ "button": "hk", "move": "lp2hk", "from": 17, "until": 21 }, { "button": "lk", "move": "lp2lk", "from": 19, "until": 23 }, { "button": "lp", "move": "lp2lp", "from": 17, "until": 21 }],
       "ws4": [{ "button": "hk", "move": "ws4hk", "from": 18, "until": 22 }]
     }
   },

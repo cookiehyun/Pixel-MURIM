@@ -11,6 +11,19 @@
       ",x@12"
     ]
   },
+  "ws2 > 1,2,1 T! > 2,4": {
+    "jin": "1,2,1 = Jin's tornado string; ws2 juggle (Jin ws2 route 70 → 389)",
+    "hits": 5,
+    "seq": [
+      "ArrowDown#20",
+      ",s@22",
+      "a",
+      ",s@3",
+      ",a@26",
+      "s",
+      ",x@22"
+    ]
+  },
   "ws2 > 1 > 1 > 3,1": {
     "jin": "ws2, cd2, b3F>1, bf23F>u1 T!, dash, b31 (70) — no tornado move yet",
     "hits": 5,

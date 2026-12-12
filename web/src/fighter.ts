@@ -616,7 +616,7 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
   const hop = spec?.hop;
   if (hop) {
     const frame = attackFrame(i), stride = FIGHT_STEPS / steps;
-    const landing = 1 + (timing ? timing.startup + timing.active : (D.MvStartup[f.mv] + D.MvActive[f.mv]) * FIGHT_STEPS);
+    const landing = hop.landing ?? 1 + (timing ? timing.startup + timing.active : (D.MvStartup[f.mv] + D.MvActive[f.mv]) * FIGHT_STEPS);
     if (frame >= hop.takeoff && frame < landing) {
       // Sample the arc at the middle of each simulation step at either clock rate.
       const span = landing - hop.takeoff, phase = (frame - hop.takeoff + stride / 2) / span;
@@ -1598,6 +1598,16 @@ function groundSprite(i: number): number | undefined {
         if (inActive(i) || holdsPeak(i)) return pose("ground_bk_2");
         if (e < 0) return pose(attackFrame(i) <= 6 ? "ground_bk_0" : "ground_bk_1");
         return pose("ready_0");
+      }
+      if (key === "lp2lp") {
+        // 1,2,1: crouch into the uppercut, the uppercut, a backflip, a one-foot landing, then the half crouch.
+        const af = attackFrame(i);
+        if (af <= 2) return pose("ready_0");
+        if (af <= 8) return pose("ground_hook_0");
+        if (af < 27) return pose("ground_ws2_2");
+        if (af < 41) return pose("ground_flip_0");
+        if (af < 47) return pose("ground_f4_1");
+        return pose("ground_squat_0");
       }
       if (key === "uf4") {
         if (f.onGround && inRecovery(i) && !holdsPeak(i)) return pose("ground_f4_0");  // landing crouch only briefly, then the idle guard
