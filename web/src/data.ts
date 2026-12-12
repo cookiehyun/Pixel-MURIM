@@ -11,6 +11,7 @@ export interface StrikeWindow {
 // Counts of occupied 60 Hz frames. Input is frame 1, active starts at startup+1.
 export interface MoveFrames {
   startup: number; active: number; recovery: number;
+  evadeHigh?: [number, number]; // attack frames (60 Hz) during which high attacks whiff over the spin
   rushInTicks?: number; // Move at the rush speed during startup instead of during contact.
   launchVelocity?: { horizontal: number; vertical: number }; // World pixels per 50 ms tick.
   // First airborne frame (input = 1F), forward travel and peak height in world pixels.

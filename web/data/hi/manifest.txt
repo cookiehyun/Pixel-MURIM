@@ -257,6 +257,12 @@ danwoo.ground_roll_2 sd/danwoo_f/ground_roll_2.png 10 27 fight
 danwoo.ground_roll_3 sd/danwoo_f/ground_roll_3.png 11 31 fight
 danwoo.slam_0 sd/danwoo_f/slam_0.png 15 36 fight
 danwoo.slam_1 sd/danwoo_f/slam_1.png 13 28 fight
+danwoo.ground_bk_0 sd/danwoo_f/ground_bk_0.png 10 36 fight
+danwoo.ground_bk_0_L sd/danwoo_f/ground_bk_0_L.png 9 36 fight
+danwoo.ground_bk_1 sd/danwoo_f/ground_bk_1.png 10 36 fight
+danwoo.ground_bk_1_L sd/danwoo_f/ground_bk_1_L.png 8 36 fight
+danwoo.ground_bk_2 sd/danwoo_f/ground_bk_2.png 12 34 fight
+danwoo.ground_bk_2_L sd/danwoo_f/ground_bk_2_L.png 15 34 fight
 danwoo.ground_super_1 sd/danwoo_f/ground_super_1.png 13 40 fight
 danwoo.ground_super_1_L sd/danwoo_f/ground_super_1_L.png 14 40 fight
 danwoo.ground_super_2 sd/danwoo_f/ground_super_2.png 14 37 fight

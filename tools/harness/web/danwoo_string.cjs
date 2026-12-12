@@ -82,6 +82,9 @@ await trial('1,2,3 whiff',{1:'a',4:'s',14:'z'},45,'DUMMY_IDLE');
 await trial('ws4,4 whiff',{1:'x',10:'x'},45,'DUMMY_IDLE','ws');
 await trial('ws4,4 hit',{1:'x',10:'x'},20,'DUMMY_IDLE','ws');
 await trial('ws4,4 block',{1:'x',10:'x'},20,'DUMMY_GUARD','ws');
+// 236S 회전 벽력권 (not a Jin move): i20, -12 on block, 150 damage, knockdown.
+await trial('236S block',{1:'ArrowDown',3:'ArrowDown+ArrowRight',5:'ArrowRight',6:'ArrowRight+s'},20,'DUMMY_GUARD');
+await trial('236S hit',{1:'ArrowDown',3:'ArrowDown+ArrowRight',5:'ArrowRight',6:'ArrowRight+s'},20,'DUMMY_IDLE');
 await trial('uf+4 block',{1:'ArrowUp+ArrowRight+x'},20,'DUMMY_GUARD');
 await trial('uf+4 hit',{1:'ArrowUp+ArrowRight+x'},20,'DUMMY_IDLE');
 await trial('f+4 hit',{1:'ArrowRight+x'},20,'DUMMY_IDLE');

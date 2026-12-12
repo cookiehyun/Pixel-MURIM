@@ -11,6 +11,7 @@
       "lp2": { "startup": 8,  "active": 2, "recovery": 20 },
       "lk2": { "startup": 12, "active": 2, "recovery": 18 },
       "hp2": { "startup": 12, "active": 2, "recovery": 32 },
+      "bk": { "startup": 19, "active": 3, "recovery": 30, "damage": 150, "block": -12, "evadeHigh": [4, 16] },
       "lp2hk": { "startup": 12, "active": 2, "recovery": 25 },
       "lp2lk": { "startup": 14, "active": 2, "recovery": 21 },
       "ws4hk": { "startup": 12, "active": 2, "recovery": 30 },

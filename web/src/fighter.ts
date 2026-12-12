@@ -69,7 +69,7 @@ export class TFighter {
   struckGroups: string[] = [];
   specialBoxes: Box[] = [];
   mv = 0; hasHit = false; chain = 0; airAttacked = false; stun = 0; stunTotal = 0;
-  downPhase = 0; juggleHits = 0; tornadoUsed = false; ewhf = false; ewhfPress = false; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
+  downPhase = 0; juggleHits = 0; tornadoUsed = false; ewhf = false; ewhfPress = false; bufCtx = -1; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
   health = 0; maxHealth = 0; healthShown = 0; redCap = 0; trailDelay = 0; meter = 0; naegong = 0; ngFlash = 0;
   inDir = 5; inPress = 0; inHeld = 0; hist: number[] = new Array(HIST_LEN * FIGHT_STEPS).fill(5); histPos = 0;
   walkSpeed = 0; dashSpeed = 0; jumpVY = 0; jumpVX = 0; halfW = 0; hurtH = 0; hurtHC = 0; startX = 0;
@@ -337,7 +337,7 @@ export function feedInput(i: number, d: number, press: number, held: number): vo
   f.hist[f.histPos] = d;
   if (f.flash > 0) f.flash = advanceTicks(f.flash, steps, -1);
   const a = decodeAttack(i);
-  if (a >= 0) { f.bufAtk = a; f.bufAge = 0; }
+  if (a >= 0) { f.bufAtk = a; f.bufAge = 0; f.bufCtx = decodedCtx; }
   else if (f.bufAtk >= 0) { f.bufAge++; if (f.bufAge > BUF_TICKS * steps) f.bufAtk = -1; }
   if (f.dashAge < 999) f.dashAge++;
   // After a dash, both taps of the next one must come after the dash and a forced pause.
@@ -380,8 +380,10 @@ function matchMotion(i: number, dirs: string, window: number): boolean {
   return false;
 }
 
+let decodedCtx = -1;   // a command move without a slot (단우 236S 회전 벽력권), carried with the buffered button
 function decodeAttack(i: number): number {
   const f = F[i], press = f.inPress;
+  decodedCtx = -1;
   if (press === 0) return -1;
   if (f.state === ST_JUMP && f.moves[MV_JP] < 0 && f.moves[MV_JK] < 0) return -1;
   if ((f.inHeld & (B_LP | B_LK)) === (B_LP | B_LK) && (press & (B_LP | B_LK)) !== 0) return MV_THROW;
@@ -390,6 +392,11 @@ function decodeAttack(i: number): number {
   if ((press & B_HP) && D.MvCmd[f.moves[MV_SP1]] === "66S" &&
       ((f.state === ST_DASH && !f.backward) || tapped(i, 6, true))) {
     if (canAfford(i, MV_SP1)) return MV_SP1;
+    f.ngFlash = 12;
+  }
+  const bk = f.groundArt ? optionalMoveId(f.prefix + ".bk") : -1;
+  if ((press & B_HP) && bk >= 0 && matchMotion(i, D.MvCmd[bk].slice(0, -1), MOTION_WINDOW)) {
+    if (f.naegong >= D.MvCost[bk]) { decodedCtx = bk; return MV_HP; }
     f.ngFlash = 12;
   }
   const isP = (press & (B_LP | B_HP)) !== 0, isK = (press & (B_LK | B_HK)) !== 0;
@@ -420,7 +427,7 @@ export const canAfford = (i: number, slot: number) => F[i].naegong >= D.MvCost[F
 
 function takeAttack(i: number): number {
   const a = F[i].bufAtk;
-  F[i].bufAtk = -1;
+  F[i].bufAtk = -1; F[i].bufCtx = -1;
   return a;
 }
 
@@ -742,6 +749,7 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
     jump(i, 1);
     return;
   }
+  const ctx = f.bufCtx;
   let atk = takeAttack(i);
   if (atk === MV_THROW || (atk === MV_OVH && f.groundArt && !d)) {
     if (f.groundArt && delayedThrow(i, f.moves[atk])) {
@@ -760,7 +768,8 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   const rising = f.crouch || (f.groundTransition === "rise" && f.transitionTicks > 0);
   const enteringCrouch = d && !f.crouch && !wantGuard && !!inputs?.downForward.length;
   let contextual: number | undefined;
-  if (atk >= MV_LP && atk <= MV_HK && inputs) {
+  if (atk === MV_HP && ctx >= 0) contextual = ctx;
+  else if (atk >= MV_LP && atk <= MV_HK && inputs) {
     if (rising && !d && !u) contextual = inputs.rising[atk];
     else if (enteringJump) contextual = inputs.upForward[atk];
     else if (!rising && f.inDir === 6) contextual = inputs.forward[atk];
@@ -809,7 +818,10 @@ function startAttack(i: number, atk: number, crouching: boolean, chained: boolea
   let mv: number;
   if (atk === MV_THROW && !f.groundArt) atk = MV_LP;
   if (atk === MV_OVH && crouching) atk = MV_HP;
-  if (contextual !== undefined) { mv = contextual; crouching = false; f.bufDash = 0; }
+  if (contextual !== undefined) {
+    mv = contextual; crouching = false; f.bufDash = 0;
+    if (D.MvCost[mv] > 0) { if (f.naegong < D.MvCost[mv]) return false; f.naegong -= D.MvCost[mv]; }
+  }
   else if (atk === MV_OVH) { mv = f.moves[MV_OVH]; crouching = false; }
   else if (atk >= MV_SP1) {
     mv = f.moves[atk];
@@ -1366,7 +1378,11 @@ export const hitRects = (i: number) => strikes(i).flatMap(s => s.boxes);
 export function evades(i: number, level: number, strike?: StrikeWindow): boolean {
   const f = F[i];
   if (level === LV_LOW && !f.onGround && f.state === ST_ATTACK && profiles[f.kit]?.frames?.[moveKey(i)]?.hop) return true;
-  if (level === LV_TOP) return F[i].onGround && F[i].crouch;
+  if (level === LV_TOP) {
+    const spin = f.state === ST_ATTACK ? profiles[f.kit]?.frames?.[moveKey(i)]?.evadeHigh : undefined;
+    if (spin && attackFrame(i) >= spin[0] && attackFrame(i) <= spin[1]) return true;   // 회전 벽력권 turns under highs
+    return F[i].onGround && F[i].crouch;
+  }
   if (level === LV_MID) return false;
   return !!strike && !!profile(i)?.evades[poseKey(i)]?.includes(strike.grade);
 }
@@ -1461,6 +1477,7 @@ export function draw(): void {
       if (f.mv === f.moves[MV_SP1] && !own) drawWindPalm(i);
       if (f.mv === f.moves[MV_SP2] && !own && (f.ewhf || !profiles[f.kit]?.frames?.sp2e)) drawSpinFist(i);  // lightning only on the electric version
       if (f.mv === f.moves[MV_SUPER]) drawQuake(i);
+      if (moveKey(i) === "bk" && f.groundArt) drawThunderFist(i);
     }
   }
   if (mShowBoxes) { drawBoxes(0); drawBoxes(1); }
@@ -1574,6 +1591,13 @@ function groundSprite(i: number): number | undefined {
         const e = activeTime(i);
         if (e < 0) return e < -5 ? pose("ground_super_1") : pose("ground_super_2");
         return e < activeDuration(i) + 6 ? pose("ground_super_3") : pose("ground_super_2");
+      }
+      if (key === "bk") {
+        // 회전 벽력권 (legacy spin art): wind up, turn the back, then the thunder fist.
+        const e = activeTime(i);
+        if (inActive(i) || holdsPeak(i)) return pose("ground_bk_2");
+        if (e < 0) return pose(attackFrame(i) <= 6 ? "ground_bk_0" : "ground_bk_1");
+        return pose("ready_0");
       }
       if (key === "uf4") {
         if (f.onGround && inRecovery(i) && !holdsPeak(i)) return pose("ground_f4_0");  // landing crouch only briefly, then the idle guard
@@ -1940,6 +1964,25 @@ function drawSpinFist(i: number): void {
     R.putPixel(hx + f.facing * 5, hy - 3, RGB(150, 206, 255));
     R.putPixel(hx + f.facing * 6, hy + 1, RGB(150, 206, 255));
     R.putPixel(hx + f.facing * 4, hy + 4, RGB(150, 206, 255));
+  }
+}
+
+function drawThunderFist(i: number): void {
+  const f = F[i];
+  if (!inActive(i) && !holdsPeak(i)) return;
+  const t = Math.floor(activeTime(i) * FIGHT_STEPS);
+  const hx = clng(f.x) + f.facing * 15, hy = clng(f.footY) - 24;   // the fist of ground_bk_2
+  const dark = RGB(34, 80, 180), mid = RGB(66, 140, 236), light = RGB(236, 248, 255);
+  R.fillRect(hx - 2, hy - 2, 5, 5, dark);
+  R.fillRect(hx - 1, hy - 1, 3, 3, inActive(i) ? light : mid);
+  // three short zigzag bolts off the knuckles, re-drawn every 2 frames
+  for (let k = 0; k < 3; k++) {
+    let x = hx, y = hy - 1 + k;
+    const len = 4 + ((t >> 1) + k * 2) % 4;
+    for (let s = 0; s < len; s++) {
+      x += f.facing; y += ((s + k + (t >> 1)) % 2 === 0) ? -1 : 1;
+      R.putPixel(x, y, s < 2 ? light : mid);
+    }
   }
 }
 
