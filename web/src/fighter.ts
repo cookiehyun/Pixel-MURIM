@@ -1604,11 +1604,11 @@ function groundSprite(i: number): number | undefined {
         const af = attackFrame(i);
         if (af <= 2) return pose("ready_0");
         if (af <= 8) return pose("ground_hook_0");
-        if (af < 20) return pose("ground_ws2_2");          // the uppercut lands on the ground
-        if (af < 25) return pose("ground_kneeup_0");       // then a knee comes up, the fist still high, and he leaves the ground
-        if (af < 29) return pose("ground_flip_1");
-        if (af < 33) return pose("ground_flip_0");
-        if (af < 37) return pose("ground_flip_2");
+        if (af < 15) return pose("ground_ws2_2");          // the uppercut lands on the ground
+        if (af < 20) return pose("ground_kneeup_0");       // knee up, fist still high: he rises with the launched opponent
+        if (af < 25) return pose("ground_flip_1");
+        if (af < 30) return pose("ground_flip_0");
+        if (af < 35) return pose("ground_flip_2");
         if (af < 41) return pose("ground_flip_3");
         if (af < 47) return pose("ground_f4_1");
         return pose("ground_squat_0");

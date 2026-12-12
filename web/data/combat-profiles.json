@@ -13,7 +13,7 @@
       "hp2": { "startup": 12, "active": 2, "recovery": 32 },
       "bk": { "startup": 19, "active": 3, "recovery": 30, "damage": 150, "block": -12, "evadeHigh": [4, 16] },
       "lp2hk": { "startup": 12, "active": 2, "recovery": 25 },
-      "lp2lp": { "startup": 12, "active": 2, "recovery": 37, "hop": { "takeoff": 21, "landing": 41, "travel": -3, "height": 24 } },
+      "lp2lp": { "startup": 12, "active": 2, "recovery": 37, "hop": { "takeoff": 15, "landing": 41, "travel": -3, "height": 24 } },
       "lp2lk": { "startup": 14, "active": 2, "recovery": 21 },
       "ws4hk": { "startup": 12, "active": 2, "recovery": 30 },
       "lk":  { "startup": 13, "active": 2, "recovery": 25 },
