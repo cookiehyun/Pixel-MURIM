@@ -1439,9 +1439,9 @@ export function draw(): void {
   // The held fighter passes behind the thrower's shoulder in both player slots.
   const other = F[1 - mControl];
   const front = other.state === ST_THROW && isShoulderThrow(other) && F[mControl].state === ST_THROWN ? 1 - mControl : mControl;
-  for (let i = 0; i <= 1; i++) drawShoulderFlame(i);   // behind both bodies
   drawOne(1 - front);
   drawOne(front);
+  for (let i = 0; i <= 1; i++) drawShoulderFlame(i);   // over the palm arm and shoulder
   if (!fastFight()) mDraw++;
   for (let i = 0; i <= 1; i++) {
     if (F[i].state === ST_THROW && D.MvType[F[i].mv] === MT_SUPER_RIFT) drawRifts(i);
@@ -1900,14 +1900,14 @@ function drawWindPalm(i: number): void {
   } else drawArt(i, SMALL_PALM, 10, -31, blueInk(t <= D.MvActive[f.mv]));
 }
 
-// f,F+2 palm: a blue flame bursts out behind the rear shoulder (src 305) and trails back.
+// f,F+2 palm: a blue flame bursts from the elbow of the palm arm (src 305) and trails back over the shoulder.
 function drawShoulderFlame(i: number): void {
   const f = F[i];
   if (!f.groundArt || f.state !== ST_ATTACK || f.prefix !== "danwoo" || f.mv !== f.moves[MV_SP1]) return;
   const t = activeTime(i);
   const cut = t < -3 ? -1 : t < 0 ? 0 : t < 5 ? 1 : t < 10 ? 2 : t < 15 ? 3 : -1;
   if (cut < 0) return;
-  const dx = -2, dy = -23;   // the rear shoulder of ground_palm_1 (and its _L) relative to the feet anchor
+  const dx = 4, dy = -20;   // the elbow of the palm arm in ground_palm_1 (and its _L) relative to the feet anchor
   R.drawSprite(spriteId("danwoo.palm_sh_" + cut), vint(f.x+0.5) + f.facing*dx, vint(f.footY+0.5) + dy, f.facing < 0);
 }
 
