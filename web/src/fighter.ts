@@ -174,6 +174,8 @@ function loadKit(i: number, kit: string): void {
   f.sLand = opt("land"); f.sGetup0 = f.groundArt ? spriteId(p + ".getup_0") : opt("getup_0");
   f.sGetup1 = f.groundArt ? spriteId(p + ".getup_1") : opt("getup_1"); f.sDownB = opt("down_b");
   f.sDash1 = opt("dash_1"); f.sBDash1 = opt("bdash_1");
+  // Danwoo (Tekken-style): crouch into the jump and land through the half squat.
+  if (f.groundArt) { f.sJumpPrep = spriteId(p + ".ground_squat_0"); f.sLand = spriteId(p + ".ground_squat_0"); if (f.sJumpUp < 0) f.sJumpUp = f.sJump; }
   // Only the cinematic grab/rush kits consume these slots. Danwoo has neither.
   if (!f.groundArt) {
     f.sPunchA = spriteId(p + ".lp_1"); f.sPunchB = spriteId(p + ".hp_1"); f.sLift = spriteId(p + ".throw_1");
