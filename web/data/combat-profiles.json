@@ -3,7 +3,8 @@
     "frames": {
       "throw": { "startup": 11, "active": 2, "recovery": 23 },
       "throw2": { "startup": 11, "active": 2, "recovery": 23 },
-      "sp2": { "startup": 10, "active": 9, "recovery": 26, "rushInTicks": 3, "launchVelocity": { "horizontal": 0.4, "vertical": -6 } },
+      "sp2": { "startup": 10, "active": 2, "recovery": 28, "rushInTicks": 3 },
+      "sp2e": { "startup": 10, "active": 2, "recovery": 27, "rushInTicks": 3, "damage": 139, "block": 5, "chip": 28 },
       "sp1": { "startup": 13, "active": 2, "recovery": 29, "rushInTicks": 4, "launchVelocity": { "horizontal": 4, "vertical": -3 } },
       "lp":  { "startup": 9,  "active": 2, "recovery": 18 },
       "hp":  { "startup": 9,  "active": 2, "recovery": 18 },

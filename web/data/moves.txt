@@ -32,6 +32,7 @@ danwoo  lk2  S  4  1  6  39  8.6667  6  T  0  6  -23  8  2  ground_lp_0  ground_
 danwoo  hp2  S  4  1  10  111  13.3333  6.6667  T  0  14  -26  6  6  ground_hk_0  ground_hk_2  N  1.2  0  -  0  7,-22,8,4
 # 단우 3(왼발 차기) = 진 3: i14, 17dmg(÷180×1000=94), 가드 -7, 히트 +4, 리치 18(그린 발끝)
 danwoo  lk  S  4  1  8  94  10  6.3333  T  0  12  -23  6  6  ground_lk_0  ground_lk_2  N  0  0  -  0  5,-20,8,4
+# 단우 sp2(623S) = 진 CD.df+2 윈드 훅: i11, 상단, 20dmg(→111), 가드 -10, 띄움(토네이도 아님). 정확히 df와 같은 프레임에 S = EWHF(combat-profiles sp2e: 25dmg→139, 가드 +5, 깎기 5→28)
 # 단우 4(오른발 돌려차기) = 진 4: i13, 15dmg(÷180×1000=83), 가드 -9, 히트 +10, 리치 20(그린 발끝)
 danwoo  hk  S  4  1  10  83  14.3333  8  T  0  14  -26  6  6  ground_hk_0  ground_hk_2  N  0  0  -  0  7,-22,8,4
 danwoo     clp   C    3       1      8        28     10      6.3333    H     0  10 -16 4   5   ground_clp_0  ground_clp_1       N    0    0  -
@@ -41,7 +42,7 @@ danwoo     chk   C    5       1      10       61     10      6.3333    L     0  
 danwoo     throw S    3       1      8        194    0       0         H     1  0   -30 16  10  ground_throw_0 ground_throw_2   T    0    0  -
 # sp1 = Jin f,F+2 Demon's Paw (T8: i14~15, 22 dmg -> 122, -8 on block, +15a, t44; rear-hand reach 16). 60 Hz frames in combat-profiles.
 danwoo  sp1  S  5  4  11  122  14  7.3333  M  J  1  -22  13  3  ground_palm_0  ground_palm_1  R  4.0  0  66S  300  12,-26,4,8
-danwoo  sp2  S  3  3  9  80  16  8  T  T  1  -22  8  3  ground_hook_0  ground_hook_2  R  2.0  0  623S  500  8,-25,6,5  13,-28,4,5
+danwoo  sp2  S  3  3  9  111  16  6.3333  T  J  1  -22  8  3  ground_hook_0  ground_hook_2  R  2.0  0  623S  500  8,-25,6,5  13,-28,4,5
 danwoo  super  S  10  3  10  300  0  0  L  1  -48  -22  96  22  slam_0  slam_1  SQ  0  0  2626P
 danwoo     throw2 S    3       1      8        194    0       0         H     1  0   -30 16  10  ground_throw_0 ground_shoulder_2   T    0    0  -
 # The SD story fighter retains its own specials and overhead.

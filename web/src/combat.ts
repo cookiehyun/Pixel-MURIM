@@ -131,24 +131,28 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     return 0;
   }
   let stop: number;
+  const tekkenKit = !isProj && !!profiles[F[a].kit];
+  const moveKeyNow = mvKeyOf(mv).split(".").pop()!;
+  const spec = tekkenKit ? profiles[F[a].kit]?.frames?.[F[a].ewhf && moveKeyNow === "sp2" ? "sp2e" : moveKeyNow] : undefined;
   if (blocked ?? blocks(d, level)) {
     if (!isProj) F[a].contact = "guard";
-    applyBlock(d, D.MvBlockstun[mv], push * 0.8);
-    if (special) dealDamage(d, Math.trunc(D.MvDamage[mv] / (4 * hits)));
+    // Tekken-profile moves may carry their own guard advantage and chip (Jin's EWHF: +5, 5 chip; others none).
+    applyBlock(d, spec?.block !== undefined ? (spec.block + spec.active - 1 + spec.recovery) / 3 : D.MvBlockstun[mv], push * 0.8);
+    if (spec) { if (spec.chip) dealDamage(d, spec.chip); }   // Tekken-profile moves: chip only where the move has it
+    else if (special) dealDamage(d, Math.trunc(D.MvDamage[mv] / (4 * hits)));
     addMeter(a, 15); addMeter(d, 10);
     FX.spawn(cx, cy, FX.FX_BLOCK);
     stop = 2;
   } else {
     const fd = F[d];
-    const tekken = !isProj && !!profiles[F[a].kit];
+    const tekken = tekkenKit;
     // Tekken counter hit: the defender was in any frame of an attack that has not touched anyone
     // (startup, active or whiff recovery). Damage stays the same; the move's CH data may change the stun.
     const counter = !isProj && (tekken ? fd.state === ST_ATTACK && (inStartup(d) || !fd.hasHit) : inStartup(d));
-    const spec = tekken ? profiles[F[a].kit]?.frames?.[mvKeyOf(mv).split(".").pop()!] : undefined;
     const ch = counter && lastHit ? spec?.ch : undefined;
     if (!isProj) F[a].contact = counter ? "counter" : !fd.onGround ? "air" : "hit";
     mCombo[a]++;
-    let dmg = D.MvDamage[mv] / hits;
+    let dmg = (spec?.damage ?? D.MvDamage[mv]) / hits;
     // combo scaling: from the 3rd hit each hit is worth 12% less, down to 30%
     // Tekken-profile fighters scale gently (5% per hit, floor 50%) so juggles land near Jin's combo damage
     if (mCombo[a] >= 3) dmg *= tekken ? Math.max(0.5, 1 - 0.05 * (mCombo[a] - 2)) : Math.max(0.3, 1 - 0.12 * (mCombo[a] - 2));
@@ -164,13 +168,14 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (ch?.hit !== undefined && spec) stun = (ch.hit + spec.active + spec.recovery - 1) / 3;
     const kd = (D.MvKD[mv] && lastHit) || ko;
     const launch = (D.MvLaunch[mv] || !!ch?.launch) && lastHit && !ko;
-    const flight = !isProj && lastHit && D.MvLaunch[mv] ? profiles[F[a].kit]?.frames?.[mvKeyOf(mv).split(".").pop()!]?.launchVelocity : undefined;
+    const flight = !isProj && lastHit && D.MvLaunch[mv] ? spec?.launchVelocity : undefined;
     applyHit(d, stun, push, kd, launch, level,
       flight && {vx: F[a].facing * flight.horizontal, vy: flight.vertical}, (D.MvTornado[mv] || !!ch?.tornado) && lastHit, tekken);
     F[d].flash = 2;
     addMeter(a, isProj ? 30 : 50);
     addMeter(d, 25);
     FX.spawnHit(cx, cy, heavy || counter, F[a].prefix);
+    if (F[a].ewhf && moveKeyNow === "sp2") { FX.spawn(cx, cy, FX.FX_SLASH); showText("ELECTRIC", 20, a); }
     stop = heavy || counter ? 4 : 3;
     if (heavy && !isProj && F[a].prefix === "cheolsan") stop += 2;
     if (counter) showText("COUNTER", 20, a);

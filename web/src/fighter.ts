@@ -68,7 +68,7 @@ export class TFighter {
   struckGroups: string[] = [];
   specialBoxes: Box[] = [];
   mv = 0; hasHit = false; chain = 0; airAttacked = false; stun = 0; stunTotal = 0;
-  downPhase = 0; juggleHits = 0; tornadoUsed = false; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
+  downPhase = 0; juggleHits = 0; tornadoUsed = false; ewhf = false; ewhfPress = false; rollDir = 0; wakeInv = 0; flash = 0; bufAtk = -1; bufAge = 0; bufDash = 0; dashAge = 999;
   health = 0; maxHealth = 0; healthShown = 0; redCap = 0; trailDelay = 0; meter = 0; naegong = 0; ngFlash = 0;
   inDir = 5; inPress = 0; inHeld = 0; hist: number[] = new Array(HIST_LEN * FIGHT_STEPS).fill(5); histPos = 0;
   walkSpeed = 0; dashSpeed = 0; jumpVY = 0; jumpVX = 0; halfW = 0; hurtH = 0; hurtHC = 0; startX = 0;
@@ -275,7 +275,7 @@ export function stateHash(): number {
     h = hashMix(h, f.health); h = hashMix(h, f.state); h = hashMix(h, f.stTick);
     h = hashMix(h, f.meter); h = hashMix(h, f.naegong); h = hashMix(h, f.facing);
     h = hashMix(h, f.mv); h = hashMix(h, f.downPhase); h = hashMix(h, f.stun);
-    h = hashMix(h, f.juggleHits + (f.tornadoUsed ? 64 : 0));
+    h = hashMix(h, f.juggleHits + (f.tornadoUsed ? 64 : 0) + (f.ewhf ? 128 : 0));
     if (f.state === ST_THROWN && f.breakPress) h = hashMix(h, f.breakPress);
     if (groundInputs[f.kit]) {
       h = hashMix(h, f.crouchEntryFrames);
@@ -401,6 +401,8 @@ function decodeAttack(i: number): number {
     if (slot === MV_SUPER) {
       if (f.meter >= METER_MAX && matchMotion(i, motion, SUPER_WINDOW)) return slot;
     } else if (matchMotion(i, motion, MOTION_WINDOW)) {
+      // Jin's Electric Wind Hook Fist: the punch lands on the very frame the down-forward arrives.
+      if (slot === MV_SP2) f.ewhfPress = histAt(i, 0) === 3 && histAt(i, 1) !== 3;
       if (canAfford(i, slot)) return slot;
       f.ngFlash = 12;
     }
@@ -827,6 +829,7 @@ function startAttack(i: number, atk: number, crouching: boolean, chained: boolea
   if (mv < 0) return false;
   f.contact = "pending"; f.struckGroups = [];
   f.mv = mv; f.crouch = crouching; f.vx = 0; f.hasHit = false; f.hitCount = 0;
+  f.ewhf = atk === MV_SP2 && f.ewhfPress && !!profiles[f.kit]?.frames?.sp2e;
   if (!chained) f.chain = 0;
   setState(i, ST_ATTACK);
   if (G.GameMode === MODE_TRAINING && fastFight() && i === controlled()) {
@@ -1260,7 +1263,7 @@ function updateFacing(i: number): void {
 
 export const attackFrame = (i: number) => 1 + F[i].stTick * FIGHT_STEPS + F[i].subframe;
 export const frameTiming = (i: number) => fastFight() && F[i].state === ST_ATTACK
-  ? profiles[F[i].kit]?.frames?.[moveKey(i)] : undefined;
+  ? profiles[F[i].kit]?.frames?.[F[i].ewhf && moveKey(i) === "sp2" ? "sp2e" : moveKey(i)] : undefined;
 
 // Signed time from the first active frame, expressed in source-pose ticks
 // for the existing animation and per-pose hitbox windows.
@@ -1454,7 +1457,7 @@ export function draw(): void {
     if ((f.prefix === "danwoo" || f.prefix === "sd_danwoo") && f.state === ST_ATTACK) {
       const own = D.SprHi[currentSprite(i)] && D.SprHiS[currentSprite(i)] !== 3;   // hi-res art that draws its own effects
       if (f.mv === f.moves[MV_SP1] && !own) drawWindPalm(i);
-      if (f.mv === f.moves[MV_SP2] && !own) drawSpinFist(i);
+      if (f.mv === f.moves[MV_SP2] && !own && (f.ewhf || !profiles[f.kit]?.frames?.sp2e)) drawSpinFist(i);  // lightning only on the electric version
       if (f.mv === f.moves[MV_SUPER]) drawQuake(i);
     }
   }
@@ -1561,7 +1564,7 @@ function groundSprite(i: number): number | undefined {
         const rush = profile(i)?.frames?.[key]?.rushInTicks;
         if (key === "sp1" && rush !== undefined && elapsed < 0 && attackFrame(i) <= 1 + rush * FIGHT_STEPS) return pose("ground_dash_1");
         if (elapsed < 0) return animFrameHold(D.MvSeqPre[f.mv], t);
-        if (inActive(i)) return D.MvSprA[f.mv];
+        if (inActive(i) || (key === "sp2" && holdsPeak(i))) return D.MvSprA[f.mv];  // the 2-frame hook stays readable a few frames
         return animFrameHold(D.MvSeqRec[f.mv], Math.floor(elapsed - activeDuration(i)));
       }
       if (key === "uf4") {
