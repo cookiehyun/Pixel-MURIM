@@ -1061,7 +1061,7 @@ danwoo.down_bounce sd/danwoo_f/down_bounce.png 27 20 fight
 danwoo.down_prone sd/danwoo_f/down_prone.png 26 15 fight
 danwoo.down_impact_L sd/danwoo_f/down_impact_L.png 15 18 fight
 danwoo.down_bounce_L sd/danwoo_f/down_bounce_L.png 18 19 fight
-danwoo.down_prone_L sd/danwoo_f/down_prone_L.png 19 15 fight
+danwoo.down_prone_L sd/danwoo_f/down_prone_L.png 20 15 fight
 danwoo.ground_uf4_0 sd/danwoo_f/ground_uf4_0.png 13 37 fight
 danwoo.ground_uf4_1 sd/danwoo_f/ground_uf4_1.png 12 34 fight
 danwoo.ground_uf4_2 sd/danwoo_f/ground_uf4_2.png 12 34 fight
