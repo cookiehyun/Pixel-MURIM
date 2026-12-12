@@ -1138,9 +1138,9 @@ danwoo.ground_hook_0 sd/danwoo_f/ground_hook_0.png 15 32 fight
 danwoo.ground_hook_1 sd/danwoo_f/ground_hook_1.png 15 32 fight
 danwoo.ground_hook_2 sd/danwoo_f/ground_hook_2.png 13 40 fight
 danwoo.ground_hook_3 sd/danwoo_f/ground_hook_3.png 13 39 fight
-danwoo.ground_hook_0_L sd/danwoo_f/ground_hook_0_L.png 15 34 fight
-danwoo.ground_hook_1_L sd/danwoo_f/ground_hook_1_L.png 15 34 fight
-danwoo.ground_hook_2_L sd/danwoo_f/ground_hook_2_L.png 16 39 fight
+danwoo.ground_hook_0_L sd/danwoo_f/ground_hook_0_L.png 15 35 fight
+danwoo.ground_hook_1_L sd/danwoo_f/ground_hook_1_L.png 15 35 fight
+danwoo.ground_hook_2_L sd/danwoo_f/ground_hook_2_L.png 14 40 fight
 danwoo.ground_hook_3_L sd/danwoo_f/ground_hook_3_L.png 13 39 fight
 ANIM danwoo.sp2_pre 2 ground_hook_0 ground_hook_1
 ANIM danwoo.sp2_rec 1 ground_hook_3
