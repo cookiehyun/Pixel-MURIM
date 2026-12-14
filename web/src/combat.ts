@@ -4,7 +4,7 @@ import { advanceTicks } from "./combatTime";
 import { D, mvKeyOf, profiles, LV_LOW, LV_OVERHEAD, LV_UNBLOCK, LV_TOP, LV_MID, MT_NORMAL, MT_RUSH, MT_SUPER_QUAKE, MT_SUPER_RUSH, MT_SUPER_TELE, MT_SUPER_RIFT } from "./data";
 import { profiledFight } from "./game";
 import * as FX from "./fx";
-import { F, canAirFollow, inStartup, strikes, hurtRects, intersection, evades, applyHit, applyBlock, startSuperSlash, atWall, parrying, counterStrike, demonAwake, raging, METER_MAX, ST_GUARD, ST_ATTACK, ST_HIT, ST_THROWN, ST_DOWN } from "./fighter";
+import { F, versusBasic, canAirFollow, inStartup, strikes, hurtRects, intersection, evades, applyHit, applyBlock, startSuperSlash, atWall, parrying, counterStrike, demonAwake, raging, METER_MAX, ST_GUARD, ST_ATTACK, ST_HIT, ST_THROWN, ST_DOWN } from "./fighter";
 
 export const C = { HitStop: 0, SuperFreeze: 0, SuperOwner: 0, SlowMo: 0, ImpactDark: 0, WhiteFlash: 0, KoFinished: false };
 const KO_TICKS = 80;
@@ -81,7 +81,7 @@ function meleeContact(a: number) {
   const d = 1-a, f = F[a], defender = F[d];
   const windows = strikes(a);
   if (!windows.length) return;
-  const level = D.MvLevel[f.mv];
+  const level = f.kit === "cheolsan" && versusBasic(a, f.mv) ? LV_TOP : D.MvLevel[f.mv];
   const hurts = hurtRects(d, level);
   for (const {window, boxes} of windows) {
     if (window ? f.struckGroups.includes(window.group) : f.hasHit) continue;
@@ -117,12 +117,14 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
   const special = mt !== MT_NORMAL;
   let hits = isProj || mt === MT_RUSH ? D.MvP2[mv] : 1;
   if (hits < 1) hits = 1;
-  const heavy = D.MvDamage[mv] >= 80;
+  const basic = !isProj ? versusBasic(a, mv) : undefined;
+  const heavy = (basic?.damage ?? D.MvDamage[mv]) >= 80;
   let push = heavy ? 2.2 : 0.8;
   if (!lastHit) push = 0.4;
   if (mt === MT_SUPER_QUAKE) push = 3.5;
   // berserk Cheolsan: every special breaks the guard
-  const level = special && !isProj && F[a].prefix === "cheolsan" && raging(a) ? LV_UNBLOCK : D.MvLevel[mv];
+  const level = special && !isProj && F[a].prefix === "cheolsan" && raging(a) ? LV_UNBLOCK :
+    basic && F[a].kit === "cheolsan" ? LV_TOP : D.MvLevel[mv];
   if (level === LV_UNBLOCK && F[d].state === ST_GUARD) showText("GUARD BREAK", 24, a);
 
   if ((mt === MT_SUPER_RUSH || mt === MT_SUPER_TELE || mt === MT_SUPER_RIFT) && !canAirFollow(d) && !blocks(d, level)) {
@@ -131,9 +133,9 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     return 0;
   }
   let stop: number;
-  const tekkenKit = !isProj && !!profiles[F[a].kit];
+  const tekkenKit = !isProj && (!!basic || !!profiles[F[a].kit]);
   const moveKeyNow = mvKeyOf(mv).split(".").pop()!;
-  const spec = tekkenKit ? profiles[F[a].kit]?.frames?.[F[a].ewhf && moveKeyNow === "sp2" ? "sp2e" : moveKeyNow] : undefined;
+  const spec = basic ?? (tekkenKit ? profiles[F[a].kit]?.frames?.[F[a].ewhf && moveKeyNow === "sp2" ? "sp2e" : moveKeyNow] : undefined);
   if (blocked ?? blocks(d, level)) {
     if (!isProj) F[a].contact = "guard";
     // Tekken-profile moves may carry their own guard advantage and chip (Jin's EWHF: +5, 5 chip; others none).
@@ -161,7 +163,7 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (raging(a)) dmg *= 1.25;
     dealDamage(d, Math.floor(dmg + 0.5));
     const ko = F[d].health <= 0;
-    let stun = D.MvHitstun[mv];
+    let stun = basic?.hit !== undefined ? (basic.hit + basic.active + basic.recovery - 1) / 3 : D.MvHitstun[mv];
     // long combos: hitstun shrinks and pushback grows, so a string can never loop forever
     if (mCombo[a] >= 4) { stun = Math.max(2, stun - Math.floor((mCombo[a] - 3) * 1.5)); push *= 1 + 0.2 * (mCombo[a] - 3); }
     if (counter && !tekken) stun += 4;

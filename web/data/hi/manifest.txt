@@ -1188,3 +1188,15 @@ danwoo.ground_flip_2 sd/danwoo_f/ground_flip_2.png 16 32 fight
 danwoo.ground_flip_2_L sd/danwoo_f/ground_flip_2_L.png 15 32 fight
 danwoo.ground_flip_3 sd/danwoo_f/ground_flip_3.png 16 30 fight
 danwoo.ground_flip_3_L sd/danwoo_f/ground_flip_3_L.png 15 31 fight
+
+# Cheolsan B1/B2, authored views for versus only
+cheolsan.vs_ready sd/cheolsan_f/vs_ready.png 13 42 fight
+cheolsan.vs_jab sd/cheolsan_f/vs_jab.png 13 42 fight
+cheolsan.vs_jab_return sd/cheolsan_f/vs_jab_return.png 13 42 fight
+cheolsan.vs_straight sd/cheolsan_f/vs_straight.png 13 42 fight
+cheolsan.vs_straight_return sd/cheolsan_f/vs_straight_return.png 13 42 fight
+cheolsan.vs_ready_L sd/cheolsan_f/vs_ready_L.png 20 42 fight
+cheolsan.vs_jab_L sd/cheolsan_f/vs_jab_L.png 20 42 fight
+cheolsan.vs_jab_return_L sd/cheolsan_f/vs_jab_return_L.png 20 42 fight
+cheolsan.vs_straight_L sd/cheolsan_f/vs_straight_L.png 20 42 fight
+cheolsan.vs_straight_return_L sd/cheolsan_f/vs_straight_return_L.png 20 42 fight

@@ -1,3 +1,4 @@
+import { cheolsanPose, retreatDelta, standingBasic } from "./versusBasics";
 import * as Training from "./trainingFrames";
 import { FIGHT_STEPS, advanceTicks } from "./combatTime";
 // Port of Fighter.bas: the fighter state machine, input decoding, boxes and drawing.
@@ -507,7 +508,11 @@ function updateFighter(i: number, steps: number, pulse: boolean): void {
     case ST_DASH:
       if (!f.backward && f.bufAtk === MV_SP1 && D.MvCmd[f.moves[MV_SP1]] === "66S" &&
           startAttack(i, takeAttack(i), false, false)) break;
-      f.x += f.vx / steps;
+      // The input step enters ST_DASH at t=0. Sample one measured delta on
+      // each of the next 18 simulation steps, keeping the original dash lockout.
+      const distance = f.backward && fastFight() && !G.StoryFight
+        ? retreatDelta(f.prefix, f.stTick * FIGHT_STEPS + f.subframe) : undefined;
+      f.x += distance === undefined ? f.vx / steps : Math.sign(f.vx) * distance * Math.abs(f.vx / f.dashSpeed);
       if (u && !f.backward && f.stTick >= 2) {
         setState(i, ST_JUMP);
         f.onGround = false; f.airAttacked = false; f.vy = f.jumpVY; f.vx = f.facing * f.jumpVX * 1.7; f.footY = GROUND_Y;
@@ -705,6 +710,16 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
     }
     return;
   }
+  // Cheolsan A,S is a distinct follow-up, including on guard or whiff.
+  // Reserve only this pair so all other legacy cancels keep working.
+  const oneTwo = f.kit === "cheolsan" && f.mv === f.moves[MV_LP] && f.bufAtk === MV_HP &&
+    f.bufCtx < 0 && !d && !G.StoryFight && fastFight() && f.chain < chainMax(i);
+  if (oneTwo && attackFrame(i) >= 11 && attackFrame(i) <= 15) {
+    const atk = takeAttack(i);
+    f.chain++;
+    startAttack(i, atk, false, true, f.bufAge, moveId("cheolsan.lp2"));
+    return;
+  }
   const strings = profile(i)?.strings;
   if (strings && f.bufAtk >= 0) {
     const frame = attackFrame(i);
@@ -726,7 +741,7 @@ function updateAttack(i: number, d: boolean, steps: number, beat: boolean): void
     if (f.bufAtk >= MV_SP1 && f.bufAtk <= MV_SUPER && canCancelIntoSpecial(i, f.bufAtk)) {
       startAttack(i, takeAttack(i), d, true);
       return;
-    } else if (f.bufAtk < MV_SP1 && !strings && f.chain < chainMax(i) && (isLight(f.mv) || flowChain(i))) {
+    } else if (f.bufAtk < MV_SP1 && !strings && !oneTwo && f.chain < chainMax(i) && (isLight(f.mv) || flowChain(i))) {
       const atk = takeAttack(i);
       f.chain++;
       startAttack(i, atk, d, true);
@@ -1279,8 +1294,13 @@ function updateFacing(i: number): void {
 // ---------------------------------------------------------------- boxes
 
 export const attackFrame = (i: number) => 1 + F[i].stTick * FIGHT_STEPS + F[i].subframe;
+// Use the contact's move ID even after a simultaneous trade changes state.
+export function versusBasic(i: number, mv: number) {
+  if (G.StoryFight || !fastFight()) return undefined;
+  return standingBasic(F[i].kit, mvKeyOf(mv).split(".").pop()!);
+}
 export const frameTiming = (i: number) => fastFight() && F[i].state === ST_ATTACK
-  ? profiles[F[i].kit]?.frames?.[F[i].ewhf && moveKey(i) === "sp2" ? "sp2e" : moveKey(i)] : undefined;
+  ? versusBasic(i, F[i].mv) ?? profiles[F[i].kit]?.frames?.[F[i].ewhf && moveKey(i) === "sp2" ? "sp2e" : moveKey(i)] : undefined;
 
 // Signed time from the first active frame, expressed in source-pose ticks
 // for the existing animation and per-pose hitbox windows.
@@ -1324,6 +1344,11 @@ function moveHitBoxes(i: number): Box[] {
   if (mt === MT_PROJ || mt === MT_SUPER_PROJ || mt === MT_GRAB || mt === MT_SUPER_GRAB || mt === MT_THROW) return [];
   if (mt === MT_PROJ_BOOM || mt === MT_SUPER_FIRE || mt === MT_TELEPORT || mt === MT_STANCE) return [];
   if (mt === MT_RAGE || mt === MT_SUPER_RIFT || mt === MT_SUPER_CRASH) return [];
+  if (f.kit === "cheolsan" && versusBasic(i, mv)) {
+    // Authored fists end at x=17 and x=19 in both views, relative to the foot.
+    if (moveKey(i) === "lp") return [worldBox(i, [11,-31,7,6])];
+    if (moveKey(i) === "hp" || moveKey(i) === "lp2") return [worldBox(i, [12,-29,8,6])];
+  }
   const boxes = [worldBox(i, [D.MvHbX[mv], D.MvHbY[mv], D.MvHbW[mv], D.MvHbH[mv]])];
   for (const extra of D.MvExtraBoxes[mv]) boxes.push(worldBox(i, extra));
   return boxes;
@@ -1692,16 +1717,23 @@ export function currentSprite(i: number): number {
         if (t >= D.MvStartup[mv] && D.MvSeqAct[mv] >= 0) return animFrameHold(D.MvSeqAct[mv], t - D.MvStartup[mv]);
         return t >= D.MvStartup[mv] ? D.MvSprA[mv] : D.MvSprS[mv];
       }
+      const basic = versusBasic(i, mv);
+      if (basic && f.kit === "cheolsan") {
+        const pose = cheolsanPose(moveKey(i), attackFrame(i));
+        if (pose && hasSprite("cheolsan.vs_" + pose)) return spriteId("cheolsan.vs_" + pose);
+      }
       if (inActive(i)) {
         const pose = activePose(i);
         if (pose) return spriteId(pose);
       }
+      // Keep short active windows readable without adding any hit frames.
+      const showPeak = inActive(i) || (!!basic && holdsPeak(i));
       const activeTick = Math.floor(activeTime(i));
       if (activeTick < 0 && D.MvSeqPre[mv] >= 0) return animFrameHold(D.MvSeqPre[mv], t);
-      if (activeTick >= 0 && D.MvSeqAct[mv] >= 0 && (inActive(i) || !f.onGround)) return animFrameHold(D.MvSeqAct[mv], activeTick);
+      if (activeTick >= 0 && D.MvSeqAct[mv] >= 0 && (showPeak || !f.onGround)) return animFrameHold(D.MvSeqAct[mv], activeTick);
       if (inRecovery(i) && D.MvSeqRec[mv] >= 0) return animFrameHold(D.MvSeqRec[mv], Math.floor(activeTime(i) - activeDuration(i)));
       if (mt === MT_RISE && !f.onGround) return D.MvSprA[mv];
-      if (inActive(i) || (f.groundArt && holdsPeak(i))) return D.MvSprA[mv];
+      if (showPeak || (f.groundArt && holdsPeak(i))) return D.MvSprA[mv];
       return D.MvSprS[mv];
     }
     case ST_GUARD: return f.crouch ? f.sCGuard : f.sGuard;

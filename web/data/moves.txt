@@ -251,3 +251,6 @@ danwoo f4  S 5 1 11 117 12.3333 8.3333 M 0 15 -21 5 8 ground_f4_0 ground_f4_2 N 
 danwoo b3  S 5 1 8 94 10.3333 6.6667 M 0 8 -22 5 6 ground_f4_0 ground_f4_1 N 0 0 4Z
 danwoo b3hp S 4 1 10 111 13.3333 7.3333 M 0 6 -23 10 2 ground_hp_0 ground_hp_1 N 1.2 0 -
 danwoo uf4 S 5 1 10 72 10 6 M J 11 -20 5 9 ground_uf4_0 ground_uf4_2 N 0 0 9X 0 5,-13,7,5
+
+# Versus only. Linked right straight (A,S). Timing and damage in versusBasics.ts.
+cheolsan  lp2  S  3  1  7  83  10  6.6667  T  0  12  -29  8  6  hp_0  hp_1  N  1.4  0  -
