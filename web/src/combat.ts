@@ -13,7 +13,7 @@ const mCombo = [0, 0], mComboShow = [0, 0], mComboShown = [0, 0];
 let mText = "", mTextTicks = 0, mTextOwner = -1;
 
 export function init(): void {
-  C.HitStop = 0; C.SuperFreeze = 0; C.SlowMo = 0; C.ImpactDark = 0; C.WhiteFlash = 0; C.KoFinished = false;
+  C.HitStop = 0; C.SuperFreeze = 0; C.SlowMo = 0; C.ImpactDark = 0; C.WhiteFlash = 0; C.KoFinished = false; C.SuperOwner = 0;
   mKoTimer = 0;
   mCombo[0] = mCombo[1] = 0; mComboShow[0] = mComboShow[1] = 0; mTextTicks = 0;
 }

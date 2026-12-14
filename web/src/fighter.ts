@@ -151,6 +151,9 @@ function setupCharacter(i: number, prefix: string, x: number): void {
 function setup(i: number, prefix: string, x: number, walkSpeed: number, dashSpeed: number, jumpVY: number, jumpVX: number,
   halfW: number, maxHealth: number, hurtH: number, hurtHC: number): void {
   const f = F[i];
+  // Start from a blank fighter: fields left over from an earlier fight (mv, downPhase, histPos ...)
+  // made an online match differ from its first frame when one player had played something else before.
+  Object.assign(f, new TFighter());
   Object.assign(f, { prefix, startX: x, walkSpeed, dashSpeed, jumpVY, jumpVX, halfW, maxHealth, hurtH, hurtHC, armed: false });
   loadKit(i, prefix);
   resetOne(i);
