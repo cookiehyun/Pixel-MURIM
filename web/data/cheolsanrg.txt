@@ -2201,7 +2201,5 @@ ANIM idle 6 idle_0 idle_1
 ANIM walk 3 walk_0 walk_1 walk_2 walk_3
 ANIM crouch 1 crouch
 ANIM jump 1 jump
-ANIM hp_pre 2 hp_p hp_0
-ANIM hp_rec 3 hp_2 hp_3
 ANIM hk_pre 2 hk_p hk_0
 ANIM hk_rec 3 hk_2 hk_3

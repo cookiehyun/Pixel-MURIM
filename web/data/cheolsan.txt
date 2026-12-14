@@ -2201,7 +2201,5 @@ ANIM walk 3 walk_0 walk_1 walk_2 walk_3
 ANIM crouch 1 crouch
 ANIM jump 1 jump
 ANIM sp2_seq 2 rush_1 rush_2 rush_3
-ANIM hp_pre 2 hp_p hp_0
-ANIM hp_rec 3 hp_2 hp_3
 ANIM hk_pre 2 hk_p hk_0
 ANIM hk_rec 3 hk_2 hk_3

@@ -1706,7 +1706,7 @@ export function currentSprite(i: number): number {
       if (activeTick >= 0 && D.MvSeqAct[mv] >= 0 && (inActive(i) || !f.onGround)) return animFrameHold(D.MvSeqAct[mv], activeTick);
       if (inRecovery(i) && D.MvSeqRec[mv] >= 0) return animFrameHold(D.MvSeqRec[mv], Math.floor(activeTime(i) - activeDuration(i)));
       if (mt === MT_RISE && !f.onGround) return D.MvSprA[mv];
-      if (inActive(i) || (f.groundArt && holdsPeak(i))) return D.MvSprA[mv];
+      if (inActive(i) || (tekkenKit(f) && holdsPeak(i))) return D.MvSprA[mv];
       return D.MvSprS[mv];
     }
     case ST_GUARD: return f.crouch ? f.sCGuard : f.sGuard;

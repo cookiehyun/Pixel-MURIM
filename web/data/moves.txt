@@ -58,12 +58,12 @@ sd_danwoo  sp2  S  11  3  12  80  16  0  U  1  6  -30  16  12  spin_0  spin_1  R
 sd_danwoo  sp1  S  4  4  9  75  14  12  H  0  10  -30  12  14  palm_0  palm_1  R  4.0  0  26P  300
 sd_danwoo ovh  S  8  2  10  70  11  6  O  0  9  -29  7  11  ovh_0  ovh_1  N  1.0  0  -
 cheolsan  lp  S  3  1  6  28  9  6.6667  T  0  6  -26  10  4  lp_0  lp_1  N  0  0  -
-cheolsan  hp  S  3  1  6  56  8.3333  6.3333  T  0  6  -26  12  4  hp_0  hp_1  N  0  0  -
-cheolsan  lp2  S  3  1  7  83  9.6667  6  T  0  6  -26  12  4  hp_0  hp_1  N  1.2  0  -
+cheolsan  hp  S  3  1  6  56  8.3333  6.3333  T  0  6  -26  12  4  idle_0  hp_1  N  0  0  -
+cheolsan  lp2  S  3  1  7  83  9.6667  6  T  0  6  -26  12  4  idle_0  hp_1  N  1.2  0  -
 cheolsan  lp3  S  4  1  6  56  8  5  M  0  6  -27  10  6  lp_0  lp_1  N  1.2  0  -
 cheolsan  hp2  S  4  1  7  83  9.6667  6  M  0  6  -27  10  6  lp_0  lp_1  N  1.2  0  -
 cheolsan  lk  S  5  1  9  94  10  6.3333  T  0  12  -25  8  6  lk_0  lk_1  N  0  0  -
-cheolsan  lk2  S  4  1  9  100  11  6.3333  M  0  6  -24  12  4  hp_0  hp_1  N  1.2  0  -
+cheolsan  lk2  S  4  1  9  100  11  6.3333  M  0  6  -24  12  4  idle_0  hp_1  N  1.2  0  -
 cheolsan  lk3  S  4  1  11  133  17.3333  7.3333  M  0  6  -24  12  4  hp_p  hp_2  N  1.2  0  -
 cheolsan  hk  S  4  1  8  111  10  6.3333  T  0  14  -26  8  6  hk_0  hk_1  N  0  0  -
 cheolsan  clp  C  3  1  8  28  10  6.3333  H  0  10  -17  6  5  crouch  clp  N  0  0  -
@@ -266,7 +266,7 @@ cheolsan  ws12  W  6  1  9  111  10  6.3333  M  J  6  -34  10  12  chp_0  chp_1 
 cheolsan  uf4  S  5  1  11  72  10  6.6667  M  J  12  -32  10  16  hk_p  hk_0  N  0  0  9X
 cheolsan  f4  S  6  1  11  139  10  8  M  J  14  -24  8  8  hk_p  hk_2  N  1  0  6X
 cheolsan  df1  S  4  1  9  83  10  8.6667  M  0  6  -27  10  6  lp_0  lp_1  N  1  0  3A
-cheolsan  df12  S  4  1  9  83  11.3333  6.3333  M  0  6  -27  12  6  hp_0  hp_1  N  1.2  0  -
+cheolsan  df12  S  4  1  9  83  11.3333  6.3333  M  0  6  -27  12  6  idle_0  hp_1  N  1.2  0  -
 cheolsan  df2  S  4  1  8  67  9.6667  6.3333  M  0  6  -24  12  6  hp_p  hp_2  N  1  0  3S
 cheolsan  df21  S  4  1  9  83  10  8  T  J  6  -34  10  12  chp_0  chp_1  N  1.2  0  -
 cheolsan  b3  S  5  1  11  128  10  8.3333  T  1  12  -28  8  6  hk_p  hk_1  N  0  0  4Z
