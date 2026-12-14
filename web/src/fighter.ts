@@ -391,6 +391,9 @@ function decodeAttack(i: number): number {
   if (press === 0) return -1;
   if (f.state === ST_JUMP && f.moves[MV_JP] < 0 && f.moves[MV_JK] < 0) return -1;
   if ((f.inHeld & (B_LP | B_LK)) === (B_LP | B_LK) && (press & (B_LP | B_LK)) !== 0) return MV_THROW;
+  // A + S together: a rising chord move (킹 일어나며 1+2). Standing, it stays a jab.
+  const chord = groundInputs[f.kit]?.risingChord;
+  if (chord !== undefined && (f.inHeld & (B_LP | B_HP)) === (B_LP | B_HP) && (press & (B_LP | B_HP)) !== 0) { decodedCtx = chord; return MV_LP; }
   // S + X selects the shoulder throw for standing Danwoo and the overhead for other kits.
   if ((f.inHeld & (B_HP | B_HK)) === (B_HP | B_HK) && (press & (B_HP | B_HK)) !== 0) return MV_OVH;
   if ((press & B_HP) && D.MvCmd[f.moves[MV_SP1]] === "66S" &&
@@ -773,6 +776,7 @@ function actionable(i: number, fwd: boolean, back: boolean, u: boolean, d: boole
   const enteringCrouch = d && !f.crouch && !wantGuard && !!inputs?.downForward.length;
   let contextual: number | undefined;
   if (atk === MV_HP && ctx >= 0) contextual = ctx;
+  else if (atk === MV_LP && ctx >= 0 && rising && !d && !u) contextual = ctx;
   else if (atk >= MV_LP && atk <= MV_HK && inputs) {
     if (rising && !d && !u) contextual = inputs.rising[atk];
     else if (enteringJump) contextual = inputs.upForward[atk];

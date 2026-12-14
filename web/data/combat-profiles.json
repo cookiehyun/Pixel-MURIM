@@ -15,7 +15,18 @@
       "clk": { "startup": 16, "active": 2, "recovery": 30 },
       "chk": { "startup": 13, "active": 2, "recovery": 33 },
       "throw": { "startup": 11, "active": 2, "recovery": 32 },
-      "throw2": { "startup": 11, "active": 2, "recovery": 32 }
+      "throw2": { "startup": 11, "active": 2, "recovery": 32 },
+      "ws1": { "startup": 9, "active": 2, "recovery": 22 },
+      "ws3": { "startup": 15, "active": 2, "recovery": 27 },
+      "ws4": { "startup": 10, "active": 2, "recovery": 24 },
+      "ws12": { "startup": 17, "active": 2, "recovery": 28 },
+      "uf4": { "startup": 14, "active": 2, "recovery": 32 },
+      "f4": { "startup": 17, "active": 2, "recovery": 32 },
+      "df1": { "startup": 13, "active": 2, "recovery": 26 },
+      "df12": { "startup": 13, "active": 2, "recovery": 28 },
+      "df2": { "startup": 12, "active": 2, "recovery": 24 },
+      "df21": { "startup": 13, "active": 2, "recovery": 27 },
+      "b3": { "startup": 15, "active": 2, "recovery": 34, "airTornado": true }
     },
     "shapes": {},
     "poses": {},
@@ -26,6 +37,9 @@
       "lp2": [{ "from": 0, "group": "strike", "grade": "high", "guard": "standing", "boxes": "move" }],
       "lk": [{ "from": 0, "group": "strike", "grade": "high", "guard": "standing", "boxes": "move" }],
       "hk": [{ "from": 0, "group": "strike", "grade": "high", "guard": "standing", "boxes": "move" }],
+      "ws3": [{ "from": 0, "group": "strike", "grade": "high", "guard": "standing", "boxes": "move" }],
+      "df21": [{ "from": 0, "group": "strike", "grade": "high", "guard": "standing", "boxes": "move" }],
+      "b3": [{ "from": 0, "group": "strike", "grade": "high", "guard": "standing", "boxes": "move" }],
       "clp": [{ "from": 0, "group": "strike", "grade": "low", "guard": "either", "boxes": "move" }],
       "chp": [{ "from": 0, "group": "strike", "grade": "low", "guard": "either", "boxes": "move" }],
       "clk": [{ "from": 0, "group": "strike", "grade": "low", "guard": "crouching", "boxes": "move" }],
@@ -37,7 +51,9 @@
       "lp2": [{ "button": "lp", "move": "lp3", "from": 19, "until": 23 }],
       "hp": [{ "button": "lp", "move": "hp2", "from": 19, "until": 23 }],
       "lk": [{ "button": "hp", "move": "lk2", "from": 22, "until": 26 }],
-      "lk2": [{ "button": "hp", "move": "lk3", "from": 23, "until": 27 }]
+      "lk2": [{ "button": "hp", "move": "lk3", "from": 23, "until": 27 }],
+      "df1": [{ "button": "hp", "move": "df12", "from": 20, "until": 24 }],
+      "df2": [{ "button": "lp", "move": "df21", "from": 19, "until": 23 }]
     }
   },
   "danwoo": {

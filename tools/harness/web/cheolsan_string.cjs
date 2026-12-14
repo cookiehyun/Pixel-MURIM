@@ -22,7 +22,7 @@ async function trial(label,keys,dist,dummy,crouch=false){
   }
   if(crouch) await page.keyboard.up('ArrowDown');
   // summarize
-  const ids=await page.evaluate(()=>Object.fromEntries(['lp','hp','lp2','lp3','hp2','lk','lk2','lk3','hk','clp','chp','clk','chk','throw','throw2'].map(k=>[k,__pm.moveId('cheolsan.'+k)])));
+  const ids=await page.evaluate(()=>Object.fromEntries(['lp','hp','lp2','lp3','hp2','lk','lk2','lk3','hk','clp','chp','clk','chk','throw','throw2','ws1','ws3','ws4','ws12','uf4','f4','df1','df12','df2','df21','b3'].map(k=>[k,__pm.moveId('cheolsan.'+k)])));
   const name=Object.fromEntries(Object.entries(ids).map(([k,v])=>[v,k]));
   let s=[],prev=null;log.forEach((r,i)=>{const t=(name[r.mv]??r.mv)+(r.act?'*':'');if(t!==prev){s.push((i+1)+':'+t);prev=t}});
   const dmg=log.map(r=>r.hp);const hits=[];for(let i=1;i<dmg.length;i++)if(dmg[i]<dmg[i-1])hits.push((i+1)+'(-'+(dmg[i-1]-dmg[i])+')');
@@ -51,6 +51,24 @@ const C=[
 const bad=[];
 for(const [l,k,dm,want] of T){await trial(l,k,16,dm);if(out[l].adv!==want)bad.push(l+' got '+out[l].adv+' want '+want);}
 for(const [l,k,dm,want] of C){await trial(l,k,16,dm,true);if(out[l].adv!==want)bad.push(l+' got '+out[l].adv+' want '+want);}
+const DF='ArrowDown+ArrowRight+';
+const S2=[
+ ['df+1 hit',{1:DF+'a'},'DUMMY_IDLE',3],['df+1 block',{1:DF+'a'},'DUMMY_GUARD',-1],
+ ['df+1,2 hit',{1:DF+'a',12:'s'},'DUMMY_IDLE',5],['df+1,2 block',{1:DF+'a',12:'s'},'DUMMY_GUARD',-10],
+ ['df+2 hit',{1:DF+'s'},'DUMMY_IDLE',4],['df+2 block',{1:DF+'s'},'DUMMY_GUARD',-6],
+ ['df+2,1 block',{1:DF+'s',12:'a'},'DUMMY_GUARD',-4],['df+2,1 hit',{1:DF+'s',12:'a'},'DUMMY_IDLE',null],
+ ['f+4 block',{1:'ArrowRight+x'},'DUMMY_GUARD',-9],['f+4 hit',{1:'ArrowRight+x'},'DUMMY_IDLE',null],
+ ['uf+4 block',{1:'ArrowUp+ArrowRight+x'},'DUMMY_GUARD',-13],['uf+4 hit',{1:'ArrowUp+ArrowRight+x'},'DUMMY_IDLE',null],
+ ['b+3 block',{1:'ArrowLeft+z'},'DUMMY_GUARD',-10],['b+3 hit',{1:'ArrowLeft+z'},'DUMMY_IDLE',null],
+];
+for(const [l,k,dm,want] of S2){await trial(l,k,16,dm);if(want!==null&&out[l].adv!==want)bad.push(l+' got '+out[l].adv+' want '+want);}
+const WS=[
+ ['ws1 hit',{1:'a'},'DUMMY_IDLE',4],['ws1 block',{1:'a'},'DUMMY_GUARD',-3],
+ ['ws4 hit',{1:'x'},'DUMMY_IDLE',5],['ws4 block',{1:'x'},'DUMMY_GUARD',-6],
+ ['ws3 block',{1:'z'},'DUMMY_GUARD',0],['ws3 hit',{1:'z'},'DUMMY_IDLE',null],
+ ['ws1+2 block',{1:'a+s'},'DUMMY_GUARD',-10],['ws1+2 hit',{1:'a+s'},'DUMMY_IDLE',null],
+];
+for(const [l,k,dm,want] of WS){await trial(l,k,16,dm,'ws');if(want!==null&&out[l].adv!==want)bad.push(l+' got '+out[l].adv+' want '+want);}
 await trial('1+3 throw',{1:'a+z'},14,'DUMMY_IDLE');
 await trial('2+4 throw',{1:'s+x'},14,'DUMMY_IDLE');
 console.log('MISMATCH',JSON.stringify(bad));

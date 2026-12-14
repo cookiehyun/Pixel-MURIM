@@ -1,0 +1,53 @@
+{
+  "_doc": "Cheolsan juggle routes modelled on Tekken 8 King (stances left out). seq: steps tapped when Cheolsan can act again; '@n' waits n more frames; a leading ',' is a string follow-up n frames after the previous tap; 'Key#n' holds n frames. hits = expected connecting hits. Run: node cheolsan_combo_probe.cjs",
+  "ws1+2 > 1 > b+3 T! > f+4": {
+    "hits": 4,
+    "seq": [
+      "ArrowDown#20",
+      ",a+s@22",
+      "a",
+      "ArrowLeft+z",
+      "ArrowRight+x"
+    ]
+  },
+  "uf+4 > 1 > b+3 T! > df+1,2": {
+    "hits": 5,
+    "seq": [
+      "ArrowUp+ArrowRight+x",
+      "a",
+      "ArrowLeft+z",
+      "ArrowDown+ArrowRight+a",
+      ",s@14"
+    ]
+  },
+  "f+4 > 1 > 1,2": {
+    "hits": 4,
+    "seq": [
+      "ArrowRight+x",
+      "a",
+      "a",
+      ",s@4"
+    ]
+  },
+  "ws1+2 > 1 > 1,2,1": {
+    "hits": 4,
+    "seq": [
+      "ArrowDown#20",
+      ",a+s@22",
+      "a",
+      "a",
+      ",s@4",
+      ",a@24"
+    ]
+  },
+  "df+2,1 > 1 > b+3 T! > f+4": {
+    "hits": 5,
+    "seq": [
+      "ArrowDown+ArrowRight+s",
+      ",a@12",
+      "a",
+      "ArrowLeft+z",
+      "ArrowRight+x"
+    ]
+  }
+}

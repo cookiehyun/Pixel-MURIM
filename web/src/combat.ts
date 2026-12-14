@@ -166,11 +166,13 @@ export function applyAttack(a: number, d: number, mv: number, cx: number, cy: nu
     if (mCombo[a] >= 4) { stun = Math.max(2, stun - Math.floor((mCombo[a] - 3) * 1.5)); push *= 1 + 0.2 * (mCombo[a] - 3); }
     if (counter && !tekken) stun += 4;
     if (ch?.hit !== undefined && spec) stun = (ch.hit + spec.active + spec.recovery - 1) / 3;
-    const kd = ((D.MvKD[mv] || !!ch?.knockdown) && lastHit) || ko;
-    const launch = (D.MvLaunch[mv] || !!ch?.launch) && lastHit && !ko;
+    // 킹 b+3: knocks down on the ground, and is the combo's tornado against an airborne victim
+    const airTornado = !!spec?.airTornado && !fd.onGround && lastHit;
+    const kd = ((D.MvKD[mv] || !!ch?.knockdown) && lastHit && !airTornado) || ko;
+    const launch = (D.MvLaunch[mv] || !!ch?.launch || airTornado) && lastHit && !ko;
     const flight = !isProj && lastHit && D.MvLaunch[mv] ? spec?.launchVelocity : undefined;
     applyHit(d, stun, push, kd, launch, level,
-      flight && {vx: F[a].facing * flight.horizontal, vy: flight.vertical}, (D.MvTornado[mv] || !!ch?.tornado) && lastHit, tekken);
+      flight && {vx: F[a].facing * flight.horizontal, vy: flight.vertical}, (D.MvTornado[mv] || !!ch?.tornado || airTornado) && lastHit, tekken);
     F[d].flash = 2;
     addMeter(a, isProj ? 30 : 50);
     addMeter(d, 25);

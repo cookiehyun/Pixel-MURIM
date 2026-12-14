@@ -21,6 +21,7 @@ export interface MoveFrames {
   ch?: { hit?: number; launch?: boolean; tornado?: boolean; knockdown?: boolean };
   // Overrides for a variant (Jin's EWHF `sp2e`): damage, guard advantage (60 Hz) and chip on block.
   damage?: number; block?: number; chip?: number;
+  airTornado?: boolean;   // knockdown on the ground, tornado (re-launch) against an airborne victim
 }
 export interface CombatProfile {
   fight60Only?: boolean;
@@ -36,7 +37,7 @@ export interface CombatProfile {
 }
 export let profiles: Record<string, CombatProfile> = {};
 // Optional ground normals indexed by the physical button (A/S/Z/X).
-interface GroundInputs { rising: number[]; downForward: number[]; forward: number[]; upForward: number[]; back: number[] }
+interface GroundInputs { rising: number[]; downForward: number[]; forward: number[]; upForward: number[]; back: number[]; risingChord?: number }
 export const groundInputs: Record<string, GroundInputs> = {};
 
 export const D = {
@@ -475,11 +476,14 @@ function loadMoves(): void {
     D.MvCmd[id] = p[20] === "-" ? "" : p[20];
     if (rising || directional) {
       const inputs = groundInputs[p[0]] ??= {rising: [], downForward: [], forward: [], upForward: [], back: []};
-      const key = rising ? p[20] : p[20][1];
-      if (!/^[ASZX]$/.test(key)) throw new Error("moves.txt line " + (i + 1) + ": expected one rising attack button");
-      const button = "ASZX".indexOf(key);
-      const binding = rising ? "rising" : p[20][0] === "3" ? "downForward" : p[20][0] === "6" ? "forward" : p[20][0] === "4" ? "back" : "upForward";
-      inputs[binding][button] = id;
+      if (rising && p[20] === "A+S") inputs.risingChord = id;   // 킹 일어나며 1+2
+      else {
+        const key = rising ? p[20] : p[20][1];
+        if (!/^[ASZX]$/.test(key)) throw new Error("moves.txt line " + (i + 1) + ": expected one rising attack button");
+        const button = "ASZX".indexOf(key);
+        const binding = rising ? "rising" : p[20][0] === "3" ? "downForward" : p[20][0] === "6" ? "forward" : p[20][0] === "4" ? "back" : "upForward";
+        inputs[binding][button] = id;
+      }
     }
     D.MvCost[id] = p.length >= 22 ? +p[21] : 0;
     moveIdx.set(p[0] + "." + p[1], id);
