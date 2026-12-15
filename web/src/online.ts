@@ -332,9 +332,9 @@ function gridPos(k: number): [number, number] {
 }
 
 function hostStart(): void {
-  // A peer's input must arrive within the delay: one-way time (half the measured round trip, which
-  // already includes the 20 Hz polling wait on both ends) plus a 10 ms margin, plus one tick to poll it.
-  mDelay = mRtt < 0 ? 3 : Math.max(2, Math.min(6, Math.ceil((mRtt / 2 + 10) / 50) + 1));
+  // Smallest delay that ran without stalls in a two-browser test with added latency (measured PING
+  // 105 -> 2, 150 -> 3, 200 -> 4). The PING already includes the 20 Hz polling wait on both ends.
+  mDelay = mRtt < 0 ? 3 : Math.max(2, Math.min(6, Math.ceil((mRtt - 10) / 50)));
   mStartMsg = "START " + mMyPick[0] + " " + mMyPick[1] + " " + mPeerPick[0] + " " + mPeerPick[1] + " " + mStage + " " + mDelay;
   send(mStartMsg);
   startFight(mMyPick[0], mMyPick[1], mPeerPick[0], mPeerPick[1], mStage, mDelay);
