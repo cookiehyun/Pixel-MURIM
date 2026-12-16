@@ -15,6 +15,7 @@ import * as Arcade from "./arcade";
 import { G, GS_MENU, GS_ONLINE, MODE_TAG, startMatch } from "./game";
 import { RGB, clng } from "./util";
 import * as Account from "./account";
+import * as P2P from "./p2p";
 
 const OS_ACCOUNT = 11;
 const OS_OFF = 0, OS_LOBBY = 3, OS_FIGHT = 4, OS_RESULT = 5, OS_ERROR = 6, OS_CONNECT = 7, OS_ROOMWAIT = 8, OS_QUEUE = 9, OS_RANKING = 10;
@@ -99,6 +100,7 @@ function closeSocket(): void {
   if (ws) { ws.onclose = null; ws.onerror = null; try { ws.close(); } catch { /* already closed */ } }
   ws = null;
   inbox.length = 0;
+  P2P.stop();
 }
 
 function reset(): void {
@@ -126,7 +128,24 @@ function fail(title: string, detail: string): void {
 }
 
 function send(msg: string): void {
+  if (!msg) return;
+  if (P2P.open()) {
+    const kind = msg.slice(0, 2);
+    // Pings measure the direct link once it is up. Inputs and hashes go both ways: the direct copy
+    // is fast but may be lost, the relayed copy is late but sure (the receiver ignores duplicates).
+    if (kind === "PI" || kind === "PO") { if (P2P.send(msg)) return; }
+    else if (kind === "I " || kind === "H ") P2P.send(msg);
+  }
+  sendRelay(msg);
+}
+
+function sendRelay(msg: string): void {
   if (ws && ws.readyState === WebSocket.OPEN && msg) ws.send(msg);
+}
+
+function directOpened(): void {
+  mRtt = -1;                                   // the relay's ping no longer applies
+  send("PING " + Math.floor(performance.now() % 1e9));
 }
 
 /** Build number plus a checksum of the move data: different copies refuse to start instead of desyncing. */
@@ -171,6 +190,7 @@ export function pump(): void {
 
 function handle(p: string[], raw: string): void {
   if (handleServer(p)) return;
+  if (P2P.handle(p)) return;
   switch (p[0]) {
     case "PICK":
       if (p.length >= 3 && mState === OS_LOBBY) {
@@ -228,6 +248,7 @@ function handleServer(p: string[]): boolean {
       mGameNo = 0; mRatingDelta = ""; mMyReady = false; mPeerReady = false; mStageChoosing = false;
       mMyStep = 0; mPeerStep = 0; mPeerSlot = mMySlot === 1 ? 0 : 1;
       setState(OS_LOBBY);
+      P2P.start(mHost, sendRelay, (m) => inbox.push(m), directOpened);
       return true;
     case "RATING": if (p.length >= 3) { mRating = +p[1]; mRatingDelta = p[2]; mGames++; } return true;
     case "TOP": {
@@ -376,7 +397,8 @@ export function afterFrame(): void {
 export function renderOverlay(): void {
   if (Lockstep.frame() < 80) {
     const t = mRtt >= 0 ? "PING " + Math.round(mRtt) + "MS  DELAY " + mDelay : "DELAY " + mDelay;
-    Font.drawText(t, SCREEN_W / 2, 93, RGB(120, 110, 140), 1, 1);
+    const tt = P2P.open() ? t + "  P2P" : t;
+    Font.drawText(tt, SCREEN_W / 2, 93, RGB(120, 110, 140), 1, 1);
   }
   if (Lockstep.ticksSinceHeard() > 10) Font.drawBig("WAITING FOR OPPONENT", SCREEN_W / 2, 44, RGB(255, 236, 190), 1);
 }
@@ -516,5 +538,5 @@ function lobbyRender(): void {
     Font.drawText("WAITING FOR OPPONENT", cx, 78, cHi, 1, 1);
     Font.drawText("S = CHANGE", cx, 93, RGB(150, 140, 170), 1, 1);
   } else Font.drawText(mMyStep === 1 ? "A = OK  S = BACK" : "A = OK  ESC = LEAVE", cx, 93, RGB(150, 140, 170), 1, 1);
-  if (mRtt >= 0) Font.drawText("PING " + Math.round(mRtt) + "MS", cx, 86, cHint, 1, 1);
+  if (mRtt >= 0) Font.drawText("PING " + Math.round(mRtt) + "MS" + (P2P.open() ? " P2P" : ""), cx, 86, cHint, 1, 1);
 }
